@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { enhanceImageUrl } from '../utils/imageQuality';
 import { 
   ArrowLeft, 
   MapPin, 
@@ -182,7 +183,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
   const renderStopCard = (stop: TourStop, idx: number) => {
     const isActive = stop.id === activeStop?.id;
     const isVisited = walkProgress.includes(idx);
-    const thumb = stop.images[0]?.url || 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Palafitos_de_Castro%2C_Chilo%C3%A9.jpg/1280px-Palafitos_de_Castro%2C_Chilo%C3%A9.jpg';
+    const thumb = enhanceImageUrl(stop.images[0]?.url || 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Palafitos_de_Castro%2C_Chilo%C3%A9.jpg/1280px-Palafitos_de_Castro%2C_Chilo%C3%A9.jpg');
 
     return (
       <div
@@ -313,7 +314,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
       <div className="relative bg-[#14281C] text-white">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src={tour.coverImage}
+            src={enhanceImageUrl(tour.coverImage)}
             alt={tour.title}
             className="w-full h-full object-cover opacity-40 scale-105 filter blur-[1px]"
             referrerPolicy="no-referrer"

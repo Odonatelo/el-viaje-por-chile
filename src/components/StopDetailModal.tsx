@@ -21,6 +21,7 @@ import {
 import { TourStop, Tour } from '../types';
 import { AudioGuidePlayer } from './AudioGuidePlayer';
 import { getYouTubeEmbedUrl } from '../utils/audioUtils';
+import { enhanceImageUrl } from '../utils/imageQuality';
 
 const FALLBACK_IMAGE = 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Ventisquero_Colgante_Parque_Nacional_Queulat.jpg/1280px-Ventisquero_Colgante_Parque_Nacional_Queulat.jpg';
 
@@ -129,9 +130,9 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
           <div className="space-y-2">
             <div className="relative h-64 sm:h-80 md:h-96 w-full rounded-2xl overflow-hidden shadow-md bg-slate-900 group">
               <img
-                src={primaryImage.url}
+                src={enhanceImageUrl(primaryImage.url)}
                 alt={primaryImage.caption || stop.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 bg-slate-900"
                 referrerPolicy="no-referrer"
                 loading="lazy"
                 decoding="async"
@@ -178,7 +179,7 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
                         : 'border-transparent opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img src={img.url} alt={img.caption} className="w-full h-full object-cover" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
+                    <img src={enhanceImageUrl(img.url)} alt={img.caption} className="w-full h-full object-cover" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>

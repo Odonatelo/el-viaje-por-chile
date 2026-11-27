@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { enhanceImageUrl } from '../utils/imageQuality';
 import { 
   Search, 
   MapPin, 
@@ -514,7 +515,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                     onClick={() => onSelectTour(tour)}
                   >
                     <img
-                      src={tour.coverImage}
+                      src={enhanceImageUrl(tour.coverImage)}
                       alt={tour.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       referrerPolicy="no-referrer"
