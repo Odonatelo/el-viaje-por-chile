@@ -932,10 +932,10 @@ type ViewMode = 'home' | 'catalog' | 'detail' | 'studio' | 'myTours' | 'factibil
       label: 'Síguenos en Instagram',
       icon: Instagram,
       iconClass: 'text-[#E1306C]',
-      title: 'Instagram @elviaje.cl — novedades, fotos y entorno',
+      title: 'Instagram @tiendaelviaje',
       variant: 'plain',
       labelCls: 'hidden md:inline',
-      action: () => setShowEntornoModal(true),
+      action: () => window.open('https://www.instagram.com/tiendaelviaje/', '_blank', 'noopener,noreferrer'),
     },
     ...(effectiveIsOwner
       ? [
