@@ -16,8 +16,9 @@ export const tourChiloeFogones: Tour = {
   "difficulty": "moderate",
   "author": {
     "name": "Equipo Tourmaps",
-    "avatar": "/images/medios/tourmaps/rosa-de-los-vientos.png",
-    "role": "Trabajo realizado para INDAP"
+    "avatar": "/images/medios/tourmaps/TOURMAPS-LOGO-2022.png",
+    "role": "Trabajo realizado para INDAP",
+    "bio": "Tourmaps crea experiencias significativas para residentes y visitantes, promoviendo el desarrollo sostenible, la valoración del patrimonio cultural y natural y la participación activa de las comunidades."
   },
   "socialLinks": {
     "website": "https://chileestuyo.cl/destino/chiloe/"
