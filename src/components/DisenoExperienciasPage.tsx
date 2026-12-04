@@ -546,7 +546,7 @@ const EXP_CHILE: Array<{
     tourId: 'tour-parque-nacional-chiloe-turberas',
   },
   {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Rio_Clarillo.jpg/1280px-Rio_Clarillo.jpg',
+    src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rio%20Clarillo.jpg?width=1920',
     file: 'File:Rio Clarillo.jpg',
     titulo: 'Baños de naturaleza en Río Clarillo',
     plano: 'EX-4',
@@ -586,20 +586,20 @@ const VIDEOS_METODOLOGIAS: MethodologyVideo[] = [
   {
     clave: 'design-thinking',
     videoIdOrUrl: 'slHP58WCXbc',
-    titulo: 'Design Thinking: cinco modos para diseñar con el usuario',
-    subtitulo: 'Hasso Plattner Institute of Design (d.school) · Stanford',
+    titulo: 'David Kelley: para innovar hay que entender a la gente',
+    subtitulo: 'Design Thinking · Entrevista de Efecto Naím',
   },
   {
     clave: 'neri-oxman',
     videoIdOrUrl: 'QTWbAYYaxso',
-    titulo: 'Neri Oxman: ecología material',
-    subtitulo: 'MIT Media Lab · Mediated Matter',
+    titulo: 'Bioarquitectura y ecología material de Neri Oxman',
+    subtitulo: 'Resumen en español · heyEtorres',
   },
   {
     clave: 'arquitectura-experiencia',
     videoIdOrUrl: 'hjbfuZC2b88',
-    titulo: 'La arquitectura de la experiencia',
-    subtitulo: 'Proporción, ritmo y contrapunto · Lámina N.º 05 (φ 1,618)',
+    titulo: 'Jordi Savall: La luz de las ideas',
+    subtitulo: 'Fundación CajaCanarias · Música y arquitectura del tiempo',
   },
   {
     clave: 'vangelis-musica',
@@ -1210,7 +1210,7 @@ export const DisenoExperienciasPage: React.FC<DisenoExperienciasPageProps> = ({ 
             <div className="mt-4">
               <VideoTrigger
                 onClick={() => setVideoAbierto('arquitectura-experiencia')}
-                label="Ver cómo se ordena la arquitectura de una experiencia"
+                label="Ver a Jordi Savall: La luz de las ideas"
               />
             </div>
 

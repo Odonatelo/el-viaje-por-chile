@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audioguías digitales de Chile | Interpretación del Patrimonio</title>
+  <link rel="canonical" href="https://www.interpretaciondelpatrimonio.cl/">
+  <meta name="description" content="Explora las audioguías digitales de la comunidad de Interpretación del Patrimonio. Rutas de naturaleza, cultura y gastronomía para recorrer Chile a tu ritmo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/landing/assets/estilos.css?v=ambiente">
+  <script defer src="/landing/assets/catalogo.js"></script>
+  <script defer src="/landing/assets/landing.js"></script>
+  <script defer src="/landing/assets/ambiente.js?v=una-vez"></script>
+</head>
+<body>
+  <a class="skip" href="#audioguias">Saltar al catálogo</a>
+  <header class="header">
+    <div class="wrap bar">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">◉</span><span>Interpretación<br>del Patrimonio</span></a>
+      <nav aria-label="Navegación principal">
+        <a href="#audioguias">Audioguías</a>
+        <a href="#territorio">En terreno</a>
+        <a class="nav-cta" href="#disenadores">Para diseñadores</a>
+      </nav>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap hero-inner">
+        <p class="eyebrow"><span class="sound" aria-hidden="true">▂▅▃▆▃</span> Audioguías digitales de la comunidad</p>
+        <h1 id="titulo">Escucha Chile <em>en terreno.</em></h1>
+        <p class="intro">Los paisajes, sabores e historias de Chile en rutas sonoras para recorrer a tu ritmo.</p>
+        <p>La experiencia para quien la vive.</p>
+        <div class="actions">
+          <a class="btn orange" href="#audioguias">Explorar audioguías</a>
+          <a class="btn outline" href="/tour/tour-los-muermos-paraiso-perdido/stop-muermos-4">Abrir parada gastronómica</a>
+        </div>
+        <div class="ambiente">
+          <button type="button" class="ambiente-control" id="ambiente-control" aria-pressed="false" aria-controls="ambiente-mar" hidden>
+            <span class="ambiente-icon" aria-hidden="true"></span>
+            <span class="ambiente-label">Ambiente marino</span>
+          </button>
+          <audio id="ambiente-mar" aria-label="Ambiente marino" controls preload="auto" src="/landing/assets/ambiente-mar.wav"></audio>
+          <span id="ambiente-estado" class="ambiente-estado" role="status"></span>
+        </div>
+        <p class="hero-credit">El Congrio con Agallas · Los Muermos, Región de Los Lagos</p>
+      </div>
+    </section>
+
+    <section id="audioguias" class="catalog wrap" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Catálogo de la comunidad</p><h2 id="catalog-title">Elige tu próxima ruta.</h2></div>
+        <a class="text-link" href="/explorar">Abrir catálogo oficial</a>
+      </div>
+      <div class="filters">
+        <label>Buscar audioguías<input id="search" type="search" placeholder="Lugar, ruta o autor"></label>
+        <label>Tema<select id="category"><option value="">Todos los temas</option></select></label>
+      </div>
+      <p class="count" id="results" role="status"></p>
+      <div id="cards" class="cards"></div>
+      <button class="btn more" id="more" type="button" hidden>Ver todas las audioguías</button>
+      <noscript><p>Consulta todas las rutas en el <a href="/explorar">catálogo oficial</a>.</p></noscript>
+    </section>
+
+    <section id="territorio" class="territory" aria-labelledby="territory-title">
+      <div class="wrap">
+        <p class="eyebrow">Los Muermos · Región de Los Lagos</p>
+        <h2 id="territory-title">De la caleta a la mesa.</h2>
+        <p class="section-intro">Recorre la costa muermina, detente en las dunas y termina con las historias que se cuentan alrededor de un plato.</p>
+        <div class="field">
+          <figure class="feature-image">
+            <img src="/landing/assets/oficios.webp" alt="Manos reparando una red de pesca junto a un bote, en una escena ilustrativa" loading="lazy" width="1800" height="760">
+            <figcaption>Ilustración generada de un oficio costero</figcaption>
+          </figure>
+          <ol class="route">
+            <li><a href="/tour/tour-los-muermos-paraiso-perdido/stop-muermos-2"><strong>Caleta Estaquilla</strong><span>El pasado y el presente de la costa</span></a></li>
+            <li><a href="/tour/tour-los-muermos-paraiso-perdido/stop-muermos-3"><strong>Dunas de Hua Huar</strong><span>Entre arena, viento y mar</span></a></li>
+            <li><a href="/tour/tour-los-muermos-paraiso-perdido/stop-muermos-4"><strong>Gastronomía muermina</strong><span>Recuerdos para el paladar</span></a></li>
+          </ol>
+        </div>
+        <div class="videos">
+          <a href="https://www.youtube.com/watch?v=wE3xEZpvjpE"><span class="play" aria-hidden="true">▶</span><span><strong>Estaquilla, Los Muermos</strong><small>Video · Municipalidad de Los Muermos</small></span></a>
+          <a href="https://www.chilevision.cl/programas/sabingo/rutas-turisticas/turismo-rural-la-ruta-de-los-muermos-en-la-region-de-los-lagos/"><span class="play" aria-hidden="true">▶</span><span><strong>La ruta rural de Los Muermos</strong><small>Video · Sabingo, Chilevisión</small></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="disenadores" class="wrap designers" aria-labelledby="designer-title">
+      <div>
+        <p class="eyebrow">Para diseñadores de experiencias</p>
+        <h2 id="designer-title">¿Qué historia merece escucharse en tu territorio?</h2>
+        <p>Si quieres convertir un relato local en una experiencia para visitantes, explora la metodología de diseño y empieza a darle forma a tu recorrido.</p>
+      </div>
+      <div class="designer-actions">
+        <a class="btn dark" href="/disenodeexperiencias">Ir a Diseño de experiencias</a>
+        <a class="btn secondary" href="/factibilidad">Evaluar mi idea</a>
+        <a class="btn secondary" href="/medios">Explorar medios interpretativos</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">◉</span>Interpretación del Patrimonio</a><a href="/explorar">interpretaciondelpatrimonio.cl</a></div></footer>
+</body>
+</html>

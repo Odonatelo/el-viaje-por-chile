@@ -1,3 +1,4 @@
+import { GuideImage } from './GuideImage';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
@@ -50,42 +51,51 @@ export const HomeLanding: React.FC<HomeLandingProps> = ({
   // Marca sonora del viaje — se activa al abrir la landing
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [soundOn, setSoundOn] = useState<boolean>(false);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const a = new window.Audio('/sound/marca-sonora.wav');
-    a.loop = true;
     a.preload = 'auto';
     a.volume = 0.55;
     audioRef.current = a;
-    const attempt = () => {
-      if (!audioRef.current) return;
-      audioRef.current.currentTime = 0;
-      audioRef.current.play().then(() => setSoundOn(true)).catch(() => undefined);
+    const firstGesture = new AbortController();
+    const attempt = () => { void a.play().catch(() => undefined); };
+    const onFirstGesture = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest('[data-home-sound]')) return;
+      firstGesture.abort();
+      attempt();
     };
+    const onPlay = () => {
+      firstGesture.abort();
+      setPlaying(true);
+      setSoundOn(true);
+    };
+    const onPause = () => setPlaying(false);
+    a.addEventListener('play', onPlay);
+    a.addEventListener('pause', onPause);
+    a.addEventListener('ended', onPause);
+    window.addEventListener('pointerdown', onFirstGesture, { signal: firstGesture.signal });
+    window.addEventListener('keydown', onFirstGesture, { signal: firstGesture.signal });
     attempt();
-    const onFirstGesture = () => attempt();
-    window.addEventListener('pointerdown', onFirstGesture, { once: true });
-    window.addEventListener('keydown', onFirstGesture, { once: true });
     return () => {
-      window.removeEventListener('pointerdown', onFirstGesture);
-      window.removeEventListener('keydown', onFirstGesture);
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.src = '';
-        audioRef.current = null;
-      }
+      firstGesture.abort();
+      a.removeEventListener('play', onPlay);
+      a.removeEventListener('pause', onPause);
+      a.removeEventListener('ended', onPause);
+      a.pause();
+      audioRef.current = null;
     };
   }, []);
 
   const toggleSound = () => {
     if (!audioRef.current) return;
-    if (soundOn) {
+    if (playing) {
       audioRef.current.pause();
       setSoundOn(false);
     } else {
-      audioRef.current.currentTime = 0;
-      audioRef.current.play().then(() => setSoundOn(true)).catch(() => undefined);
+      if (audioRef.current.ended) audioRef.current.currentTime = 0;
+      void audioRef.current.play().catch(() => undefined);
     }
   };
 
@@ -94,11 +104,12 @@ export const HomeLanding: React.FC<HomeLandingProps> = ({
 
       {/* Marca sonora: control on/off */}
       <button
+        data-home-sound
         onClick={toggleSound}
         className={`fixed top-4 right-4 z-50 flex items-center gap-2 rounded-full border px-4 py-2 text-[11px] font-bold uppercase tracking-widest backdrop-blur transition-all active:scale-95 ${soundOn
           ? 'border-[#B04E2A]/40 bg-black/60 text-[#F5F1E8] hover:border-[#B04E2A]'
           : 'border-white/25 bg-black/40 text-[#F5F1E8] hover:border-white/60 hover:bg-black/60'}`}
-        aria-label={soundOn ? 'Apagar la marca sonora' : 'Activar la marca sonora'}
+        aria-label={playing ? 'Pausar la marca sonora' : 'Reproducir la marca sonora'}
       >
         {soundOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
         {soundOn ? 'Sonido on' : 'Activar sonido'}
@@ -173,8 +184,7 @@ export const HomeLanding: React.FC<HomeLandingProps> = ({
           </div>
 
           <p className="text-[11px] text-white/40 font-medium tracking-wide">
-            La libélula elige su propio camino: interpretamos cada lugar como una obra única y
-            diseñamos la experiencia que cabe para quien la vive.
+            La experiencia para quien la vive.
           </p>
         </div>
       </section>
@@ -437,7 +447,7 @@ export const HomeLanding: React.FC<HomeLandingProps> = ({
                 className="group text-left bg-white/[0.04] border border-white/10 rounded-3xl overflow-hidden hover:border-white/30 hover:bg-white/[0.07] transition-all"
               >
                 <div className="relative h-44 overflow-hidden">
-                  <img
+                  <GuideImage
                     src={tour.coverImage}
                     alt={tour.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -530,13 +540,13 @@ export const HomeLanding: React.FC<HomeLandingProps> = ({
             </a>
             <span className="text-white/20">•</span>
             <a
-              href="https://instagram.com/elviaje.cl"
+              href="https://www.instagram.com/tiendaelviaje/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 hover:text-white transition-colors"
             >
               <Instagram className="w-3.5 h-3.5" />
-              @elviaje.cl
+              @tiendaelviaje
             </a>
           </div>
         </div>

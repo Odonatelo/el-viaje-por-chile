@@ -7,7 +7,7 @@ export const tourMaipoAltoAndino: Tour = {
   tagline:
     'Ruta conectada • Peñalolén, Puente Alto y Pirque: 12 viñas entre bóvedas de cal y canto, bodegas de autor y los atardeceres andinos del Cabernet Sauvignon',
   description:
-    'Primera de las cinco rutas conectadas del valle del Maipo. Recorre el piedemonte andino por Peñalolén, Puente Alto y Pirque, la zona donde nace el gran Cabernet Sauvignon chileno. Reúne 12 viñas: las históricas Cousiño Macul y Concha y Toro, los íconos de ultra-alta gama Don Melchor, Almaviva y Viñedo Chadwick, y proyectos como Haras de Pirque, El Principal, Aquitania, Alyan, Quebrada de Macul, William Fevre y Pérez Cruz. Experiencias clave: bicitours entre parras centenarias, bóvedas subterráneas de 1872, la leyenda del Casillero del Diablo, arquitectura en madera de autor y atardeceres con maridaje (Sunset Experience).',
+    "Primera de las cinco rutas conectadas del valle del Maipo. Recorre el piedemonte andino por Peñalolén, Puente Alto y Pirque, la zona donde nace el gran Cabernet Sauvignon chileno. Reúne 12 viñas: las históricas Cousiño Macul y Concha y Toro, los íconos de ultraalta gama Don Melchor, Almaviva y Viñedo Chadwick, y proyectos como Haras de Pirque, El Principal, Aquitania, Alyan, Quebrada de Macul, William Fevre y Pérez Cruz. Experiencias clave: bicitours entre parras centenarias, bóvedas subterráneas de 1872, la leyenda del Casillero del Diablo, arquitectura en madera de autor y atardeceres con maridaje (Sunset Experience).",
   theme:
     'El Alto Maipo es la cuna del Cabernet Sauvignon chileno: donde la montaña, el agua andina y la vid en pie franco escriben el vino en la copa.',
   tora: {
@@ -191,7 +191,7 @@ export const tourMaipoAltoAndino: Tour = {
       },
       triggerRadiusMeters: 130,
       narrativeText:
-        'Fundada en 1883, Concha y Toro es la marca chilena más reconocida del planeta, y su casa matriz está aquí, en Pirque. El recorrido clásico pasa por el parque de estilo neoclásico, la casona señorial y, sobre todo, la bodega subterránea del Casillero del Diablo. La leyenda es simple y eficaz: Don Melchor de Concha y Toro difundió el rumor de que el diablo habitaba su cava para espantar a los ladrones que robaban sus mejores vinos; de ahí el nombre de una de las etiquetas más vendidas del mundo. Más allá del mito, el legado es de escala: Concha y Toro proyectó la reputación internacional del vino chileno y hoy lidera programas de restauración ecológica con más de 7.000 árboles nativos en la cuenca del Maipo. Visita el renovado Centro del Vino y déjate llevar por la historia.',
+        "Fundada en 1883, Concha y Toro es la marca chilena más reconocida del planeta, y su casa matriz está aquí, en Pirque. El recorrido clásico pasa por el parque de estilo neoclásico, la casona señorial y, sobre todo, la bodega subterránea del Casillero del Diablo. La leyenda es simple y eficaz: Don Melchor de Concha y Toro difundió el rumor de que el diablo habitaba su cava para espantar a los ladrones que robaban sus mejores vinos; de ahí el nombre de una de las etiquetas más vendidas del mundo. Más allá del mito, el legado es de escala: Concha y Toro proyectó la reputación internacional del vino chileno y hoy lidera programas de restauración ecológica con más de 7000 árboles nativos en la cuenca del Maipo. Visita el renovado Centro del Vino y déjate llevar por la historia.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 150,
@@ -333,7 +333,7 @@ export const tourMaipoAltoAndino: Tour = {
     {
       id: 'stop-alto-william-fevre',
       order: 8,
-      title: 'William Fevre (1992): Precisión Francesa en el Alto Maipo',
+      title: "William Fevre (1992): precisión Francesa en el Alto Maipo",
       subtitle: 'Chardonnay y Pinot Noir de inspiración borgoñona',
       category: 'gastronomy',
       location: {
@@ -439,7 +439,7 @@ export const tourMaipoAltoAndino: Tour = {
       id: 'stop-alto-chadwick',
       order: 11,
       title: 'Viñedo Chadwick (1992): los 99 Puntos del Alto Maipo',
-      subtitle: 'Puente Alto, ultra-alta gama y un puntaje legendario',
+      subtitle: "Puente Alto, ultraalta gama y un puntaje legendario",
       category: 'monument',
       location: {
         lat: -33.6080805,
@@ -448,13 +448,13 @@ export const tourMaipoAltoAndino: Tour = {
       },
       triggerRadiusMeters: 120,
       narrativeText:
-        'Viñedo Chadwick es un ícono de ultra-alta gama en el Alto Maipo. Su añada 2019 consolidó una puntuación legendaria de 99 puntos por James Suckling y figura de forma consistente en el top de los mejores vinos del cono sur. El proyecto nació en 1992 como homenaje a la tradición familiar y se convirtió en la máxima expresión del Cabernet Sauvignon de Puente Alto. Para el explorador, esta parada es una lección sobre concentración y equilibrio: pocas botellas, mucha intención. El viñedo, pegado a la montaña, busca la madurez perfecta de los taninos y una textura sedosa. Cierra aquí tu recorrido por Puente Alto y compara mentalmente lo que has probado: de la historia de Cousiño Macul a la precisión de Chadwick, el Alto Maipo ha contado toda su historia.',
+        "Viñedo Chadwick es un ícono de ultraalta gama en el Alto Maipo. Su añada 2019 consolidó una puntuación legendaria de 99 puntos por James Suckling y figura de forma consistente en el top de los mejores vinos del cono sur. El proyecto nació en 1992 como homenaje a la tradición familiar y se convirtió en la máxima expresión del Cabernet Sauvignon de Puente Alto. Para el explorador, esta parada es una lección sobre concentración y equilibrio: pocas botellas, mucha intención. El viñedo, pegado a la montaña, busca la madurez perfecta de los taninos y una textura sedosa. Cierra aquí tu recorrido por Puente Alto y compara mentalmente lo que has probado: de la historia de Cousiño Macul a la precisión de Chadwick, el Alto Maipo ha contado toda su historia.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 115,
         voiceName: 'Charon',
         transcript:
-          'Viñedo Chadwick es un ícono de ultra-alta gama en el Alto Maipo. Su añada dos mil diecinueve consolidó una puntuación legendaria de noventa y nueve puntos por James Suckling y figura consistentemente en el top de los mejores vinos del cono sur. Nació en mil novecientos noventa y dos como homenaje a la tradición familiar, y se convirtió en la máxima expresión del Cabernet Sauvignon de Puente Alto. Pocas botellas, mucha intención.'
+          "Viñedo Chadwick es un ícono de ultraalta gama en el Alto Maipo. Su añada dos mil diecinueve consolidó una puntuación legendaria de noventa y nueve puntos por James Suckling y figura consistentemente en el top de los mejores vinos del cono sur. Nació en mil novecientos noventa y dos como homenaje a la tradición familiar, y se convirtió en la máxima expresión del Cabernet Sauvignon de Puente Alto. Pocas botellas, mucha intención."
       },
       images: [
         {

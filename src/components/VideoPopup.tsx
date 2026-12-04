@@ -66,7 +66,7 @@ export const VideoPopup: React.FC<VideoPopupProps> = ({
 
   if (!isOpen || !videoId) return null;
 
-  const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+  const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
 
   return (
     <div
@@ -109,11 +109,12 @@ export const VideoPopup: React.FC<VideoPopupProps> = ({
         </div>
 
         {/* Video 16:9 */}
-        <div className="relative w-full aspect-video bg-black">
+        <div className="relative w-full aspect-video min-h-[200px] bg-black">
           <iframe
             className="absolute inset-0 w-full h-full"
             src={embedUrl}
             title={title}
+            referrerPolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
           />

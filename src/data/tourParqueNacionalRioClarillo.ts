@@ -2,11 +2,11 @@ import { Tour } from '../types';
 
 export const tourParqueNacionalRioClarillo: Tour = {
   id: 'tour-parque-nacional-rio-clarillo',
-  title: 'Baños de Bosque en el Parque Nacional Río Clarillo: el Silencio del Secano',
+  title: "Baños de bosque en el Parque Nacional Río Clarillo: el silencio del secano",
   tagline:
-    'Audioguía Oficial El Viaje Por Chile • Senderos esclerófilos, pozas de agua clara y prácticas de bienestar: la naturaleza mediterránea de Chile a minutos de Santiago',
+    "Audioguía oficial de El Viaje Por Chile • Senderos esclerófilos, pozas de agua clara y prácticas de bienestar: la naturaleza mediterránea de Chile a minutos de Santiago",
   description:
-    'Audioguía producida por el Equipo El Viaje Por Chile (www.elviaje.cl). El actual Parque Nacional Río Clarillo nació como Reserva Nacional por Decreto Supremo 19 del 5 de marzo de 1982 y fue recategorizado como Parque Nacional por el Decreto Supremo 30 del Ministerio de Bienes Nacionales, publicado en diciembre de 2020. Protege 13.134,15 hectáreas de bosque esclerófilo en la precordillera de Pirque, Región Metropolitana: es el área silvestre protegida del Estado más cercana a Santiago y una de las mejores aulas vivas de la vegetación mediterránea de Chile central, con quillay, peumo, litre, boldo, patagua y quisco, junto a un río de aguas cristalinas que le da nombre al parque. Este circuito de siete paradas es un ejercicio de shinrin-yoku —baño de bosque— conducido por la accesibilidad y la calma: acceso y centro de información, las piscinas naturales del río, los senderos Quebrada Jorquera, Arboretum y Trikau, el mirador y el cierre junto al agua. Seis estaciones donde el bienestar y la interpretación del patrimonio natural caminan juntos.',
+    "Audioguía producida por el equipo de El Viaje Por Chile (www.elviaje.cl). Río Clarillo se creó como reserva nacional mediante el Decreto Supremo 19, del 5 de marzo de 1982. Pasó a ser parque nacional con el Decreto Supremo 30 del Ministerio de Bienes Nacionales, publicado en diciembre de 2020. Protege 13 134,15 hectáreas de bosque esclerófilo en la precordillera de Pirque, Región Metropolitana: es el área silvestre protegida del Estado más cercana a Santiago y una de las mejores aulas vivas de la vegetación mediterránea de Chile central, con quillay, peumo, litre, boldo, patagua y quisco, junto a un río de aguas cristalinas que le da nombre al parque. Este circuito de siete paradas es un ejercicio de shinrin-yoku —baño de bosque— conducido por la accesibilidad y la calma: acceso y centro de información, las piscinas naturales del río, los senderos Quebrada Jorquera, Arboretum y Trikau, el mirador y el cierre junto al agua. En estas paradas, el bienestar y la interpretación del patrimonio natural van de la mano.",
   theme:
     'Bañarse de bosque en Río Clarillo es curarse con silencio: el secano andino restaura el cuerpo a pasos de Santiago.',
   coverImage:
@@ -43,7 +43,7 @@ export const tourParqueNacionalRioClarillo: Tour = {
       type: 'guide',
       url: '/pdf/doc-rio-clarillo-parque.pdf',
       size: '68 KB',
-      description: 'Historia de la protección del bosque esclerófilo de Pirque, las 13.134 hectáreas y el rol del parque como primera área silvestre protegida metropolitana.'
+      description: "Historia de la protección del bosque esclerófilo de Pirque, las 13 134 hectáreas y el rol del parque como primera área silvestre protegida metropolitana."
     },
     {
       id: 'doc-rio-clarillo-senderos',
@@ -68,7 +68,7 @@ export const tourParqueNacionalRioClarillo: Tour = {
       },
       triggerRadiusMeters: 90,
       narrativeText:
-        'Pocos parques en el mundo están tan cerca de una capital: el Parque Nacional Río Clarillo queda a unos cuarenta minutos de Santiago, en la comuna de Pirque, y es el área silvestre protegida del Estado más cercana a la ciudad. Nació como Reserva Nacional por el Decreto Supremo 19 del 5 de marzo de 1982 y hoy, renombrado como Parque Nacional Río Clarillo, protege 13.134,15 hectáreas de la precordillera de la cordillera de los Andes, dominadas por el bosque esclerófilo: quillay, peumo, litre, boldo, arrayán y el espino de las laderas bajas. En el centro de información, los guardaparques entregan el mapa, cuentan el estado de los senderos y sus horarios. Antes de partir, respira y hazte una pregunta: ¿qué vengo a buscar? Si es descanso, elige las piscinas del río; si es senderismo, Quebrada Jorquera o Arboretum; si vengo con movilidad reducida, el sendero Trikau. Aquí comienza tu baño de bosque: deja el teléfono en silencio y el tiempo de la ciudad en la puerta.',
+        "Pocos parques en el mundo están tan cerca de una capital: el Parque Nacional Río Clarillo queda a unos cuarenta minutos de Santiago, en la comuna de Pirque, y es el área silvestre protegida del Estado más cercana a la ciudad. Nació como Reserva Nacional por el Decreto Supremo 19 del 5 de marzo de 1982 y hoy, renombrado como Parque Nacional Río Clarillo, protege 13 134,15 hectáreas de la precordillera de la cordillera de los Andes, dominadas por el bosque esclerófilo: quillay, peumo, litre, boldo, arrayán y el espino de las laderas bajas. En el centro de información, los guardaparques entregan el mapa, cuentan el estado de los senderos y sus horarios. Antes de partir, respira y hazte una pregunta: ¿qué vengo a buscar? Si es descanso, elige las piscinas del río; si es senderismo, Quebrada Jorquera o Arboretum; si vengo con movilidad reducida, el sendero Trikau. Aquí comienza tu baño de bosque: deja el teléfono en silencio y el tiempo de la ciudad en la puerta.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 185,
@@ -101,7 +101,7 @@ export const tourParqueNacionalRioClarillo: Tour = {
     {
       id: 'stop-rio-clarillo-piscinas',
       order: 2,
-      title: 'Las Piscinas Naturales del Río Clarillo',
+      title: "Las Piscinas Naturales del río Clarillo",
       subtitle: 'Las pozas de agua cristalina, el frescor y el descanso del agua',
       category: 'nature',
       location: {
@@ -195,7 +195,7 @@ export const tourParqueNacionalRioClarillo: Tour = {
       },
       triggerRadiusMeters: 60,
       narrativeText:
-        'Al llegar al punto alto del sendero, el bosque se abre y se revela en su escala: hacia un lado, la cuenca del Clarillo y sus manchones de monte; hacia el otro, la serranía de Pirque y, en días despejados, la silueta lejana de la cordillera. El mirador de Quebrada Jorquera es el lugar del parque para entender (y sentir) la pequeñez de lo humano: 13.134 hectáreas de verde duro bajando hacia el valle del Maipo. Esta es la segunda estación contemplativa del baño de bosque: párate, respira profundo y deja que la mirada trabaje. La práctica japonesa recomienda aquí el «barrido visual»: mover los ojos despacio, del cerro al valle, del valle al río, sin apuro. Con el tiempo, la mirada y la respiración se sincronizan, y el cuerpo entiende por qué los bosques son medicina. Observa cómo cambia la luz: el esclerófilo se vuelve dorado a media tarde, cuando el sol baja tras la cordillera de la costa.',
+        "Al llegar al punto alto del sendero, el bosque se abre y se revela en su escala: hacia un lado, la cuenca del Clarillo y sus manchones de monte; hacia el otro, la serranía de Pirque y, en días despejados, la silueta lejana de la cordillera. El mirador de Quebrada Jorquera es el lugar del parque para entender (y sentir) la pequeñez de lo humano: 13 134 hectáreas de verde duro bajando hacia el valle del Maipo. Esta es la segunda estación contemplativa del baño de bosque: párate, respira profundo y deja que la mirada trabaje. La práctica japonesa recomienda aquí el «barrido visual»: mover los ojos despacio, del cerro al valle, del valle al río, sin apuro. Con el tiempo, la mirada y la respiración se sincronizan, y el cuerpo entiende por qué los bosques son medicina. Observa cómo cambia la luz: el esclerófilo se vuelve dorado a media tarde, cuando el sol baja tras la cordillera de la costa.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 150,

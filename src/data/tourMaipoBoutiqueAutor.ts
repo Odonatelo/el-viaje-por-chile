@@ -99,7 +99,7 @@ export const tourMaipoBoutiqueAutor: Tour = {
     {
       id: 'stop-boutique-gandolini',
       order: 2,
-      title: 'Gandolini: Vinos de Autor del Alto Maipo',
+      title: "Gandolini: vinos de Autor del Alto Maipo",
       subtitle: 'Producción limitada y expresión de montaña',
       category: 'gastronomy',
       location: {
@@ -134,7 +134,7 @@ export const tourMaipoBoutiqueAutor: Tour = {
     {
       id: 'stop-boutique-laurent',
       order: 3,
-      title: 'Viña Laurent: Carácter Familiar en el Valle',
+      title: "Viña Laurent: carácter Familiar en el Valle",
       subtitle: 'Pequeñas partidas y decisiones de autor',
       category: 'gastronomy',
       location: {
@@ -169,7 +169,7 @@ export const tourMaipoBoutiqueAutor: Tour = {
     {
       id: 'stop-boutique-monte-maria',
       order: 4,
-      title: 'Viña Monte María: Proyecto Familiar del Maipo',
+      title: "Viña Monte María: proyecto Familiar del Maipo",
       subtitle: 'Vinos de casa y trato directo',
       category: 'gastronomy',
       location: {
@@ -239,7 +239,7 @@ export const tourMaipoBoutiqueAutor: Tour = {
     {
       id: 'stop-boutique-cantina-fantastica',
       order: 6,
-      title: 'La Cantina Fantástica by Geancarlo Robba: Cierre Gastronómico',
+      title: "La Cantina Fantástica by Geancarlo Robba: cierre Gastronómico",
       subtitle: 'Isla de Maipo, cocina de autor y vino del valle',
       category: 'gastronomy',
       location: {

@@ -7,7 +7,7 @@ export const tourMaipoCosta: Tour = {
   tagline:
     'Ruta conectada • Isla de Maipo, Padre Hurtado y Melipilla: 7 viñas entre parras ungrafted, bodegas modernas, viticultura orgánica y la brisa del Pacífico',
   description:
-    'Tercera ruta conectada del valle del Maipo. Se interna en el Pacific Maipo o Maipo Costa, donde la brisa marina enfría el valle y cambia el color del vino. Reúne 7 viñas: la histórica De Martino y la moderna TerraMater en Isla de Maipo, el proyecto orgánico Odfjell en Padre Hurtado, las micro-bodegas Teillery, Santa Ema y Rukumilla, y Chocalán camino a Melipilla. Experiencias clave: recorridos por parras viejas ungrafted, catas de Semillón y Carignan, almuerzos maridados en el Restaurante Zinfandel, talleres de chocotería local y producción artesanal de chicha.',
+    "Tercera ruta conectada del valle del Maipo. Se interna en el Pacific Maipo o Maipo Costa, donde la brisa marina enfría el valle y cambia el color del vino. Reúne 7 viñas: la histórica De Martino y la moderna TerraMater en Isla de Maipo, el proyecto orgánico Odfjell en Padre Hurtado, las microbodegas Teillery, Santa Ema y Rukumilla, y Chocalán camino a Melipilla. Experiencias clave: recorridos por parras viejas sin injertar, catas de Semillón y Carignan, almuerzos maridados en el Restaurante Zinfandel, talleres de chocotería local y producción artesanal de chicha.",
   theme:
     'El Pacific Maipo es la cara fresca del valle: donde la brisa del océano y las parras sin injertar escriben vinos de sal y tensión.',
   tora: {
@@ -64,7 +64,7 @@ export const tourMaipoCosta: Tour = {
     {
       id: 'stop-costa-de-martino',
       order: 1,
-      title: 'Viña De Martino (1934): Tinajas de Greda y Parras sin Injertar',
+      title: "Viña De Martino (1934): tinajas de Greda y Parras sin Injertar",
       subtitle: 'Isla de Maipo, pionera de la mínima intervención',
       category: 'gastronomy',
       location: {
@@ -134,7 +134,7 @@ export const tourMaipoCosta: Tour = {
     {
       id: 'stop-costa-odfjell',
       order: 3,
-      title: 'Odfjell Vineyards (1994): Tracción Animal y Vinos Orgánicos\n\nInformación para visitar (Odfjell Vineyards): Dirección — Camino a Valparaíso Km 10.5, Padre Hurtado, Región Metropolitana. Horario — Con recorridos programados; se recomienda reservar con antelación. Experiencias — Catas guiadas, recorridos por viñedos orgánicos/biodinámicos. Reservas — https://www.odfjellvineyards.cl/.',
+      title: "Odfjell Vineyards (1994): tracción animal y vinos orgánicos",
       subtitle: 'Padre Hurtado, la mirada de armadores noruegos',
       category: 'nature',
       location: {
@@ -162,7 +162,7 @@ export const tourMaipoCosta: Tour = {
       ],
       socialLinks: { website: 'https://www.odfjellvineyards.cl' },
       documents: [],
-      tips: 'Pregunta por el uso de tracción animal: es la práctica más singular de la viña y explica buena parte de su filosofía orgánica.',
+      tips: "La viña está en el kilómetro 10,5 del camino a Valparaíso, en Padre Hurtado. Reserva con antelación para las catas y los recorridos por los viñedos orgánicos y biodinámicos. Durante la visita, pregunta por el uso de la tracción animal.",
       trivia: '¿Sabías que esta viña nació en una familia de marinos noruegos? Odfjell pertenece a dueños cuyo oficio original era el transporte marítimo, muy lejos del vino. La bodega empezó como un proyecto personal, casi un sueño aparte. Hoy es un ejemplo de cómo el valle atrajo a gente de mundos insospechados.',
       estimatedStayMinutes: 75
     },
@@ -170,7 +170,7 @@ export const tourMaipoCosta: Tour = {
       id: 'stop-costa-teillery',
       order: 4,
       title: 'Viña Teillery (1996): 100 % Orgánica en Isla de Maipo',
-      subtitle: 'Micro-bodega familiar y vinos de huerto',
+      subtitle: "Microbodega familiar y vinos de huerto",
       category: 'gastronomy',
       location: {
         lat: -33.78,
@@ -179,25 +179,25 @@ export const tourMaipoCosta: Tour = {
       },
       triggerRadiusMeters: 110,
       narrativeText:
-        'Teillery, fundada en 1996 en Isla de Maipo, es una de las micro-bodegas que dan alma al Pacific Maipo: pequeña, familiar y 100 % orgánica. Su escala permite un control casi artesanal de cada etapa, desde el viñedo hasta la botella, y un trato directo con quien visita. En la lógica de las rutas de autor del valle, Teillery representa el extremo más íntimo: vinos de partidas cortas que se agotan y que se disfrutan más por su carácter que por su volumen. Recorre el huerto y la bodega, y aprovecha para conversar sobre las decisiones del año. Esta es una de esas paradas que confirman que el Maipo no solo produce grandes marcas: también cultiva pequeñas historias que merecen ser contadas y probadas.',
+        "Teillery, fundada en 1996 en Isla de Maipo, es una de las microbodegas que dan alma al Pacific Maipo: pequeña, familiar y 100 % orgánica. Su escala permite un control casi artesanal de cada etapa, desde el viñedo hasta la botella, y un trato directo con quien visita. En la lógica de las rutas de autor del valle, Teillery representa el extremo más íntimo: vinos de partidas cortas que se agotan y que se disfrutan más por su carácter que por su volumen. Recorre el huerto y la bodega, y aprovecha para conversar sobre las decisiones del año. Esta es una de esas paradas que confirman que el Maipo no solo produce grandes marcas: también cultiva pequeñas historias que merecen ser contadas y probadas.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 100,
         voiceName: 'Kore',
         transcript:
-          'Teillery, fundada en mil novecientos noventa y seis en Isla de Maipo, es una de las micro-bodegas que dan alma al Pacific Maipo: pequeña, familiar y cien por ciento orgánica. Su escala permite un control casi artesanal de cada etapa y un trato directo con quien visita. Representa el extremo más íntimo de las rutas de autor: vinos de partidas cortas que se agotan. El Maipo no solo produce grandes marcas: también cultiva pequeñas historias.'
+          "Teillery, fundada en mil novecientos noventa y seis en Isla de Maipo, es una de las microbodegas que dan alma al Pacific Maipo: pequeña, familiar y cien por ciento orgánica. Su escala permite un control casi artesanal de cada etapa y un trato directo con quien visita. Representa el extremo más íntimo de las rutas de autor: vinos de partidas cortas que se agotan. El Maipo no solo produce grandes marcas: también cultiva pequeñas historias."
       },
       images: [
         {
           id: 'img-costa-teillery-1',
           url: MAIPO_IMG.islaDeMaipo,
-          caption: 'Isla de Maipo, tierra de micro-bodegas orgánicas',
+          caption: "Isla de Maipo, tierra de microbodegas orgánicas",
           isPrimary: true
         }
       ],
       socialLinks: { website: 'https://www.teillery.cl' },
       documents: [],
-      tips: 'Las micro-bodegas reciben con cita previa: reserva con tiempo y confirma disponibilidad, sobre todo en días de semana.',
+      tips: "Las microbodegas reciben con cita previa: reserva con tiempo y confirma disponibilidad, sobre todo en días de semana.",
       trivia: '¿Sabías que hay viñedos que se cuidan sin químicos de laboratorio? La viticultura orgánica evita los productos sintéticos y se apoya en el compost y en el control natural de las plagas. En los huertos de Isla de Maipo esta forma de trabajar es una tradición que se mantiene. El resultado es una uva más sana y una tierra más viva.',
       estimatedStayMinutes: 60
     },
@@ -214,7 +214,7 @@ export const tourMaipoCosta: Tour = {
       },
       triggerRadiusMeters: 110,
       narrativeText:
-        'Santa Ema es otra de las casas con raíz profunda en Isla de Maipo, zona de canales, alamedas y huertos. Su perfil combina tradición familiar y una gama de tintos de guarda que han acompañado la mesa chilena por generaciones. En el contexto de esta ruta, funciona como puente entre la innovación de De Martino y la intimidad de las micro-bodegas: una viña mediana, arraigada y confiable. Recorre sus viñedos y prueba un Carmenère o un Cabernet del Pacific Maipo. Fíjate en cómo el régimen más fresco de la costa cambia la textura del vino respecto al cálido Maipo Central: menos peso, más frescura. Es una comparación sensorial útil para cerrar el recorrido por las cepas tintas de Isla de Maipo.',
+        "Santa Ema es otra de las casas con raíz profunda en Isla de Maipo, zona de canales, alamedas y huertos. Su perfil combina tradición familiar y una gama de tintos de guarda que han acompañado la mesa chilena por generaciones. En el contexto de esta ruta, funciona como puente entre la innovación de De Martino y la intimidad de las microbodegas: una viña mediana, arraigada y confiable. Recorre sus viñedos y prueba un Carmenère o un Cabernet del Pacific Maipo. Fíjate en cómo el régimen más fresco de la costa cambia la textura del vino respecto al cálido Maipo Central: menos peso, más frescura. Es una comparación sensorial útil para cerrar el recorrido por las cepas tintas de Isla de Maipo.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 100,
@@ -239,7 +239,7 @@ export const tourMaipoCosta: Tour = {
     {
       id: 'stop-costa-rukumilla',
       order: 6,
-      title: 'Rukumilla: Vinos de Autor de Isla de Maipo',
+      title: "Rukumilla: vinos de Autor de Isla de Maipo",
       subtitle: 'Pequeña escala, gran carácter',
       category: 'gastronomy',
       location: {
@@ -249,7 +249,7 @@ export const tourMaipoCosta: Tour = {
       },
       triggerRadiusMeters: 110,
       narrativeText:
-        'Rukumilla es uno de los proyectos boutique que confirman la vitalidad del Pacific Maipo. Su nombre, de raíz mapuche, y su producción limitada la sitúan en la línea de las viñas de autor que trabajan con parras viejas y baja intervención. Visitar Rukumilla es entrar en el taller de un artesano: pocas botellas, mucha atención al detalle y una conversación franca sobre lo que el viñedo entrega cada año. Localmente, estas micro-bodegas suelen asociarse a recorridos que las contrastan con las grandes casas del valle, precisamente para mostrar la diversidad de escala. Pregunta por sus variedades y por la historia del nombre. Aquí el vino se mide en carácter, no en hectolitros.',
+        "Rukumilla es uno de los proyectos boutique que confirman la vitalidad del Pacific Maipo. Su nombre, de raíz mapuche, y su producción limitada la sitúan en la línea de las viñas de autor que trabajan con parras viejas y baja intervención. Visitar Rukumilla es entrar en el taller de un artesano: pocas botellas, mucha atención al detalle y una conversación franca sobre lo que el viñedo entrega cada año. Localmente, estas microbodegas suelen asociarse a recorridos que las contrastan con las grandes casas del valle, precisamente para mostrar la diversidad de escala. Pregunta por sus variedades y por la historia del nombre. Aquí el vino se mide en carácter, no en hectolitros.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 95,
@@ -284,13 +284,13 @@ export const tourMaipoCosta: Tour = {
       },
       triggerRadiusMeters: 120,
       narrativeText:
-        'Cerramos la ruta en Chocalán, camino a Melipilla, en el corazón del Pacific Maipo profundo. Aquí la influencia del océano es más marcada: noches frescas, neblinas matinales y suelos con vetas arenosas que dan a los vinos una tensión cítrico-salina característica. Chocalán pertenece a la generación de viñas que apostaron por el potencial costero del valle del Maipo, y su propuesta encaja con el perfil fresco que define esta ruta. La parada funciona como culminación: has recorrido la gran casa histórica, la bodega moderna, la micro-bodega orgánica y ahora la viña costera. Melipilla, con su historia agrícola, cierra el paisaje. Desde aquí puedes volver a Santiago o continuar hacia el litoral. Brinda por el Pacific Maipo: el valle, en su borde oceánico, también sabe a mar.',
+        "Cerramos la ruta en Chocalán, camino a Melipilla, en el corazón del Pacific Maipo profundo. Aquí la influencia del océano es más marcada: noches frescas, neblinas matinales y suelos con vetas arenosas que dan a los vinos una tensión cítrico-salina característica. Chocalán pertenece a la generación de viñas que apostaron por el potencial costero del valle del Maipo, y su propuesta encaja con el perfil fresco que define esta ruta. La parada funciona como culminación: has recorrido la gran casa histórica, la bodega moderna, la microbodega orgánica y ahora la viña costera. Melipilla, con su historia agrícola, cierra el paisaje. Desde aquí puedes volver a Santiago o continuar hacia el litoral. Brinda por el Pacific Maipo: el valle, en su borde oceánico, también sabe a mar.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 120,
         voiceName: 'Kore',
         transcript:
-          'Cerramos la ruta en Chocalán, camino a Melipilla, en el corazón del Pacific Maipo profundo. Aquí la influencia del océano es más marcada: noches frescas, neblinas matinales y suelos con vetas arenosas que dan a los vinos una tensión cítrico-salina característica. Has recorrido la gran casa histórica, la bodega moderna, la micro-bodega orgánica y ahora la viña costera. Brinda por el Pacific Maipo: el valle, en su borde oceánico, también sabe a mar.'
+          "Cerramos la ruta en Chocalán, camino a Melipilla, en el corazón del Pacific Maipo profundo. Aquí la influencia del océano es más marcada: noches frescas, neblinas matinales y suelos con vetas arenosas que dan a los vinos una tensión cítrico-salina característica. Has recorrido la gran casa histórica, la bodega moderna, la microbodega orgánica y ahora la viña costera. Brinda por el Pacific Maipo: el valle, en su borde oceánico, también sabe a mar."
       },
       images: [
         {

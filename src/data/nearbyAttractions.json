@@ -1,0 +1,90 @@
+{
+  "tour-maullin-agua-memoria-sabor": [
+    {
+      "id": "node/4787053823",
+      "name": "Humedal Quenuir",
+      "category": "Mirador",
+      "lat": -41.5951447,
+      "lng": -73.6726899
+    },
+    {
+      "id": "node/9482190395",
+      "name": "Humedales de Quenuir",
+      "category": "Información turística",
+      "lat": -41.5858944,
+      "lng": -73.6659531
+    },
+    {
+      "id": "node/9482190396",
+      "name": "Humedal Las Lajas",
+      "category": "Mirador",
+      "lat": -41.5845482,
+      "lng": -73.670411
+    },
+    {
+      "id": "node/12704876451",
+      "name": "Museo Patrimonial Rubén Goméz Ojeda",
+      "category": "Museo",
+      "lat": -41.6162314,
+      "lng": -73.5933667
+    }
+  ],
+  "tour-los-muermos-paraiso-perdido": [
+    {
+      "id": "node/8373963083",
+      "name": "Istmo de Punta Estaquilla",
+      "category": "Mirador",
+      "lat": -41.3945837,
+      "lng": -73.8379914
+    },
+    {
+      "id": "way/88716673",
+      "name": "Plaza Los Muermos",
+      "category": "Plaza o parque",
+      "lat": -41.3961185,
+      "lng": -73.4617385
+    },
+    {
+      "id": "way/295757641",
+      "name": "Playa Guaguar",
+      "category": "Playa",
+      "lat": -41.3226012,
+      "lng": -73.8353514
+    },
+    {
+      "id": "way/354432161",
+      "name": "Playa Las Conchitas",
+      "category": "Playa",
+      "lat": -41.3570109,
+      "lng": -73.8323199
+    },
+    {
+      "id": "way/421688718",
+      "name": "Plaza Punta de Rieles",
+      "category": "Plaza o parque",
+      "lat": -41.4005618,
+      "lng": -73.4646014
+    },
+    {
+      "id": "way/505143370",
+      "name": "Playa Las Ranas",
+      "category": "Playa",
+      "lat": -41.3396207,
+      "lng": -73.8311915
+    },
+    {
+      "id": "way/505143371",
+      "name": "Playa Las Arenillas",
+      "category": "Playa",
+      "lat": -41.3410968,
+      "lng": -73.8302708
+    },
+    {
+      "id": "way/986320227",
+      "name": "Plaza Nace una Esperanza",
+      "category": "Plaza o parque",
+      "lat": -41.3956933,
+      "lng": -73.4567849
+    }
+  ]
+}

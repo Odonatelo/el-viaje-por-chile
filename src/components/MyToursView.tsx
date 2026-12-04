@@ -1,3 +1,4 @@
+import { GuideImage } from './GuideImage';
 import React, { useMemo } from 'react';
 import {
   ArrowLeft,
@@ -127,7 +128,7 @@ export const MyToursView: React.FC<MyToursViewProps> = ({
               >
                 <div className="relative h-40 bg-slate-100 overflow-hidden">
                   {thumb ? (
-                    <img
+                    <GuideImage
                       src={thumb}
                       alt={tour.title}
                       referrerPolicy="no-referrer"

@@ -1,0 +1,622 @@
+[
+  {
+    "id": 1,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-castro",
+    "name": "Agroturismo Coñico",
+    "sector": "Coñico",
+    "commune": "Castro",
+    "position": [
+      -42.4949249,
+      -73.6860423
+    ],
+    "contact": "Maria Elena Oyarzo Carcamo",
+    "phone": "992634213"
+  },
+  {
+    "id": 2,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-cucao",
+    "name": "Caroluna Tetería",
+    "sector": "Cucao",
+    "commune": "Chonchi",
+    "position": [
+      -42.6360161,
+      -74.1075771
+    ],
+    "contact": "Carolina Lopez Rojas",
+    "phone": "940150483"
+  },
+  {
+    "id": 3,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-castro",
+    "name": "Turismo Aventura Los Robles de Puyán",
+    "sector": "Puyán",
+    "commune": "Castro",
+    "position": [
+      -42.5121363,
+      -73.7268739
+    ],
+    "contact": "Oritia Del Transito Miranda Garay",
+    "phone": "961416484"
+  },
+  {
+    "id": 4,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-chonchi",
+    "name": "Terra Lluvia Chiloé",
+    "sector": "Huillinco",
+    "commune": "Chonchi",
+    "position": [
+      -42.6518119,
+      -73.8836724
+    ],
+    "contact": "Gloria Alejandra Benavente Marquez",
+    "phone": "994794452"
+  },
+  {
+    "id": 5,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-castro",
+    "name": "Agroturismo Fogón La Estancia",
+    "sector": "Curahue",
+    "commune": "Castro",
+    "position": [
+      -42.5637271,
+      -73.7095401
+    ],
+    "contact": "Amanda Del Transito Millan Uribe",
+    "phone": "994250919"
+  },
+  {
+    "id": 6,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-castro",
+    "name": "El Chucao de Micho",
+    "sector": "Coihuinco",
+    "commune": "Castro",
+    "position": [
+      -42.4265339,
+      -73.8141097
+    ],
+    "contact": "Doris Isabel Silva Osorio",
+    "phone": "973653659    973653660"
+  },
+  {
+    "id": 7,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-quellon",
+    "name": "Hospedaje y cocinería Tihuildad",
+    "sector": "Chaiguao",
+    "commune": "Quellón",
+    "position": [
+      -43.127106,
+      -73.508998
+    ],
+    "contact": "Julia Ismenia Carcamo Haro",
+    "phone": "997046995"
+  },
+  {
+    "id": 8,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-quellon",
+    "name": "Camping Neptuno",
+    "sector": "Punta de Lapas",
+    "commune": "Quellón",
+    "position": [
+      -43.1352079,
+      -73.6228474
+    ],
+    "contact": "Marcos Salomon Ojeda Torres",
+    "phone": "981813070"
+  },
+  {
+    "id": 9,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-aucar",
+    "name": "Alojamiento y Restaurante La Loica",
+    "sector": "Lluico",
+    "commune": "Quemchi",
+    "position": [
+      -42.0297946,
+      -73.4901481
+    ],
+    "contact": "Claudio Andrés Miller Puntarelli",
+    "phone": "957656923"
+  },
+  {
+    "id": 10,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-aucar",
+    "name": "Las Turberas de Aucar",
+    "sector": "Aucar",
+    "commune": "Quemchi",
+    "position": [
+      -42.1722443,
+      -73.5164059
+    ],
+    "contact": "Segundo Lupercio Aquintuy Aquintuy",
+    "phone": "989524219"
+  },
+  {
+    "id": 11,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-quellon",
+    "name": "Hospedaje y Restaurante Chumaihuén",
+    "sector": "Colonia Yungay",
+    "commune": "Quellón",
+    "position": [
+      -42.9965407,
+      -73.681825
+    ],
+    "contact": "Maria Angelica Salazar Teimante",
+    "phone": "989898365"
+  },
+  {
+    "id": 12,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-cucao",
+    "name": "Camping de la Abuela",
+    "sector": "Cucao",
+    "commune": "Chonchi",
+    "position": [
+      -42.62729,
+      -74.08844
+    ],
+    "contact": "Manuel Haroldo Alvarado Guenuman",
+    "phone": "82822707"
+  },
+  {
+    "id": 13,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-quellon",
+    "name": "Los Arrayanes de San Juan",
+    "sector": "San Juan Chadmo",
+    "commune": "Quellón",
+    "position": [
+      -42.9719438,
+      -73.583523
+    ],
+    "contact": "Rosamel Ulises Nitor Andrade",
+    "phone": "999583233"
+  },
+  {
+    "id": 14,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-aucar",
+    "name": "Agroturismo El Chucao",
+    "sector": "San Antonio de Colo",
+    "commune": "Quemchi",
+    "position": [
+      -42.2725989,
+      -73.391674
+    ],
+    "contact": "Ema Clorinda Santana Mancilla",
+    "phone": "995552611"
+  },
+  {
+    "id": 15,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-dalcahue",
+    "name": "Hospedaje Tenaún",
+    "sector": "Tenaún",
+    "commune": "Dalcahue",
+    "position": [
+      -42.3324325,
+      -73.3734716
+    ],
+    "contact": "Verónica Del Carmen Cariman Cariman",
+    "phone": "988515754    994285552"
+  },
+  {
+    "id": 16,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-dalcahue",
+    "name": "Turismo Rural La Posada",
+    "sector": "Tenaún",
+    "commune": "Dalcahue",
+    "position": [
+      -42.3106855,
+      -73.3676249
+    ],
+    "contact": "Mabel Del Carmen Barrientos Ulloa",
+    "phone": "993787333    994995832"
+  },
+  {
+    "id": 17,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-aucar",
+    "name": "Restaurant Quimey",
+    "sector": "Aucho",
+    "commune": "Quemchi",
+    "position": [
+      -42.0567494,
+      -73.4354877
+    ],
+    "contact": "Juan Edecio Barrientos Miranda",
+    "phone": "942686196"
+  },
+  {
+    "id": 18,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-ancud",
+    "name": "Hospedaje Familiar Nehuen",
+    "sector": "Coñimó",
+    "commune": "Ancud",
+    "position": [
+      -41.9024963,
+      -73.5119898
+    ],
+    "contact": "Marta Patricia Herrera Comicheo",
+    "phone": "977387363"
+  },
+  {
+    "id": 19,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-ancud",
+    "name": "El Rancho de Don Hugo",
+    "sector": "Caipulli",
+    "commune": "Ancud",
+    "position": [
+      -41.895878,
+      -73.6977945
+    ],
+    "contact": "Berta Elizabeth Peralta Vargas",
+    "phone": "993669466"
+  },
+  {
+    "id": 20,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-punihuil",
+    "name": "Ruta del Trauco Chiloé",
+    "sector": "Lajas Blancas",
+    "commune": "Ancud",
+    "position": [
+      -41.9192698,
+      -73.8599423
+    ],
+    "contact": "Orfelina Maribel Gallardo Barria",
+    "phone": "991654817"
+  },
+  {
+    "id": 21,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-ancud",
+    "name": "Turismo rural La Bahía",
+    "sector": "Guapilacuy",
+    "commune": "Ancud",
+    "position": [
+      -41.7976366,
+      -73.9050069
+    ],
+    "contact": "Maria Bernardita Oyarzo Guentelican",
+    "phone": "941787491/947381314"
+  },
+  {
+    "id": 22,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-punihuil",
+    "name": "Hospedaje Monserrat",
+    "sector": "Pumillahue",
+    "commune": "Ancud",
+    "position": [
+      -41.9382775,
+      -74.0196595
+    ],
+    "contact": "Maruja De Lourdes Altamirano Huenchor",
+    "phone": "999097187/995464705"
+  },
+  {
+    "id": 23,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-aucar",
+    "name": "Hospedaje Belén",
+    "sector": "Nayahue–Aulín",
+    "commune": "Quemchi",
+    "position": [
+      -42.264018,
+      -73.1546043
+    ],
+    "contact": "Nelli Elizabeth Coñuecar Coñuecar",
+    "phone": "995628121"
+  },
+  {
+    "id": 24,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-aucar",
+    "name": "Restaurante La Pincoya",
+    "sector": "Mechuque",
+    "commune": "Quemchi",
+    "position": [
+      -42.3131455,
+      -73.2687607
+    ],
+    "contact": "Nidia Mabel Carcamo Aguilar",
+    "phone": "962877400"
+  },
+  {
+    "id": 25,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-chonchi",
+    "name": "Ranchita del Trauco",
+    "sector": "Natri Alto",
+    "commune": "Chonchi",
+    "position": [
+      -42.801759,
+      -73.7763027
+    ],
+    "contact": "Maria Graciela Valdebenito Valdebenito",
+    "phone": "993036436"
+  },
+  {
+    "id": 26,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-chonchi",
+    "name": "Cabañas Lago Millán",
+    "sector": "Cañán",
+    "commune": "Chonchi",
+    "position": [
+      -42.5859211,
+      -73.8226008
+    ],
+    "contact": "Santiago Humberto Vargas Marquez",
+    "phone": "94884146"
+  },
+  {
+    "id": 27,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-dalcahue",
+    "name": "Restaurante La Punta del Cerro",
+    "sector": "Astillero",
+    "commune": "Dalcahue",
+    "position": [
+      -42.3797636,
+      -73.6649823
+    ],
+    "contact": "Paola Barrientos Bustamante",
+    "phone": "964838232"
+  },
+  {
+    "id": 28,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-lemuy",
+    "name": "Agroturismo Fogón Playa Huenay",
+    "sector": "Detif",
+    "commune": "Puqueldón",
+    "position": [
+      -42.7005223,
+      -73.5450559
+    ],
+    "contact": "Flor Idemia Paillan Guichapay",
+    "phone": "976583723"
+  },
+  {
+    "id": 29,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-achao",
+    "name": "Turismo Peumayen",
+    "sector": "Quinchao",
+    "commune": "Quinchao",
+    "position": [
+      -42.5253124,
+      -73.4291628
+    ],
+    "contact": "Leticia Maribel Vera Vivar",
+    "phone": "956889838"
+  },
+  {
+    "id": 30,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-lemuy",
+    "name": "Agroturismo El Tambito",
+    "sector": "Ichuac",
+    "commune": "Puqueldón",
+    "position": [
+      -42.6376829,
+      -73.7086666
+    ],
+    "contact": "Marta Idalba Andrade Mansilla",
+    "phone": "933525125"
+  },
+  {
+    "id": 31,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-lemuy",
+    "name": "Los Aromos de Hueñay",
+    "sector": "Detif",
+    "commune": "Puqueldón",
+    "position": [
+      -42.6980193,
+      -73.5509222
+    ],
+    "contact": "Marta Yohana Godoy Godoy",
+    "phone": "984412260"
+  },
+  {
+    "id": 32,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-ancud",
+    "name": "Agroturismo Luzmenia",
+    "sector": "Caulín",
+    "commune": "Ancud",
+    "position": [
+      -41.821471,
+      -73.6080809
+    ],
+    "contact": "Maria Luzmenia Mansilla Asencio",
+    "phone": "8907 6603"
+  },
+  {
+    "id": 33,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-punihuil",
+    "name": "Agroturismo San Antonio",
+    "sector": "San Antonio",
+    "commune": "Ancud",
+    "position": [
+      -41.9560209,
+      -73.8278802
+    ],
+    "contact": "Maria Luisa Maldonado",
+    "phone": "93972822"
+  },
+  {
+    "id": 34,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-quellon",
+    "name": "Cabañas Eben-Ezer",
+    "sector": "Santa Rosa",
+    "commune": "Quellón",
+    "position": [
+      -43.0592776,
+      -73.5670919
+    ],
+    "contact": "Valeria Judith Hernandez Hernandez",
+    "phone": "988983897"
+  },
+  {
+    "id": 35,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-punihuil",
+    "name": "Hospedaje Isla Metalqui",
+    "sector": "Pumillahue",
+    "commune": "Ancud",
+    "position": [
+      -41.9403056,
+      -74.0317222
+    ],
+    "contact": "Angela Mariela Barría Altamirano",
+    "phone": "998521954-968014281"
+  },
+  {
+    "id": 36,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-punihuil",
+    "name": "Quincho Donde Lola",
+    "sector": "Tantauco, cruce Aguas Buenas",
+    "commune": "Ancud",
+    "position": [
+      -42.1324167,
+      -73.7355833
+    ],
+    "contact": "Gloria Elisa Tellez Torres",
+    "phone": "989076603/ 569 58907220"
+  },
+  {
+    "id": 37,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-ancud",
+    "name": "El Encanto",
+    "sector": "Faro Corona",
+    "commune": "Ancud"
+  },
+  {
+    "id": 38,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-punihuil",
+    "name": "Café Luz de Luna",
+    "sector": "Tehuaco",
+    "commune": "Ancud",
+    "position": [
+      -41.9204444,
+      -73.9820556
+    ],
+    "contact": "Luz Maria Oyarzo Cardenas",
+    "phone": "981747592"
+  },
+  {
+    "id": 39,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-punihuil",
+    "name": "Restaurante El Rincón",
+    "sector": "Puñihuil",
+    "commune": "Ancud",
+    "position": [
+      -41.928299,
+      -74.03933
+    ],
+    "contact": "Raul Nolberto Altamirano Santana",
+    "phone": "991812240-990221190"
+  },
+  {
+    "id": 40,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-castro",
+    "name": "Turismo Rural Quento",
+    "sector": "Quento",
+    "commune": "Castro"
+  },
+  {
+    "id": 41,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-cucao",
+    "name": "Restaurante El Arrayán",
+    "sector": "Cucao",
+    "commune": "Chonchi",
+    "position": [
+      -42.62701,
+      -74.10747
+    ],
+    "contact": "Erica Del Carmen Ojeda Llaiquen",
+    "phone": "99219 3565-966968164"
+  },
+  {
+    "id": 42,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-chonchi",
+    "name": "Molino Don Pedro",
+    "sector": "Petanes Bajos",
+    "commune": "Chonchi"
+  },
+  {
+    "id": 43,
+    "route": "sur",
+    "stop": "stop-chiloe-vivo-cucao",
+    "name": "Tradiciones Morelia",
+    "sector": "Cucao",
+    "commune": "Chonchi",
+    "position": [
+      -42.6498056,
+      -74.0547222
+    ],
+    "contact": "Morelia Cuyul Cuyul",
+    "phone": "9 9794 6594"
+  },
+  {
+    "id": 44,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-achao",
+    "name": "Agroturismo El Medán",
+    "sector": "Caserío",
+    "commune": "Curaco de Vélez"
+  },
+  {
+    "id": 45,
+    "route": "canales",
+    "stop": "stop-chiloe-vivo-lemuy",
+    "name": "Cabañas y Camping La Laguna",
+    "sector": "Puqueldón",
+    "commune": "Puqueldón",
+    "position": [
+      -42.604763,
+      -73.676178
+    ],
+    "contact": "Silvia Magaly Chodin Velasquez",
+    "phone": "993112251-982236037"
+  },
+  {
+    "id": 46,
+    "route": "norte",
+    "stop": "stop-chiloe-vivo-aucar",
+    "name": "Agroturismo Colo Fogón y Hospedaje",
+    "sector": "San Antonio de Colo",
+    "commune": "Quemchi",
+    "position": [
+      -42.2590833,
+      -73.4015
+    ],
+    "contact": "Marta Edilia Aquintui Aquintui",
+    "phone": "944260331"
+  }
+]

@@ -2,9 +2,9 @@ import { Tour } from '../types';
 
 export const tourJardinBotanicoUACh: Tour = {
   id: 'tour-jardin-botanico-uach-plantas-medicinales',
-  title: 'Plantas Medicinales del Sur: La Botica Viva del Jardín Botánico UACh',
-  tagline: 'Audioguía Oficial El Viaje Por Chile • Canelo, matico, arrayán y nalca: 3 estaciones para descubrir el lawen del sur en el corazón del Campus Isla Teja',
-  description: 'Audioguía producida por el Equipo El Viaje Por Chile (www.elviaje.cl). Una experiencia contemplativa de tres estaciones en el Jardín Botánico de la Universidad Austral de Chile (Valdivia), elegido uno de los "Siete Tesoros del Patrimonio Cultural de Valdivia". Creado en 1957 por el Dr. Eduardo Morales Miranda, este pulmón verde de diez hectáreas a la orilla del río Cau-Cau resguarda cerca de 950 especies y una colección dedicada a las plantas medicinales del sur de Chile. El recorrido reúne la introducción al jardín, el conocimiento del lawen —la medicina de las plantas del territorio mapuche— y un cierre de meditación y reflexión en el bosque valdiviano, con los momentos claves para planificar tu visita.',
+  title: "Plantas medicinales del sur: la botica viva del Jardín Botánico UACh",
+  tagline: "Audioguía oficial de El Viaje Por Chile • Canelo, matico, arrayán y nalca: 3 estaciones para descubrir el lawen del sur en el corazón del Campus Isla Teja",
+  description: "Audioguía producida por el equipo de El Viaje Por Chile (www.elviaje.cl). Una experiencia contemplativa de tres estaciones en el Jardín Botánico de la Universidad Austral de Chile (Valdivia), elegido uno de los «Siete Tesoros del Patrimonio Cultural de Valdivia». Creado en 1957 por el Dr. Eduardo Morales Miranda, este pulmón verde de diez hectáreas a la orilla del río Cau-Cau resguarda cerca de 950 especies y una colección dedicada a las plantas medicinales del sur de Chile. El recorrido reúne la introducción al jardín, el conocimiento del lawen —la medicina de las plantas del territorio mapuche— y un cierre de meditación y reflexión en el bosque valdiviano, con los momentos clave para planificar tu visita.",
   coverImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Botanic_garden_UACh.JPG/1280px-Botanic_garden_UACh.JPG',
   city: 'Valdivia, Jardín Botánico UACh',
   country: 'Chile',
@@ -88,7 +88,7 @@ export const tourJardinBotanicoUACh: Tour = {
       },
       documents: [],
       tips: 'Horario de visita 09:00 a 19:00; el acceso es con aporte voluntario y no se permite el ingreso de mascotas. Puedes agendar una visita guiada y descargar el plano del jardín escribiendo a visitas.jardinbotanico@uach.cl.',
-      trivia: '¿Sabías que este jardín fue elegido uno de los "Siete Tesoros del Patrimonio Cultural de Valdivia"? Nació en 1957 y hoy reúne cerca de 950 especies de plantas, muchas de ellas nativas del sur. Su herbario tiene un código internacional, VALD, que las universidades del mundo reconocen. Un pulmón verde de diez hectáreas a la orilla del río, en pleno campus universitario.',
+      trivia: "¿Sabías que este jardín fue elegido uno de los «Siete Tesoros del Patrimonio Cultural de Valdivia»? Nació en 1957 y hoy reúne cerca de 950 especies de plantas, muchas de ellas nativas del sur. Su herbario tiene un código internacional, VALD, que las universidades del mundo reconocen. Un pulmón verde de diez hectáreas a la orilla del río, en pleno campus universitario.",
       estimatedStayMinutes: 30
     },
     {
@@ -147,8 +147,8 @@ export const tourJardinBotanicoUACh: Tour = {
     {
       id: 'stop-botanico-cierre-3',
       order: 3,
-      title: 'Catedral de Fibras: Meditación y Cierre en la Selva Valdiviana',
-      subtitle: 'El bosque templado junto al Cau-Cau: reflexión y momentos claves de la visita',
+      title: "Catedral de Fibras: meditación y Cierre en la Selva Valdiviana",
+      subtitle: "El bosque templado junto al Cau-Cau: reflexión y momentos clave de la visita",
       category: 'nature',
       location: {
         lat: -39.806,
@@ -156,7 +156,7 @@ export const tourJardinBotanicoUACh: Tour = {
         address: 'Sector Bosque Valdiviano, Jardín Botánico UACh, junto al canal interior y el río Cau-Cau, Valdivia'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'Has llegado al umbral del bosque valdiviano, la selva templada más rica del planeta, custodiada aquí por el canal interior y el río Cau-Cau. Los helechos gigantes, los olivillos y los ulmos forman una catedral de fibras que filtra la luz y el ruido de la ciudad. Este es el momento de la reflexión. Si quieres, siéntate o camina muy despacio: observa cómo el agua se mueve entre las piedras, cómo el musgo sube por los troncos y cómo cambia tu respiración. Tres preguntas para llevarte contigo: ¿qué planta de la botica sigue contigo?, ¿qué quietud encuentras aquí que no encuentras en otros lugares?, ¿qué te gustaría volver a ver en tu próxima visita? Anota lo que sientas y decide cómo continuar: una visita guiada con los monitores del jardín, una jornada de "Jardineo en el Botánico" para ayudar a conservar, o simplemente volver mañana con alguien con quien compartir este descubrimiento. El jardín te ha ofrecido su botica viva; ahora es tuya. Gracias por recorrer con el Equipo El Viaje.',
+      narrativeText: "Has llegado al umbral del bosque valdiviano, la selva templada más rica del planeta, custodiada aquí por el canal interior y el río Cau-Cau. Los helechos gigantes, los olivillos y los ulmos forman una catedral de fibras que filtra la luz y el ruido de la ciudad. Este es el momento de la reflexión. Si quieres, siéntate o camina muy despacio: observa cómo el agua se mueve entre las piedras, cómo el musgo sube por los troncos y cómo cambia tu respiración. Tres preguntas para llevarte contigo: ¿qué planta de la botica sigue contigo?, ¿qué quietud encuentras aquí que no encuentras en otros lugares?, ¿qué te gustaría volver a ver en tu próxima visita? Anota lo que sientas y decide cómo continuar: una visita guiada con los monitores del jardín, una jornada de «Jardineo en el Botánico» para ayudar a conservar, o simplemente volver mañana con alguien con quien compartir este descubrimiento. El jardín te ha ofrecido su botica viva; ahora es tuya. Gracias por recorrer con el Equipo El Viaje.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 185,
@@ -187,7 +187,7 @@ export const tourJardinBotanicoUACh: Tour = {
         website: 'https://ciencias.uach.cl/jardinbotanico'
       },
       documents: [],
-      tips: 'Agenda una visita guiada con los monitores del jardín o participa de "Jardineo en el Botánico" para aportar a la conservación. El sector del canal interior es un buen contemplatorio para cerrar la experiencia con quietud.',
+      tips: "Agenda una visita guiada con los monitores del jardín o participa de «Jardineo en el Botánico» para aportar a la conservación. El sector del canal interior es un buen contemplatorio para cerrar la experiencia con quietud.",
       trivia: '¿Sabías que el bosque valdiviano es uno de los ecosistemas templados más ricos del planeta? Aquí lo tienes a pocos pasos, dentro de un campus universitario y a orillas del río Cau-Cau. Helechos gigantes, olivillos y ulmos forman un bosque húmedo que sobrevive en muy pocos lugares del mundo. Poder verlo sin salir de la ciudad es una verdadera rareza.',
       estimatedStayMinutes: 35
     }

@@ -5,9 +5,9 @@ export const tourMaullin: Tour = {
   title: 'Maullín: agua, memoria y sabor',
   tagline: 'Audioguía El Viaje Por Chile • Pueblo, humedales del río Maullín y empanada de mariscos: 4 paradas por la comuna donde el agua escribió la historia (Región de Los Lagos)',
   description:
-    'Audioguía producida por el Equipo El Viaje Por Chile (www.elviaje.cl). Un recorrido de cuatro paradas por la comuna de Maullín, en la provincia de Llanquihue, Región de Los Lagos. El hilo conductor es el agua: el río Maullín explica por qué el pueblo se asentó donde está, sostiene un humedal declarado Santuario de la Naturaleza en 2022 —con aves migratorias, huillines y hualves— y dio origen a la empanada de mariscos que hoy es sabor identitario de la comuna. Una experiencia para leer el territorio como un texto vivo, con los momentos clave y consejos para planificar la visita.',
+    "En Maullín, el agua da pistas sobre la historia del pueblo. Escucha por qué se instaló junto al río, qué encuentran las aves migratorias y los huillines en sus humedales y cómo los sabores del estuario llegan a la mesa en una empanada de mariscos. Cuatro paradas recorren la comuna y reúnen consejos para planificar tu visita. Audioguía producida por el equipo de El Viaje Por Chile.",
   theme:
-    'El agua como autor del paisaje: cómo un estuario y sus humedales definieron el emplazamiento histórico de Maullín, sostienen su biodiversidad y se traducen en una cocina de territorio.',
+    "El agua como autor del paisaje: el estuario y sus humedales definieron dónde se asentó Maullín, sostienen su biodiversidad y dan sabor a su cocina.",
   coverImage:
     'https://commons.wikimedia.org/wiki/Special:FilePath/Ci%C3%A9nago%20de%20Humedal%20del%20R%C3%ADo%20Maull%C3%ADn%2C%20Santuario%20de%20la%20Naturaleza.jpg?width=1280',
   city: 'Maullín, Provincia de Llanquihue',
@@ -38,18 +38,24 @@ export const tourMaullin: Tour = {
   generalDocuments: [
     {
       id: 'doc-humedales-rio-maullin',
-      name: 'Ficha de Interpretación: Humedales del Río Maullín.pdf',
+      name: 'Ficha de interpretación: Humedales del Río Maullín',
       type: 'guide',
-      url: '/pdf/doc-humedales-rio-maullin.pdf',
-      size: '—',
-      description: 'Ficha de apoyo del recorrido: qué es un humedal, por qué se declaró Santuario de la Naturaleza y cómo observar su avifauna sin perturbar el ecosistema.'
+      url: '/audioguias/ficha-humedales-rio-maullin',
+      description: 'Ficha de interpretación con censos de avifauna, especies destacadas y recomendaciones de observación.'
+    },
+    {
+      id: 'audioguia-humedales-rio-maullin-en',
+      name: 'Maullín River Wetlands — English audio guide script',
+      type: 'guide',
+      url: '/audioguias/audioguia-humedales-rio-maullin-en',
+      description: 'Guion en inglés con ocho paradas sobre los humedales y sus aves migratorias.'
     }
   ],
   stops: [
     {
       id: 'stop-maullin-pueblo-1',
       order: 1,
-      title: 'El Pueblo de Maullín: Agua que Dio Origen',
+      title: "El Pueblo de Maullín: agua que Dio Origen",
       subtitle: 'Toponimia, el Partido de Carelmapu y por qué la ciudad nació mirando al río',
       category: 'history',
       location: {
@@ -89,7 +95,7 @@ export const tourMaullin: Tour = {
     {
       id: 'stop-maullin-humedales-2',
       order: 2,
-      title: 'Humedales del Río Maullín: El Gran Regulador',
+      title: "Humedales del río Maullín: El Gran Regulador",
       subtitle: 'Un Santuario de la Naturaleza entre planicies mareales, hualves y aves migratorias',
       category: 'nature',
       location: {
@@ -111,7 +117,7 @@ export const tourMaullin: Tour = {
         {
           id: 'img-maullin-humedal-cienago',
           url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ci%C3%A9nago%20de%20Humedal%20del%20R%C3%ADo%20Maull%C3%ADn%2C%20Santuario%20de%20la%20Naturaleza.jpg?width=1280',
-          caption: 'Ciénaga del Humedal del Río Maullín, en el Santuario de la Naturaleza',
+          caption: "Ciénaga del Humedal del río Maullín, en el Santuario de la Naturaleza",
           isPrimary: true
         },
         {
@@ -141,7 +147,7 @@ export const tourMaullin: Tour = {
     {
       id: 'stop-maullin-empanada-3',
       order: 3,
-      title: 'La Empanada de Mariscos: Sabor Nacido del Estuario',
+      title: "La Empanada de Mariscos: sabor Nacido del Estuario",
       subtitle: 'Patrimonio vivo: la cocina que traduce el humedal en receta',
       category: 'gastronomy',
       location: {

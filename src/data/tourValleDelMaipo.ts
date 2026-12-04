@@ -31,7 +31,7 @@ const routes: TourRoute[] = [
     title: 'Ruta 2: Maipo Central Histórico',
     subtitle: '7 viñas del corazón cálido',
     description:
-      'Buin, Paine y Talagante: el Central Maipo y su Carmenère aterciopelado, con las casas históricas de Santa Rita, Carmen, Undurraga y Tarapacá, y las micro-bodegas de Potrero Seco, Caviahue y Ricardo Lowick.',
+      "Buin, Paine y Talagante: el Central Maipo y su Carmenère aterciopelado, con las casas históricas de Santa Rita, Carmen, Undurraga y Tarapacá, y las microbodegas de Potrero Seco, Caviahue y Ricardo Lowick.",
     coverImage: MAIPO_IMG.maipoCarmenere
   },
   {
@@ -40,13 +40,13 @@ const routes: TourRoute[] = [
     title: 'Ruta 3: Pacific Maipo e Isla de Maipo',
     subtitle: '7 viñas de la brisa oceánica',
     description:
-      'Isla de Maipo, Padre Hurtado y Melipilla: el Pacific Maipo y sus blancos de tensión salina. De la histórica De Martino y la orgánica TerraMater a la micro-bodega Teillery, Santa Ema, Rukumilla, Odfjell y Chocalán.',
+      "Isla de Maipo, Padre Hurtado y Melipilla: el Pacific Maipo y sus blancos de tensión salina. De la histórica De Martino y la orgánica TerraMater a la microbodega Teillery, Santa Ema, Rukumilla, Odfjell y Chocalán.",
     coverImage: MAIPO_IMG.islaDeMaipo
   },
   {
     id: 'ruta-grandes-casas',
     order: 4,
-    title: 'Ruta 4: Grandes Casas y Patrimonio',
+    title: "Ruta 4: grandes Casas y Patrimonio",
     subtitle: 'San Pedro, Santa Carolina, Cono Sur y Terranova/Escudo Rojo',
     description:
       'La columna vertebral exportadora del vino chileno: las casas fundacionales San Pedro (1865) y Santa Carolina (1875), la nueva generación de Cono Sur (1993) y el proyecto chileno del grupo Rothschild, Terranova Wines / Escudo Rojo.',
@@ -67,8 +67,8 @@ const bienvenidaStops: TourStop[] = [
   {
     id: 'stop-maipo-portal',
     order: 1,
-    title: 'El Portal del Valle: Santiago se Abre a la Cuenca',
-    subtitle: 'De la ciudad al pie de monte: el umbral de la cuna del vino',
+    title: "El portal del valle: Santiago se abre a la cuenca",
+    subtitle: "De la ciudad al piedemonte: el umbral de la cuna del vino",
     category: 'viewpoint',
     location: {
       lat: -33.6119,
@@ -77,13 +77,13 @@ const bienvenidaStops: TourStop[] = [
     },
     triggerRadiusMeters: 150,
     narrativeText:
-      'En menos de una hora desde el centro de Santiago, la ciudad se desarma y aparece el valle. Ese es el primer privilegio del Maipo: la inmediatez. Aquí el explorador deja atrás el ruido financiero y entra a una cuenca encajonada entre la Cordillera de los Andes y los cordones de la Cordillera de la Costa. Piensa el paisaje como una gran sala de maduración natural: el clima mediterráneo semiárido del valle, con apenas 313 a 350 milímetros de lluvia al año concentrados entre abril y septiembre, una media anual de 15 °C y veranos de 25 °C con máximas de 29 a 30 °C, ofrece las métricas que la vid necesita. Esta geografía no es un decorado: es el motor de todo lo que viene. Antes de bajar a las viñas, respira y ubícate: estás entrando al núcleo fundacional de la vitivinicultura de Sudamérica.',
+      "En menos de una hora desde el centro de Santiago, la ciudad se desarma y aparece el valle. Ese es el primer privilegio del Maipo: la inmediatez. Aquí el explorador deja atrás el ruido financiero y entra a una cuenca encajonada entre la cordillera de los Andes y los cordones de la Cordillera de la Costa. Piensa el paisaje como una gran sala de maduración natural: el clima mediterráneo semiárido del valle, con apenas 313 a 350 milímetros de lluvia al año concentrados entre abril y septiembre, una media anual de 15 °C y veranos de 25 °C con máximas de 29 a 30 °C, ofrece las métricas que la vid necesita. Esta geografía no es un decorado: es el motor de todo lo que viene. Antes de bajar a las viñas, respira y ubícate: estás entrando al núcleo fundacional de la vitivinicultura de Sudamérica.",
     audio: {
       type: 'ai_generated',
       durationSeconds: 150,
       voiceName: 'Kore',
       transcript:
-        'En menos de una hora desde el centro de Santiago, la ciudad se desarma y aparece el valle. Ese es el primer privilegio del Maipo: la inmediatez. Entramos a una cuenca encajonada entre la Cordillera de los Andes y los cordones de la Cordillera de la Costa. El clima mediterráneo semiárido, con apenas trescientos a trescientos cincuenta milímetros de lluvia al año, una media de quince grados y veranos de veinticinco, ofrece las métricas que la vid necesita. Respira: estás entrando al núcleo fundacional de la vitivinicultura de Sudamérica.'
+        "En menos de una hora desde el centro de Santiago, la ciudad se desarma y aparece el valle. Ese es el primer privilegio del Maipo: la inmediatez. Entramos a una cuenca encajonada entre la cordillera de los Andes y los cordones de la Cordillera de la Costa. El clima mediterráneo semiárido, con apenas trescientos a trescientos cincuenta milímetros de lluvia al año, una media de quince grados y veranos de veinticinco, ofrece las métricas que la vid necesita. Respira: estás entrando al núcleo fundacional de la vitivinicultura de Sudamérica."
     },
     images: [
       {
@@ -137,7 +137,7 @@ const bienvenidaStops: TourStop[] = [
     socialLinks: {},
     documents: [],
     tips: 'No te bañes: el Maipo es un río de régimen andino, frío y de caudal variable. Disfrútalo desde la ribera y respeta los senderos habilitados.',
-    trivia: '¿Sabías que parte del riego del Maipo viene de canales heredados de tiempos prehispánicos? Aquellos surcos antiguos siguen llevando agua a los viñedos, ahora en convivencia con más de 10.000 hectáreas regadas con goteo de alta precisión. La técnica moderna existe para enfrentar una sequía que se ha vuelto larga y severa. Así, la memoria del agua y la tecnología del presente trabajan en el mismo campo.',
+    trivia: "¿Sabías que parte del riego del Maipo viene de canales heredados de tiempos prehispánicos? Aquellos surcos antiguos siguen llevando agua a los viñedos, ahora en convivencia con más de 10 000 hectáreas regadas con goteo de alta precisión. La técnica moderna existe para enfrentar una sequía que se ha vuelto larga y severa. Así, la memoria del agua y la tecnología del presente trabajan en el mismo campo.",
     estimatedStayMinutes: 25
   },
   {
@@ -194,7 +194,7 @@ const bienvenidaStops: TourStop[] = [
     },
     triggerRadiusMeters: 160,
     narrativeText:
-      'El recorrido se cierra a la mesa. El vino del Maipo no se entiende sin su cocina: asados campestres de tres tiempos, almuerzos maridados, micro-apicultores, talleres de chocolatería artesanal y las centenarias bodegas de chicha de uva de Isla de Maipo. Y una vez al año todo esto estalla en las Fiestas de la Vendimia, cuando el valle celebra la recolección de los racimos: en 2026 se esperan la Vendimia San Francisco de El Monte (7 y 8 de marzo), la Fiesta de la Vendimia Isla de Maipo (28 y 29 de marzo), la Fiesta del Vino de Pirque por sus 100 años (11 y 12 de abril) y la IV Vendimia del Valle del Maipo (17, 18 y 19 de abril), entre otras. Detrás de la fiesta hay un compromiso: el Sello Vendimia ordena la sostenibilidad en seis ámbitos, y la industria ha tecnificado más de 10.000 hectáreas con riego por goteo de alta precisión en el marco del Fondo de Agua Santiago-Maipo. Concha y Toro restaura con más de 7.000 árboles nativos; Santa Rita certifica el 100 % de sus viñedos; De Martino cultiva en mínima intervención. Brinda por el valle: has recorrido su geografía y su historia en una copa.',
+      "El recorrido se cierra a la mesa. El vino del Maipo no se entiende sin su cocina: asados campestres de tres tiempos, almuerzos maridados, micro-apicultores, talleres de chocolatería artesanal y las centenarias bodegas de chicha de uva de Isla de Maipo. Y una vez al año todo esto estalla en las Fiestas de la Vendimia, cuando el valle celebra la recolección de los racimos: en 2026 se esperan la Vendimia San Francisco de El Monte (7 y 8 de marzo), la Fiesta de la Vendimia Isla de Maipo (28 y 29 de marzo), la Fiesta del Vino de Pirque por sus 100 años (11 y 12 de abril) y la IV Vendimia del Valle del Maipo (17, 18 y 19 de abril), entre otras. Detrás de la fiesta hay un compromiso: el Sello Vendimia ordena la sostenibilidad en seis ámbitos, y la industria ha tecnificado más de 10 000 hectáreas con riego por goteo de alta precisión en el marco del Fondo de Agua Santiago-Maipo. Concha y Toro restaura con más de 7000 árboles nativos; Santa Rita certifica el 100 % de sus viñedos; De Martino cultiva en mínima intervención. Brinda por el valle: has recorrido su geografía y su historia en una copa.",
     audio: {
       type: 'ai_generated',
       durationSeconds: 180,
@@ -239,25 +239,25 @@ const altoIntro: TourStop = {
   },
   triggerRadiusMeters: 160,
   narrativeText:
-    'Sube la vista: el Alto Maipo, o Maipo Andes, se levanta entre los 400 y 800 metros de altitud, justo al pie de la montaña. Aquí ocurre un fenómeno clave: las brisas térmicas circulan entre el plano del valle y las laderas, refrescando la primavera y el verano y atemperando el invierno. Súmale baja humedad relativa y alta radiación solar, y tendrás una sanidad foliar excepcional, ideal incluso para el cultivo orgánico. Los suelos son de origen coluvial —depósitos angulares que la gravedad dejó al pie del monte— y aluvial, marcadamente rocosos y pobres en materia orgánica: el estrés hídrico perfecto para concentrar antocianos y taninos. El rey aquí es el Cabernet Sauvignon, que representa el 52 % de la superficie total del valle con más de 6.400 hectáreas, y encuentra su feudo indiscutido en estas terrazas de Puente Alto y Pirque. En la copa lo reconocerás por el cassis, el higo maduro, el grafito y ese característico matiz mentolado o de cedro fresco que solo da la montaña.',
+    "Sube la vista: el Alto Maipo, o Maipo Andes, se levanta entre los 400 y 800 metros de altitud, justo al pie de la montaña. Aquí ocurre un fenómeno clave: las brisas térmicas circulan entre el plano del valle y las laderas, refrescando la primavera y el verano y atemperando el invierno. Súmale baja humedad relativa y alta radiación solar, y tendrás una sanidad foliar excepcional, ideal incluso para el cultivo orgánico. Los suelos son de origen coluvial —depósitos angulares que la gravedad dejó al pie del monte— y aluvial, marcadamente rocosos y pobres en materia orgánica: el estrés hídrico perfecto para concentrar antocianos y taninos. El rey aquí es el Cabernet Sauvignon, que representa el 52 % de la superficie total del valle con más de 6400 hectáreas, y encuentra su feudo indiscutido en estas terrazas de Puente Alto y Pirque. En la copa, lo reconocerás por el cassis, el higo maduro, el grafito y ese característico matiz mentolado o de cedro fresco que solo da la montaña.",
   audio: {
     type: 'ai_generated',
     durationSeconds: 165,
     voiceName: 'Charon',
     transcript:
-      'Sube la vista: el Alto Maipo se levanta entre los cuatrocientos y los ochocientos metros de altitud, al pie de la montaña. Las brisas térmicas circulan entre el valle y las laderas, refrescando el verano. Sus suelos coluviales, rocosos y pobres en materia orgánica, imponen el estrés hídrico perfecto para concentrar antocianos y taninos. Aquí reina el Cabernet Sauvignon, que ocupa el cincuenta y dos por ciento de la superficie del valle, con más de seis mil cuatrocientas hectáreas, y encuentra su feudo en Puente Alto y Pirque. En la copa lo reconocerás por el cassis, el higo maduro, el grafito y ese matiz mentolado que solo da la montaña.'
+      "Sube la vista: el Alto Maipo se levanta entre los cuatrocientos y los ochocientos metros de altitud, al pie de la montaña. Las brisas térmicas circulan entre el valle y las laderas, refrescando el verano. Sus suelos coluviales, rocosos y pobres en materia orgánica, imponen el estrés hídrico perfecto para concentrar antocianos y taninos. Aquí reina el Cabernet Sauvignon, que ocupa el cincuenta y dos por ciento de la superficie del valle, con más de seis mil cuatrocientas hectáreas, y encuentra su feudo en Puente Alto y Pirque. En la copa, lo reconocerás por el cassis, el higo maduro, el grafito y ese matiz mentolado que solo da la montaña."
   },
   images: [
     {
       id: 'img-maipo-alto-1',
       url: MAIPO_IMG.andes,
-      caption: 'Viñedos del Alto Maipo al pie de la Cordillera de los Andes',
+      caption: "Viñedos del Alto Maipo al pie de la cordillera de los Andes",
       isPrimary: true
     }
   ],
   socialLinks: {},
   documents: [],
-  tips: 'En el Alto Maipo las noches son notablemente más frías que el día: lleva una capa de abrigo incluso en verano para los atardeceres con maridaje.',
+  tips: "En el Alto Maipo las noches son notablemente más frías que los días: lleva una capa de abrigo incluso en verano para los atardeceres con maridaje.",
   trivia: '¿Sabías que el aroma a pimienta negra de algunos Syrah del Maipo tiene una explicación natural? El responsable es un compuesto llamado rotundone, que se potencia gracias a las corrientes frías que bajan de la cordillera por las noches. Es decir, no es un sabor añadido: lo produce el propio clima del lugar. Por eso cada sorbo guarda una huella del paisaje donde nació la uva.',
   estimatedStayMinutes: 30
 };
@@ -350,17 +350,33 @@ const sequence = [
 ];
 
 let orderCounter = 0;
+const biodiversityRadii: Record<string, number> = {
+  'stop-maipo-portal': 12,
+  'stop-maipo-rio-espina': 8,
+  'stop-maipo-alto': 12,
+  'stop-alto-quebrada-macul': 8,
+  'stop-maipo-pacific': 8,
+  'stop-costa-odfjell': 8,
+  'stop-boutique-antiyal': 8,
+};
 const stops: TourStop[] = sequence.flatMap(({ routeId, stops: routeStops }) =>
-  routeStops.map((s) => ({ ...s, routeId, order: ++orderCounter }))
+  routeStops.map((stop) => ({
+    ...stop,
+    routeId,
+    order: ++orderCounter,
+    ...(biodiversityRadii[stop.id] ? {
+      biodiversityWidget: { enabledByDefault: true, radiusKm: biodiversityRadii[stop.id] },
+    } : {}),
+  }))
 );
 
 export const tourValleDelMaipo: Tour = {
   id: 'tour-valle-del-maipo',
-  title: 'Valle del Maipo: la Cuna del Vino Chileno',
+  title: "Valle del Maipo: la cuna del vino chileno",
   tagline:
-    'Audioguía Oficial El Viaje Por Chile • Una sola audioguía, seis rutas conectadas y las 36 viñas de la cuenca fundacional de la vitivinicultura sudamericana',
+    "Audioguía oficial de El Viaje Por Chile • Una sola audioguía, seis rutas conectadas y las 36 viñas de la cuenca fundacional de la vitivinicultura sudamericana",
   description:
-    'Audioguía única del proyecto «El Viaje del Explorador por la Cuna del Vino Chileno»: una sola audioguía que se organiza en 6 rutas y cubre las 36 viñas abiertas al enoturismo del valle del Maipo. Comienza con la Ruta de Bienvenida —el río Maipo como espina dorsal, la hazaña del pie franco y la mesa de la vendimia— y continúa con cinco rutas temáticas: Ruta 1 Alto Maipo Andino (12 viñas: Cousiño Macul, Aquitania, Quebrada de Macul, Concha y Toro, El Principal, Haras de Pirque, Alyan, William Fevre, Don Melchor, Almaviva, Chadwick y Pérez Cruz); Ruta 2 Maipo Central Histórico (7: Santa Rita, Carmen, Undurraga, Tarapacá, Chateau Potrero Seco, Caviahue y Ricardo Lowick); Ruta 3 Pacific Maipo e Isla de Maipo (7: De Martino, TerraMater, Odfjell, Teillery, Santa Ema, Rukumilla y Chocalán); Ruta 4 Grandes Casas y Patrimonio (San Pedro, Santa Carolina, Cono Sur y Terranova/Escudo Rojo) y Ruta 5 Boutique, Biodinámica y de Autor (Antiyal, Gandolini, Laurent, Monte María, Viñateros de Raíz y La Cantina Fantástica). Cada parada interpreta su viña con audioguía propia, y el itinerario completo se muestra agrupado por rutas.',
+    "La audioguía del proyecto «El viaje del explorador por la cuna del vino chileno» reúne seis recorridos y 36 viñas abiertas al enoturismo en el valle del Maipo. Empieza por la ruta de bienvenida para descubrir cómo el río, las vides de pie franco y la vendimia han marcado la vida de la cuenca. Luego, elige entre el Alto Maipo andino, el Maipo central histórico, el sector de influencia costera y la isla de Maipo, las grandes casas del vino o las viñas de pequeña escala, biodinámicas y de autor. Cada viña tiene su propia parada de escucha.",
   theme:
     'El valle del Maipo es la cuna del vino chileno: una cuenca donde el agua andina, el suelo y una vid que nunca conoció la filoxera escribieron la identidad de todo un país, y una sola audioguía que la recorre en seis rutas.',
   tora: {

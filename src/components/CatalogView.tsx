@@ -1,3 +1,4 @@
+import { GuideImage } from './GuideImage';
 import React, { useState } from 'react';
 import { enhanceImageUrl } from '../utils/imageQuality';
 import { 
@@ -15,24 +16,34 @@ import {
   Edit, 
   Trash2, 
   RefreshCw,
-  BookOpen,
   Feather,
   Radio,
-  ExternalLink,
   Download,
-  QrCode,
-  ShieldCheck,
-  BadgeCheck,
-  TrendingUp,
-  CheckCircle2,
-  Mail,
-  Users,
-  Award
+  QrCode
 } from 'lucide-react';
-import { Tour, UserProfile } from '../types';
+import { Tour } from '../types';
 import { ShopSection } from './ShopSection';
 
 const FALLBACK_COVER = 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Palafitos_de_Castro%2C_Chilo%C3%A9.jpg/1280px-Palafitos_de_Castro%2C_Chilo%C3%A9.jpg';
+
+const featuredGuides = [
+  {
+    id: 'tour-los-muermos-paraiso-perdido',
+    label: 'Los Muermos',
+    image: '/images/promociones/los-muermos-congrio.webp',
+    imageAlt: 'Una cuchara levanta congrio humeante sobre una olla de greda',
+    description: 'Del pueblo de Los Muermos a las pasarelas de Estaquilla, las dunas de Hua Huar y la cocina del Pacífico.',
+    alternate: { url: '/en/tour/tour-los-muermos-paraiso-perdido', name: 'English audio guide' },
+  },
+  {
+    id: 'tour-maullin-agua-memoria-sabor',
+    label: 'Maullín',
+    image: '/images/promociones/maullin-empanada.webp',
+    imageAlt: 'Una espumadera levanta una empanada de mariscos recién frita',
+    description: 'Recorre el pueblo, escucha la historia de sus humedales y descubre la tradición de la empanada de mariscos.',
+    alternate: undefined,
+  },
+];
 
 interface CatalogViewProps {
   tours: Tour[];
@@ -43,19 +54,11 @@ interface CatalogViewProps {
   onResetTours: () => void;
   onOpenAIGenerator: () => void;
   onOpenConsultingModal?: () => void;
-  onOpenMembershipModal?: () => void;
-  onOpenAchpiModal: () => void;
-  onOpenAchpiAdminModal: () => void;
   onOpenTourExport?: (tour: Tour) => void;
   onOpenQRCode?: (tour: Tour) => void;
-  isMember?: boolean;
   isOwner?: boolean;
-  currentUser?: UserProfile | null;
-  achpiStatus?: 'none' | 'pending' | 'approved';
-  achpiCode?: string;
-  routeLimit?: number;
-  routeUsage?: number;
   staticMode?: boolean;
+  showFeaturedGuides?: boolean;
 }
 
 export const CatalogView: React.FC<CatalogViewProps> = ({
@@ -67,19 +70,11 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   onResetTours,
   onOpenAIGenerator,
   onOpenConsultingModal,
-  onOpenMembershipModal,
-  onOpenAchpiModal,
-  onOpenAchpiAdminModal,
   onOpenTourExport,
   onOpenQRCode,
-  isMember = false,
   isOwner = false,
-  currentUser,
-  achpiStatus = 'none',
-  achpiCode = '',
-  routeLimit = 1,
-  routeUsage = 0,
   staticMode = false,
+  showFeaturedGuides = false,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCity, setSelectedCity] = useState<string>('all');
@@ -101,6 +96,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
     return matchesSearch && matchesCity && matchesCategory;
   });
+
+  const showHighlights = showFeaturedGuides && !searchQuery.trim() && selectedCity === 'all' && selectedCategory === 'all';
 
   const categories: { id: string; label: string; icon: string }[] = [
     { id: 'all', label: 'Todas las Rutas', icon: '🇨🇱' },
@@ -185,47 +182,51 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           
           {/* Main Search Input */}
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
             <input
-              type="text"
+              type="search"
+              aria-label="Buscar rutas por nombre, destino o tema"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar por ciudad, parque nacional, cerro o temática patrimonial (ej. Valparaíso, Atacama, Torres del Paine, Santiago, Chiloé)..."
-              className="w-full pl-12 pr-4 py-3.5 bg-[#F6F1E5] border border-[#E4D8BF] rounded-2xl text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-[#B04E2A] focus:outline-none transition-all shadow-inner"
+              placeholder="Buscar por nombre, destino o tema"
+              className="w-full pl-12 pr-4 py-3.5 bg-[#F6F1E5] border border-[#E4D8BF] rounded-2xl text-base font-semibold text-slate-900 placeholder:text-slate-600 focus:bg-white focus:ring-2 focus:ring-[#B04E2A] focus:outline-none transition-all shadow-inner"
             />
           </div>
 
           {/* City Chips & Categories */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="grid min-w-0 gap-3 pt-1">
             
             {/* Category pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
+            <div role="group" aria-label="Categorías de rutas" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {categories.map((cat) => (
                 <button
                   key={cat.id}
+                  type="button"
+                  aria-pressed={selectedCategory === cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                  className={`flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-2.5 py-2 text-left text-sm font-bold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B04E2A] sm:px-3.5 ${cat.id === 'all' ? 'col-span-2' : ''} ${
                     selectedCategory === cat.id
                       ? 'bg-[#B04E2A] text-white shadow-md shadow-[#B04E2A]/20'
                       : 'bg-[#EEE6D3] text-slate-700 hover:bg-[#E4D8BF]'
                   }`}
                 >
-                  <span>{cat.icon}</span>
-                  <span>{cat.label}</span>
+                  <span aria-hidden="true" className="shrink-0">{cat.icon}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{cat.label}</span>
                 </button>
               ))}
             </div>
 
             {/* City dropdown filter */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-600 uppercase flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#B04E2A]" />
-                Destino:
-              </span>
+            <div className="grid min-w-0 gap-1.5 sm:flex sm:items-center sm:gap-2">
+              <label htmlFor="catalog-destination" className="flex items-center gap-1 text-sm font-bold text-slate-700">
+                <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-[#B04E2A]" />
+                Destino
+              </label>
               <select
+                id="catalog-destination"
                 value={selectedCity}
                 onChange={(e) => setSelectedCity(e.target.value)}
-                className="px-3 py-1.5 bg-[#EEE6D3] border border-[#E4D8BF] rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#B04E2A]"
+                className="min-h-11 w-full min-w-0 rounded-xl border border-[#E4D8BF] bg-[#EEE6D3] px-3 py-2 text-base font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#B04E2A] sm:w-auto sm:max-w-full"
               >
                 <option value="all">Todo Chile ({tours.length} rutas)</option>
                 {uniqueCities.map((city) => (
@@ -241,219 +242,58 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
       </section>
 
-      {/* Heritage Interpretation Consulting Highlight Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
-        <div className="bg-gradient-to-r from-[#2F5238] via-[#2C4E36] to-[#14281C] text-white p-6 sm:p-7 rounded-3xl shadow-md border border-emerald-900 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
-          <div className="space-y-2 relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#E8A58B] text-[11px] font-bold uppercase tracking-wider backdrop-blur-sm">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Metodología Tienda El Viaje</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold font-['Cormorant_Garamond',Georgia,serif] text-white">
-              Consultoría para tu Viaje Personal en Interpretación del Patrimonio
-            </h3>
-            <p className="text-xs sm:text-sm text-emerald-100 max-w-2xl leading-relaxed">
-              Aprende a transformar cualquier recorrido por Chile en una experiencia de asombro y significado: observa la flora y fauna nativa, escucha el paisaje sonoro y comprende la memoria viva de cada rincón.
-            </p>
-          </div>
+      {showHighlights && featuredGuides.map((guide) => {
+        const featuredTour = tours.find((tour) => tour.published && tour.id === guide.id);
+        if (!featuredTour) return null;
 
-          <div className="flex flex-wrap items-center gap-3 relative z-10 flex-shrink-0">
-            {onOpenConsultingModal && (
-              <button
-                onClick={onOpenConsultingModal}
-                className="px-5 py-2.5 bg-[#B04E2A] hover:bg-[#9A3F1E] text-white rounded-xl text-xs font-bold shadow-lg shadow-[#B04E2A]/30 transition-all flex items-center gap-1.5"
-              >
-                <Feather className="w-4 h-4" />
-                <span>Ver Guía Interpretativa</span>
-              </button>
-            )}
-            <a
-              href="https://www.elviaje.cl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white rounded-xl text-xs font-bold border border-white/20 transition-all flex items-center gap-1.5"
-            >
-              <span>Sitio Oficial</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ACHPI & Límite de Rutas por Cuenta */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-
-        {/* Card A: Inscripción ACHPI */}
-        <div className="bg-gradient-to-br from-[#14281C] to-[#1D3626] text-white p-5 sm:p-6 rounded-3xl border border-[#2A4533] shadow-sm space-y-4">
-          <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#E8A58B] bg-white/10 border border-[#B04E2A]/40 px-2.5 py-1 rounded-full">
-              <ShieldCheck className="w-3 h-3" />
-              Asociación Chilena Para La Interpretación del Patrimonio
-            </span>
-            <h3 className="text-base font-bold font-['Cormorant_Garamond',Georgia,serif] text-white">
-              Solicita tu inscripción a ACHPI
-            </h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Únete a la asociación para formalizar tu quehacer en la interpretación del patrimonio de Chile. Al
-              aprobar tu solicitud, recibirás tu <strong className="text-white">código de miembro ACHPI</strong>, con
-              el cual puedes <strong className="text-white">subir tus rutas</strong> a esta plataforma de audioguías
-              (hasta 10 rutas publicadas).
-            </p>
-          </div>
-
-          {achpiStatus === 'approved' ? (
-            <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 rounded-xl text-[11px] font-bold">
-                <BadgeCheck className="w-4 h-4" />
-                Miembro ACHPI activo
-              </span>
-              <p className="font-mono text-sm font-extrabold tracking-widest text-[#E8A58B] bg-white/5 border border-[#B04E2A]/40 rounded-xl px-3 py-2 w-fit">
-                {achpiCode || 'ACHPI-XXXX-XXXX'}
-              </p>
-              <p className="text-[11px] text-slate-400">
-                Con tu código de miembro puedes publicar hasta 10 rutas en interpretaciondelpatrimonio.cl.
-              </p>
-            </div>
-          ) : achpiStatus === 'pending' ? (
-            <div className="flex items-center gap-2 px-3 py-2 bg-white/10 border border-white/15 rounded-xl text-[11px] font-bold text-amber-200">
-              <CheckCircle2 className="w-4 h-4" />
-              Solicitud enviada. La ACHPI la está revisando: al aprobarla recibirás tu código de miembro.
-            </div>
-          ) : isOwner ? (
-            <button
-              onClick={onOpenAchpiAdminModal}
-              className="flex items-center gap-2 px-4 py-2.5 bg-[#B04E2A] hover:bg-[#9A3F1E] text-white text-xs font-bold rounded-xl transition-all shadow-lg shadow-[#B04E2A]/30"
-            >
-              <Users className="w-4 h-4" />
-              Panel Administrador ACHPI
-            </button>
-          ) : (
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                onClick={onOpenAchpiModal}
-                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#B04E2A] to-[#D97706] hover:from-[#9A3F1E] hover:to-[#B45309] text-white text-xs font-bold rounded-xl transition-all shadow-lg shadow-[#B04E2A]/30"
-              >
-                <ShieldCheck className="w-4 h-4" />
-                Solicitar Inscripción
-              </button>
-              <span className="text-[11px] text-slate-400">
-                {currentUser ? `Conectado como ${currentUser.email}` : 'Disponible para creadores con cuenta'}
-              </span>
-            </div>
-          )}
-        </div>
-
-        {/* Card B: Límite de rutas por cuenta */}
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border border-[#E4D8BF] shadow-sm space-y-4">
-          <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#B04E2A] bg-[#B04E2A]/10 px-2.5 py-1 rounded-full">
-              <TrendingUp className="w-3 h-3" />
-              Límite de rutas por cuenta
-            </span>
-            <h3 className="text-base font-bold text-[#14281C] font-['Cormorant_Garamond',Georgia,serif]">
-              ¿Cuántas rutas puedes publicar?
-            </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Cada cuenta gratis puede publicar <strong>1 ruta</strong>. Al ser <strong>miembro ACHPI</strong> (con tu
-              código) subes hasta <strong>10 rutas</strong>, y con <strong>membresía de la plataforma o consultoría
-              patrimonial</strong> hasta <strong>50 rutas</strong>.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            <div className="flex items-center justify-between text-[11px] font-bold text-slate-700">
-              <span className="flex items-center gap-1.5">
-                {isOwner ? (
-                  <>
-                    <Award className="w-3.5 h-3.5 text-amber-500" />
-                    Propietario de la plataforma · sin límite
-                  </>
-                ) : achpiStatus === 'approved' ? (
-                  <>
-                    <BadgeCheck className="w-3.5 h-3.5 text-emerald-600" />
-                    Miembro ACHPI · 10 rutas
-                  </>
-                ) : (
-                  <>
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#B04E2A]" />
-                    Plan Gratis · 1 ruta por cuenta
-                  </>
-                )}
-              </span>
-              {!isOwner && (
-                <span>
-                  {Math.min(routeUsage, routeLimit)} / {routeLimit} usadas
-                </span>
-              )}
-            </div>
-
-            {!isOwner && (
-              <div className="h-2 rounded-full bg-[#EEE6D3] overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#B04E2A] to-[#D97706] transition-all"
-                  style={{ width: `${Math.min(100, (routeUsage / routeLimit) * 100)}%` }}
+        const titleId = `featured-${guide.id}`;
+        return (
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-6" key={guide.id} aria-labelledby={titleId}>
+            <div className="grid overflow-hidden rounded-3xl bg-[#14281C] text-white shadow-lg md:grid-cols-2">
+              <figure className="relative m-0 aspect-[2/1] overflow-hidden bg-[#284532] md:aspect-auto">
+                <GuideImage
+                  src={guide.image}
+                  alt={guide.imageAlt}
+                  detail
+                  className="absolute inset-0 h-full w-full object-cover"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
                 />
-              </div>
-            )}
-
-            <div className="grid grid-cols-3 gap-2 text-center text-[10px] font-bold text-slate-600">
-              <div className="bg-[#F6F1E5] rounded-xl py-2 px-1 border border-[#E4D8BF]">
-                <ShieldCheck className="w-4 h-4 mx-auto text-slate-400 mb-0.5" />
-                Gratis
-                <div className="text-slate-800 text-[11px]">1 ruta</div>
-              </div>
-              <div className="bg-[#F6F1E5] rounded-xl py-2 px-1 border border-[#E4D8BF]">
-                <BadgeCheck className="w-4 h-4 mx-auto text-emerald-600 mb-0.5" />
-                Miembro ACHPI
-                <div className="text-slate-800 text-[11px]">10 rutas</div>
-              </div>
-              <div className="bg-[#F6F1E5] rounded-xl py-2 px-1 border border-[#E4D8BF]">
-                <Award className="w-4 h-4 mx-auto text-amber-500 mb-0.5" />
-                Membresía / Consult.
-                <div className="text-slate-800 text-[11px]">50 rutas</div>
+                <figcaption className="absolute bottom-2 right-2 rounded-sm bg-black/50 px-1.5 py-0.5 text-[10px] font-normal text-white/90">Imagen mejorada con IA</figcaption>
+              </figure>
+              <div className="flex flex-col items-start justify-center gap-3 p-6 sm:p-8 lg:p-10">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#E8A58B]">Audioguía destacada · Región de Los Lagos</p>
+                <h2 id={titleId} className="font-['Cormorant_Garamond',Georgia,serif] text-3xl font-bold leading-tight sm:text-4xl">
+                  {featuredTour.title}
+                </h2>
+                <p className="max-w-md text-sm leading-relaxed text-white/90">
+                  {guide.description}
+                </p>
+                <p className="text-sm font-semibold text-white/90">
+                  {featuredTour.stops.length} paradas · {featuredTour.durationMinutes} min · {featuredTour.distanceKm.toLocaleString('es-CL')} km
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onSelectTour(featuredTour)}
+                  className="mt-1 inline-flex items-center gap-2 rounded-xl bg-[#E8A58B] px-5 py-3 text-sm font-bold text-[#14281C] hover:bg-[#F1BAA5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <Headphones className="h-4 w-4" aria-hidden="true" />
+                  Abrir audioguía de {guide.label}
+                </button>
+                {guide.alternate && (
+                  <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/90">
+                    <li>
+                      <a className="underline underline-offset-4 hover:text-[#E8A58B]" href={guide.alternate.url} lang="en" hrefLang="en">
+                        {guide.alternate.name}
+                      </a>
+                    </li>
+                  </ul>
+                )}
               </div>
             </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            {onOpenAchpiModal && !isOwner && achpiStatus === 'none' && (
-              <button
-                onClick={onOpenAchpiModal}
-                className="flex items-center gap-1.5 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl transition-all"
-              >
-                <Mail className="w-3.5 h-3.5" />
-                Inscríbete en ACHPI
-              </button>
-            )}
-            {onOpenMembershipModal && !isOwner && (
-              <button
-                onClick={onOpenMembershipModal}
-                className="px-4 py-2 bg-[#14281C] hover:bg-[#223F2C] text-white text-xs font-bold rounded-xl transition-all"
-              >
-                Ver Membresía (50 rutas)
-              </button>
-            )}
-            {onOpenConsultingModal && (
-              <button
-                onClick={onOpenConsultingModal}
-                className="px-4 py-2 bg-[#F6F1E5] hover:bg-[#EEE6D3] text-slate-800 text-xs font-bold rounded-xl border border-[#E4D8BF] transition-all"
-              >
-                Consultoría Patrimonial
-              </button>
-            )}
-            {isOwner && (
-              <button
-                onClick={onOpenAchpiAdminModal}
-                className="flex items-center gap-1.5 px-4 py-2 bg-[#14281C] hover:bg-[#223F2C] text-white text-xs font-bold rounded-xl transition-all"
-              >
-                <Users className="w-3.5 h-3.5" />
-                Revisar Solicitudes ACHPI
-              </button>
-            )}
-          </div>
-        </div>
-
-      </section>
+          </section>
+        );
+      })}
 
       {/* Main Tours Grid Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
@@ -504,6 +344,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           /* Cards Grid */
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredTours.map((tour) => {
+              const promotion = showFeaturedGuides ? featuredGuides.find((guide) => guide.id === tour.id) : undefined;
               return (
                 <div
                   key={tour.id}
@@ -514,9 +355,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                     className="relative h-52 w-full overflow-hidden bg-slate-900 cursor-pointer"
                     onClick={() => onSelectTour(tour)}
                   >
-                    <img
-                      src={enhanceImageUrl(tour.coverImage)}
-                      alt={tour.title}
+                    <GuideImage
+                      src={promotion?.image ?? tour.coverImage}
+                      alt={promotion?.imageAlt ?? tour.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       referrerPolicy="no-referrer"
                       loading="lazy"
@@ -539,10 +380,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                         )}
                       </div>
                       
-                      <span className="bg-[#14281C]/90 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow flex items-center gap-1">
+                      {tour.rating > 0 && <span className="bg-[#14281C]/90 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow flex items-center gap-1">
                         <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                         {tour.rating.toFixed(1)}
-                      </span>
+                      </span>}
                     </div>
 
                     {/* Bottom overlay: City & Stops count */}
@@ -568,6 +409,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                       >
                         {tour.title}
                       </h3>
+                      {promotion && <p className="text-[10px] font-normal text-slate-600">Imagen mejorada con IA</p>}
                       
                       {tour.tagline && (
                         <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
@@ -584,7 +426,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                       </span>
                       <span className="flex items-center gap-1">
                         <Navigation className="w-3.5 h-3.5 text-[#1D3626]" />
-                        {tour.distanceKm} km
+                        {tour.distanceKm > 0 ? `${tour.distanceKm} km` : 'Por tramos'}
                       </span>
                       <span className="text-slate-500 capitalize">
                         {tour.difficulty === 'easy' ? 'Fácil' : tour.difficulty === 'moderate' ? 'Moderada' : 'Exigente'}

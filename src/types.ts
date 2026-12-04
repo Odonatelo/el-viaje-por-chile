@@ -53,11 +53,20 @@ export interface StopAudio {
   durationSeconds?: number;
   voiceName?: string;
   aiPromptUsed?: string;
+  soundscape?: { url: string; creditUrl: string };
   transcript?: string;
+  transcriptHighlights?: string[];
   fileSize?: string;
 }
 
+export interface StopBiodiversityOptions {
+  enabledByDefault?: boolean;
+  radiusKm?: number;
+  iconicTaxa?: string;
+}
+
 export interface TourStop {
+  biodiversityWidget?: StopBiodiversityOptions;
   id: string;
   order: number;
   title: string;

@@ -90,7 +90,12 @@ function writeString(view: DataView, offset: number, string: string) {
 }
 
 // Browser Web Speech API fallback for instant audio synthesis
-export function speakWithBrowserTts(text: string, language = 'es-ES', onEnd?: () => void): SpeechSynthesisUtterance | null {
+export function speakWithBrowserTts(
+  text: string,
+  language = 'es-ES',
+  onEnd?: () => void,
+  onError?: (event: SpeechSynthesisErrorEvent) => void,
+): SpeechSynthesisUtterance | null {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     return null;
   }
@@ -103,7 +108,10 @@ export function speakWithBrowserTts(text: string, language = 'es-ES', onEnd?: ()
 
   // Try to find a good Spanish voice
   const voices = window.speechSynthesis.getVoices();
-  const selectedVoice = voices.find(v => v.lang.startsWith('es') || v.lang.includes('Spanish')) || voices[0];
+  const lang = language.toLowerCase();
+  const prefix = lang.split('-')[0];
+  const selectedVoice = voices.find((voice) => voice.lang.toLowerCase() === lang)
+    || voices.find((voice) => voice.lang.toLowerCase().split('-')[0] === prefix);
   if (selectedVoice) {
     utterance.voice = selectedVoice;
   }
@@ -111,6 +119,7 @@ export function speakWithBrowserTts(text: string, language = 'es-ES', onEnd?: ()
   if (onEnd) {
     utterance.onend = onEnd;
   }
+  if (onError) utterance.onerror = onError;
 
   window.speechSynthesis.speak(utterance);
   return utterance;

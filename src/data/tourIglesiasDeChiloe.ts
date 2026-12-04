@@ -2,9 +2,9 @@ import { Tour } from '../types';
 
 export const tourIglesiasDeChiloe: Tour = {
   id: 'tour-iglesias-de-chiloe',
-  title: 'Iglesias de Chiloé: El Camino de las Misiones Circulares',
-  tagline: 'Audioguía Oficial El Viaje Por Chile • Patricia von der Hundt (Tourmaps) guía una ruta por la Escuela Chilota de Arquitectura Religiosa en Madera, Patrimonio Mundial UNESCO',
-  description: 'Ruta creada por Patricia von der Hundt Herrguth, directora de Tourmaps (www.tourmaps.cl), estudio de diseño y marketing turístico que trabaja con mapas ilustrados e interpretación del patrimonio de Chiloé y la Región de Los Lagos, y publicada por El Viaje Por Chile (www.elviaje.cl) como audioguía oficial. La ruta recorre diez paradas entre Ancud, Castro, Chonchi, Rilán, Dalcahue y las islas orientales de Quinchao y Caguach, contando la historia que dio origen a las iglesias patrimoniales: la llegada de los primeros jesuitas en 1608, la creación de la "misión circular" que recorría el archipiélago en dalca y a pie, el sistema de fiscales que mantuvo viva la fe entre visita y visita, y la Escuela Chilota de Arquitectura Religiosa en Madera que fusionó los diseños centroeuropeos de los misioneros con la carpintería chilota de origen naviero. El relato se apoya en la Fundación de las Iglesias Patrimoniales de Chiloé (iglesiaschiloe.cl), heredera de la Fundación Cultural "Amigos de las Iglesias de Chiloé" creada en 1993, en el portal oficial del Sitio Patrimonio Mundial (chiloepatrimoniomundial.gob.cl), en Memoria Chilena y en el estudio académico "Las misiones circulares de los jesuitas en Chiloé" de Ramón Gutiérrez, citados como recursos de descarga en esta ruta.',
+  title: "Iglesias de Chiloé: el camino de las misiones circulares",
+  tagline: "Audioguía oficial de El Viaje Por Chile • Patricia von der Hundt (Tourmaps) guía una ruta por la Escuela Chilota de Arquitectura Religiosa en Madera, Patrimonio Mundial Unesco",
+  description: "Ruta creada por Patricia von der Hundt Herrguth, directora de Tourmaps (www.tourmaps.cl), estudio de diseño y marketing turístico que trabaja con mapas ilustrados e interpretación del patrimonio de Chiloé y la Región de Los Lagos, y publicada por El Viaje Por Chile (www.elviaje.cl) como audioguía oficial. La ruta recorre diez paradas entre Ancud, Castro, Chonchi, Rilán, Dalcahue y las islas orientales de Quinchao y Caguach, contando la historia que dio origen a las iglesias patrimoniales: la llegada de los primeros jesuitas en 1608, la creación de la «misión circular» que recorría el archipiélago en dalca y a pie, el sistema de fiscales que mantuvo viva la fe entre visita y visita, y la Escuela Chilota de Arquitectura Religiosa en Madera que fusionó los diseños centroeuropeos de los misioneros con la carpintería chilota de origen naviero. El relato se apoya en la Fundación de las Iglesias Patrimoniales de Chiloé (iglesiaschiloe.cl), heredera de la Fundación Cultural «Amigos de las Iglesias de Chiloé» creada en 1993, en el portal oficial del Sitio Patrimonio Mundial (chiloepatrimoniomundial.gob.cl), en Memoria Chilena y en el estudio académico «Las misiones circulares de los jesuitas en Chiloé» de Ramón Gutiérrez, citados como recursos de descarga en esta ruta.",
   coverImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20Quinchao.jpg?width=1280',
   city: 'Ancud · Castro · Quinchao · Caguach · Dalcahue · Chiloé',
   country: 'Chile',
@@ -23,7 +23,7 @@ export const tourIglesiasDeChiloe: Tour = {
     name: 'Patricia von der Hundt Herrguth',
     avatar: 'https://tourmaps.cl/wp-content/uploads/2026/05/equipo-2.jpg',
     role: 'Directora · Tourmaps, Diseño y Marketing Turístico',
-    bio: 'Directora de Tourmaps (www.tourmaps.cl), estudio de mapas ilustrados e interpretación del patrimonio de la Región de Los Lagos y Chiloé. Edición y dirección de arte de mapas como la serie "Mapas de Chile Ilustrado" y coautora de la guía "Volcanes de Chile".',
+    bio: "Directora de Tourmaps (www.tourmaps.cl), estudio de mapas ilustrados e interpretación del patrimonio de la Región de Los Lagos y Chiloé. Edición y dirección de arte de mapas como la serie «Mapas de Chile Ilustrado» y coautora de la guía «Volcanes de Chile».",
     verified: true
   },
   socialLinks: {
@@ -39,7 +39,7 @@ export const tourIglesiasDeChiloe: Tour = {
       type: 'guide',
       url: 'https://www.iglesiaschiloe.cl',
       size: '—',
-      description: 'Sitio oficial de la Fundación que administra el Sitio Patrimonio Mundial Iglesias de Chiloé (heredera de la Fundación Cultural "Amigos de las Iglesias de Chiloé", fundada el 16 de julio de 1993 por monseñor Juan Luis Ysern de Arce). Horarios de apertura, recorridos, planos y el Pasaporte de la Ruta de las Iglesias.'
+      description: "Sitio oficial de la Fundación que administra el Sitio Patrimonio Mundial Iglesias de Chiloé (heredera de la Fundación Cultural «Amigos de las Iglesias de Chiloé», fundada el 16 de julio de 1993 por monseñor Juan Luis Ysern de Arce). Horarios de apertura, recorridos, planos y el Pasaporte de la Ruta de las Iglesias."
     },
     {
       id: 'doc-historia-sitio-pm',
@@ -47,7 +47,7 @@ export const tourIglesiasDeChiloe: Tour = {
       type: 'doc',
       url: 'https://chiloepatrimoniomundial.gob.cl/historia/',
       size: '—',
-      description: 'Línea de tiempo oficial del Servicio Nacional del Patrimonio Cultural: desde el pueblo huilliche previo a la conquista, la primera misión franciscana en 1568, la llegada de los jesuitas en 1608 y la inscripción de las 16 iglesias en la Lista del Patrimonio Mundial de la UNESCO (años 2000 y 2001).'
+      description: "Línea de tiempo oficial del Servicio Nacional del Patrimonio Cultural: desde el pueblo huilliche previo a la conquista, la primera misión franciscana en 1568, la llegada de los jesuitas en 1608 y la inscripción de las 16 iglesias en la Lista del Patrimonio Mundial de la Unesco (años 2000 y 2001)."
     },
     {
       id: 'doc-memoria-chilena-jesuitas',
@@ -87,7 +87,7 @@ export const tourIglesiasDeChiloe: Tour = {
         address: 'Ex convento de las Hijas de la Inmaculada Concepción, centro de Ancud, Región de Los Lagos'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'Bienvenido a la Ruta de las Iglesias de Chiloé. Este museo, instalado en una casona de 1875 que durante décadas albergó a las religiosas de la Congregación de las Hijas de la Inmaculada Concepción, es el centro de interpretación del Sitio Patrimonio Mundial. Aquí se comprenden las piezas antes de visitar las iglesias: maquetas de los 16 templos, ensambles de madera extraídos de las restauraciones, imaginería religiosa y la historia de la Escuela Chilota de Arquitectura Religiosa en Madera. El museo pertenece a la Fundación de las Iglesias Patrimoniales de Chiloé, heredera de la Fundación Cultural y Educacional "Amigos de las Iglesias de Chiloé", creada el 16 de julio de 1993 por el entonces obispo de Ancud, monseñor Juan Luis Ysern de Arce, con académicos de la Universidad de Chile. La Fundación administra el sitio junto al Obispado de Ancud, propietario legal de los templos, y aquí puedes adquirir el Pasaporte de la Ruta de las Iglesias, el documento que los anfitriones de cada comunidad sellan a lo largo del recorrido. Es la puerta de entrada perfecta al tema de esta audioguía: las misiones circulares de los jesuitas y los primeros siglos de evangelización del archipiélago.',
+      narrativeText: "Bienvenido a la Ruta de las Iglesias de Chiloé. Este museo, instalado en una casona de 1875 que durante décadas albergó a las religiosas de la Congregación de las Hijas de la Inmaculada Concepción, es el centro de interpretación del Sitio Patrimonio Mundial. Aquí se comprenden las piezas antes de visitar las iglesias: maquetas de los 16 templos, ensambles de madera extraídos de las restauraciones, imaginería religiosa y la historia de la Escuela Chilota de Arquitectura Religiosa en Madera. El museo pertenece a la Fundación de las Iglesias Patrimoniales de Chiloé, heredera de la Fundación Cultural y Educacional «Amigos de las Iglesias de Chiloé», creada el 16 de julio de 1993 por el entonces obispo de Ancud, monseñor Juan Luis Ysern de Arce, con académicos de la Universidad de Chile. La Fundación administra el sitio junto al Obispado de Ancud, propietario legal de los templos, y aquí puedes adquirir el Pasaporte de la Ruta de las Iglesias, el documento que los anfitriones de cada comunidad sellan a lo largo del recorrido. Es la puerta de entrada perfecta al tema de esta audioguía: las misiones circulares de los jesuitas y los primeros siglos de evangelización del archipiélago.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 180,
@@ -122,7 +122,7 @@ export const tourIglesiasDeChiloe: Tour = {
         }
       ],
       tips: 'Compra aquí tu Pasaporte de la Ruta al comenzar: cada iglesia lo sella con su propia marca y quedará tu recuerdo del recorrido completo por las 16 iglesias.',
-      trivia: '¿Sabías que dieciséis iglesias de Chiloé son Patrimonio Mundial de la UNESCO? Fueron inscritas entre 2000 y 2001: catorce en diciembre de 2000 y dos más en junio de 2001. Lo protegido no es solo cada templo, sino todo un sistema de fe, oficios y comunidad construido en madera. Es un reconocimiento a una cultura única en el mundo.',
+      trivia: "¿Sabías que dieciséis iglesias de Chiloé son Patrimonio Mundial de la Unesco? Fueron inscritas entre 2000 y 2001: catorce en diciembre de 2000 y dos más en junio de 2001. Lo protegido no es solo cada templo, sino todo un sistema de fe, oficios y comunidad construido en madera. Es un reconocimiento a una cultura única en el mundo.",
       estimatedStayMinutes: 45
     },
     {
@@ -170,7 +170,7 @@ export const tourIglesiasDeChiloe: Tour = {
       id: 'stop-iglesias-chonchi-3',
       order: 3,
       title: 'Iglesia de Nuestra Señora del Rosario de Chonchi',
-      subtitle: 'Blanco y celeste sobre la "ciudad de los tres pisos"',
+      subtitle: "Blanco y celeste sobre la «ciudad de los tres pisos»",
       category: 'church',
       location: {
         lat: -42.6247,
@@ -178,7 +178,7 @@ export const tourIglesiasDeChiloe: Tour = {
         address: 'Plaza de Chonchi, Región de Los Lagos'
       },
       triggerRadiusMeters: 35,
-      narrativeText: 'Chonchi, la "ciudad de los tres pisos", se asoma al mar en terrazas y en su punto más alto se levanta la iglesia de Nuestra Señora del Rosario, blanca con molduras celestes, construida a mediados del siglo XIX sobre una capilla más antigua. En la época jesuita, Chonchi fue una de las cabeceras de la misión: uno de los puntos donde se instalaron residencias fijas y desde donde partían las misiones hacia las islas del sur, junto a Achao, Nahuel Huapi, Guar y Cailín. La arquitectura que ves es un perfecto ejemplo de la Escuela Chilota: maderas nativas unidas a caja y espiga, tejuelas y un pórtico de acceso, todo ensamblado sin clavos, con la misma lógica con que los astilleros construían barcos. Los misioneros europeos, sobre todo desde el siglo XVIII, aportaron los diseños inspirados en las iglesias de sus regiones; la carpintería chilota aportó la técnica, la madera y la mano de obra. Esa fusión es exactamente lo que la UNESCO reconoció como valor universal excepcional.',
+      narrativeText: "Chonchi, la «ciudad de los tres pisos», se asoma al mar en terrazas y en su punto más alto se levanta la iglesia de Nuestra Señora del Rosario, blanca con molduras celestes, construida a mediados del siglo XIX sobre una capilla más antigua. En la época jesuita, Chonchi fue una de las cabeceras de la misión: uno de los puntos donde se instalaron residencias fijas y desde donde partían las misiones hacia las islas del sur, junto a Achao, Nahuel Huapi, Guar y Cailín. La arquitectura que ves es un perfecto ejemplo de la Escuela Chilota: maderas nativas unidas a caja y espiga, tejuelas y un pórtico de acceso, todo ensamblado sin clavos, con la misma lógica con que los astilleros construían barcos. Los misioneros europeos, sobre todo desde el siglo XVIII, aportaron los diseños inspirados en las iglesias de sus regiones; la carpintería chilota aportó la técnica, la madera y la mano de obra. Esa fusión es exactamente lo que la Unesco reconoció como valor universal excepcional.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 175,
@@ -277,12 +277,12 @@ export const tourIglesiasDeChiloe: Tour = {
         address: 'Plaza de Achao, isla Quinchao, Región de Los Lagos'
       },
       triggerRadiusMeters: 35,
-      narrativeText: 'En la Plaza de Achao se encuentra la más antigua de las dieciséis iglesias patrimoniales y una de las edificaciones de madera más notables de Sudamérica: Santa María de Loreto, cuyos primeros templos se remontan al siglo XVIII bajo la tutela de la Compañía de Jesús. La devoción a la Virgen de Loreto llegó con misioneros de origen centroeuropeo —bávaros, húngaros, transilvanos— que mantenían viva la tradición de la Santa Casa de Nazaret. Achao fue la cabecera del antiguo curato o doctrina de Quinchao, el territorio que concentró la mayor actividad de la misión circular: desde aquí los jesuitas partían en dalca hacia Caguach, Llingua, San Agustín y decenas de villorrios. Fíjate en la estructura: los pilares de alerce, los ensambles de caja y espiga, las tejuelas perfiladas que recuerdan a los astilleros. Este templo fue el primero de Chiloé declarado Monumento Histórico, mucho antes de que la UNESCO reconociera al conjunto entero, y su campanario, con la madera lavada por más de dos siglos de lluvia y sal, sigue llamando a la comunidad como llamaba a los fieles en tiempos de los padres jesuitas.',
+      narrativeText: "En la Plaza de Achao se encuentra la más antigua de las dieciséis iglesias patrimoniales y una de las edificaciones de madera más notables de Sudamérica: Santa María de Loreto, cuyos primeros templos se remontan al siglo XVIII bajo la tutela de la Compañía de Jesús. La devoción a la Virgen de Loreto llegó con misioneros de origen centroeuropeo —bávaros, húngaros, transilvanos— que mantenían viva la tradición de la Santa Casa de Nazaret. Achao fue la cabecera del antiguo curato o doctrina de Quinchao, el territorio que concentró la mayor actividad de la misión circular: desde aquí los jesuitas partían en dalca hacia Caguach, Llingua, San Agustín y decenas de villorrios. Fíjate en la estructura: los pilares de alerce, los ensambles de caja y espiga, las tejuelas perfiladas que recuerdan a los astilleros. Este templo fue el primero de Chiloé declarado Monumento Histórico, mucho antes de que la Unesco reconociera al conjunto entero, y su campanario, con la madera lavada por más de dos siglos de lluvia y sal, sigue llamando a la comunidad como llamaba a los fieles en tiempos de los padres jesuitas.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 190,
         voiceName: 'Puck',
-        transcript: 'Bienvenido a Achao, a la iglesia más antigua del Sitio Patrimonio Mundial: Santa María de Loreto, levantada en el siglo XVIII bajo la tutela de la Compañía de Jesús. La devoción a la Virgen de Loreto llegó con misioneros centroeuropeos. Achao fue cabecera de la doctrina de Quinchao, el corazón de la misión circular: desde aquí se partía en dalca hacia Caguach y decenas de villorrios. Mira los pilares de alerce, los ensambles de caja y espiga, las tejuelas de astillero. Este fue el primer templo de Chiloé declarado Monumento Histórico, mucho antes que la UNESCO reconociera al conjunto completo.'
+        transcript: "Bienvenido a Achao, a la iglesia más antigua del Sitio Patrimonio Mundial: Santa María de Loreto, levantada en el siglo XVIII bajo la tutela de la Compañía de Jesús. La devoción a la Virgen de Loreto llegó con misioneros centroeuropeos. Achao fue cabecera de la doctrina de Quinchao, el corazón de la misión circular: desde aquí se partía en dalca hacia Caguach y decenas de villorrios. Mira los pilares de alerce, los ensambles de caja y espiga, las tejuelas de astillero. Este fue el primer templo de Chiloé declarado Monumento Histórico, mucho antes que la Unesco reconociera al conjunto completo."
       },
       images: [
         {
@@ -310,7 +310,7 @@ export const tourIglesiasDeChiloe: Tour = {
         address: 'Villa Quinchao, isla Quinchao, Región de Los Lagos'
       },
       triggerRadiusMeters: 40,
-      narrativeText: 'La villa de Quinchao, capital de la comuna que ocupa la mitad oriental de la isla, posee una de las iglesias más imponentes de todo el conjunto: Nuestra Señora de Gracia, con su campanario que se considera la torre de madera más alta del archipiélago, visible desde largas distancias entre los potreros y el mar. Antes de la llegada de los misioneros, esta zona era territorio huilliche; los jesuitas reconocieron esos asentamientos, fundaron en ellos sus capillas y crearon la misión circular, estructurando el territorio en distritos o "partidos" con cabeceras como Achao y Quinchao, que a comienzos del siglo XVIII dependían, junto a Chonchi y Cailín, de los curatos de Castro y de Chacao. De la visita del obispo a comienzos de esa centuria se desprenden cifras asombrosas: capillas que bordeaban la ochentena repartidas por más de cuarenta islas. Esa red explica por qué el movimiento de la misión circular, ese barrido continuo por mar y tierra, produjo más de ciento cincuenta iglesias a lo largo de los siglos en el archipiélago.',
+      narrativeText: "La villa de Quinchao, capital de la comuna que ocupa la mitad oriental de la isla, posee una de las iglesias más imponentes de todo el conjunto: Nuestra Señora de Gracia, con su campanario que se considera la torre de madera más alta del archipiélago, visible desde largas distancias entre los potreros y el mar. Antes de la llegada de los misioneros, esta zona era territorio huilliche; los jesuitas reconocieron esos asentamientos, fundaron en ellos sus capillas y crearon la misión circular, estructurando el territorio en distritos o «partidos» con cabeceras como Achao y Quinchao, que a comienzos del siglo XVIII dependían, junto a Chonchi y Cailín, de los curatos de Castro y de Chacao. De la visita del obispo a comienzos de esa centuria se desprenden cifras asombrosas: capillas que bordeaban la ochentena repartidas por más de cuarenta islas. Esa red explica por qué el movimiento de la misión circular, ese barrido continuo por mar y tierra, produjo más de ciento cincuenta iglesias a lo largo de los siglos en el archipiélago.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 180,
@@ -376,7 +376,7 @@ export const tourIglesiasDeChiloe: Tour = {
         address: 'Tenaún, comuna de Dalcahue, Región de Los Lagos'
       },
       triggerRadiusMeters: 40,
-      narrativeText: 'Regresando a la Isla Grande, bordeando la costa oriental, encuentras Tenaún, donde la iglesia de Nuestra Señora del Patrocinio levanta su fachada de madera con influencia del barroco andino y mestizo, policromada con vivos colores que contrastan con el verde de las praderas y el gris del mar. Tenaún fue parte importante de la red misional del distrito de Dalcahue: su capilla, desde tiempos de las visitas circulares, atendía un sector de bosques y canales donde los misioneros desembarcaban en caletas hoy perdidas. La iglesia conserva la estructura tripartita, las torres de tejuelas y el retablo dorado que caracterizan a la Escuela Chilota en su versión más "barroca", aquella que quiso impresionar con color y forma precisamente porque el templo era el único edificio público de la aldea: la casa de la comunidad, del culto y de las fiestas patronales. Mírala de frente: es la misma silueta que vieron los fiscal y los fieles durante generaciones, el faro visual que anunciaba que la comunidad estaba viva en el extremo del mundo.',
+      narrativeText: "Regresando a la Isla Grande, bordeando la costa oriental, encuentras Tenaún, donde la iglesia de Nuestra Señora del Patrocinio levanta su fachada de madera con influencia del barroco andino y mestizo, policromada con vivos colores que contrastan con el verde de las praderas y el gris del mar. Tenaún fue parte importante de la red misional del distrito de Dalcahue: su capilla, desde tiempos de las visitas circulares, atendía un sector de bosques y canales donde los misioneros desembarcaban en caletas hoy perdidas. La iglesia conserva la estructura tripartita, las torres de tejuelas y el retablo dorado que caracterizan a la Escuela Chilota en su versión más «barroca», aquella que quiso impresionar con color y forma precisamente porque el templo era el único edificio público de la aldea: la casa de la comunidad, del culto y de las fiestas patronales. Mírala de frente: es la misma silueta que vieron los fiscal y los fieles durante generaciones, el faro visual que anunciaba que la comunidad estaba viva en el extremo del mundo.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 175,
@@ -420,7 +420,7 @@ export const tourIglesiasDeChiloe: Tour = {
         {
           id: 'img-iglesias-san-juan-1',
           url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20San%20Juan%2C%20Dalcahue%2C%20Isla%20Grande%20de%20Chilo%C3%A9%2C%20Regi%C3%B3n%20de%20Los%20Lagos%2C%20Chile.jpg?width=1280',
-          caption: 'La fachada retablo de San Juan Bautista, la "proa" de madera de la Escuela Chilota',
+          caption: "La fachada retablo de San Juan Bautista, la «proa» de madera de la Escuela Chilota",
           isPrimary: true
         }
       ],

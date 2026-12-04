@@ -6,6 +6,15 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          chiloeEnglish: path.resolve(__dirname, 'en/tour/tour-chiloe-fogones-y-mareas.html'),
+          muermosEnglish: path.resolve(__dirname, 'en/tour/tour-los-muermos-paraiso-perdido.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

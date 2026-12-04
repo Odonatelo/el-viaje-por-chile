@@ -2,9 +2,9 @@ import { Tour } from '../types';
 
 export const tourParqueNacionalPatagonia: Tour = {
   id: 'tour-pn-patagonia-fauna',
-  title: 'Avistamiento de Fauna en el Parque Nacional Patagonia: Huemul, Guanaco y Puma',
-  tagline: 'Audioguía Oficial El Viaje Por Chile • El refugio del 10% de los huemules de Chile, el laboratorio de pumas más largo de Sudamérica y el protocolo para observarlos',
-  description: 'Audioguía producida por El Viaje Por Chile (www.elviaje.cl) en colaboración con guías de naturaleza y guardaparques, validada con CONAF, el portal oficial pasesparques.cl y los recursos gratuitos de la Fundación Rewilding Chile (rewildingchile.org/descargas), incluyendo su "Guía de campo | Parque Nacional Patagonia" (descargable en esta ruta). Recorre los tres sectores del parque —Valle Chacabuco, Tamango y Jeinimeni— y sus 304.527 hectáreas entre Chile Chico y Cochrane, en la Región de Aysén. El parque, creado en 2018 sobre la restaurada Estancia Valle Chacabuco donada por Tompkins Conservation, protege cerca del 10% de los huemules que quedan en Chile, la mayor abundancia de guanacos de la estepa patagónica, el programa de monitoreo de pumas más largo de Sudamérica (desde 2008) y especies recuperadas como el choique o ñandú y el cóndor andino. Siete paradas nombran a la fauna más importante, explican dónde y cómo verla (senderos, horarios y temporadas) y el protocolo de avistamiento responsable para observar sin interferir. La guía de campo gratuita del parque, las entradas en pasesparques.cl y la información oficial de CONAF aparecen citadas como recursos de descarga en esta ruta.',
+  title: "Avistamiento de fauna en el Parque Nacional Patagonia: huemul, guanaco y puma",
+  tagline: "Audioguía oficial de El Viaje Por Chile • El refugio del 10 % de los huemules de Chile, el laboratorio de pumas más largo de Sudamérica y el protocolo para observarlos",
+  description: "Audioguía producida por El Viaje Por Chile (www.elviaje.cl) en colaboración con guías de naturaleza y guardaparques, validada con CONAF, el portal oficial pasesparques.cl y los recursos gratuitos de la Fundación Rewilding Chile (rewildingchile.org/descargas), incluyendo su «Guía de campo | Parque Nacional Patagonia» (descargable en esta ruta). Recorre los tres sectores del parque —Valle Chacabuco, Tamango y Jeinimeni— y sus 304 527 hectáreas entre Chile Chico y Cochrane, en la Región de Aysén. El parque, creado en 2018 sobre la restaurada Estancia Valle Chacabuco donada por Tompkins Conservation, protege cerca del 10 % de los huemules que quedan en Chile, una gran población de guanacos de la estepa patagónica y especies recuperadas, como el choique o ñandú y el cóndor andino. El parque alberga también un programa de seguimiento de pumas que comenzó en 2008. En siete paradas conocerás la fauna emblemática del parque, dónde y cuándo observarla y cómo hacerlo sin interferir con los animales. La guía de campo gratuita del parque, las entradas en pasesparques.cl y la información oficial de CONAF aparecen citadas como recursos de descarga en esta ruta.",
   coverImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Valle%20de%20Chacabuco%2C%20Parque%20Patagonia.jpg?width=1280',
   city: 'Parque Nacional Patagonia · Valle Chacabuco, Tamango y Jeinimeni, Aysén',
   country: 'Chile',
@@ -47,7 +47,7 @@ export const tourParqueNacionalPatagonia: Tour = {
       type: 'doc',
       url: 'https://www.rewildingchile.org/descargas/',
       size: '—',
-      description: 'Página oficial donde el parque y la Ruta de los Parques publican sus recursos gratuitos: guías de campo, el libro "Parque Nacional Patagonia Chile", infografías de especies (ñandú, huemul, puma) y reportes anuales.'
+      description: "Página oficial donde el parque y la Ruta de los Parques publican sus recursos gratuitos: guías de campo, el libro «Parque Nacional Patagonia Chile», infografías de especies (ñandú, huemul, puma) y reportes anuales."
     },
     {
       id: 'doc-entradas-pasesparques',
@@ -71,7 +71,7 @@ export const tourParqueNacionalPatagonia: Tour = {
         address: 'Centro Administrativo y Museo, Sector Valle Chacabuco, Km 11 Ruta X-83, Parque Nacional Patagonia, Región de Aysén'
       },
       triggerRadiusMeters: 80,
-      narrativeText: 'Bienvenido al Parque Nacional Patagonia. Este valle, la antigua Estancia Chacabuco, fue una de las mayores explotaciones ovinas de Aysén hasta que Tompkins Conservation lo restauró desde 2004 y lo donó al Estado; el parque se oficializó el 25 de octubre de 2018 con 304.527 hectáreas que integran el Valle Chacabuco y las antiguas reservas Lago Jeinimeni y Lago Cochrane (Tamango). En el museo y centro de visitantes entiendes todo antes de salir a observar: aquí vive cerca del 10% de los huemules que quedan en Chile, junto a guanacos, pumas, zorros, cóndores, choiques y flamencos. Antes de partir, anota el protocolo que te acompañará toda la ruta: mantén la distancia, habla en voz baja, no alimentes ni persigas fauna, no uses flash, no salgas de los senderos y registra tu entrada en pasesparques.cl. Así, el avistamiento se convierte en conservación.',
+      narrativeText: "Bienvenido al Parque Nacional Patagonia. Este valle, la antigua Estancia Chacabuco, fue una de las mayores explotaciones ovinas de Aysén hasta que Tompkins Conservation lo restauró desde 2004 y lo donó al Estado; el parque se oficializó el 25 de octubre de 2018 con 304 527 hectáreas que integran el Valle Chacabuco y las antiguas reservas Lago Jeinimeni y Lago Cochrane (Tamango). En el museo y centro de visitantes entiendes todo antes de salir a observar: aquí vive cerca del 10 % de los huemules que quedan en Chile, junto a guanacos, pumas, zorros, cóndores, choiques y flamencos. Antes de partir, anota el protocolo que te acompañará toda la ruta: mantén la distancia, habla en voz baja, no alimentes ni persigas fauna, no uses flash, no salgas de los senderos y registra tu entrada en pasesparques.cl. Así, el avistamiento se convierte en conservación.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 175,
@@ -103,7 +103,7 @@ export const tourParqueNacionalPatagonia: Tour = {
     {
       id: 'stop-pnp-confluencia-2',
       order: 2,
-      title: 'La Confluencia de los Ríos Baker y Chacabuco',
+      title: "La Confluencia de los ríos Baker y Chacabuco",
       subtitle: 'Aves acuáticas y el río más caudaloso de Chile en la entrada oeste del parque',
       category: 'nature',
       location: {
@@ -147,7 +147,7 @@ export const tourParqueNacionalPatagonia: Tour = {
         address: 'Inicio en Camping Casa de Piedra, Km 25 Ruta X-83, Sector Valle Chacabuco, Parque Nacional Patagonia'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'Lagunas Altas es la caminata insignia del parque: 21 kilómetros de ida y vuelta, unas cinco o seis horas, subiendo desde Casa de Piedra hacia las lagunas de altura y la pampa. Es aquí donde el guanaco, el herbívoro más abundante de toda la Patagonia, se deja ver en manadas; se alimenta de aproximadamente el 75% de las especies de plantas de la estepa y por eso se lo considera una especie clave: sus pisadas abren el pasto, dispersa semillas y fertiliza el suelo. En altura, el cóndor andino patrulla las térmicas, y en la pampa encontrarás huellas y fecas frescas de puma. Cómo verlos: parte al amanecer, camina en silencio, detente en los miradores y usa binoculares; los guanacos suelen mantener una distancia que exige respetar. El guanaco, como todo el parque, se observa sin acercarse, sin gritar y sin perseguir crías.',
+      narrativeText: "Lagunas Altas es la caminata insignia del parque: 21 kilómetros de ida y vuelta, unas cinco o seis horas, subiendo desde Casa de Piedra hacia las lagunas de altura y la pampa. Es aquí donde el guanaco, el herbívoro más abundante de toda la Patagonia, se deja ver en manadas; se alimenta de aproximadamente el 75 % de las especies de plantas de la estepa y por eso se lo considera una especie clave: sus pisadas abren el pasto, dispersa semillas y fertiliza el suelo. En altura, el cóndor andino patrulla las térmicas, y en la pampa encontrarás huellas y fecas frescas de puma. Cómo verlos: parte al amanecer, camina en silencio, detente en los miradores y usa binoculares; los guanacos suelen mantener una distancia que exige respetar. El guanaco, como todo el parque, se observa sin acercarse, sin gritar y sin perseguir crías.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 180,
@@ -188,7 +188,7 @@ export const tourParqueNacionalPatagonia: Tour = {
         address: 'Sector Alto Valle, Ruta X-83, hacia el Paso Roballos, Sector Valle Chacabuco, Parque Nacional Patagonia'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'Este es el santo grial del avistamiento en Patagonia: el huemul, el ciervo más austral del planeta, en peligro de extinción y presente en el escudo nacional. En el Parque Nacional Patagonia vive cerca del 10% de los individuos que quedan en Chile, y los senderos del sector y el Valle Avilés son su territorio: los verás al amanecer o al anochecer en los bordes de lengas y ñirres, pastando solos o en pequeños grupos, siempre tímidos. Cómo verlo: tempranísimo, en silencio absoluto, desde los miradores con binoculares y jamás persiguiéndolo; el huemul huye del ruido y del movimiento, por eso el protocolo exige distancia amplia (más de 30 o 50 metros), foto con teleobjetivo y cero flash. La restauración del valle y el programa "Corredor del Huemul", liderado por Rewilding Chile junto a CONAF, están uniendo sus últimas poblaciones. Protegerlo comienza en tu conducta al observarlo.',
+      narrativeText: "Este es el santo grial del avistamiento en Patagonia: el huemul, el ciervo más austral del planeta, en peligro de extinción y presente en el escudo nacional. En el Parque Nacional Patagonia vive cerca del 10 % de los individuos que quedan en Chile, y los senderos del sector y el Valle Avilés son su territorio: los verás al amanecer o al anochecer en los bordes de lengas y ñirres, pastando solos o en pequeños grupos, siempre tímidos. Cómo verlo: tempranísimo, en silencio absoluto, desde los miradores con binoculares y jamás persiguiéndolo; el huemul huye del ruido y del movimiento, por eso el protocolo exige distancia amplia (más de 30 o 50 metros), foto con teleobjetivo y cero flash. La restauración del valle y el programa «Corredor del Huemul», liderado por Rewilding Chile junto a CONAF, están uniendo sus últimas poblaciones. Protegerlo comienza en tu conducta al observarlo.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 185,
@@ -229,12 +229,12 @@ export const tourParqueNacionalPatagonia: Tour = {
         address: 'Sector Tamango, acceso por Cochrane, Parque Nacional Patagonia, Región de Aysén'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'Desde el pueblo de Cochrane se accede al sector Tamango, la antigua Reserva Nacional Lago Cochrane (6.900 hectáreas) que hoy es parte del Parque Nacional Patagonia. Aquí los senderos Los Huemules, Las Lengas, Los Pumas, Los Cóndores y Las Águilas forman un circuito de unos 20 kilómetros entre bosques de lenga y ñirre hasta el Mirador Douglas Tompkins, con la inmensidad del Lago Cochrane frente a ti. Esta ladera es otro lugar confiable para avistar huemules, además de zorros culpeo y una gran diversidad de aves como el carpintero negro (el sendero de Los Carpinteros lleva su nombre). Cómo verlos: temprano, con silencio y binoculares, sin salir del sendero. Al atardecer, el mirador es un contemplatorio único que agradece al hombre que soñó este parque.',
+      narrativeText: "Desde el pueblo de Cochrane se accede al sector Tamango, la antigua Reserva Nacional Lago Cochrane (6900 hectáreas) que hoy es parte del Parque Nacional Patagonia. Aquí los senderos Los Huemules, Las Lengas, Los Pumas, Los Cóndores y Las Águilas forman un circuito de unos 20 kilómetros entre bosques de lenga y ñirre hasta el Mirador Douglas Tompkins, con la inmensidad del lago Cochrane frente a ti. Esta ladera es otro lugar confiable para avistar huemules, además de zorros culpeo y una gran diversidad de aves como el carpintero negro (el sendero de Los Carpinteros lleva su nombre). Cómo verlos: temprano, con silencio y binoculares, sin salir del sendero. Al atardecer, el mirador es un contemplatorio único que agradece al hombre que soñó este parque.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 170,
         voiceName: 'Fenrir',
-        transcript: 'Tamango, la antigua reserva del Lago Cochrane, ahora dentro del parque. Desde Cochrane subes por un circuito de veinte kilómetros de lengas hasta el Mirador Douglas Tompkins, con el lago entero a tus pies. Sector confiable para huemul, zorros culpeo y el carpintero negro, el grande del bosque. Temprano, en silencio, con binoculares y sin salir del sendero: al atardecer, este mirador es el mejor homenaje.'
+        transcript: "Tamango, la antigua reserva del lago Cochrane, ahora dentro del parque. Desde Cochrane subes por un circuito de veinte kilómetros de lengas hasta el Mirador Douglas Tompkins, con el lago entero a tus pies. Sector confiable para huemul, zorros culpeo y el carpintero negro, el grande del bosque. Temprano, en silencio, con binoculares y sin salir del sendero: al atardecer, este mirador es el mejor homenaje."
       },
       images: [
         {
@@ -254,7 +254,7 @@ export const tourParqueNacionalPatagonia: Tour = {
         website: 'https://www.conaf.cl/parque_nacionales/parque-nacional-patagonia'
       },
       documents: [],
-      tips: 'Suma la navegación por el río Cochrane o el Lago Cochrane desde el pueblo para completar el avistaje; respeta los cierres invernales (mayo–agosto) del sector.',
+      tips: "Suma la navegación por el río Cochrane o el lago Cochrane desde el pueblo para completar el avistaje; respeta los cierres invernales (mayo–agosto) del sector.",
       trivia: '¿Sabías que el sendero Los Pumas debe su nombre al depredador tope de estas laderas? El puma ha recorrido históricamente esta zona y aún deja sus señales en el paisaje. Si miras con atención, puedes encontrar huellas, fecas y rasguños en los troncos de lenga. Aprender a leer esos rastros es aprender a ver lo que casi nunca se muestra.',
       estimatedStayMinutes: 100
     },
@@ -270,7 +270,7 @@ export const tourParqueNacionalPatagonia: Tour = {
         address: 'Sector Lago Jeinimeni, Km 65 Ruta X-753, acceso por Chile Chico, Parque Nacional Patagonia'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'Al norte, a 65 kilómetros de Chile Chico por la Ruta X-753, el sector Jeinimeni fue la antigua Reserva Nacional Lago Jeinimeni (161.100 hectáreas). Su estepa abierta y sus lagunas concentran el avistamiento: desde el Mirador del Lago Jeinimeni (2 km, una hora, sendero fácil y accesible) verás el lago teñido por el flamenco chileno y el cisne de cuello negro, mientras bandadas de choiques o ñandúes corren por la pampa. En 2025, por primera vez en la historia, Argentina y Chile translocaron 15 choiques silvestres a esta población para enriquecer su genética: un hito del rewilding. También hay gatos monteses, pichis (armadillos) y zorros. Cómo verlos: al amanecer y al atardecer, desde la ruta y miradores, con binoculares y sin salir del sendero; los perros están prohibidos porque los perros asilvestrados atacan a la fauna.',
+      narrativeText: "Al norte, a 65 kilómetros de Chile Chico por la ruta X-753, el sector Jeinimeni fue la antigua Reserva Nacional Lago Jeinimeni (161 100 hectáreas). Su estepa abierta y sus lagunas concentran el avistamiento: desde el Mirador del lago Jeinimeni (2 km, una hora, sendero fácil y accesible) verás el lago teñido por el flamenco chileno y el cisne de cuello negro, mientras bandadas de choiques o ñandúes corren por la pampa. En 2025, por primera vez en la historia, Argentina y Chile translocaron 15 choiques silvestres a esta población para enriquecer su genética: un hito del rewilding. También hay gatos monteses, pichis (armadillos) y zorros. Cómo verlos: al amanecer y al atardecer, desde la ruta y miradores, con binoculares y sin salir del sendero; los perros están prohibidos porque los perros asilvestrados atacan a la fauna.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 175,
@@ -330,7 +330,7 @@ export const tourParqueNacionalPatagonia: Tour = {
         website: 'https://www.rewildingchile.org/proyectos/monitoreo-de-pumas-en-el-parque-nacional-patagonia/'
       },
       documents: [],
-      tips: 'Descarga la "Guía de campo | Parque Nacional Patagonia" incluida en esta ruta (Fundación Rewilding Chile) y lleva tus avistamientos a las casetas CONAF: participas del monitoreo de huemules, guanacos y pumas.',
+      tips: "Descarga la «Guía de campo | Parque Nacional Patagonia» incluida en esta ruta (Fundación Rewilding Chile) y lleva tus avistamientos a las casetas CONAF: participas del monitoreo de huemules, guanacos y pumas.",
       trivia: '¿Sabías que el programa de monitoreo de pumas del parque comenzó en 2008? Nació con el apoyo de National Geographic y la Universidad de California en Davis, y con los años se ha convertido en uno de los estudios de largo plazo más importantes de Sudamérica. Gracias a él se ha aprendido muchísimo sobre la vida de estos felinos. La observación paciente también es una forma de proteger.',
       estimatedStayMinutes: 25
     }

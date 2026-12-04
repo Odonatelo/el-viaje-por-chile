@@ -1,3 +1,4 @@
+import interpretiveThemes from './interpretiveThemes.json';
 import { Tour } from '../types';
 import { tourFelinosChile } from './tourFelinosChile';
 import { tourJardinBotanicoUACh } from './tourJardinBotanicoUACh';
@@ -9,8 +10,10 @@ import { tourParqueNacionalChiloeTurberas } from './tourParqueNacionalChiloeTurb
 import { tourParqueNacionalRioClarillo } from './tourParqueNacionalRioClarillo';
 import { tourValleDelMaipo } from './tourValleDelMaipo';
 import { tourMaullin } from './tourMaullin';
+import { tourChiloeFogones } from './tourChiloeFogones';
 
-export const INITIAL_TOURS: Tour[] = [
+const tours: Tour[] = [
+  tourChiloeFogones,
   tourValleDelMaipo,
   tourMaullin,
   tourParqueNacionalPatagonia,
@@ -22,9 +25,9 @@ export const INITIAL_TOURS: Tour[] = [
   tourParqueNacionalRioClarillo,
   {
     id: 'tour-patagonia-carrerabaker',
-    title: 'Travesía Carretera Austral & Capillas de Mármol: La Joya de Aysén',
-    tagline: 'Audioguía Oficial El Viaje Por Chile • Cavernas esculpidas en el Lago General Carrera y la fuerza de la Patagonia',
-    description: 'Audioguía producida por El Viaje Por Chile (www.elviaje.cl). Explora los parajes más sobrecogedores de la Carretera Austral: desde las translúcidas aguas turquesa del Lago General Carrera que esculpen las Catedrales y Capillas de Mármol, pasando por la confluencia de los Ríos Baker y Neff, hasta las pasarelas de ciprés de Caleta Tortel y el imponente Ventisquero Colgante Queulat.',
+    title: "Carretera Austral y capillas de Mármol: una travesía por Aysén",
+    tagline: "Audioguía oficial de El Viaje Por Chile • Cavernas esculpidas en el lago General Carrera y la fuerza de la Patagonia",
+    description: "Recorre la Carretera Austral en Aysén. Navega junto a las formaciones de mármol del lago General Carrera, observa la confluencia de los ríos Baker y Neff y llega hasta el ventisquero colgante del Parque Nacional Queulat. En Caleta Tortel, las pasarelas de ciprés muestran cómo sus habitantes han adaptado el pueblo al borde del agua. Audioguía producida por El Viaje Por Chile.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/0/09/Capillas_de_M%C3%A1rmol_afuera.JPG',
     city: 'Carretera Austral / Aysén',
     country: 'Chile',
@@ -75,7 +78,7 @@ export const INITIAL_TOURS: Tour[] = [
         id: 'stop-marmol-1',
         order: 1,
         title: 'Santuario de la Naturaleza Capillas y Catedral de Mármol',
-        subtitle: 'Esculturas minerales flotando sobre las aguas turquesa del Lago General Carrera',
+        subtitle: "Esculturas minerales flotando sobre las aguas turquesa del lago General Carrera",
         category: 'nature',
         location: {
           lat: -46.65417,
@@ -83,12 +86,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Puerto Río Tranquilo, Lago General Carrera, Región de Aysén'
         },
         triggerRadiusMeters: 50,
-        narrativeText: 'Nos encontramos navegando frente a la Catedral de Mármol en el Lago General Carrera, el segundo lago más grande de Sudamérica. Durante más de 6.000 años, el oleaje constante de aguas de deshielo glaciar ha disuelto los estratos de carbonato de calcio, puliendo columnas, bóvedas y túneles laberínticos con vetas de colores blancos, celestes, amarillos y rosas que se reflejan en el agua con una luminosidad sobrenatural.',
+        narrativeText: "Nos encontramos navegando frente a la Catedral de Mármol en el lago General Carrera, el segundo lago más grande de Sudamérica. Durante más de 6000 años, el oleaje constante de aguas de deshielo glaciar ha disuelto los estratos de carbonato de calcio, puliendo columnas, bóvedas y túneles laberínticos con vetas de colores blancos, celestes, amarillos y rosas que se reflejan en el agua con una luminosidad sobrenatural.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 160,
           voiceName: 'Puck',
-          transcript: 'Observa cómo la luz del sol se filtra entre las bóvedas de mármol. El tono turquesa del agua proviene de la harina glaciar suspendida...'
+          transcript: "Observa cómo la luz del sol se filtra entre las bóvedas de mármol. El tono turquesa del agua proviene de la harina glaciar suspendida…"
         },
         images: [
           {
@@ -100,7 +103,7 @@ export const INITIAL_TOURS: Tour[] = [
           {
             id: 'img-marmol-2',
             url: 'https://upload.wikimedia.org/wikipedia/commons/c/c3/Capillas_de_M%C3%A1rmol_cueva.JPG',
-            caption: 'Las bóvedas y el agua turquesa del Lago General Carrera al interior de las capillas',
+            caption: "Las bóvedas y el agua turquesa del lago General Carrera al interior de las capillas",
             isPrimary: false
           }
         ],
@@ -116,7 +119,7 @@ export const INITIAL_TOURS: Tour[] = [
       {
         id: 'stop-baker-2',
         order: 2,
-        title: 'Confluencia de los Ríos Baker y Neff',
+        title: "Confluencia de los ríos Baker y Neff",
         subtitle: 'El choque titánico de dos gigantes de agua en el corazón de Aysén',
         category: 'nature',
         location: {
@@ -125,12 +128,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Ruta 7 Carretera Austral Km 75, Cochrane / Aysén'
         },
         triggerRadiusMeters: 45,
-        narrativeText: 'El Río Baker es el río más caudaloso de Chile, descargando un promedio de 870 metros cúbicos por segundo de aguas azul turquesa. Aquí en la confluencia, se estrella con el Río Neff, que desciende lechoso y grisáceo cargado de sedimentos del Glaciar Neff. El estruendo de la cascada y la violencia con que se mezclan las aguas crean una energía telúrica inolvidable.',
+        narrativeText: "El Río Baker es el río más caudaloso de Chile, descargando un promedio de 870 metros cúbicos por segundo de aguas azul turquesa. Aquí en la confluencia, se estrella con el río Neff, que desciende lechoso y grisáceo cargado de sedimentos del glaciar Neff. El estruendo de la cascada y la violencia con que se mezclan las aguas crean una energía telúrica inolvidable.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 145,
           voiceName: 'Fenrir',
-          transcript: 'Siente la brisa helada cargada de rocío que asciende del cañón. La potencia del Baker es el pulso vivo de la Patagonia salvaje...'
+          transcript: "Siente la brisa helada cargada de rocío que asciende del cañón. La potencia del Baker es el pulso vivo de la Patagonia salvaje…"
         },
         images: [
           {
@@ -165,7 +168,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 155,
           voiceName: 'Charon',
-          transcript: 'Escucha con atención. Cada cierto tiempo, el rugido de un desprendimiento de hielo retumba como un trueno en el valle...'
+          transcript: "Escucha con atención. Cada cierto tiempo, el rugido de un desprendimiento de hielo retumba como un trueno en el valle…"
         },
         images: [
           {
@@ -200,7 +203,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 150,
           voiceName: 'Zephyr',
-          transcript: 'Siente el aroma resinoso y envolvente del ciprés. El crujir rítmico de tus botas sobre los tablones húmedos es la banda sonora de Tortel...'
+          transcript: "Siente el aroma resinoso y envolvente del ciprés. El crujir rítmico de tus botas sobre los tablones húmedos es la banda sonora de Tortel…"
         },
         images: [
           {
@@ -228,9 +231,9 @@ export const INITIAL_TOURS: Tour[] = [
   },
   {
     id: 'tour-valparaiso-bohemio',
-    title: 'Valparaíso Bohemio: Cerros Alegre, Concepción y Ascensores Patrimoniales',
+    title: "Valparaíso bohemio: cerros Alegre y Concepción y ascensores patrimoniales",
     tagline: 'Un viaje sonoro por pasajes empedrados, murales a cielo abierto y miradores al Pacífico',
-    description: 'Descubre la magia de la "Joya del Pacífico", declarada Patrimonio de la Humanidad por la UNESCO. Recorre los coloridos cerros Alegre y Concepción a través de sus centenarios funiculares, escaleras pintadas por artistas urbanos, casonas victorianas de inmigrantes europeos y la vista infinita a la bahía de Valparaíso.',
+    description: "Recorre los cerros Alegre y Concepción de Valparaíso, ciudad cuyo barrio histórico es Patrimonio Mundial de la Unesco. Sube en ascensor, transita por escaleras pintadas y asómate a la bahía. Entre los murales y las casonas quedan huellas de cómo se vivía y se sigue viviendo en la pendiente.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Vista_panor%C3%A1mica_de_Valpara%C3%ADso_1.jpg/1280px-Vista_panor%C3%A1mica_de_Valpara%C3%ADso_1.jpg',
     city: 'Valparaíso',
     country: 'Chile',
@@ -294,7 +297,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 135,
           voiceName: 'Puck',
-          transcript: 'Observa la maquinaria expuesta en la estación superior. Los contrapesos de agua originales fueron reemplazados por motores eléctricos a inicios del siglo XX...'
+          transcript: "Observa la maquinaria expuesta en la estación superior. Los contrapesos de agua originales fueron reemplazados por motores eléctricos a inicios del siglo XX…"
         },
         images: [
           {
@@ -331,7 +334,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 150,
           voiceName: 'Charon',
-          transcript: 'Detente junto a la baranda de hierro forjado. Si afinas el oído, escucharás el graznido de las gaviotas y las sirenas de los remolcadores...'
+          transcript: "Detente junto a la baranda de hierro forjado. Si afinas el oído, escucharás el graznido de las gaviotas y las sirenas de los remolcadores…"
         },
         images: [
           {
@@ -366,7 +369,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 150,
           voiceName: 'Puck',
-          transcript: 'Detente frente al monumento y escucha el aleteo de las gaviotas. Detrás de ti, el vaivén de grúas y remolcadores recuerda que este es uno de los puertos más antiguos del Pacífico sur...'
+          transcript: "Detente frente al monumento y escucha el aleteo de las gaviotas. Detrás de ti, el vaivén de grúas y remolcadores recuerda que este es uno de los puertos más antiguos del Pacífico sur…"
         },
         images: [
           {
@@ -392,9 +395,9 @@ export const INITIAL_TOURS: Tour[] = [
   },
   {
     id: 'tour-santiago-patrimonial',
-    title: 'Santiago Histórico: Cerro Santa Lucía, Plaza de Armas y La Moneda',
+    title: "Santiago histórico: cerro Santa Lucía, plaza de Armas y La Moneda",
     tagline: 'De la fundación prehispánica y colonial a la arquitectura cívica republicana',
-    description: 'Recorre el casco fundacional de la capital de Chile. Desde la roca sagrada del cerro Huelén (Santa Lucía), pasando por la vibrante Plaza de Armas, la Catedral Metropolitana y el Palacio de la Real Audiencia, hasta culminar en el Palacio de La Moneda.',
+    description: "Recorre el casco histórico de Santiago. Comienza en el cerro Huelén, hoy Santa Lucía, y sigue por la plaza de Armas, la Catedral Metropolitana y el Palacio de la Real Audiencia. Termina en La Moneda, donde la arquitectura cívica cuenta otro capítulo de la historia de la ciudad.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Fuente_Neptuno_en_la_Terraza_del_Cerro_Santa_Luc%C3%ADa_II.jpg/1280px-Fuente_Neptuno_en_la_Terraza_del_Cerro_Santa_Luc%C3%ADa_II.jpg',
     city: 'Santiago',
     country: 'Chile',
@@ -443,12 +446,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Av. Libertador Bernardo O\'Higgins 499, Santiago'
         },
         triggerRadiusMeters: 40,
-        narrativeText: 'Conocido como cerro Huelén ("dolor" o "melancolía" en mapudungun), fue aquí donde el conquistador Pedro de Valdivia fundó la ciudad de Santiago el 12 de febrero de 1541. Durante el siglo XIX, el intendente Benjamín Vicuña Mackenna transformó este peñón rocoso en un parque neoclásico con fuentes ornamentales, castillos almenados y miradores a la Cordillera de los Andes.',
+        narrativeText: "Conocido como cerro Huelén («dolor» o «melancolía» en mapudungun), fue aquí donde el conquistador Pedro de Valdivia fundó la ciudad de Santiago el 12 de febrero de 1541. Durante el siglo XIX, el intendente Benjamín Vicuña Mackenna transformó este peñón rocoso en un parque neoclásico con fuentes ornamentales, castillos almenados y miradores a la cordillera de los Andes.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 160,
           voiceName: 'Puck',
-          transcript: 'Nos encontramos en la imponente entrada de la Terraza Neptuno en el Cerro Santa Lucía...'
+          transcript: "Nos encontramos en la imponente entrada de la Terraza Neptuno en el Cerro Santa Lucía…"
         },
         images: [
           {
@@ -484,7 +487,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 160,
           voiceName: 'Charon',
-          transcript: 'Percibe el contraste de Santiago en una sola esquina: el repique de las campanas de la Catedral, los puestos de la feria y el murmullo del metro bajo tus pies...'
+          transcript: "Percibe el contraste de Santiago en una sola esquina: el repique de las campanas de la Catedral, los puestos de la feria y el murmullo del metro bajo tus pies…"
         },
         images: [
           {
@@ -517,7 +520,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 165,
           voiceName: 'Fenrir',
-          transcript: 'Mira el frontón y los jardines anteriores. El crujido de las ventanas y el tránsito de los buses te cuentan que continúas en el corazón administrativo de Chile...'
+          transcript: "Mira el frontón y los jardines anteriores. El crujido de las ventanas y el tránsito de los buses te cuentan que continúas en el corazón administrativo de Chile…"
         },
         images: [
           {
@@ -543,9 +546,9 @@ export const INITIAL_TOURS: Tour[] = [
   },
   {
     id: 'tour-san-pedro-atacama',
-    title: 'San Pedro de Atacama: Valle de la Luna y la Cordillera de la Sal',
+    title: "San Pedro de Atacama: el valle de la Luna y la cordillera de la Sal",
     tagline: 'Geología cósmica, dunas milenarias y arqueología en el desierto más árido del mundo',
-    description: 'Adéntrate en el místico desierto de Atacama. Visita el pueblo colonial de adobe de San Pedro, la Iglesia de San Pedro con vigas de cactus cardón, las formaciones de sal de Las Tres Marías y la mítica Duna Mayor del Valle de la Luna mientras el atardecer tiñe de púrpura la Cordillera de los Andes y el volcán Licancabur.',
+    description: "Adéntrate en el desierto de Atacama. Fíjate en los muros de adobe del pueblo de San Pedro y en las vigas de cardón de su iglesia. En el valle de la Luna, observa las formaciones salinas de Las Tres Marías y la duna Mayor. Al caer la tarde, mira cómo cambia la luz sobre la cordillera de los Andes y el volcán Licancabur.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Anfiteatro%2C_Valle_de_la_Luna%2C_San_Pedro_de_Atacama%2C_Chile%2C_2016-02-01%2C_DD_149.JPG/1280px-Anfiteatro%2C_Valle_de_la_Luna%2C_San_Pedro_de_Atacama%2C_Chile%2C_2016-02-01%2C_DD_149.JPG',
     city: 'San Pedro de Atacama',
     country: 'Chile',
@@ -599,7 +602,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 140,
           voiceName: 'Zephyr',
-          transcript: 'Respira el aire seco del desierto de Atacama. Estás a 2.400 metros de altitud sobre el nivel del mar...'
+          transcript: "Respira el aire seco del desierto de Atacama. Estás a 2400 metros de altitud sobre el nivel del mar…"
         },
         images: [
           {
@@ -635,7 +638,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 145,
           voiceName: 'Zephyr',
-          transcript: 'Acércate a las formaciones y nota el crujido de la halita bajo tus pasos. El viento, que aquí sopla casi todos los días del año, sigue esculpiendo estas figuras...'
+          transcript: "Acércate a las formaciones y nota el crujido de la halita bajo tus pasos. El viento, que aquí sopla casi todos los días del año, sigue esculpiendo estas figuras…"
         },
         images: [
           {
@@ -668,7 +671,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 160,
           voiceName: 'Kore',
-          transcript: 'Siente el silencio del altiplano y el calor que se disipa. Espera el ocaso: aquí el cielo pasa del celeste al cobre y del cobre al negro en veinte minutos...'
+          transcript: "Siente el silencio del altiplano y el calor que se disipa. Espera el ocaso: aquí el cielo pasa del celeste al cobre y del cobre al negro en veinte minutos…"
         },
         images: [
           {
@@ -694,9 +697,9 @@ export const INITIAL_TOURS: Tour[] = [
   },
   {
     id: 'tour-torres-del-paine',
-    title: 'Circuito W de Torres del Paine: Base Torres · Valle Francés · Glaciar Grey',
+    title: "Circuito W de Torres del Paine: Base Torres, valle del Francés y glaciar Grey",
     tagline: 'La travesía clásica de la Patagonia chilena, con datos actualizados 2026, refugios, entradas en línea y la opción del Circuito O',
-    description: 'Audioguía producida por El Viaje Por Chile (www.elviaje.cl) en colaboración con guías de montaña y guardaparques CMS 37121, con información validada con CONAF, el portal oficial pasesparques.cl y los operadores Las Torres Patagonia y Vertice Patagonia (temporada 2025–2026). Diez hitos imprescindibles del Circuito W, la ruta más popular del Parque Nacional Torres del Paine: la entrada de Laguna Amarga, el sector de Las Torres y su subida por el valle del Ascencio hasta la laguna de morrena, los Cuernos del Paine, el Campamento Italiano y el Valle del Francés, el Refugio Paine Grande con el lago Pehoé, el Salto Grande y el mirador del Glaciar Grey. Junto con las referencias de temporada, viento, descensos y reserva de camas y campings. El circuito "W" se muestra en detalle y se menciona la alternativa integral del Circuito "O" (El Macizo del Paine), de 130 kilómetros alrededor de la Cordillera de Paine.',
+    description: "Audioguía producida por El Viaje Por Chile (www.elviaje.cl) en colaboración con guías de montaña y guardaparques CMS 37121, con información validada con CONAF, el portal oficial pasesparques.cl y los operadores Las Torres Patagonia y Vertice Patagonia (temporada 2025–2026). Diez hitos imprescindibles del Circuito W, la ruta más popular del Parque Nacional Torres del Paine: la entrada de Laguna Amarga, el sector de Las Torres y su subida por el valle del Ascencio hasta la laguna de morrena, los Cuernos del Paine, el Campamento Italiano y el Valle del Francés, el Refugio Paine Grande con el lago Pehoé, el Salto Grande y el mirador del glaciar Grey. Junto con las referencias de temporada, viento, descensos y reserva de camas y campings. El circuito «W» se muestra en detalle y se menciona la alternativa integral del Circuito «O» (El Macizo del Paine), de 130 kilómetros alrededor de la Cordillera de Paine.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Cuernos_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile1.jpg/1280px-Cuernos_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile1.jpg',
     city: 'Torres del Paine',
     country: 'Chile',
@@ -714,7 +717,7 @@ export const INITIAL_TOURS: Tour[] = [
     author: {
       name: 'Expedición Tienda El Viaje Patagonia',
       avatar: '/entorno/Recurso-6.png',
-      role: 'Guías de Montaña & Guardaparques (CMS 37121)',
+      role: "Guías de Montaña y Guardaparques (CMS 37121)",
       bio: 'Apasionados por la preservación de los Campos de Hielo Sur y la fauna patagónica. Colaboran con CONAF y los operadores del parque: Las Torres Patagonia y Vertice Patagonia, validando información 2025–2026 sobre entradas, refugios y trazados de los circuitos W y O.',
       verified: true
     },
@@ -737,7 +740,7 @@ export const INITIAL_TOURS: Tour[] = [
         type: 'guide',
         url: '/pdf/doc-w-vs-o.pdf',
         size: '72 KB',
-        description: 'La W en detalle (4–6 días, 63–85 km): Base Torres (20 km ida y vuelta, 8 h, +780 m), Valle del Francés y Glaciar Grey, con tiempos y desniveles por tramo. La O (7–10 días, ~130 km) con el tramo unidireccional Paso John Gardner (1.200 msnm) entre Los Perros y Guardería Paso, y campamentos Dickson, Los Perros y Serón. Estado actual: campamentos CONAF Italiano y Paso cerrados, temporada de refugios oct–abril.'
+        description: "La W en detalle (4–6 días, 63–85 km): Base Torres (20 km ida y vuelta, 8 h, +780 m), Valle del Francés y Glaciar Grey, con tiempos y desniveles por tramo. La O (7–10 días, ~130 km) con el tramo unidireccional Paso John Gardner (1200 m s. n. m.) entre Los Perros y Guardería Paso, y campamentos Dickson, Los Perros y Serón. Estado actual: campamentos CONAF Italiano y Paso cerrados, temporada de refugios oct–abril."
       },
       {
         id: 'doc-clima-seguridad',
@@ -794,7 +797,7 @@ export const INITIAL_TOURS: Tour[] = [
         id: 'stop-paine-2',
         order: 2,
         title: 'Sector Las Torres y Valle del Ascencio',
-        subtitle: 'El corazón logístico de la W orienta',
+        subtitle: "Punto de partida del tramo oriental de la W",
         category: 'nature',
         location: {
           lat: -50.973160,
@@ -802,7 +805,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Hotel Las Torres y refugios Central y Norte, inicio del sendero Base Torres, valle del río Ascensio'
         },
         triggerRadiusMeters: 80,
-        narrativeText: 'Sector Las Torres, el corazón logístico de la W oriental. Aquí conviven el Hotel Las Torres, los refugios Central y Norte y el EcoCamp, todos operados por Las Torres Patagonia, y desde aquí parten la mayoría de los recorridos. El sendero más famoso de la W es el de Base Torres: 20 kilómetros ida y vuelta, unas 8 horas de caminata y 780 metros de desnivel positivo, con altitud máxima de 870 msnm en el mirador.\n\nArranca remontando el valle del río Ascensio, cruzando pasarelas sobre el agua que baja fundida de los glaciares de Torres y las laderas del monte Almirante Nieto, por un bosque nativo de lenga, coigüe y ñirre: la ruta que completarás en dos horas y media hasta Refugio Chileno y, más allá, hasta la morrena.\n\nEn términos de planificación, este es también el punto de donde parten los buses y shuttles de regreso a Puerto Natales o Punta Arenas al final de la travesía. Si tu opción es el Circuito O, ten presente que el tramo continuo a la W sale de aquí hacia el campamento Serón, donde el pase del Casa Macizo Paine exige registro y cupos.',
+        narrativeText: "Sector Las Torres, el corazón logístico de la W oriental. Aquí conviven el Hotel Las Torres, los refugios Central y Norte y el EcoCamp, todos operados por Las Torres Patagonia, y desde aquí parten la mayoría de los recorridos. El sendero más famoso de la W es el de Base Torres: 20 kilómetros ida y vuelta, unas 8 horas de caminata y 780 metros de desnivel positivo, con altitud máxima de 870 m s. n. m. en el mirador.\n\nArranca remontando el valle del río Ascensio, cruzando pasarelas sobre el agua que baja fundida de los glaciares de Torres y las laderas del monte Almirante Nieto, por un bosque nativo de lenga, coigüe y ñirre: la ruta que completarás en dos horas y media hasta Refugio Chileno y, más allá, hasta la morrena.\n\nEn términos de planificación, este es también el punto de donde parten los buses y shuttles de regreso a Puerto Natales o Punta Arenas al final de la travesía. Si tu opción es el Circuito O, ten presente que el tramo continuo a la W sale de aquí hacia el campamento Serón, donde el pase del Casa Macizo Paine exige registro y cupos.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 155,
@@ -822,7 +825,7 @@ export const INITIAL_TOURS: Tour[] = [
         },
         documents: [],
         tips: 'Planifícate para salir al amanecer: la ida y vuelta a Base Torres toma todo el día y conviene marchar con luz de sobra.',
-        trivia: '¿Sabías que las torres Sur, Central y Norte son tres agujas de granito? Se levantan entre 2.600 y 2.850 metros sobre el mar, dominando el circo del valle del Ascencio. Son el símbolo del parque y una meta para andinistas de todo el mundo. Cada una tiene su propia forma y su propia dificultad.',
+        trivia: "¿Sabías que las torres Sur, Central y Norte son tres agujas de granito? Se levantan entre 2600 y 2850 metros sobre el mar, dominando el circo del valle del Ascencio. Son el símbolo del parque y una meta para andinistas de todo el mundo. Cada una tiene su propia forma y su propia dificultad.",
         estimatedStayMinutes: 60
       },
       {
@@ -872,12 +875,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Mirador Base Torres, laguna glaciar de morrena a 870 msnm, valle del Ascencio'
         },
         triggerRadiusMeters: 60,
-        narrativeText: 'Aquí está el clásico final: la laguna turquesa de morrena reflejando las tres torres de granito. La caminata total desde el sector Las Torres es de 20 kilómetros, 8 horas y unos 780 metros de desnivel, con la transición final sobre piedras inestables: medio kilo de roca por paso, por eso este tramo se hace con paso firme y bastones.\n\nLas torres Sur, Central y Norte, de 2.600 a 2.850 metros sobre el nivel del mar, se alzan sobre el valle del Ascencio como agujas blancas de lodolita: la roca sedimentaria que las corona y que contrasta con el gris del granito. El viento viene del oeste cada tarde, así que la ventana ideal de luz es el amanecer, entre noviembre y abril.\n\nRecomendación actualizada 2026: verifica el parte oficial de CONAF para el sector Base Torres antes de partir. Hay cupos diarios en el sendero y el registro de entrada se hace en la guardería del sector: no te saltes el control. Si el cielo amanece tapado, muchos guías sugieren esperar hasta el mediodía: el viento suele despejar el circo en cuestión de horas.',
+        narrativeText: "Al final de la subida, las tres torres de granito se reflejan en la laguna turquesa de morrena. La caminata total desde el sector Las Torres es de 20 kilómetros, 8 horas y unos 780 metros de desnivel, con la transición final sobre piedras inestables: medio kilo de roca por paso, por eso este tramo se hace con paso firme y bastones.\n\nLas torres Sur, Central y Norte, de 2600 a 2850 metros sobre el nivel del mar, se alzan sobre el valle del Ascencio como agujas blancas de lodolita: la roca sedimentaria que las corona y que contrasta con el gris del granito. El viento viene del oeste cada tarde, así que la ventana ideal de luz es el amanecer, entre noviembre y abril.\n\nRecomendación actualizada 2026: verifica el parte oficial de CONAF para el sector Base Torres antes de partir. Hay cupos diarios en el sendero y el registro de entrada se hace en la guardería del sector: no te saltes el control. Si el cielo amanece tapado, muchos guías sugieren esperar hasta el mediodía: el viento suele despejar el circo en cuestión de horas.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 165,
           voiceName: 'Fenrir',
-          transcript: 'Mirador Base Torres: la laguna de morrena frente a las torres de granito. Veinte kilómetros y ocho horas ida y vuelta, con la morrena final sobre roca suelta: paso firme y bastones. Las torres, de 2.600 a 2.850 metros, son de granito coronado por lodolita blanca. El viento del oeste implacable por la tarde: la luz del amanecer es tu ventana. Consulta el parte oficial de CONAF: el sector tiene cupos diarios y registro obligatorio.'
+          transcript: "Mirador Base Torres: la laguna de morrena frente a las torres de granito. Veinte kilómetros y ocho horas ida y vuelta, con la morrena final sobre roca suelta: paso firme y bastones. Las torres, de 2600 a 2850 metros, son de granito coronado por lodolita blanca. El viento del oeste implacable por la tarde: la luz del amanecer es tu ventana. Consulta el parte oficial de CONAF: el sector tiene cupos diarios y registro obligatorio."
         },
         images: [
           {
@@ -893,7 +896,7 @@ export const INITIAL_TOURS: Tour[] = [
         },
         documents: [],
         tips: 'Lleva microspikes en noviembre y principios de diciembre: la morrena puede conservar hielo a la sombra de la mañana.',
-        trivia: '¿Sabías que la torre que parece más alta no es la más alta? La Central alcanza unos 2.800 metros, pero la Sur, con unos 2.850, marca la frontera. Las tres cumbres fueron coronadas recién en la década de 1970. Hasta entonces habían sido un desafío casi imposible.',
+        trivia: "¿Sabías que la torre que parece más alta no es la más alta? La Central alcanza unos 2800 metros, pero la Sur, con unos 2850, marca la frontera. Las tres cumbres fueron coronadas recién en la década de 1970. Hasta entonces habían sido un desafío casi imposible.",
         estimatedStayMinutes: 120
       },
       {
@@ -943,7 +946,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Campamento Italiano (cerrado, acceso diurno), boca del Valle del Francés'
         },
         triggerRadiusMeters: 70,
-        narrativeText: 'El Campamento Italiano, apertura clave del sendero del Valle del Francés, se encuentra en la confluencia del río Francés con el sendero regional de la W. Desde la temporada 2025–2026, el campamento CONAF permanece cerrado al pernocte: se puede pasar de día, pero para dormir hay que usar los dominios de Frances o el propio Paine Grande.\n\nEste es el vértice central de la W, el lugar donde el sendero sube al más hermoso de los valles colgados del parque. Desde aquí se aprecia el cerro Paine Grande, el más alto del macizo (3.040 m), y el acceso al anfiteatro glaciar del Francés: una pared de mil metros rematada por el glaciar colgante del mismo nombre.\n\nComo es un paso de día, planifica tu mochila: deja el equipo pesado en el refugio y sube con agua, comida ligera, cortaviento y tu reserva mental de tiempo: el Valle del Francés es un típico "valle de niebla" que se despeja a mediodía.',
+        narrativeText: "El Campamento Italiano, punto de acceso al valle del Francés, se encuentra en la confluencia del río Francés con el sendero regional de la W. Desde la temporada 2025–2026, el campamento CONAF permanece cerrado al pernocte: se puede pasar de día, pero para dormir hay que usar los dominios de Frances o el propio Paine Grande.\n\nEste es el vértice central de la W, el lugar donde el sendero sube al más hermoso de los valles colgados del parque. Desde aquí se aprecia el cerro Paine Grande, el más alto del macizo (3040 m), y el acceso al anfiteatro glaciar del Francés: una pared de mil metros rematada por el glaciar colgante del mismo nombre.\n\nComo es un paso de día, planifica tu mochila: deja el equipo pesado en el refugio y sube con agua, comida ligera, cortaviento y tu reserva mental de tiempo: el Valle del Francés es un típico «valle de niebla» que se despeja a mediodía.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 150,
@@ -978,7 +981,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Valle del Francés, sendero al Mirador Francés (y Británico), sitio delimitado por guardería'
         },
         triggerRadiusMeters: 80,
-        narrativeText: 'El Valle del Francés es la joya central de la W: un anfiteatro granítico abierto a mediodía donde los glaciares del Francés y del Cerro de los Cuernos cuelgan de las paredes a más de mil metros. Desde el Campamento Italiano, dos horas de subida te llevan al Mirador Francés, el punto clásico para detenerse y contemplar el glaciar que vierte al valle.\n\nEl tramo al Mirador Británico agrega otra hora y media y abre la vista más amplia del frente: tres glaciares rodeando el valle, con Paine Grande dominando el horizonte. En verano, al mediodía, el sol golpea el circo y el deshielo dispara frecuentes desprendimientos de hielo: el ruido del glaciar "corriendo" es una de las experiencias sonoras inolvidables de la Patagonia.\n\nRecomendación actualizada 2026: consulta el parte de senderos en la guardería de Claudia (o Italiano); la W exige registrar el tramo y respetar los cierres por avalancha que suelen activarse tras los deshielos rápidos.',
+        narrativeText: "El Valle del Francés es la joya central de la W: un anfiteatro granítico abierto a mediodía donde los glaciares del Francés y del Cerro de los Cuernos cuelgan de las paredes a más de mil metros. Desde el Campamento Italiano, dos horas de subida te llevan al Mirador Francés, el punto clásico para detenerse y contemplar el glaciar que vierte al valle.\n\nEl tramo al Mirador Británico agrega otra hora y media y abre la vista más amplia del frente: tres glaciares rodeando el valle, con Paine Grande dominando el horizonte. En verano, al mediodía, el sol golpea el circo y el deshielo dispara frecuentes desprendimientos de hielo: el ruido del glaciar «corriendo» es una de las experiencias sonoras inolvidables de la Patagonia.\n\nRecomendación actualizada 2026: consulta el parte de senderos en la guardería de Claudia (o Italiano); la W exige registrar el tramo y respetar los cierres por avalancha que suelen activarse tras los deshielos rápidos.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 160,
@@ -1013,7 +1016,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Refugio y Camping Paine Grande (Vertice Patagonia), orilla norte del Lago Pehoé'
         },
         triggerRadiusMeters: 80,
-        narrativeText: 'El Refugio Paine Grande de Vertice Patagonia es el tercer vértice de la W y el más dotado del parque: restorán, bar, tienda de provisiones, carga de dispositivos y el mítico pan de la zona. Se llega desde el Valle del Francés en unas dos horas y media, o tras media hora de catamarán desde el embarcadero de Pudeto: el "Hielos Patagónicos" cruza las aguas turquesas del lago Pehoé a los pies de Paine Grande.\n\nEl lago, de color lechoso azulado por los sedimentos glaciares en suspensión, es uno de los paisajes más fotografiados de la Patagonia: refleja los Cuernos y el macizo. Su superficie cambia con cada racha de viento; en invierno llega a congelarse en las orillas.\n\nDesde aquí, tu penúltima etapa: Refugio Grey está a 11 kilómetros y unas 4 horas de marcha. Es el tramo de despedida de la W, y también el punto donde se decide si cerrarás la travesía desde el oeste con la navegación turística del Lago Grey, opción que permite acortar el retorno.',
+        narrativeText: "El Refugio Paine Grande de Vertice Patagonia es el tercer vértice de la W y el más dotado del parque: restorán, bar, tienda de provisiones, carga de dispositivos y el mítico pan de la zona. Se llega desde el Valle del Francés en unas dos horas y media, o tras media hora de catamarán desde el embarcadero de Pudeto: el «Hielos Patagónicos» cruza las aguas turquesas del lago Pehoé a los pies de Paine Grande.\n\nEl lago, de color lechoso azulado por los sedimentos glaciares en suspensión, es uno de los paisajes más fotografiados de la Patagonia: refleja los Cuernos y el macizo. Su superficie cambia con cada racha de viento; en invierno llega a congelarse en las orillas.\n\nDesde aquí, tu penúltima etapa: Refugio Grey está a 11 kilómetros y unas 4 horas de marcha. Es el tramo de despedida de la W, y también el punto donde se decide si cerrarás la travesía desde el oeste con la navegación turística del lago Grey, opción que permite acortar el retorno.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 160,
@@ -1084,7 +1087,7 @@ export const INITIAL_TOURS: Tour[] = [
       {
         id: 'stop-paine-10',
         order: 10,
-        title: 'Refugio Grey y Mirador del Glaciar Grey',
+        title: "Refugio Grey y Mirador del glaciar Grey",
         subtitle: 'El frente de hielo del Campo de Hielo Sur',
         category: 'nature',
         location: {
@@ -1104,7 +1107,7 @@ export const INITIAL_TOURS: Tour[] = [
           {
             id: 'img-paine-gr-1',
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Glaciar_Grey%2C_Parque_Nacional_Torres_del_Paine%2C_Chile4.jpg/1280px-Glaciar_Grey%2C_Parque_Nacional_Torres_del_Paine%2C_Chile4.jpg',
-            caption: 'El frente del Glaciar Grey desde el nivel del lago',
+            caption: "El frente del glaciar Grey desde el nivel del lago",
             isPrimary: true
           },
           {
@@ -1123,7 +1126,7 @@ export const INITIAL_TOURS: Tour[] = [
         },
         documents: [],
         tips: 'Reserva Refugio Grey con meses de anticipación (disponibilidad desde octubre a abril); la navegación de Lago Grey se reserva en el refugio y los turnos de mañana se llenan primero.',
-        trivia: '¿Sabías que en el frente de Grey comienza una gran travesía? Es el acceso norte del Circuito O, que continúa por Los Perros y el Paso John Gardner, a unos 1.200 metros. El circuito se recorre en un solo sentido y puede cerrarse por climas extremos en lo más crudo del invierno. Es una ruta solo para muy preparados.',
+        trivia: "¿Sabías que en el frente de Grey comienza una gran travesía? Es el acceso norte del Circuito O, que continúa por Los Perros y el Paso John Gardner, a unos 1200 metros. El circuito se recorre en un solo sentido y puede cerrarse por climas extremos en lo más crudo del invierno. Es una ruta solo para muy preparados.",
         estimatedStayMinutes: 150
       }
     ],
@@ -1140,9 +1143,9 @@ export const INITIAL_TOURS: Tour[] = [
   },
   {
     id: 'tour-valle-colchagua',
-    title: 'Ruta del Vino & Tradición Campesina del Valle de Colchagua',
+    title: "Ruta del vino y tradición campesina del valle de Colchagua",
     tagline: 'Parrones centenarios, pueblos típicos de adobe y la cuna del Carménère chileno',
-    description: 'Recorre el corazón vitivinícola y cultural de Chile Central. Descubre la arquitectura colonial de Santa Cruz, el Pueblo Típico de Lolol con sus corredores de tejas de arcilla, las viñas de renombre internacional y las tradiciones del huaso chileno.',
+    description: "Recorre el corazón vitivinícola y cultural de Colchagua. En Santa Cruz, observa la arquitectura del centro histórico. En Lolol, recorre los corredores de las casas de adobe y sus techos de tejas. Entre una parada y otra, escucha cómo el trabajo de las viñas y las tradiciones campesinas han dado forma al valle.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Vi%C3%B1a_Montes_%2820348984418%29.jpg/1280px-Vi%C3%B1a_Montes_%2820348984418%29.jpg',
     city: 'Santa Cruz',
     country: 'Chile',
@@ -1196,7 +1199,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 155,
           voiceName: 'Kore',
-          transcript: 'Camina bajo la sombra de las palmeras chilenas de la plaza. El aire tiene un sutil aroma a mosto fermentado y tierra regada...'
+          transcript: "Camina bajo la sombra de las palmeras chilenas de la plaza. El aire tiene un sutil aroma a mosto fermentado y tierra regada…"
         },
         images: [
           {
@@ -1231,7 +1234,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 140,
           voiceName: 'Charon',
-          transcript: 'Toca las paredes de adobe de más de doscientos años de antigüedad. Mezcla de barro, paja y agua...'
+          transcript: "Toca las paredes de adobe de más de doscientos años de antigüedad. Mezcla de barro, paja y agua…"
         },
         images: [
           {
@@ -1264,7 +1267,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 150,
           voiceName: 'Charon',
-          transcript: 'Escucha el cable del teleférico deslizarse en silencio. Abajo, las hileras de parras dibujan sobre el valle los surcos de casi cuatro siglos de viticultura...'
+          transcript: "Escucha el cable del teleférico deslizarse en silencio. Abajo, las hileras de parras dibujan sobre el valle los surcos de casi cuatro siglos de viticultura…"
         },
         images: [
           {
@@ -1284,9 +1287,9 @@ export const INITIAL_TOURS: Tour[] = [
   },
   {
     id: 'tour-alerce-costero',
-    title: 'Alerces Milenarios y Selva Valdiviana: El Sendero del Alerce Abuelo',
-    tagline: 'Bosques templados lluviosos, helechos gigantes y árboles de 3.500 años de vida',
-    description: 'Sumérgete en la asombrosa biodiversidad del Parque Nacional Alerce Costero en la Región de Los Ríos. Conoce al Gran Abuelo Alerce (Fitzroya cupressoides), uno de los seres vivos más antiguos del planeta Tierra, y siente la atmósfera mística de la lluvia entre canelos, arrayanes y líquenes barbudos.',
+    title: "Alerces milenarios y selva valdiviana: el sendero del Alerce Abuelo",
+    tagline: "Bosques templados lluviosos, helechos gigantes y árboles de 3500 años de vida",
+    description: "Adéntrate en el Parque Nacional Alerce Costero, en la región de Los Ríos. Conoce al Gran Abuelo, un alerce de la especie Fitzroya cupressoides, y escucha qué revela su larga vida sobre el bosque. Entre canelos, arrayanes y líquenes, descubre también qué ocurre cuando un alerce cae y su madera vuelve a alimentar el suelo.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Sendero_Alerces_Milenarios.jpg/1280px-Sendero_Alerces_Milenarios.jpg',
     city: 'La Unión / Valdivia',
     country: 'Chile',
@@ -1326,7 +1329,7 @@ export const INITIAL_TOURS: Tour[] = [
       {
         id: 'stop-alerce-1',
         order: 1,
-        title: 'El Gran Abuelo: Alerce Milenario de 3.500 años',
+        title: "El Gran Abuelo: Alerce Milenario de 3500 años",
         subtitle: 'Testigo vivo de la historia de la humanidad',
         category: 'nature',
         location: {
@@ -1335,18 +1338,18 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Parque Nacional Alerce Costero, Corral / La Unión'
         },
         triggerRadiusMeters: 45,
-        narrativeText: 'Ante tus ojos se alza el Alerce Milenario o "Gran Abuelo", cuyo tronco supera los 4 metros de diámetro. Estudios dendrocronológicos sugieren que germinó hace más de 3.500 años, antes de la construcción de las pirámides de Egipto. Su madera rojiza es impermeable y resistente a la pudrición, razón por la cual los antiguos colonos e indígenas la utilizaban como moneda de cambio.',
+        narrativeText: "Ante tus ojos se alza el Alerce Milenario o «Gran Abuelo», cuyo tronco supera los 4 metros de diámetro. Estudios dendrocronológicos sugieren que germinó hace más de 3500 años, antes de la construcción de las pirámides de Egipto. Su madera rojiza es impermeable y resistente a la pudrición, razón por la cual los antiguos colonos e indígenas la utilizaban como moneda de cambio.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 170,
           voiceName: 'Puck',
-          transcript: 'Guarda silencio unos segundos. Escucha el canto inconfundible del Chucao entre los matorrales de quila...'
+          transcript: "Guarda silencio unos segundos. Escucha el canto inconfundible del Chucao entre los matorrales de quila…"
         },
         images: [
           {
             id: 'img-alerce-abuelo',
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/%22El_Gran_Abuelo%22._Alerce_Milenario_de_3.500_a%C3%B1os_aprox.jpg/1280px-%22El_Gran_Abuelo%22._Alerce_Milenario_de_3.500_a%C3%B1os_aprox.jpg',
-            caption: 'El tronco monumental del Alerce Milenario de 3.500 años en el sendero del Gran Abuelo',
+            caption: "El tronco monumental del Alerce Milenario de 3500 años en el sendero del Gran Abuelo",
             isPrimary: true
           }
         ],
@@ -1375,7 +1378,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 145,
           voiceName: 'Puck',
-          transcript: 'El ruido más fuerte de este sendero es el goteo del agua entre las copas. Camina despacio y en silencio: la avifauna del bosque valdiviano se acerca tímida...'
+          transcript: "El ruido más fuerte de este sendero es el goteo del agua entre las copas. Camina despacio y en silencio: la avifauna del bosque valdiviano se acerca tímida…"
         },
         images: [
           {
@@ -1408,7 +1411,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 140,
           voiceName: 'Charon',
-          transcript: 'Acércate y toca la madera rojiza, densa como piedra. Aunque cayó hace décadas, su leño sigue nutriendo cientos de especies de este bosque...'
+          transcript: "Acércate y toca la madera rojiza, densa como piedra. Aunque cayó hace décadas, su leño sigue nutriendo cientos de especies de este bosque…"
         },
         images: [
           {
@@ -1428,9 +1431,9 @@ export const INITIAL_TOURS: Tour[] = [
   },
   {
     id: 'tour-chiloe-magico',
-    title: 'Chiloé Mágico: Arquitectura en Madera UNESCO, Palafitos y Mitos',
+    title: "Chiloé mágico: iglesias de madera, palafitos y mitos",
     tagline: 'Tejuelas de alerce, iglesias sin clavos de metal y la cosmovisión del archipiélago',
-    description: 'Descubre la magia única del Archipiélago de Chiloé. Desde las icónicas casas sobre pilotes en el Fiordo Gamboa de Castro, hasta las centenarias Iglesias de Madera Patrimonio de la Humanidad en Dalcahue y Achao, pasando por la leyenda del Caleuche y el Trauco.',
+    description: "Recorre los palafitos de Gamboa, en Castro, y escucha cómo las mareas marcan la vida en la ribera. Sigue hasta las iglesias de madera y la feria de Dalcahue para descubrir cómo el trabajo de la carpintería reúne a las comunidades. En el camino aparecen también el Caleuche, el Trauco y otras historias del archipiélago.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Palafitos_de_Castro%2C_Chilo%C3%A9.jpg/1280px-Palafitos_de_Castro%2C_Chilo%C3%A9.jpg',
     city: 'Castro / Chiloé',
     country: 'Chile',
@@ -1484,7 +1487,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 145,
           voiceName: 'Zephyr',
-          transcript: 'Observa la oscilación de la marea. En Chiloé, la diferencia entre marea alta y baja puede superar los 6 metros...'
+          transcript: "Observa la oscilación de la marea. En Chiloé, la diferencia entre marea alta y baja puede superar los 6 metros…"
         },
         images: [
           {
@@ -1514,12 +1517,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Plaza de Armas de Castro'
         },
         triggerRadiusMeters: 35,
-        narrativeText: 'Frente a la Plaza de Armas de Castro se eleva la iglesia de San Francisco, la más grande de las iglesias de madera de Chiloé inscritas en la Lista del Patrimonio Mundial de la UNESCO. Fue proyectada a inicios del siglo XX por el arquitecto italiano Eduardo Provasoli, conjugando el gótico europeo con la carpintería chilota: maderas nobles unidas a caja y espiga, techo de tejuelas y su característico torreón pintado de fucsia que domina el centro de la ciudad.',
+        narrativeText: "Frente a la Plaza de Armas de Castro se eleva la iglesia de San Francisco, la más grande de las iglesias de madera de Chiloé inscritas en la Lista del Patrimonio Mundial de la Unesco. Fue proyectada a inicios del siglo XX por el arquitecto italiano Eduardo Provasoli, conjugando el gótico europeo con la carpintería chilota: maderas nobles unidas a caja y espiga, techo de tejuelas y su característico torreón pintado de fucsia que domina el centro de la ciudad.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 155,
           voiceName: 'Fenrir',
-          transcript: 'Levanta la vista hasta la torre de tejuelas. La madera que la cubre fue cortada a hacha y labrada en los astilleros de la isla...'
+          transcript: "Levanta la vista hasta la torre de tejuelas. La madera que la cubre fue cortada a hacha y labrada en los astilleros de la isla…"
         },
         images: [
           {
@@ -1532,7 +1535,7 @@ export const INITIAL_TOURS: Tour[] = [
         socialLinks: {},
         documents: [],
         tips: 'Desde el pasaje Gamboa, detrás del templo, obtendrás una postal que reúne la torre de la iglesia y los palafitos a la vez.',
-        trivia: '¿Sabías que las iglesias de madera de Chiloé son Patrimonio Mundial? El conjunto fue inscrito por la UNESCO el año 2000. No se protegió solo cada templo, sino todo un sistema de fe y comunidad en madera. Es un reconocimiento a una cultura única.',
+        trivia: "¿Sabías que las iglesias de madera de Chiloé son Patrimonio Mundial? El conjunto fue inscrito por la Unesco el año 2000. No se protegió solo cada templo, sino todo un sistema de fe y comunidad en madera. Es un reconocimiento a una cultura única.",
         estimatedStayMinutes: 20
       },
       {
@@ -1552,13 +1555,13 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 150,
           voiceName: 'Kore',
-          transcript: 'Mira el canal que separa Dalcahue de la isla Quinchao. Las lanchas de pasajeros zarpan cada pocos minutos con el trapicheo de la feria...'
+          transcript: "Mira el canal que separa Dalcahue de la isla Quinchao. Las lanchas de pasajeros zarpan cada pocos minutos con el trapicheo de la feria…"
         },
         images: [
           {
             id: 'img-chiloe-dalcahue',
             url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20Dalcahue.jpg?width=1280',
-            caption: 'Iglesia de madera de Dalcahue, Patrimonio Mundial de la UNESCO',
+            caption: "Iglesia de madera de Dalcahue, Patrimonio Mundial de la Unesco",
             isPrimary: true
           }
         ],
@@ -1573,9 +1576,9 @@ export const INITIAL_TOURS: Tour[] = [
   tourIglesiasDeChiloe,
   {
     id: 'tour-lota-carbon',
-    title: 'Lota y la Epopeya del Carbón: Chiflón del Diablo y Parque Cousiño',
-    tagline: 'Memoria obrera, galerías submarinas y el esplendor del siglo XIX en el Golfo de Arauco',
-    description: 'Conoce la historia que forjó la Revolución Industrial en Chile. Desciende a las entrañas del Chiflón del Diablo guiado por ex mineros del carbón y recorre el romántico Parque Isidora Cousiño con sus esculturas francesas y árboles traídos de los cinco continentes.',
+    title: "Lota y la epopeya del carbón: Chiflón del Diablo y parque Cousiño",
+    tagline: "Memoria obrera, galerías submarinas y el esplendor del siglo XIX en el golfo de Arauco",
+    description: "Conoce una parte de la historia industrial de Chile en Lota. Desciende al Chiflón del Diablo en compañía de exmineros del carbón y recorre el parque Isidora Cousiño, con sus esculturas francesas y árboles de distintos continentes. Entre la mina, los pabellones y el parque, escucha cómo el carbón organizó la vida de la ciudad.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Cauria%2C_Pique_Carlos_Cousi%C3%B1o%2C_Lota%2C_Octava_Regi%C3%B3n%2C_Chile.jpg/1280px-Cauria%2C_Pique_Carlos_Cousi%C3%B1o%2C_Lota%2C_Octava_Regi%C3%B3n%2C_Chile.jpg',
     city: 'Lota / Concepción',
     country: 'Chile',
@@ -1615,7 +1618,7 @@ export const INITIAL_TOURS: Tour[] = [
       {
         id: 'stop-lota-1',
         order: 1,
-        title: 'Mina Chiflón del Diablo: Descenso a las Galerías Submarinas',
+        title: "Mina Chiflón del Diablo: descenso a las Galerías Submarinas",
         subtitle: 'La única mina de carbón submarina del mundo abierta al turismo',
         category: 'monument',
         location: {
@@ -1624,12 +1627,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Sector El Silencio, Lota, Región del Biobío'
         },
         triggerRadiusMeters: 35,
-        narrativeText: 'Colócate la lámpara minera y el casco de seguridad. Te encuentras a punto de descender en una jaula mecánica a más de 50 metros bajo tierra y avanzar por túneles que se internan por debajo del fondo del Océano Pacífico. Esta mina operó durante más de un siglo y fue inmortalizada por el escritor Baldomero Lillo en su célebre libro "Sub Terra".',
+        narrativeText: "Colócate la lámpara minera y el casco de seguridad. Te encuentras a punto de descender en una jaula mecánica a más de 50 metros bajo tierra y avanzar por túneles que se internan por debajo del fondo del Océano Pacífico. Esta mina operó durante más de un siglo y fue inmortalizada por el escritor Baldomero Lillo en su célebre libro «Sub Terra».",
         audio: {
           type: 'ai_generated',
           durationSeconds: 165,
           voiceName: 'Fenrir',
-          transcript: 'Siente el aire húmedo y el eco de los pasos en la galería de carbón. Los guías que te acompañan son auténticos mineros...'
+          transcript: "Siente el aire húmedo y el eco de los pasos en la galería de carbón. Los guías que te acompañan son auténticos mineros…"
         },
         images: [
           {
@@ -1664,7 +1667,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 155,
           voiceName: 'Charon',
-          transcript: 'Respira el aire salino mezclado con resina. Entre estos árboles, la familia Cousiño recibía a científicos, artistas y diplomáticos de todo el mundo...'
+          transcript: "Respira el aire salino mezclado con resina. Entre estos árboles, la familia Cousiño recibía a científicos, artistas y diplomáticos de todo el mundo…"
         },
         images: [
           {
@@ -1697,7 +1700,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 150,
           voiceName: 'Fenrir',
-          transcript: 'Imagina el silbato del pique marcando el fin de turno y a los mineros emergiendo cubiertos de fina negrura. Muchos de ellos apenas superaban los catorce años...'
+          transcript: "Imagina el silbato del pique marcando el fin de turno y a los mineros emergiendo cubiertos de fina negrura. Muchos de ellos apenas superaban los catorce años…"
         },
         images: [
           {
@@ -1717,9 +1720,9 @@ export const INITIAL_TOURS: Tour[] = [
   },
   {
     id: 'tour-valle-elqui',
-    title: 'Cielo Limpio de Gabriela Mistral & Valle del Elqui: Astronomía y Poesía',
+    title: "Cielos del Elqui: astronomía y poesía de Gabriela Mistral",
     tagline: 'El cielo más transparente del hemisferio sur, huertos de papayas y destilerías artesanales',
-    description: 'Recorre el místico Valle del Elqui en la Región de Coquimbo. Sigue la huella de la Premio Nobel Gabriela Mistral en Montegrande y Vicuña, visita destilerías pisqueras centenarias y contempla las constelaciones desde los observatorios astronómicos turísticos.',
+    description: "Recorre el valle del Elqui, en la región de Coquimbo. Sigue la huella de Gabriela Mistral en Montegrande y Vicuña, visita destilerías pisqueras y contempla las constelaciones desde los observatorios del valle. La poesía y la astronomía ofrecen dos formas de mirar este paisaje.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Monumento_a_Gabriela_Mistral%2C_Monte_Grande%2C_Valle_del_Elqui.jpg/1280px-Monumento_a_Gabriela_Mistral%2C_Monte_Grande%2C_Valle_del_Elqui.jpg',
     city: 'Vicuña / Valle del Elqui',
     country: 'Chile',
@@ -1760,7 +1763,7 @@ export const INITIAL_TOURS: Tour[] = [
         id: 'stop-elqui-1',
         order: 1,
         title: 'Mausoleo y Casa Escuela de Gabriela Mistral en Montegrande',
-        subtitle: 'La tierra natal que inspiró "Desolación" y "Tala"',
+        subtitle: "La tierra natal que inspiró «Desolación» y «Tala»",
         category: 'monument',
         location: {
           lat: -30.04694,
@@ -1768,12 +1771,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Ruta D-485, Montegrande, Paihuano, Región de Coquimbo'
         },
         triggerRadiusMeters: 35,
-        narrativeText: 'En el pequeño pueblo de Montegrande, resguardado por cerros áridos y viñedos de uva moscatel, creció Lucila Godoy Alcayaga, Gabriela Mistral. En la colina frente al pueblo descansa su tumba según su propia voluntad testamentaria: "Es mi deseo que mi cuerpo sea enterrado en mi amado pueblo de Montegrande del Valle de Elqui".',
+        narrativeText: "En el pequeño pueblo de Montegrande, resguardado por cerros áridos y viñedos de uva moscatel, creció Lucila Godoy Alcayaga, Gabriela Mistral. En la colina frente al pueblo descansa su tumba según su propia voluntad testamentaria: «Es mi deseo que mi cuerpo sea enterrado en mi amado pueblo de Montegrande del Valle de Elqui».",
         audio: {
           type: 'ai_generated',
           durationSeconds: 150,
           voiceName: 'Kore',
-          transcript: 'Mira los cerros que enmarcan el valle. Gabriela escribió: "Pégate a la tierra, que te dé la fuerza..."'
+          transcript: "Mira los cerros que enmarcan el valle. Gabriela escribió: «Pégate a la tierra, que te dé la fuerza…»"
         },
         images: [
           {
@@ -1808,7 +1811,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 155,
           voiceName: 'Kore',
-          transcript: 'Cuando no hay luna, la Vía Láctea cruza el cielo como un río de polvo. Guarda silencio un instante: estás mirando luces que viajaron miles de años para llegar a tus ojos...'
+          transcript: "Cuando no hay luna, la Vía Láctea cruza el cielo como un río de polvo. Guarda silencio un instante: estás mirando luces que viajaron miles de años para llegar a tus ojos…"
         },
         images: [
           {
@@ -1828,7 +1831,7 @@ export const INITIAL_TOURS: Tour[] = [
         id: 'stop-elqui-3',
         order: 3,
         title: 'Plaza de Vicuña y Museo Gabriela Mistral',
-        subtitle: 'La cuna de una Premio Nobel',
+        subtitle: "La cuna de una ganadora del Premio Nobel",
         category: 'history',
         location: {
           lat: -30.03528,
@@ -1841,7 +1844,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 145,
           voiceName: 'Puck',
-          transcript: 'Recorre las salas del museo y reconoce la letra de la poeta. Luego regresa a la plaza: los membrillos y las papayas confitadas son el regalo dulce del valle...'
+          transcript: "Recorre las salas del museo y reconoce la letra de la poeta. Luego regresa a la plaza: los membrillos y las papayas confitadas son el regalo dulce del valle…"
         },
         images: [
           {
@@ -1867,9 +1870,9 @@ export const INITIAL_TOURS: Tour[] = [
   },
   {
     id: 'tour-santiago-cerro-chena',
-    title: 'Cerro Chena: Pucará de Chena, Huaca Inca y Parque Metropolitano Sur',
+    title: "Cerro Chena: pucará, huaca inca y Parque Metropolitano Sur",
     tagline: 'La montaña sagrada de San Bernardo y la puerta del proyecto Cerros Isla',
-    description: 'Audioguía de interpretación sobre el macizo de Cerros de Chena, en las comunas de San Bernardo y Calera de Tango (Región Metropolitana, 952 msnm). Recorre la huaca o pucará inca de la punta Catemito, el observatorio astronómico del solsticio de invierno, la vocación agrícola decimonónica de sus laderas y el naciente Parque Metropolitano Sur Cerros de Chena, el gran parque público de la zona sur de Santiago, con sus nuevas lagunas de 10.600 m². Esta ruta se inspira en la investigación y los proyectos de la Fundación Cerros Isla (www.fundacioncerrosisla.cl).',
+    description: "Audioguía de interpretación sobre el macizo de Cerros de Chena, en las comunas de San Bernardo y Calera de Tango (Región Metropolitana, 952 m s. n. m.). Recorre la huaca o pucará inca de la punta Catemito, el observatorio astronómico del solsticio de invierno, la vocación agrícola decimonónica de sus laderas y el naciente Parque Metropolitano Sur Cerros de Chena, el gran parque público de la zona sur de Santiago, con sus nuevas lagunas de 10 600 m². Esta ruta se inspira en la investigación y los proyectos de la Fundación Cerros Isla (www.fundacioncerrosisla.cl).",
     coverImage: 'https://static.wixstatic.com/media/8e4003_7577c81c5d2c48be856c83529ec1c4bc~mv2_d_5616_3744_s_4_2.jpg/v1/fill/w_1200,h_750,al_c,q_80/chena-cover.jpg',
     city: 'San Bernardo / Calera de Tango',
     country: 'Chile',
@@ -1903,7 +1906,7 @@ export const INITIAL_TOURS: Tour[] = [
         type: 'guide',
         url: '/pdf/doc-ficha-chena.pdf',
         size: '56 KB',
-        description: 'Altitud 952 msnm, superficie 1.390 ha, cobertura arbórea 30-40% y normativa PRC San Bernardo y Calera de Tango.'
+        description: "Altitud 952 m s. n. m., superficie 1390 ha, cobertura arbórea 30-40 % y normativa PRC San Bernardo y Calera de Tango."
       },
       {
         id: 'doc-huaca-chena',
@@ -1927,12 +1930,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Acceso Parque Metropolitano Sur Cerro Chena, Camino a Catemito, San Bernardo'
         },
         triggerRadiusMeters: 60,
-        narrativeText: 'Estás en la entrada del Parque Metropolitano Sur Cerros de Chena. En el año 2002, 38 hectáreas de la propiedad del Ejército fueron donadas al entonces Parque Metropolitano de Santiago, y el 2010, para el Bicentenario de la República, se inauguró este parque público. Tras el concurso Cerros Isla de 2014 —que premió a Chena con el primer lugar— la inversión superó los 40 mil millones de pesos: hoy vemos sus lagunas de 10.600 m², sus plazas de juegos y la reforestación de 16 hectáreas, en la zona de Santiago con menos áreas verdes por habitante.',
+        narrativeText: "Estás en la entrada del Parque Metropolitano Sur Cerros de Chena. En el año 2002, 38 hectáreas de la propiedad del Ejército fueron donadas al entonces Parque Metropolitano de Santiago, y el 2010, para el Bicentenario de la República, se inauguró este parque público. Tras el concurso Cerros Isla de 2014 —que premió a Chena con el primer lugar— la inversión superó los 40 mil millones de pesos: hoy vemos sus lagunas de 10 600 m², sus plazas de juegos y la reforestación de 16 hectáreas, en la zona de Santiago con menos áreas verdes por habitante.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 170,
           voiceName: 'Kore',
-          transcript: 'Mira hacia el oriente: la silueta de Chena se recorta contra la cordillera. Este cerro fue elegido entre los 26 cerros isla para convertirse en el primer gran parque natural urbano del sur de Santiago...'
+          transcript: "Mira hacia el oriente: la silueta de Chena se recorta contra la cordillera. Este cerro fue elegido entre los 26 cerros isla para convertirse en el primer gran parque natural urbano del sur de Santiago…"
         },
         images: [
           {
@@ -1962,12 +1965,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Sector recreativo del Parque Metropolitano Sur, San Bernardo'
         },
         triggerRadiusMeters: 40,
-        narrativeText: 'Frente a ti se extienden las nuevas lagunas del parque, con 10.600 m² destinados a la recreación y el encuentro. Su diseño resguarda la ladera del cerro como zona de conservación ambiental, integrando senderos y paisajismo que dialogan con la vegetación nativa mediterránea. Las obras mayores del plan maestro, adjudicadas a Urbana E&D y al arquitecto Teodoro Fernández, apuntan a abrir al público durante 2026, marcando un hito para las 259.000 personas de San Bernardo.',
+        narrativeText: "Frente a ti se extienden las nuevas lagunas del parque, con 10 600 m² destinados a la recreación y el encuentro. Su diseño resguarda la ladera del cerro como zona de conservación ambiental, integrando senderos y paisajismo que dialogan con la vegetación nativa mediterránea. Las obras mayores del plan maestro, adjudicadas a Urbana E&D y al arquitecto Teodoro Fernández, apuntan a abrir al público durante 2026, marcando un hito para las 259 000 personas de San Bernardo.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 155,
           voiceName: 'Kore',
-          transcript: 'Las lagunas son un espejo del cielo mediterráneo. En invierno, las lluvias transforman este paisaje en un jardín de especies nativas que despiertan con la primavera...'
+          transcript: "Las lagunas son un espejo del cielo mediterráneo. En invierno, las lluvias transforman este paisaje en un jardín de especies nativas que despiertan con la primavera…"
         },
         images: [
           {
@@ -1995,12 +1998,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Santuario a la Virgen de Chena, faldeo del cerro, San Bernardo'
         },
         triggerRadiusMeters: 50,
-        narrativeText: 'Inmediato al parque se alza el Santuario a la Virgen, propiedad del Obispado. Cada Semana Santa, miles de peregrinos suben su sendero en una de las celebraciones religiosas más masivas del sector sur de la capital. El santuario es parte de la condición de "cerro vivo": junto a las ruinas incas, Chena congrega capas de memoria prehispánica, colonial, agrícola y religiosa que conviven en la misma montaña.',
+        narrativeText: "Inmediato al parque se alza el Santuario a la Virgen, propiedad del Obispado. Cada Semana Santa, miles de peregrinos suben su sendero en una de las celebraciones religiosas más masivas del sector sur de la capital. El santuario es parte de la condición de «cerro vivo»: junto a las ruinas incas, Chena congrega capas de memoria prehispánica, colonial, agrícola y religiosa que conviven en la misma montaña.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 140,
           voiceName: 'Kore',
-          transcript: 'El Camino de la Virgen se integra a los antiguos senderos del cerro. Cada rito que suma el cerro también lo protege del abandono urbano...'
+          transcript: "El Camino de la Virgen se integra a los antiguos senderos del cerro. Cada rito que suma el cerro también lo protege del abandono urbano…"
         },
         images: [
           {
@@ -2019,7 +2022,7 @@ export const INITIAL_TOURS: Tour[] = [
       {
         id: 'stop-chena-4',
         order: 4,
-        title: 'Cima de Cerro Chena (952 msnm)',
+        title: "Cima de Cerro Chena (952 m s. n. m.)",
         subtitle: 'El mirador de la cuenca del Maipo y el detonante del corredor ecológico',
         category: 'viewpoint',
         location: {
@@ -2033,7 +2036,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 180,
           voiceName: 'Kore',
-          transcript: 'Respira el aire seco de la cuenca. Observa cómo el valle del Maipo se ordena a tus pies: esa misma lectura del paisaje guió a los incas y, siglos después, al concurso Cerros Isla para convertir estos montes en parques...'
+          transcript: "Respira el aire seco de la cuenca. Observa cómo el valle del Maipo se ordena a tus pies: esa misma lectura del paisaje guió a los incas y, siglos después, al concurso Cerros Isla para convertir estos montes en parques…"
         },
         images: [
           {
@@ -2068,7 +2071,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 195,
           voiceName: 'Kore',
-          transcript: 'Camina en silencio entre los muros. Este no fue un fuerte de guerra: fue un lugar donde el sol, la montaña y los principios del cosmos inca se encontraban cada solsticio de junio...'
+          transcript: "Camina en silencio entre los muros. Este no fue un fuerte de guerra: fue un lugar donde el sol, la montaña y los principios del cosmos inca se encontraban cada solsticio de junio…"
         },
         images: [
           {
@@ -2107,7 +2110,7 @@ export const INITIAL_TOURS: Tour[] = [
     id: 'tour-santiago-cerro-la-cantera',
     title: 'Cerro Escuela La Cantera: el aula al aire libre de San Bernardo',
     tagline: '7 hectáreas de bosque, cuatro canteras y la memoria del corredor ecológico junto al Chena y el Quimey',
-    description: 'Ruta creada por la Fundación Cerro Escuela La Cantera (cerroescuelalacantera.cl), con la cartografía y la audioguía de El Viaje Por Chile (www.elviaje.cl). Audioguía de interpretación del Cerro La Cantera —también conocido como Cerro Hasbún— en San Bernardo (51 msnm y 7 hectáreas). Descubre el eslabón del corredor verde que vincula los cerros Chena, Quimey, Negro, Los Morros y el río Maipo: caminos accesibles, canteras ocultas bajo la fronda, la flora de huilli y lirio de campo, el canto del chercán y el sueño de la Fundación Cerro Escuela La Cantera de transformar esta loma en un parque educativo abierto a toda la comunidad.',
+    description: "Ruta creada por la Fundación Cerro Escuela La Cantera (cerroescuelalacantera.cl), con la cartografía y la audioguía de El Viaje Por Chile (www.elviaje.cl). Audioguía de interpretación del Cerro La Cantera —también conocido como Cerro Hasbún— en San Bernardo (51 m s. n. m. y 7 hectáreas). Descubre el eslabón del corredor verde que vincula los cerros Chena, Quimey, Negro, Los Morros y el río Maipo: caminos accesibles, canteras ocultas bajo la fronda, la flora de huilli y lirio de campo, el canto del chercán y el sueño de la Fundación Cerro Escuela La Cantera de transformar esta loma en un parque educativo abierto a toda la comunidad.",
     coverImage: 'https://static.wixstatic.com/media/8e4003_4bd1b4a81db1482381362d81dca4c75a~mv2.jpg/v1/fill/w_1200,h_750,al_c,q_80/cantera-cover.jpg',
     city: 'San Bernardo',
     country: 'Chile',
@@ -2140,7 +2143,7 @@ export const INITIAL_TOURS: Tour[] = [
         type: 'guide',
         url: '/pdf/doc-ficha-cantera.pdf',
         size: '64 KB',
-        description: 'Altura 51 msnm, superficie aproximada 7 ha, densa cobertura vegetal y 4 canteras en su interior.'
+        description: "Altura 51 m s. n. m., superficie aproximada 7 ha, densa cobertura vegetal y 4 canteras en su interior."
       },
       {
         id: 'doc-guia-florafauna-cantera',
@@ -2172,12 +2175,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Pasaje Eyzaguirre 1701, El Barrancón Norte, San Bernardo'
         },
         triggerRadiusMeters: 40,
-        narrativeText: 'Estás en el Centro de Visitantes del Cerro Escuela La Cantera. El plan maestro proyecta aquí el acceso principal, con estacionamientos para bicicletas, autos y buses, y un segundo acceso peatonal sobre el canal Espejino que cruzará el cerro en dirección al Chena. La loma que se alza frente a ti es un "cerro isla": un remanente natural completamente rodeado por usos urbanos, agrícolas o industriales, y un eslabón del corredor ecológico de San Bernardo que también integra a los cerros Chena, Quimey, Negro y Los Morros.',
+        narrativeText: "Estás en el Centro de Visitantes del Cerro Escuela La Cantera. El plan maestro proyecta aquí el acceso principal, con estacionamientos para bicicletas, autos y buses, y un segundo acceso peatonal sobre el canal Espejino que cruzará el cerro en dirección al Chena. La loma que se alza frente a ti es un «cerro isla»: un remanente natural completamente rodeado por usos urbanos, agrícolas o industriales, y un eslabón del corredor ecológico de San Bernardo que también integra a los cerros Chena, Quimey, Negro y Los Morros.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 150,
           voiceName: 'Puck',
-          transcript: 'Frente a ti, el cerro isla más discreto de San Bernardo. Solo 51 metros de altura y 7 hectáreas, pero una densa alfombra de vegetación que pocos cerros urbanos pueden presumir...'
+          transcript: "Frente a ti, el cerro isla más discreto de San Bernardo. Solo 51 metros de altura y 7 hectáreas, pero una densa alfombra de vegetación que pocos cerros urbanos pueden presumir…"
         },
         images: [
           {
@@ -2210,7 +2213,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 150,
           voiceName: 'Puck',
-          transcript: 'Agáchate y observa: entre las piedras crecen bulbos de huilli que florecen apenas pasa el frío. Este es el plan del cerro escuela: aprender de lo que crece, no solo verlo...'
+          transcript: "Agáchate y observa: entre las piedras crecen bulbos de huilli que florecen apenas pasa el frío. Este es el plan del cerro escuela: aprender de lo que crece, no solo verlo…"
         },
         images: [
           {
@@ -2255,7 +2258,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 135,
           voiceName: 'Puck',
-          transcript: 'Una cantera es una herida que la naturaleza empezó a sanar sola. El proyecto no la tapa: la convierte en ventana para mirar el cielo y la historia de la piedra...'
+          transcript: "Una cantera es una herida que la naturaleza empezó a sanar sola. El proyecto no la tapa: la convierte en ventana para mirar el cielo y la historia de la piedra…"
         },
         images: [
           {
@@ -2276,7 +2279,7 @@ export const INITIAL_TOURS: Tour[] = [
       {
         id: 'stop-cantera-4',
         order: 4,
-        title: 'Cima del Cerro La Cantera (51 msnm)',
+        title: "Cima del Cerro La Cantera (51 m s. n. m.)",
         subtitle: 'El mirador del paisaje de Santiago y el futuro vivero',
         category: 'viewpoint',
         location: {
@@ -2285,12 +2288,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Cima del Cerro La Cantera, San Bernardo'
         },
         triggerRadiusMeters: 35,
-        narrativeText: 'Desde la cima, solo 51 metros sobre el terreno, se domina el paisaje del valle central. Estos miradores estarán orientados a Santiago y a la Cordillera de los Andes. En este punto se instalarán los prototipos de restauración ecológica —jardines experimentales— y el vivero comunitario donde se propagarán las especies nativas que luego se plantarán en el cerro. La idea es que la cima sea, literalmente, la sala de clases más alta y verde de San Bernardo.',
+        narrativeText: "Desde la cima, solo 51 metros sobre el terreno, se domina el paisaje del valle central. Estos miradores estarán orientados a Santiago y a la cordillera de los Andes. En este punto se instalarán los prototipos de restauración ecológica —jardines experimentales— y el vivero comunitario donde se propagarán las especies nativas que luego se plantarán en el cerro. La idea es que la cima sea, literalmente, la sala de clases más alta y verde de San Bernardo.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 140,
           voiceName: 'Puck',
-          transcript: 'Estás a 51 metros... pero se sienten como mil. La cercanía del valle te recuerda que la naturaleza no necesita una cordillera entera para educar: una loma basta...'
+          transcript: "Estás a 51 metros… pero se sienten como mil. La cercanía del valle te recuerda que la naturaleza no necesita una cordillera entera para educar: una loma basta…"
         },
         images: [
           {
@@ -2323,7 +2326,7 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 130,
           voiceName: 'Puck',
-          transcript: 'El agua y el verde siempre tienden a unirse. El canal que ves frente a ti es el hilo que cose La Cantera al Chena, y al Quimey, y al resto del archipiélago verde de Santiago...'
+          transcript: "El agua y el verde siempre tienden a unirse. El canal que ves frente a ti es el hilo que cose La Cantera al Chena, y al Quimey, y al resto del archipiélago verde de Santiago…"
         },
         images: [
           {
@@ -2346,8 +2349,8 @@ export const INITIAL_TOURS: Tour[] = [
   {
     id: 'tour-los-muermos-paraiso-perdido',
     title: 'Sumérgete en el paraíso perdido de Los Muermos',
-    tagline: 'La verdadera aventura no tiene un mapa fijo, tiene tu propio ritmo',
-    description: 'Audioguía producida por El Viaje Por Chile (www.elviaje.cl) para la comuna de Los Muermos, en la costa del sur de Chile. Esta no es la típica excursión con horarios estrictos ni rutas obligatorias; es una experiencia autoguiada que te entrega las llaves de Los Muermos con total libertad. A través de audioguías personalizadas, tú decides el camino: ingresa desde el Aeropuerto El Tepual por la Ruta V-60, conecta desde Puerto Varas por la Ruta V-50 o aventúrate hacia los místicos rincones de Lolcura y Quenuir. La tecnología es tu brújula y la flexibilidad tu único itinerario: descubre la historia de la comuna, las pasarelas de Estaquilla, las dunas de Hua Huar y el paraíso gastronómico muermino.',
+    tagline: "La verdadera aventura sigue tu propio ritmo",
+    description: "Elige desde dónde empezar a recorrer Los Muermos. Puedes llegar desde el aeropuerto El Tepual por la ruta V-60 o desde Puerto Varas por la V-50, y explorar también los alrededores de Lolcura y Quenuir. Escucha cómo el bosque y el mar cambiaron los oficios de sus familias, recorre las pasarelas de Estaquilla y las dunas de Hua Huar y descubre sabores de la cocina muermina. Audioguía producida por El Viaje Por Chile para la comuna de Los Muermos.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Camino_A_Los_Muermos.jpg/1280px-Camino_A_Los_Muermos.jpg',
     city: 'Los Muermos',
     country: 'Chile',
@@ -2366,7 +2369,7 @@ export const INITIAL_TOURS: Tour[] = [
       name: 'Juan Carlos Castaing',
       avatar: '/images/juan-carlos-castaing.png',
       role: 'Creador de rutas autoguiadas y audioguías en El Viaje Por Chile',
-      bio: 'Autor de la audioguía "Sumérgete en el paraíso perdido de Los Muermos" publicada en izi.TRAVEL y gestor de www.elviaje.cl.',
+      bio: "Autor de la audioguía «Sumérgete en el paraíso perdido de Los Muermos» publicada en izi.TRAVEL y gestor de www.elviaje.cl.",
       verified: true
     },
     socialLinks: {
@@ -2405,7 +2408,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Plaza de Armas de Los Muermos, Antonio Varas 498, Región de Los Lagos'
         },
         triggerRadiusMeters: 60,
-        narrativeText: 'Hubo un tiempo en que este lugar no figuraba en ningún mapa. Era un reino de sombras perpetuas, custodiado por un ejército de ulmos colosales y una vegetación tan densa que la luz del sol rara vez lograba tocar el suelo. Solo los hacheros más audaces se atrevían a internarse en esta selva indómita, desafiando el silencio imponente del bosque.\n\nPero el destino de este territorio estaba a punto de cambiar.\n\nEn 1933, el murmullo de los árboles fue interrumpido por los primeros pasos de colonos decididos a reclamar estas tierras. Un año después, en 1934, cuatro hombres grabaron sus nombres en el corazón de la madera: Vicente Uribe, Vicente Torres, Gabriel Vásquez y Damián Vargas. Ellos no solo fundaron un pueblo; desafiaron a la naturaleza misma. Entre la niebla y el barro, levantaron la primera escuela y un retén policial, como estacas de civilización en medio de lo desconocido.\n\nEl bosque, sin embargo, guardaba un tesoro codiciado: el alerce, el gigante eterno de los Andes australes.\n\nLa llegada del gigante de hierro\n\nPara extraer los secretos de la selva, la comunidad necesitaba fuerza. En 1936, las campanas de una nueva iglesia comenzaron a resonar entre los cerros, uniendo las voluntades de los pobladores. Pero el verdadero hito que fracturó el aislamiento ocurrió en 1940. A través de los caminos de tierra, un monstruo de metal comenzó a abrirse paso rugiendo: el ferrocarril.\n\nEl tren no solo traía progreso; se llevaba el alma del bosque. Sus vagones partían cargados de alerce, esa madera incorruptible que construyó los techos y las iglesias de todo el sur de Chile. Cada viaje era una victoria del hombre sobre la geografía.\n\nPoco a poco, la oscuridad del bosque retrocedió para dar paso a la luz de los servicios básicos, a la vida, a la comunidad. El pequeño asentamiento de hacheros creció tanto que su antigua dependencia de Maullín ya no podía sostenerse. La identidad de este lugar era demasiado fuerte para ser una sombra.\n\nAsí, en el amanecer del 1 de enero de 1962, Los Muermos rompió sus cadenas y renació oficialmente como una comuna autónoma.\n\nTu ruta comienza aquí\n\nHoy, cuando recorras estas rutas y mires los campos abiertos, recuerda que bajo tus pies descansan las raíces de un bosque milenario que una vez lo cubrió todo. Los caminos que hoy transitas con total libertad fueron tallados a golpe de hacha y sudor.\n\nAbre bien los ojos, enciende tu audioguía y afina tu cámara... porque la historia de Los Muermos aún se respira en el aire. ¿Estás listo para descubrirla?',
+        narrativeText: "Hubo un tiempo en que este lugar no figuraba en ningún mapa. Era un reino de sombras perpetuas, custodiado por un ejército de ulmos colosales y una vegetación tan densa que la luz del sol rara vez lograba tocar el suelo. Solo los hacheros más audaces se atrevían a internarse en esta selva indómita, desafiando el silencio imponente del bosque.\n\nPero el destino de este territorio estaba a punto de cambiar.\n\nEn 1933, el murmullo de los árboles fue interrumpido por los primeros pasos de colonos decididos a reclamar estas tierras. Un año después, en 1934, cuatro hombres grabaron sus nombres en el corazón de la madera: Vicente Uribe, Vicente Torres, Gabriel Vásquez y Damián Vargas. Ellos no solo fundaron un pueblo; desafiaron a la naturaleza misma. Entre la niebla y el barro, levantaron la primera escuela y un retén policial, como estacas de civilización en medio de lo desconocido.\n\nEl bosque, sin embargo, guardaba un tesoro codiciado: el alerce, el gigante eterno de los Andes australes.\n\nLa llegada del gigante de hierro\n\nPara extraer los secretos de la selva, la comunidad necesitaba fuerza. En 1936, las campanas de una nueva iglesia comenzaron a resonar entre los cerros, uniendo las voluntades de los pobladores. Pero el verdadero hito que fracturó el aislamiento ocurrió en 1940. A través de los caminos de tierra, un monstruo de metal comenzó a abrirse paso rugiendo: el ferrocarril.\n\nEl tren no solo traía progreso; se llevaba el alma del bosque. Sus vagones partían cargados de alerce, esa madera incorruptible que construyó los techos y las iglesias de todo el sur de Chile. Cada viaje era una victoria del hombre sobre la geografía.\n\nPoco a poco, la oscuridad del bosque retrocedió para dar paso a la luz de los servicios básicos, a la vida, a la comunidad. El pequeño asentamiento de hacheros creció tanto que su antigua dependencia de Maullín ya no podía sostenerse. La identidad de este lugar era demasiado fuerte para ser una sombra.\n\nAsí, en el amanecer del 1 de enero de 1962, Los Muermos rompió sus cadenas y renació oficialmente como una comuna autónoma.\n\nTu ruta comienza aquí\n\nHoy, cuando recorras estas rutas y mires los campos abiertos, recuerda que bajo tus pies descansan las raíces de un bosque milenario que una vez lo cubrió todo. Los caminos que hoy transitas con total libertad fueron tallados a golpe de hacha y sudor.\n\nAbre bien los ojos, enciende tu audioguía y afina tu cámara… porque la historia de Los Muermos aún se respira en el aire. ¿Estás listo para descubrirla?",
         audio: {
           type: 'ai_generated',
           durationSeconds: 205,
@@ -2515,12 +2518,12 @@ export const INITIAL_TOURS: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 210,
           voiceName: 'Kore',
-          transcript: 'Cierra los ojos e inhala la sal, el yodo y el perfume de la selva fría que encuentra al Pacífico. La costa de Los Muermos es un paraíso de sabores: pulpos, locos carnosos, almejas y picorocos. La travesía comienza en la Hostería y Cabañas Punta Estaquilla, Rincón del Pacífico y El Pulpito, pasa por Joyas del Mar, Donde Doña Nubia y la Amasandería Cordillera. En Los Muermos, el Restaurante Congrio con Agallas ofrece el congrio frito en fuente blanca, la pieza entera rebozada a la chilota y el filete crujiente. La ruta continúa en Entre Esteros, La Madrina, Manhattan, Maguro Sushi, Rustik, Ofenashes y Casa Notro, para terminar el día con las cafeterías Meli, Aniccolato, Paihuén, Divina, Summer Love y Waff Haus. Cuando cae la noche, las tinajas de Estaquilla te esperan: Los Muermos es la memoria de un océano generoso que queda grabada para siempre en el paladar.'
+          transcript: "Antes de mirar la carta, escucha el mar. Si estás en Estaquilla, detente un momento. Sigue con el oído el ritmo de las olas.\n\nEntre la costa y el centro de Los Muermos, ese paisaje llega a la cocina. Vamos a seguirlo en un plato de congrio.\n\nImagina una olla de barro al centro de la mesa. El caldo humea. Justo antes de servirlo, una mano deja caer un puñado de hierbas frescas.\n\nEn El Congrio con Agallas también lo preparan frito. Si lo pruebas así, fíjate en el crujido del rebozado y en lo suave que es el pescado por dentro.\n\nAntes del primer bocado, acércate al plato. ¿Qué reconoces primero? ¿El aroma de las hierbas, el calor del caldo o el recuerdo del mar?\n\nCuando sigas tu recorrido, pregúntale a quien cocina de dónde viene el pescado. La respuesta también es parte de esta ruta."
         },
         images: [
           {
             id: 'img-muermos-gastronomia',
-            url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/8fcc8905-1703-4dbb-a1c0-c7f1402e3156_120x90.jpg',
+            url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/8fcc8905-1703-4dbb-a1c0-c7f1402e3156_1600x1200.jpg',
             caption: 'La gastronomía del Pacífico: especies y sabores de la cocina muermina',
             isPrimary: true
           }
@@ -2529,7 +2532,7 @@ export const INITIAL_TOURS: Tour[] = [
           website: 'https://www.elviaje.cl'
         },
         documents: [],
-        tips: 'Prueba el congrio "con agallas" en Los Muermos: es la especialidad insignia de la cocina local.',
+        tips: "Prueba el congrio «con agallas» en Los Muermos: es la especialidad insignia de la cocina local.",
         trivia: '¿Sabías que esta ruta une más de veinte mesas y cafeterías? Van desde la costa de Estaquilla hasta el centro de Los Muermos. Son paradas de sabor y de encuentro. La comida se convierte en parte del viaje.',
         estimatedStayMinutes: 80
       }
@@ -2537,9 +2540,9 @@ export const INITIAL_TOURS: Tour[] = [
   },
   {
     id: 'tour-puerto-montt-bizarro',
-    title: 'Puerto Montt Bizarro: experimentando curiosidades, miedos y misterios',
-    tagline: 'Historias oscuras, misteriosas... y también extrañas',
-    description: 'Audioguía producida por El Viaje Por Chile (www.elviaje.cl) y publicada originalmente en izi.TRAVEL. Puerto Montt te revelará sus historias oscuras, misteriosas y también extrañas: la fundación secreta de Vicente Pérez Rosales, exorcismos en la Catedral, los fantasmas de Casa Pauly, el Ovni de Pelluco, las animitas de Bellavista y los nombres prohibidos que se quisieron borrar del mapa. Trece paradas autoguiadas recorren el centro histórico, la costanera, Pelluco y el borde costero, cada una con su audio original, fotografías reales y las coordenadas exactas del lugar. Ponte los auriculares y atrévete a mirar la ciudad con otros ojos.',
+    title: "Puerto Montt bizarro: curiosidades, miedos y misterios",
+    tagline: "Historias oscuras, misteriosas… y también extrañas",
+    description: "Audioguía producida por El Viaje Por Chile (www.elviaje.cl) y publicada originalmente en izi.TRAVEL. Puerto Montt te revelará sus historias oscuras, misteriosas y también extrañas: la fundación secreta de Vicente Pérez Rosales, exorcismos en la Catedral, los fantasmas de Casa Pauly, el ovni de Pelluco, las animitas de Bellavista y los nombres prohibidos que se quisieron borrar del mapa. Trece paradas autoguiadas recorren el centro histórico, la costanera, Pelluco y el borde costero, cada una con su audio original, fotografías reales y las coordenadas exactas del lugar. Ponte los auriculares y atrévete a mirar la ciudad con otros ojos.",
     coverImage: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/815682dc-c64b-426e-b950-e23773916ccf_800x600.jpg',
     city: 'Puerto Montt',
     country: 'Chile',
@@ -2558,7 +2561,7 @@ export const INITIAL_TOURS: Tour[] = [
       name: 'Juan Carlos Castaing',
       avatar: '/images/juan-carlos-castaing.png',
       role: 'Creador de rutas autoguiadas y audioguías en El Viaje Por Chile',
-      bio: 'Autor de la audioguía "Puerto Montt Bizarro" publicada en izi.TRAVEL y gestor de www.elviaje.cl.',
+      bio: "Autor de la audioguía «Puerto Montt Bizarro» publicada en izi.TRAVEL y gestor de www.elviaje.cl.",
       verified: true
     },
     socialLinks: {
@@ -2589,7 +2592,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Paseo borde costero, frente al antiguo Astillero de Melipulli, Puerto Montt'
         },
         triggerRadiusMeters: 60,
-        narrativeText: 'En este lugar, el sitio donde se re-fundó Puerto Montt, puedes recordar su historia e imaginar sus pasos cuando caminaba por el Astillero de Melipulli, soñando con reclamar un trozo de historia en nuestro país y refundar la ciudad que hoy conoces.\n\nEl historiador Emilio Held, al referirse a los descendientes de los primeros colonizadores, hace referencia al acta fundacional de 1853, donde Vicente Pérez Rosales da cuenta de la ubicación de la nueva ciudad y el nombre que llevarían sus calles.\n\nPérez Rosales parecerá un misterioso artista para algunos y un heroico aventurero para otros. Además de nombrar esta ciudad y sus calles, fue también cronista y dibujante. En su poderío republicano no se le conocen vínculos directos con la masonería, aunque sí existen algunas líneas de investigación bizarras y dudosas que lo vinculan con sociedades secretas, conspiraciones, asesinatos y hasta con los famosos Iluminati de Baviera, el mundo de Dan Brown. Sobre ello, sobra la fantasía y falta la evidencia.\n\nUn dato relevante es que Rosales pertenecía al Clan de los Ochocientos, al Club Otomano y a la familia de los Larraín, un clan colonial anexado al poder de la Iglesia Católica. En su libro Recuerdos del Pasado destaca su visión fundacional de Chile, a veces progresista y otras colonialista. El escritor argentino César Aira lo consideró uno de los libros más bellos de nuestras literaturas; se difundió como folletín en el diario santiaguino La Época en 1882.\n\n¿Qué nombres secretos, posteriormente prohibidos, tuvimos antes de Rosales? Dos ejemplos: Cayenel y Melipulli. ¿Habrá otras toponimias olvidadas, secretas o prohibidas en Chile? Una parte de esta historia la seguiremos contando en la calle Antonio Varas.',
+        narrativeText: "Desde el antiguo astillero de Melipulli, donde se refundó Puerto Montt, imagina los pasos de Vicente Pérez Rosales mientras recorría el lugar y proyectaba la ciudad que hoy conoces.\n\nEl historiador Emilio Held, al referirse a los descendientes de los primeros colonizadores, hace referencia al acta fundacional de 1853, donde Vicente Pérez Rosales da cuenta de la ubicación de la nueva ciudad y el nombre que llevarían sus calles.\n\nPérez Rosales parecerá un misterioso artista para algunos y un heroico aventurero para otros. Además de nombrar esta ciudad y sus calles, fue también cronista y dibujante. En su poderío republicano no se le conocen vínculos directos con la masonería, aunque sí existen algunas líneas de investigación bizarras y dudosas que lo vinculan con sociedades secretas, conspiraciones, asesinatos y hasta con los famosos Iluminati de Baviera, el mundo de Dan Brown. Sobre ello, sobra la fantasía y falta la evidencia.\n\nUn dato relevante es que Rosales pertenecía al Clan de los Ochocientos, al Club Otomano y a la familia de los Larraín, un clan colonial anexado al poder de la Iglesia Católica. En su libro Recuerdos del Pasado destaca su visión fundacional de Chile, a veces progresista y otras colonialista. El escritor argentino César Aira lo consideró uno de los libros más bellos de nuestras literaturas; se difundió como folletín en el diario santiaguino La Época en 1882.\n\n¿Qué nombres secretos, posteriormente prohibidos, tuvimos antes de Rosales? Dos ejemplos: Cayenel y Melipulli. ¿Habrá otras toponimias olvidadas, secretas o prohibidas en Chile? Una parte de esta historia la seguiremos contando en la calle Antonio Varas.",
         audio: {
           type: 'uploaded_mp3',
           url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/21b1a163-448d-4b42-9118-72f7a4a5dfd8.m4a',
@@ -2620,7 +2623,7 @@ export const INITIAL_TOURS: Tour[] = [
       {
         id: 'stop-puertomontt-2',
         order: 2,
-        title: 'Un Monumento a la Colonización: Significados Ocultos',
+        title: "Un Monumento a la Colonización: significados Ocultos",
         subtitle: 'El bronce de los colonos alemanes y la misteriosa leyenda de Pichi Juan',
         category: 'monument',
         location: {
@@ -2629,7 +2632,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Plaza del Monumento a la Colonización Alemana, calle Antonio Varas, Puerto Montt'
         },
         triggerRadiusMeters: 60,
-        narrativeText: 'Los significados ocultos de edificios y monumentos históricos son ampliamente estudiados por los semiólogos, quienes estudian los símbolos y buscan sus significados ocultos. Así como en una película inspirada en Robert Langdon, el investigador protagonista del Código Da Vinci, hoy puedes desentrañar el misterio del Monumento a la Colonización Alemana.\n\n¿Por qué podemos decir que este monumento tiene múltiples significados? Entre 1846 y 1880, más de cinco mil alemanes llegaron a esta zona. Durante el proceso de inmigración alemana se llevó a cabo una importante transformación del paisaje natural, la ecología y el clima del territorio, al talarse el bosque nativo, dedicarse las tierras a la agricultura y a la ganadería, y movilizarse luego los colonos hacia Llanquihue, Osorno y el resto del sur hasta el Canal de Chacao y el Estuario de Reloncaví. La Ley de Colonización de 1845 buscaba que llegaran profesionales y gente que no tuviera mucho que perder, pero sí mucho que ganar, porque se prometió paz y prosperidad.\n\nAl observar este monumento con detención, verás que una figura destaca: la de Pichi Juan, un hombre con un hacha junto a un pequeño perro. Hoy los mapas nos guían sobre un terreno seguro, pero a los alemanes que llegaron se les dijo que encontrarían un poco más que un poblado y un poco menos que el camino directo a su casa en el lago. ¿Quién los pudo guiar? Aquí toma forma la enigmática leyenda recogida por Oreste Plath.\n\nPichi Juan era un famoso talador mapuche de mediana estatura, de tez morena y labios gruesos, de pelo negro y ojos brillantes, ansiosos de paisajes. Extraordinariamente listo, tal cual el puma. Conocía todos los vericuetos del bosque y siempre estaba pronto para sacar de apuros; muchas veces arrebataba vidas a la turbulencia de los ríos. Orientó a los colonos y les descubrió los misterios de la selva. Vicente Pérez Rosales, jefe de la Colonización, se dio cuenta de que este mapuche valía, lo invitó a integrar una caravana de exploración y le ofreció treinta pesos para que incendiara los bosques. Las llamas devoraron leguas y, durante un mes, el sol se oscureció al horizonte. La muerte del bosque ofreció a los primeros colonos los campos. Y Pichi Juan, hijo de la naturaleza bravía, fue dejado al margen por las ciudades: no se oye hablar más de él ni se sabe la fecha de su muerte. Valdivia, Osorno, Llanquihue... y hoy Puerto Montt lo tienen en su folklore.',
+        narrativeText: "Los significados ocultos de edificios y monumentos históricos son ampliamente estudiados por los semiólogos, quienes estudian los símbolos y buscan sus significados ocultos. Así como en una película inspirada en Robert Langdon, el investigador protagonista del Código Da Vinci, hoy puedes desentrañar el misterio del Monumento a la Colonización Alemana.\n\n¿Por qué podemos decir que este monumento tiene múltiples significados? Entre 1846 y 1880, más de cinco mil alemanes llegaron a esta zona. Durante el proceso de inmigración alemana se llevó a cabo una importante transformación del paisaje natural, la ecología y el clima del territorio, al talarse el bosque nativo, dedicarse las tierras a la agricultura y a la ganadería, y movilizarse luego los colonos hacia Llanquihue, Osorno y el resto del sur hasta el Canal de Chacao y el Estuario de Reloncaví. La Ley de Colonización de 1845 buscaba que llegaran profesionales y gente que no tuviera mucho que perder, pero sí mucho que ganar, porque se prometió paz y prosperidad.\n\nAl observar este monumento con detención, verás que una figura destaca: la de Pichi Juan, un hombre con un hacha junto a un pequeño perro. Hoy los mapas nos guían sobre un terreno seguro, pero a los alemanes que llegaron se les dijo que encontrarían un poco más que un poblado y un poco menos que el camino directo a su casa en el lago. ¿Quién los pudo guiar? Aquí toma forma la enigmática leyenda recogida por Oreste Plath.\n\nPichi Juan era un famoso talador mapuche de mediana estatura, de tez morena y labios gruesos, de pelo negro y ojos brillantes, ansiosos de paisajes. Extraordinariamente listo, tal cual el puma. Conocía todos los vericuetos del bosque y siempre estaba pronto para sacar de apuros; muchas veces arrebataba vidas a la turbulencia de los ríos. Orientó a los colonos y les descubrió los misterios de la selva. Vicente Pérez Rosales, jefe de la Colonización, se dio cuenta de que este mapuche valía, lo invitó a integrar una caravana de exploración y le ofreció treinta pesos para que incendiara los bosques. Las llamas devoraron leguas y, durante un mes, el sol se oscureció al horizonte. La muerte del bosque ofreció a los primeros colonos los campos. Y Pichi Juan, hijo de la naturaleza bravía, fue dejado al margen por las ciudades: no se oye hablar más de él ni se sabe la fecha de su muerte. Valdivia, Osorno, Llanquihue… y hoy Puerto Montt lo tienen en su folklore.",
         audio: {
           type: 'uploaded_mp3',
           url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/103094eb-1381-4a72-a719-8ba5bc3acbf4.m4a',
@@ -2669,7 +2672,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Gobernación Provincial, calle San Martín (Antonio Varas 410), Puerto Montt'
         },
         triggerRadiusMeters: 60,
-        narrativeText: 'Gran parte de las calles de la ciudad están cubiertas con algún alero o techumbre para prestar el servicio de refugio. En la calle San Martín es la misma Gobernación la que puede ofrecer un pequeño refugio, y por cierto, es un edificio de acceso público.\n\nLa entrega definitiva de la Gobernación Provincial fue en 1950, de estilo moderno y con formas muy austeras y limpias, destacando sobre el resto porque fue uno de los primeros edificios en altura de la terraza fundacional. Este ángulo de la calle San Martín es el que permite apreciar, tal vez de mejor manera, la Plaza de Armas. Este edificio también es parte de la Ruta de la Memoria de la Región de Los Lagos (calle Antonio Varas 410).\n\nEl mismo Vicente Pérez Rosales decía que la primera plaza pública que tuvo en Chile jardín fue la de Puerto Montt, y que no lucían en ella los árboles exóticos tan codiciados en el día, sino los vistosos de permanente verde y las no comunes flores que han adornado nuestras selvas. Esta plaza ha sufrido tantas remodelaciones como intentos ha tenido el hombre por doblegar a la naturaleza. El historiador local Pablo Fábrega Zelada cuenta que en 1892 este lugar vivió una gran transformación, al construirse la Plaza Manuel José Irarrázabal, que instaló un kiosko y una glorieta, reemplazados en 1943 por un nuevo estrado para la banda de músicos, en el costado sur.\n\nEste edificio, si bien es parte de la arquitectura y el legado histórico de la ciudad, muchos lo recuerdan con recelo y temor, porque también fue el lugar donde se detuvo y se juzgó a opositores de la dictadura de Augusto Pinochet en los años setenta y ochenta. Desde aquí se puede ver la catedral, la plaza y su nueva glorieta que data del año 2003, una suerte de odeón de pequeñas dimensiones destinada a espectáculos musicales y reuniones sociales. Fue ese mismo año que la plaza retomó su nombre original: Buenaventura Martínez, el capitán de fragata que fundó Puerto Montt junto a Vicente Pérez Rosales.',
+        narrativeText: "En muchas calles de la ciudad, los aleros y las techumbres sirven de refugio. En la calle San Martín es la misma Gobernación la que puede ofrecer un pequeño refugio, y por cierto, es un edificio de acceso público.\n\nLa entrega definitiva de la Gobernación Provincial fue en 1950, de estilo moderno y con formas muy austeras y limpias, destacando sobre el resto porque fue uno de los primeros edificios en altura de la terraza fundacional. Este ángulo de la calle San Martín es el que permite apreciar, tal vez de mejor manera, la Plaza de Armas. Este edificio también es parte de la Ruta de la Memoria de la Región de Los Lagos (calle Antonio Varas 410).\n\nEl mismo Vicente Pérez Rosales decía que la primera plaza pública que tuvo en Chile jardín fue la de Puerto Montt, y que no lucían en ella los árboles exóticos tan codiciados en el día, sino los vistosos de permanente verde y las no comunes flores que han adornado nuestras selvas. Esta plaza ha sufrido tantas remodelaciones como intentos ha tenido el hombre por doblegar a la naturaleza. El historiador local Pablo Fábrega Zelada cuenta que en 1892 este lugar vivió una gran transformación, al construirse la Plaza Manuel José Irarrázabal, que instaló un kiosko y una glorieta, reemplazados en 1943 por un nuevo estrado para la banda de músicos, en el costado sur.\n\nEste edificio, si bien es parte de la arquitectura y el legado histórico de la ciudad, muchos lo recuerdan con recelo y temor, porque también fue el lugar donde se detuvo y se juzgó a opositores de la dictadura de Augusto Pinochet en los años setenta y ochenta. Desde aquí se puede ver la catedral, la plaza y su nueva glorieta que data del año 2003, una suerte de odeón de pequeñas dimensiones destinada a espectáculos musicales y reuniones sociales. Fue ese mismo año que la plaza retomó su nombre original: Buenaventura Martínez, el capitán de fragata que fundó Puerto Montt junto a Vicente Pérez Rosales.",
         audio: {
           type: 'uploaded_mp3',
           url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/ea9ca46f-88a3-47b9-94a9-a6c984cc0779.m4a',
@@ -2700,8 +2703,8 @@ export const INITIAL_TOURS: Tour[] = [
       {
         id: 'stop-puertomontt-4',
         order: 4,
-        title: 'Una Plaza... aeterna transitus',
-        subtitle: 'La plaza que Rosales soñó y que más ha cambiado de Chile',
+        title: "Una Plaza… aeterna transitus",
+        subtitle: "La plaza que soñó Rosales y que ha cambiado con la ciudad",
         category: 'plaza',
         location: {
           lat: -41.47179,
@@ -2709,7 +2712,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Plaza de Armas Capitán de Fragata Buenaventura Martínez, Puerto Montt'
         },
         triggerRadiusMeters: 60,
-        narrativeText: 'Da mucho que pensar, sin pensar en conspiraciones, que Vicente Pérez Rosales, buen soñador, además de re-fundar una ciudad que ya tenía nombres, buscó remodelar y re-bautizar una plaza un tanto vaga, pero que de alguna forma ya existía con anterioridad: no se tiene una fecha clara de cómo era ni desde cuándo estaba allí.\n\nLa evidencia de sus sueños progresistas se conserva en los archivos de la colonia de Llanquihue, en la carta de don Vicente Pérez Rosales al Ministerio del Interior redactada el 18 de febrero de 1853. Allí expresa que la futura ciudad se llamará Puerto Montt y que la plaza central en cuya cabecera se colocó la primera piedra del templo dedicado al Santísimo Sacramento, obtuvo el nombre de Plaza Martínez, por ser este el primer marino chileno que tuvo la honra de anclar en un buque de guerra nacional en el citado puerto. Lo escrito fue aprobado oficialmente por el gobierno mediante un decreto supremo.\n\nAños más tarde, una nueva carta de Rosales expresaba la idea de un espacio en transición permanente: hablaba de dos plazas, una donde se encuentran la intendencia y la parroquia, y otra donde se alza el hospital y la capilla protestante. En la plaza se observaba una plantación de árboles y, en el centro, una hermosa reja circular para proteger un jardín.\n\nYa en 1872, una información oficial describe la plaza cerrada al Oeste por la intendencia y aduana, al Norte por la iglesia vice-parroquial en construcción, al Este por elegantes edificios particulares y abierta al Sur: no existía otro paseo público más que la Plaza de que acaba de hablarse. La denominación Plaza Martínez fue cambiada en 1892 por la de Manuel José Irarrázabal, aunque para la mayoría seguía siendo la Plaza de Armas.\n\n¿Cuántas veces ha cambiado este paisaje que llamamos Plaza? Esta ha sido la que más modificaciones o remodelaciones ha tenido en el tiempo desde la declaración de independencia en todo el territorio nacional. Muchos la han llamado hermosa, horrible, moderna, extraña, remodelada, indescifrable, bella y cambiante. La última remodelación responde a una iniciativa municipal y participativa llamada Plan Centro. ¿Qué te parece este lugar el día de hoy?',
+        narrativeText: "Da mucho que pensar, sin pensar en conspiraciones, que Vicente Pérez Rosales, buen soñador, además de refundar una ciudad que ya tenía nombres, buscó remodelar y rebautizar una plaza un tanto vaga, pero que de alguna forma ya existía con anterioridad: no se tiene una fecha clara de cómo era ni desde cuándo estaba allí.\n\nLa evidencia de sus sueños progresistas se conserva en los archivos de la colonia de Llanquihue, en la carta de don Vicente Pérez Rosales al Ministerio del Interior redactada el 18 de febrero de 1853. Allí expresa que la futura ciudad se llamará Puerto Montt y que la plaza central en cuya cabecera se colocó la primera piedra del templo dedicado al Santísimo Sacramento, obtuvo el nombre de Plaza Martínez, por ser este el primer marino chileno que tuvo la honra de anclar en un buque de guerra nacional en el citado puerto. Lo escrito fue aprobado oficialmente por el gobierno mediante un decreto supremo.\n\nAños más tarde, una nueva carta de Rosales expresaba la idea de un espacio en transición permanente: hablaba de dos plazas, una donde se encuentran la intendencia y la parroquia, y otra donde se alza el hospital y la capilla protestante. En la plaza se observaba una plantación de árboles y, en el centro, una hermosa reja circular para proteger un jardín.\n\nYa en 1872, una información oficial describe la plaza cerrada al Oeste por la intendencia y aduana, al Norte por la iglesia vice-parroquial en construcción, al Este por elegantes edificios particulares y abierta al Sur: no existía otro paseo público más que la Plaza de que acaba de hablarse. La denominación Plaza Martínez fue cambiada en 1892 por la de Manuel José Irarrázabal, aunque para la mayoría seguía siendo la Plaza de Armas.\n\n¿Cuántas veces ha cambiado este paisaje que llamamos Plaza? Esta ha sido la que más modificaciones o remodelaciones ha tenido en el tiempo desde la declaración de independencia en todo el territorio nacional. Muchos la han llamado hermosa, horrible, moderna, extraña, remodelada, indescifrable, bella y cambiante. La última remodelación responde a una iniciativa municipal y participativa llamada Plan Centro. ¿Qué te parece este lugar el día de hoy?",
         audio: {
           type: 'uploaded_mp3',
           url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/ff4a4dd8-a618-485e-8817-72e66c4eacf4.m4a',
@@ -2741,7 +2744,7 @@ export const INITIAL_TOURS: Tour[] = [
         id: 'stop-puertomontt-5',
         order: 5,
         title: 'La Catedral y los Exorcismos',
-        subtitle: 'El templo de alerce, la visita papal y la "endemoniada puertomontina"',
+        subtitle: "El templo de alerce, la visita papal y la «endemoniada puertomontina»",
         category: 'church',
         location: {
           lat: -41.47062,
@@ -2829,12 +2832,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Muelle de Paseo de Puerto Montt, Paseo de la Costanera'
         },
         triggerRadiusMeters: 60,
-        narrativeText: '¿Te has dado cuenta de que todo siempre mira al Norte? Desde este muelle puedes invertir un polo magnético y mirar al mar, imaginando a quienes navegaron aquí por cientos de años... mirando al sur. ¿Cuántas embarcaciones han tocado estas aguas? ¿Quiénes fueron ellas?\n\nConstruido inicialmente en madera, frente a la plaza, este moderno muelle nos muestra el sumergido recuerdo de lo que hace más de 15.000 años fue un paisaje de gigantescos bosques de alerces y cipreses que tocaban el hielo de los glaciares. Ese bosque cubrió gran parte del territorio, desde la costa hasta algunos valles interiores, y luego se hundió. Hasta mediados del siglo XIX, lo que quedó fue quemado y también extraído.\n\nA partir de 1977, el antropólogo estadounidense Tom Dillehay publicó que el sitio de Monte Verde posiblemente cambió toda forma de comprender el poblamiento. Anterior a ello se creía que el hombre había llegado únicamente por el norte de Asia. Pero hoy ya se habla de un Monte Verde de 14.500 años atrás, tal vez más antiguo, poblado por posibles navegantes provenientes del Océano Pacífico. Sin lugar a dudas ha surgido un debate científico que dice que este sitio tal vez no tiene más de 8.000 años. Lo que está claro es que sobre este tema no está todo dicho.\n\nSobre los primeros habitantes, podemos decir que su relación con el bosque y el mar fue algo fundamental. Eran nómades, y aunque aún no sabemos cómo se relacionan directamente con la cultura williche, sabemos que utilizaban medicinas similares y compartían el uso de una farmacopea botánica que ha perdurado hasta hoy.\n\nDurante los años 2011 y 2013, un equipo de arqueólogos inspeccionó el área de Pichiquillaipe, en la Carretera Austral: se registró un conchal arqueológico, además de restos de estructuras vinculables a corrales de pesca, y se advirtió la presencia de un corral de pesca de grandes dimensiones. Los vecinos del bordemar hicieron un informe enviado al Consejo de Monumentos Nacionales para postular los sitios a Monumento Histórico, valorando evidencia arqueológica que podría tener más de 6.000 años. Los herederos de este borde costero, pescadores artesanales y habitantes de la Carretera Austral, al mirar al sur se hicieron una pregunta que hoy puedes hacerte tú: ¿acaso no vendré también de este mismo lugar?',
+        narrativeText: "¿Te has dado cuenta de que todo parece mirar hacia el norte? Desde este muelle puedes invertir un polo magnético y mirar al mar, imaginando a quienes navegaron aquí por cientos de años… mirando al sur. ¿Cuántas embarcaciones han tocado estas aguas? ¿Quiénes fueron ellas?\n\nConstruido inicialmente en madera, frente a la plaza, este moderno muelle nos muestra el sumergido recuerdo de lo que hace más de 15 000 años fue un paisaje de gigantescos bosques de alerces y cipreses que tocaban el hielo de los glaciares. Ese bosque cubrió gran parte del territorio, desde la costa hasta algunos valles interiores, y luego se hundió. Hasta mediados del siglo XIX, lo que quedó fue quemado y también extraído.\n\nA partir de 1977, el antropólogo estadounidense Tom Dillehay publicó que el sitio de Monte Verde posiblemente cambió toda forma de comprender el poblamiento. Anterior a ello se creía que el hombre había llegado únicamente por el norte de Asia. Pero hoy ya se habla de un Monte Verde de 14 500 años atrás, tal vez más antiguo, poblado por posibles navegantes provenientes del Océano Pacífico. Sin lugar a dudas ha surgido un debate científico que dice que este sitio tal vez no tiene más de 8000 años. Lo que está claro es que sobre este tema no está todo dicho.\n\nSobre los primeros habitantes, podemos decir que su relación con el bosque y el mar fue algo fundamental. Eran nómades, y aunque aún no sabemos cómo se relacionan directamente con la cultura williche, sabemos que utilizaban medicinas similares y compartían el uso de una farmacopea botánica que ha perdurado hasta hoy.\n\nDurante los años 2011 y 2013, un equipo de arqueólogos inspeccionó el área de Pichiquillaipe, en la Carretera Austral: se registró un conchal arqueológico, además de restos de estructuras vinculables a corrales de pesca, y se advirtió la presencia de un corral de pesca de grandes dimensiones. Los vecinos del bordemar hicieron un informe enviado al Consejo de Monumentos Nacionales para postular los sitios a Monumento Histórico, valorando evidencia arqueológica que podría tener más de 6000 años. Los herederos de este borde costero, pescadores artesanales y habitantes de la Carretera Austral, al mirar al sur se hicieron una pregunta que hoy puedes hacerte tú: ¿acaso no vendré también de este mismo lugar?",
         audio: {
           type: 'uploaded_mp3',
           url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/c907c37b-93f8-407e-9945-fd2bab03e8cd.m4a',
           durationSeconds: 225,
-          transcript: 'Desde este muelle puedes invertir el polo magnético: mirar al sur, hacia donde navegaron miles de embarcaciones. Hace 15.000 años esto era un paisaje de gigantescos bosques sumergidos. Y aquí cerca se juega uno de los grandes misterios del poblamiento americano: Monte Verde, con posible presencia humana de 14.500 años, tal vez navegantes del Pacífico. En Pichiquillaipe, en la Carretera Austral, los arqueólogos registraron conchales y corrales de pesca de miles de años, postulados a Monumento Histórico. Pescadores y habitantes del borde costero se preguntan al mirar el sur: ¿no vendré también de este mismo lugar?'
+          transcript: "Desde este muelle puedes invertir el polo magnético: mirar al sur, hacia donde navegaron miles de embarcaciones. Hace 15 000 años esto era un paisaje de gigantescos bosques sumergidos. Y aquí cerca se juega uno de los grandes misterios del poblamiento americano: Monte Verde, con posible presencia humana de 14 500 años, tal vez navegantes del Pacífico. En Pichiquillaipe, en la Carretera Austral, los arqueólogos registraron conchales y corrales de pesca de miles de años, postulados a Monumento Histórico. Pescadores y habitantes del borde costero se preguntan al mirar el sur: ¿no vendré también de este mismo lugar?"
         },
         images: [
           {
@@ -2846,7 +2849,7 @@ export const INITIAL_TOURS: Tour[] = [
           {
             id: 'img-puertomontt-7-b',
             url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/8ec6f7fc-c2cd-48ce-8a86-cfbb1a564129_800x600.jpg',
-            caption: 'Bajo el muelle se esconde un paisaje de bosques sumergidos desde hace 15.000 años'
+            caption: "Bajo el muelle se esconde un paisaje de bosques sumergidos desde hace 15 000 años"
           }
         ],
         socialLinks: {
@@ -2854,14 +2857,14 @@ export const INITIAL_TOURS: Tour[] = [
         },
         documents: [],
         tips: 'Recorre el paseo del muelle hacia el mar: en días despejados verás la isla Tenglo y, hacia el sur, el golfo de Reloncaví.',
-        trivia: '¿Sabías que el sitio de Monte Verde cambió lo que sabíamos del poblamiento de América? Está al sur de Puerto Montt y sugirió presencia humana de unos 14.500 años. Sus hallazgos apuntan a navegantes llegados por el Pacífico. Es uno de los yacimientos más importantes del continente.',
+        trivia: "¿Sabías que el sitio de Monte Verde cambió lo que sabíamos del poblamiento de América? Está al sur de Puerto Montt y sugirió presencia humana de unos 14 500 años. Sus hallazgos apuntan a navegantes llegados por el Pacífico. Es uno de los yacimientos más importantes del continente.",
         estimatedStayMinutes: 40
       },
       {
         id: 'stop-puertomontt-8',
         order: 8,
         title: 'Una escultura un tanto bizarra',
-        subtitle: '"Sentados frente al mar", el ícono kitsch que sobrevivió al plebiscito',
+        subtitle: "«Sentados frente al mar», el ícono kitsch que sobrevivió al plebiscito",
         category: 'art',
         location: {
           lat: -41.47333,
@@ -2880,7 +2883,7 @@ export const INITIAL_TOURS: Tour[] = [
           {
             id: 'img-puertomontt-8-a',
             url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/5146f7e4-8307-40e9-ad9b-d9b2a7a73216_800x600.jpg',
-            caption: 'Los "pololos" de la costanera: el ícono fotografiado de Puerto Montt',
+            caption: "Los «pololos» de la costanera: el ícono fotografiado de Puerto Montt",
             isPrimary: true
           },
           {
@@ -2909,7 +2912,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Casa del Arte Diego Rivera, Quillota 116, Puerto Montt'
         },
         triggerRadiusMeters: 60,
-        narrativeText: 'El terremoto del 22 de mayo de 1960 destruyó una buena parte de la ciudad: casas familiares, la estación de trenes y también la Casa de Botes, donde pintores y artistas de la ciudad se reunían. Desde hace décadas, la Casa del Arte Diego Rivera ya existe: fue inaugurada el 16 de noviembre de 1964 con la concurrencia de la esposa del Presidente de México, Eva Sámano de López Mateos.\n\nEste edificio frente a la calle Antonio Varas lleva el nombre del famoso pintor y muralista mexicano Diego Rivera, en agradecimiento al pueblo de México por su generosa colaboración al construirlo como recinto para artistas y pintores de la zona. El edificio reemplazó a la fragmentada Casa de Botes; su arquitectura fue encargada a Sergio Soza, quien la terminó en 1964. Hoy es una parada obligada para apreciar sus llamativas exposiciones y para disfrutar de eventos como los Temporales Teatrales.\n\nPero tal vez te preguntarás qué había aquí antes. Puerto Montt fue fundada hace más de cien años antes del terremoto del sesenta, y sus cambios han sido muy dramáticos y rápidos. Podemos recordar a algunos de los fantasmas que deambulan por sus calles aledañas, como en su calle paralela, Urmeneta. A modo de ejemplo, donde hoy se ubica el Mall Paseo Costanera, antiguamente teníamos una estación de trenes, la estación más austral de Chile, construida en 1913 y hoy sepultada en el concreto. Tampoco podemos olvidar a los que aquí habitaron hace más de cien años y que hoy vemos como sombras, en el repicar del viento y en las gotas de lluvia resonando en los techos.\n\nEs el caso de antiguas casonas, como donde hoy está el edificio de la Cámara Chilena de la Construcción o la Caja de Compensación Los Héroes. En este último edificio, una casona alemana de tejuelas de alerce, se encontraba el restaurante de mis padres, el Balzac, fundado a comienzos de los años noventa en honor al escritor francés. Un espacio dedicado a la gastronomía local y también donde se reunía una sociedad secreta, o no tanto: el Club de la Patagonia, un grupo de amigos de tradicionales tertulias. Lo que pocos sabían era que la casa en que se reunían era habitada por los fantasmas de Decher y Geise, los topógrafos alemanes que hicieron el trazado de la ciudad.\n\nMuchas casas se las han llevado los incendios, que como viejos alerces quemados han servido para construir el bizarro progreso de una peculiar ciudad. Algunos edificios han perdurado, y puedes ver el arte de sus arquitectos plasmado por el pintor Eduardo Rosas.',
+        narrativeText: "El terremoto del 22 de mayo de 1960 destruyó una buena parte de la ciudad: casas familiares, la estación de trenes y también la Casa de Botes, donde pintores y artistas de la ciudad se reunían. La Casa del Arte Diego Rivera se inauguró el 16 de noviembre de 1964 con la concurrencia de la esposa del Presidente de México, Eva Sámano de López Mateos.\n\nEste edificio frente a la calle Antonio Varas lleva el nombre del famoso pintor y muralista mexicano Diego Rivera, en agradecimiento al pueblo de México por su generosa colaboración al construirlo como recinto para artistas y pintores de la zona. El edificio reemplazó a la fragmentada Casa de Botes; su arquitectura fue encargada a Sergio Soza, quien la terminó en 1964. Hoy es una parada obligada para apreciar sus llamativas exposiciones y para disfrutar de eventos como los Temporales Teatrales.\n\nPero tal vez te preguntarás qué había aquí antes. Puerto Montt fue fundada hace más de cien años antes del terremoto del sesenta, y sus cambios han sido muy dramáticos y rápidos. Podemos recordar a algunos de los fantasmas que deambulan por sus calles aledañas, como en su calle paralela, Urmeneta. A modo de ejemplo, donde hoy se ubica el Mall Paseo Costanera, antiguamente teníamos una estación de trenes, la estación más austral de Chile, construida en 1913 y hoy sepultada en el concreto. Tampoco podemos olvidar a los que aquí habitaron hace más de cien años y que hoy vemos como sombras, en el repicar del viento y en las gotas de lluvia resonando en los techos.\n\nEs el caso de antiguas casonas, como donde hoy está el edificio de la Cámara Chilena de la Construcción o la Caja de Compensación Los Héroes. En este último edificio, una casona alemana de tejuelas de alerce, se encontraba el restaurante de mis padres, el Balzac, fundado a comienzos de los años noventa en honor al escritor francés. Un espacio dedicado a la gastronomía local y también donde se reunía una sociedad secreta, o no tanto: el Club de la Patagonia, un grupo de amigos de tradicionales tertulias. Lo que pocos sabían era que la casa en que se reunían era habitada por los fantasmas de Decher y Geise, los topógrafos alemanes que hicieron el trazado de la ciudad.\n\nMuchas casas se las han llevado los incendios, que como viejos alerces quemados han servido para construir el bizarro progreso de una peculiar ciudad. Algunos edificios han perdurado, y puedes ver el arte de sus arquitectos plasmado por el pintor Eduardo Rosas.",
         audio: {
           type: 'uploaded_mp3',
           url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/29821c59-6242-46d9-8204-aaca9bfb2f0a.m4a',
@@ -2949,7 +2952,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Calle Antonio Varas, barrio Cayenel, Puerto Montt'
         },
         triggerRadiusMeters: 60,
-        narrativeText: 'Estás visitando una calle que hoy es lo que históricamente siempre ha sido: el barrio de la actividad económica y social de la ciudad. Antonio Varas fue ministro de Manuel Montt, y Vicente Pérez Rosales, en su libro Recuerdos del Pasado, nos hablará sobre esta extraña fundación.\n\nLo raro, o no tanto, fue nombrar calles que aparentemente ya existían con los nombres de dirigentes de la época, diciendo que Melipulli era un pedazo de tierra impreciso y que semejante denominación de ciudad no se encuentra en mapa geográfico ninguno. Melipulli es un territorio en la costa norte del Seno de Reloncaví que fue re-fundado, bautizado como el Puerto Montt que conocemos. Lo curioso es que la fundación es casi secreta y el nombre profano pasa con el tiempo a ser el nombre secreto de la ciudad de las cuatro colinas. El plan de Rosales funcionó a la perfección.\n\nRosales se refiere al nombre prohibido de Cayenel, o Callenel, como aquel donde se echaron los cimientos de ese pueblo cuyo nombre se quiere en vano hacer olvidar, y culmina el tema con una frase enigmática y casi críptica: Llámese, pues, Callenel y no Melipulli, si se quiere perpetuar el sistema español, y con él negar al César lo que sólo al César pertenece. Callenel debía ser innombrable.\n\nFue en una ceremonia en la que participaron Vicente Pérez Rosales, el comandante gobernador de Chiloé José Ramírez, el capitán de fragata Buenaventura Martínez, el párroco Miguel Sevilla y el alemán Santiago Foltz donde se tomó la iniciativa de fundar Puerto Montt en los márgenes de la bahía de esas cuatro colinas, el 12 de febrero de 1853. Cuatro meses y medio después, el 27 de junio, mediante dos decretos de gobierno, el Presidente Manuel Montt creó el Territorio de Colonización de Llanquihue y fundó oficialmente el poblado Astillero de Melipulli, en la misma fundación del Puerto Montt de Rosales. Al parecer todavía era apresurado decir a viva voz que la futura ciudad llevaría el nombre del actual presidente... aunque ese era el verdadero plan.\n\nMelipulli fue establecido como cabecera de la nueva división administrativa y Rosales quedó designado como intendente, cargo que mantuvo hasta 1854. El historiador Pablo Fábrega señala que Callenel era el nombre original que tuvo hasta 1930 el sector de calle Antonio Varas, entre calle Chillán y la subida de Vicente Pérez Rosales, que en ese entonces era el camino a Maullín, con pobladores de origen chilote que parecían perpetuar el nombre prohibido de Cayenel. Según la leyenda, provendría de un lonko mapuche-huilliche que habría vivido aquí en la época del levantamiento indígena contra los españoles, a fines del siglo XVI.',
+        narrativeText: "Estás en una calle que ha sido, históricamente, un punto de encuentro y de actividad comercial de la ciudad. Antonio Varas fue ministro de Manuel Montt, y Vicente Pérez Rosales, en su libro Recuerdos del Pasado, nos hablará sobre esta extraña fundación.\n\nLo raro, o no tanto, fue nombrar calles que aparentemente ya existían con los nombres de dirigentes de la época, diciendo que Melipulli era un pedazo de tierra impreciso y que semejante denominación de ciudad no se encuentra en mapa geográfico ninguno. Melipulli es un territorio en la costa norte del Seno de Reloncaví que fue refundado, bautizado como el Puerto Montt que conocemos. Lo curioso es que la fundación es casi secreta y el nombre profano pasa con el tiempo a ser el nombre secreto de la ciudad de las cuatro colinas. El plan de Rosales funcionó a la perfección.\n\nRosales se refiere al nombre prohibido de Cayenel, o Callenel, como aquel donde se echaron los cimientos de ese pueblo cuyo nombre se quiere en vano hacer olvidar, y culmina el tema con una frase enigmática y casi críptica: Llámese, pues, Callenel y no Melipulli, si se quiere perpetuar el sistema español, y con él negar al César lo que sólo al César pertenece. Callenel debía ser innombrable.\n\nFue en una ceremonia en la que participaron Vicente Pérez Rosales, el comandante gobernador de Chiloé José Ramírez, el capitán de fragata Buenaventura Martínez, el párroco Miguel Sevilla y el alemán Santiago Foltz donde se tomó la iniciativa de fundar Puerto Montt en los márgenes de la bahía de esas cuatro colinas, el 12 de febrero de 1853. Cuatro meses y medio después, el 27 de junio, mediante dos decretos de gobierno, el Presidente Manuel Montt creó el Territorio de Colonización de Llanquihue y fundó oficialmente el poblado Astillero de Melipulli, en la misma fundación del Puerto Montt de Rosales. Al parecer todavía era apresurado decir a viva voz que la futura ciudad llevaría el nombre del actual presidente… aunque ese era el verdadero plan.\n\nMelipulli fue establecido como cabecera de la nueva división administrativa y Rosales quedó designado como intendente, cargo que mantuvo hasta 1854. El historiador Pablo Fábrega señala que Callenel era el nombre original que tuvo hasta 1930 el sector de calle Antonio Varas, entre calle Chillán y la subida de Vicente Pérez Rosales, que en ese entonces era el camino a Maullín, con pobladores de origen chilote que parecían perpetuar el nombre prohibido de Cayenel. Según la leyenda, provendría de un lonko mapuche-huilliche que habría vivido aquí en la época del levantamiento indígena contra los españoles, a fines del siglo XVI.",
         audio: {
           type: 'uploaded_mp3',
           url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/165e6503-6dfa-4183-80fa-413505a77341.m4a',
@@ -2981,7 +2984,7 @@ export const INITIAL_TOURS: Tour[] = [
         id: 'stop-puertomontt-11',
         order: 11,
         title: 'La Intendencia y la Morgue',
-        subtitle: 'El ex hospital regional que guarda una morgue y altas jerarquías',
+        subtitle: "El exhospital regional que guarda una morgue y altas jerarquías",
         category: 'secret',
         location: {
           lat: -41.4722,
@@ -3020,8 +3023,8 @@ export const INITIAL_TOURS: Tour[] = [
       {
         id: 'stop-puertomontt-12',
         order: 12,
-        title: 'El "Caso Roswell" de Puerto Montt',
-        subtitle: 'El Ovni de Pelluco: la gran luz violácea del 31 de julio de 1965',
+        title: "El «Caso Roswell» de Puerto Montt",
+        subtitle: "El ovni de Pelluco: la gran luz violácea del 31 de julio de 1965",
         category: 'secret',
         location: {
           lat: -41.4874,
@@ -3040,7 +3043,7 @@ export const INITIAL_TOURS: Tour[] = [
           {
             id: 'img-puertomontt-12-a',
             url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/245d1def-2660-482f-a2ba-304f0cfc130e_800x600.jpg',
-            caption: 'El balneario de Pelluco: el cielo del "Caso Roswell" de Puerto Montt',
+            caption: "El balneario de Pelluco: el cielo del «Caso Roswell» de Puerto Montt",
             isPrimary: true
           },
           {
@@ -3101,9 +3104,9 @@ export const INITIAL_TOURS: Tour[] = [
   },
   {
     id: 'tour-lago-llanquihue',
-    title: 'El Lago Llanquihue y los Pioneros Alemanes: Naturaleza y Herencia Teutona',
-    tagline: 'Audioguía Oficial El Viaje Por Chile • Lago Llanquihue, volcán Osorno y las ciudades de madera de la colonización',
-    description: 'Audioguía producida por El Viaje Por Chile (www.elviaje.cl). Recorre el circuito del segundo lago más grande de Chile y la cuna de la colonización alemana en el sur: el paseo costero de Puerto Varas frente al volcán Osorno, la iglesia neogótica de madera del Sagrado Corazón, la tradición musical de Frutillar con su Teatro del Lago, el muelle histórico de Puerto Octay y las aguas turquesa de los Saltos del Petrohué en el parque nacional más antiguo del país.',
+    title: "El lago Llanquihue y los pioneros alemanes: naturaleza y herencia teutona",
+    tagline: "Audioguía oficial de El Viaje Por Chile • Lago Llanquihue, volcán Osorno y las ciudades de madera de la colonización",
+    description: "Recorre el lago Llanquihue, el segundo más grande de Chile. En Puerto Varas, mira el volcán Osorno desde la costanera y conoce la iglesia de madera del Sagrado Corazón. Sigue por el Teatro del lago, en Frutillar, y por el muelle histórico de Puerto Octay antes de llegar a los saltos del Petrohué. Audioguía producida por El Viaje Por Chile.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Volcan_Osorno%2C_Lago_Llanquihue%2C_Puerto_Varas.JPG/1280px-Volcan_Osorno%2C_Lago_Llanquihue%2C_Puerto_Varas.JPG',
     city: 'Puerto Varas y Cuenca del Lago Llanquihue',
     country: 'Chile',
@@ -3162,24 +3165,24 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Costanera de Puerto Varas, paseo peatonal frente al lago, Puerto Varas'
         },
         triggerRadiusMeters: 60,
-        narrativeText: 'Estás frente al Lago Llanquihue, con casi 860 kilómetros cuadrados el segundo lago más grande de Chile, superado solo por el General Carrera en la Patagonia. Su forma irregular recuerda huellas de un gigante: en realidad es el resultado de las grandes glaciaciones, cuando los hielos avanzaron y esculpieron esta cubeta que hoy reúne aguas frías y transparentes de origen glacial.\n\nDel otro lado del espejo de agua, como un centinela, se levanta el volcán Osorno. Su cono casi perfecto, coronado de nieves eternas a 2.652 metros de altura, es uno de los íconos geográficos más fotografiados de Chile. Aunque parece dormido, es un estratovolcán activo: su última gran erupción ocurrió en 1835 según los reportes de Charles Darwin, que lo contempló desde la isla de Chiloé. Aún hoy se aprecian sus fumarolas, recordándonos que ladera abajo el paisaje entero está hecho de su lava.\n\nPara los mapuche-huilliche, el Osorno era un ser sagrado encadenado al lago. Cuentan que Tren Tren Vilú, la serpiente de la tierra, y Cai Cai Vilú, la del mar, disputaron la suerte del mundo en estas tierras, y que el volcán guarda el eco de aquella pelea. Mientras tanto, los colonos alemanes que llegaron en 1852 fundaron Puerto Varas a orillas de estas aguas, y hoy el lago les devuelve el reflejo de su herencia en cada ciudad que bordea.',
+        narrativeText: "Estás frente al lago Llanquihue. Con casi 860 kilómetros cuadrados, es el segundo lago más grande de Chile, después del General Carrera, en la Patagonia. Su forma irregular recuerda huellas de un gigante: en realidad es el resultado de las grandes glaciaciones, cuando los hielos avanzaron y esculpieron esta cubeta que hoy reúne aguas frías y transparentes de origen glacial.\n\nDel otro lado del espejo de agua, como un centinela, se levanta el volcán Osorno. Su cono casi perfecto, coronado de nieves eternas a 2652 metros de altura, es uno de los íconos geográficos más fotografiados de Chile. Aunque parece dormido, es un estratovolcán activo: su última gran erupción ocurrió en 1835 según los reportes de Charles Darwin, que lo contempló desde la isla de Chiloé. Aún hoy se aprecian sus fumarolas, recordándonos que ladera abajo el paisaje entero está hecho de su lava.\n\nPara los mapuche-huilliche, el Osorno era un ser sagrado encadenado al lago. Cuentan que Tren Tren Vilú, la serpiente de la tierra, y Cai Cai Vilú, la del mar, disputaron la suerte del mundo en estas tierras, y que el volcán guarda el eco de aquella pelea. Mientras tanto, los colonos alemanes que llegaron en 1852 fundaron Puerto Varas a orillas de estas aguas, y hoy el lago les devuelve el reflejo de su herencia en cada ciudad que bordea.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 165,
           voiceName: 'Zephyr',
-          transcript: 'Frente a ti, el Lago Llanquihue: el segundo más grande de Chile, con casi 860 kilómetros cuadrados de agua glacial. Al otro lado se eleva el volcán Osorno, un cono perfecto de 2.652 metros, activo aunque parece dormido. Darwin observó su erupción de 1835 desde Chiloé. Para los mapuche-huilliche, el Osorno es el guardián del lago, protagonista de la pelea eterna entre las serpientes Tren Tren Vilú y Cai Cai Vilú. En 1852, los colonos alemanes fundaron Puerto Varas junto a esta orilla. El volcán, dicen, vigila cada reflejo del lago.'
+          transcript: "Frente a ti, el lago Llanquihue: el segundo más grande de Chile, con casi 860 kilómetros cuadrados de agua glacial. Al otro lado se eleva el volcán Osorno, un cono perfecto de 2652 metros, activo aunque parece dormido. Darwin observó su erupción de 1835 desde Chiloé. Para los mapuche-huilliche, el Osorno es el guardián del lago, protagonista de la pelea eterna entre las serpientes Tren Tren Vilú y Cai Cai Vilú. En 1852, los colonos alemanes fundaron Puerto Varas junto a esta orilla. El volcán, dicen, vigila cada reflejo del lago."
         },
         images: [
           {
             id: 'img-llanquihue-1-a',
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Volcan_Osorno%2C_Lago_Llanquihue%2C_Puerto_Varas.JPG/1280px-Volcan_Osorno%2C_Lago_Llanquihue%2C_Puerto_Varas.JPG',
-            caption: 'El volcán Osorno nevado sobre el Lago Llanquihue, visto desde la costanera de Puerto Varas',
+            caption: "El volcán Osorno nevado sobre el lago Llanquihue, visto desde la costanera de Puerto Varas",
             isPrimary: true
           },
           {
             id: 'img-llanquihue-1-b',
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Volcan_Osorno_y_Lago_Llanquihue.JPG/1280px-Volcan_Osorno_y_Lago_Llanquihue.JPG',
-            caption: 'El cono perfecto del Osorno y las aguas heladas del Lago Llanquihue'
+            caption: "El cono perfecto del Osorno y las aguas heladas del lago Llanquihue"
           }
         ],
         socialLinks: {
@@ -3187,7 +3190,7 @@ export const INITIAL_TOURS: Tour[] = [
         },
         documents: [],
         tips: 'Madruga o ven al atardecer: con luz rasante el volcán se pinta de rosado y el lago alcanza un azul profundo. El viento del oeste levanta oleaje por la tarde, así que la mejor hora para fotografiar la costa es por la mañana.',
-        trivia: '¿Sabías que el lago Llanquihue es el segundo más grande de Chile? Tiene unos 860 kilómetros cuadrados. Junto a él se alza el volcán Osorno, un estratovolcán de 2.652 metros cuya erupción de 1835 fue registrada por Charles Darwin. Ciencia y paisaje se encuentran en este rincón.',
+        trivia: "¿Sabías que el lago Llanquihue es el segundo más grande de Chile? Tiene unos 860 kilómetros cuadrados. Junto a él se alza el volcán Osorno, un estratovolcán de 2652 metros cuya erupción de 1835 fue registrada por Charles Darwin. Ciencia y paisaje se encuentran en este rincón.",
         estimatedStayMinutes: 30
       },
       {
@@ -3233,7 +3236,7 @@ export const INITIAL_TOURS: Tour[] = [
       {
         id: 'stop-llanquihue-3',
         order: 3,
-        title: 'Frutillar Bajo y el Teatro del Lago',
+        title: "Frutillar Bajo y el Teatro del lago",
         subtitle: 'La capital musical del sur y la postal de los molinos de agua',
         category: 'history',
         location: {
@@ -3242,24 +3245,24 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Teatro del Lago y costanera de Frutillar Bajo, Avenida Bernardo Philippi 1000, Frutillar'
         },
         triggerRadiusMeters: 60,
-        narrativeText: 'Bienvenido a Frutillar, la ciudad que nació en 1856 junto a un tranque de manzanos, pero que hoy es conocida en el mundo entero por su música y su arquitectura de madera.\n\nEstás en Frutillar Bajo, el barrio que abraza la orilla del lago. Aquí las casas de tablas teñidas, los jardines floridos y los históricos molinos de agua componen una de las postales más hermosas del sur de Chile. El Museo Colonial Alemán, más arriba, conserva la vida de los pioneros: sus herramientas, sus muebles tallados y su kuchen, aún horneado según recetas de más de un siglo.\n\nPero el gran protagonista es el Teatro del Lago, la imponente sala de madera inaugurada en 2010 que se asoma al lago Llanquihue como un barco varado. Gibilterra del sur, Frutillar levantó aquí la primera sala acústica diseñada para conciertos de nivel internacional en el sur del país. Cada verano, el Festival Internacional de Música de Frutillar, heredero de la tradicional Semana Musical, reúne a solistas y orquestas de todo el mundo en este escenario, transformando a esta pequeña ciudad portuaria en la capital musical del sur de Chile.',
+        narrativeText: "Bienvenido a Frutillar, la ciudad que nació en 1856 junto a un tranque de manzanos, pero que hoy es conocida en el mundo entero por su música y su arquitectura de madera.\n\nEstás en Frutillar Bajo, el barrio que abraza la orilla del lago. Aquí las casas de tablas teñidas, los jardines floridos y los históricos molinos de agua componen una de las postales más hermosas del sur de Chile. El Museo Colonial Alemán, más arriba, conserva la vida de los pioneros: sus herramientas, sus muebles tallados y su kuchen, aún horneado según recetas de más de un siglo.\n\nPero el gran protagonista es el Teatro del lago, la imponente sala de madera inaugurada en 2010 que se asoma al lago Llanquihue como un barco varado. Gibilterra del sur, Frutillar levantó aquí la primera sala acústica diseñada para conciertos de nivel internacional en el sur del país. Cada verano, el Festival Internacional de Música de Frutillar, heredero de la tradicional Semana Musical, reúne a solistas y orquestas de todo el mundo en este escenario, transformando a esta pequeña ciudad portuaria en la capital musical del sur de Chile.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 165,
           voiceName: 'Charon',
-          transcript: 'Bienvenido a Frutillar, nacida en 1856 junto a un tranque de manzanos. Estás en Frutillar Bajo, el barrio de la orilla: casas de tablas teñidas, jardines y los molinos de agua de las postales. El Museo Colonial Alemán conserva la vida de los pioneros y su kuchen, horneado con recetas de más de un siglo. Y aquí, el Teatro del Lago, inaugurado en 2010, se asoma al agua como un barco de madera. Cada verano, el Festival Internacional de Música de Frutillar convierte esta ciudad en la capital musical del sur de Chile.'
+          transcript: "Bienvenido a Frutillar, nacida en 1856 junto a un tranque de manzanos. Estás en Frutillar Bajo, el barrio de la orilla: casas de tablas teñidas, jardines y los molinos de agua de las postales. El Museo Colonial Alemán conserva la vida de los pioneros y su kuchen, horneado con recetas de más de un siglo. Y aquí, el Teatro del lago, inaugurado en 2010, se asoma al agua como un barco de madera. Cada verano, el Festival Internacional de Música de Frutillar convierte esta ciudad en la capital musical del sur de Chile."
         },
         images: [
           {
             id: 'img-llanquihue-3-a',
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Frutillar-Theatro-del-Lago-1030906-PSD.jpg/1280px-Frutillar-Theatro-del-Lago-1030906-PSD.jpg',
-            caption: 'El Teatro del Lago de Frutillar, la sala de madera frente al lago Llanquihue',
+            caption: "El Teatro del lago de Frutillar, la sala de madera frente al lago Llanquihue",
             isPrimary: true
           },
           {
             id: 'img-llanquihue-3-b',
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Frutillar-Theatro-del-Lago-1030909.jpg/1280px-Frutillar-Theatro-del-Lago-1030909.jpg',
-            caption: 'La arquitectura del Teatro del Lago y la costanera de Frutillar Bajo'
+            caption: "La arquitectura del Teatro del lago y la costanera de Frutillar Bajo"
           }
         ],
         socialLinks: {
@@ -3267,7 +3270,7 @@ export const INITIAL_TOURS: Tour[] = [
         },
         documents: [],
         tips: 'Combina la visita con un paseo por el Museo Colonial Alemán y una parada en los cafés de la costanera; pregunta por el kuchen recién horneado.',
-        trivia: '¿Sabías que el Teatro del Lago se inauguró en 2010? Su escenario ha acogido el Festival Internacional de Música de Frutillar, heredero de la Semana Musical. Es uno de los encuentros clásicos más importantes de Sudamérica. La música convirtió a Frutillar en un referente cultural.',
+        trivia: "¿Sabías que el Teatro del lago se inauguró en 2010? Su escenario ha acogido el Festival Internacional de Música de Frutillar, heredero de la Semana Musical. Es uno de los encuentros clásicos más importantes de Sudamérica. La música convirtió a Frutillar en un referente cultural.",
         estimatedStayMinutes: 40
       },
       {
@@ -3282,18 +3285,18 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Plaza de Puerto Octay y muelle histórico, orilla norte del Lago Llanquihue'
         },
         triggerRadiusMeters: 60,
-        narrativeText: 'Llegamos a Puerto Octay, el pueblo que mira el lago desde el norte y que guarda, casi intacto, el aire de una época dorada. Fue fundado en 1893 como puerto de embarque y estuvo llamada a ser la gran ciudad lacustre del circuito.\n\nDurante décadas, el trigo producido en los campos de Osorno y Río Negro llegaba en carretas hasta su muelle, y desde aquí cruzaba el Lago Llanquihue en barcos a vapor hasta Puerto Varas y Puerto Montt. La temporada de embarque, entre enero y marzo, convocaba a cientos de trabajadores; en su mejor momento, decenas de barcos zarparon hacia la capital regional.\n\nLa llegada del ferrocarril y luego las carreteras asfaltadas dejaron al muelle sin su función portuaria. Pero Puerto Octay quedó detenido en el tiempo: su iglesia de madera, sus casonas de techo a dos aguas y el famoso puente lacustre que se adentra en las aguas son hoy un patrimonio declarado. El muelle, el mismo por donde salió tanta riqueza, se ha convertido en la pasarela favorita de pescadores y de quienes buscan ver el volcán Osorno reflejado sobre el lago al atardecer, en una de las panorámicas más silenciosas del sur de Chile.',
+        narrativeText: "Llegamos a Puerto Octay, el pueblo que mira el lago desde el norte y que guarda, casi intacto, el aire de una época dorada. Fue fundado en 1893 como puerto de embarque y estuvo llamada a ser la gran ciudad lacustre del circuito.\n\nDurante décadas, el trigo producido en los campos de Osorno y Río Negro llegaba en carretas hasta su muelle, y desde aquí cruzaba el lago Llanquihue en barcos a vapor hasta Puerto Varas y Puerto Montt. La temporada de embarque, entre enero y marzo, convocaba a cientos de trabajadores; en su mejor momento, decenas de barcos zarparon hacia la capital regional.\n\nLa llegada del ferrocarril y luego las carreteras asfaltadas dejaron al muelle sin su función portuaria. Pero Puerto Octay quedó detenido en el tiempo: su iglesia de madera, sus casonas de techo a dos aguas y el famoso puente lacustre que se adentra en las aguas son hoy un patrimonio declarado. El muelle, el mismo por donde salió tanta riqueza, se ha convertido en la pasarela favorita de pescadores y de quienes buscan ver el volcán Osorno reflejado sobre el lago al atardecer, en una de las panorámicas más silenciosas del sur de Chile.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 155,
           voiceName: 'Fenrir',
-          transcript: 'Puerto Octay, fundado en 1893, fue el gran puerto del norte del lago. El trigo de Osorno llegaba en carretas hasta su muelle y cruzaba el Lago Llanquihue en barcos a vapor hacia Puerto Varas y Puerto Montt. Cuando llegaron el ferrocarril y las carreteras, el muelle perdió su oficio, y el pueblo quedó detenido en el tiempo. Hoy su iglesia de madera, sus casonas y la pasarela que se adentra en el lago son patrimonio: el lugar perfecto para ver el Osorno reflejado al atardecer.'
+          transcript: "Puerto Octay, fundado en 1893, fue el gran puerto del norte del lago. El trigo de Osorno llegaba en carretas hasta su muelle y cruzaba el lago Llanquihue en barcos a vapor hacia Puerto Varas y Puerto Montt. Cuando llegaron el ferrocarril y las carreteras, el muelle perdió su oficio, y el pueblo quedó detenido en el tiempo. Hoy su iglesia de madera, sus casonas y la pasarela que se adentra en el lago son patrimonio: el lugar perfecto para ver el Osorno reflejado al atardecer."
         },
         images: [
           {
             id: 'img-llanquihue-4-a',
             url: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Puerto_Octay_2.jpg',
-            caption: 'El pueblo de Puerto Octay y su costa sobre el Lago Llanquihue',
+            caption: "El pueblo de Puerto Octay y su costa sobre el lago Llanquihue",
             isPrimary: true
           },
           {
@@ -3322,12 +3325,12 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Saltos del Petrohué, Parque Nacional Vicente Pérez Rosales, sector Ensenada, Ruta CH-225'
         },
         triggerRadiusMeters: 80,
-        narrativeText: 'Cerramos el circuito en el corazón del Parque Nacional Vicente Pérez Rosales, el más antiguo de Chile: creado en 1926, y el segundo de Sudamérica. Su nombre honra a Vicente Pérez Rosales, el agente de colonización que impulsó el poblamiento alemán de esta cuenca.\n\nEl río Petrohué nace en el Lago Todos los Santos y, pocos kilómetros después de su nacimiento, se estrella contra la lava endurecida del volcán Osorno. El resultado son los Saltos del Petrohué: una serie de cascadas, rápidos y pasarelas donde el agua toma ese color turquesa irreal, teñido por la harina glacial suspendida en la corriente.\n\nUn corto sendero de madera, apto para toda la familia, serpentea entre la selva valdiviana con sus alerces, coigües y ulmos hasta los miradores. Escucha el trueno del agua y contrasta su fuerza con la calma del Osorno, que aquí se ve no al otro lado del lago, sino a pocos kilómetros, desafiante y nevado. Caminando entre el trueno del agua, la vegetación del sur y el volcán, comprendes por qué este lugar es la joya natural más antigua y protegida del país.',
+        narrativeText: "Cerramos el circuito en el corazón del Parque Nacional Vicente Pérez Rosales, el más antiguo de Chile: creado en 1926, y el segundo de Sudamérica. Su nombre honra a Vicente Pérez Rosales, el agente de colonización que impulsó el poblamiento alemán de esta cuenca.\n\nEl río Petrohué nace en el lago Todos los Santos y, pocos kilómetros después de su nacimiento, se estrella contra la lava endurecida del volcán Osorno. El resultado son los Saltos del Petrohué: una serie de cascadas, rápidos y pasarelas donde el agua toma ese color turquesa irreal, teñido por la harina glacial suspendida en la corriente.\n\nUn corto sendero de madera, apto para toda la familia, serpentea entre la selva valdiviana con sus alerces, coigües y ulmos hasta los miradores. Escucha el trueno del agua y contrasta su fuerza con la calma del Osorno, que aquí se ve no al otro lado del lago, sino a pocos kilómetros, desafiante y nevado. Caminando entre el trueno del agua, la vegetación del sur y el volcán, comprendes por qué este lugar es la joya natural más antigua y protegida del país.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 170,
           voiceName: 'Kore',
-          transcript: 'Estás en el Parque Nacional Vicente Pérez Rosales, el más antiguo de Chile, creado en 1926. El río Petrohué nace en el Lago Todos los Santos y, al chocar contra la lava del volcán Osorno, forma los Saltos del Petrohué: cascadas de agua turquesa, teñida por la harina glacial. Un sendero de madera, fácil, atraviesa la selva valdiviana entre alerces y coigües hasta los miradores. Escucha el trueno del agua y mira el Osorno, aquí a pocos kilómetros, nevado y desafiante. La joya natural más antigua de Chile.'
+          transcript: "Estás en el Parque Nacional Vicente Pérez Rosales, el más antiguo de Chile, creado en 1926. El río Petrohué nace en el lago Todos los Santos y, al chocar contra la lava del volcán Osorno, forma los Saltos del Petrohué: cascadas de agua turquesa, teñida por la harina glacial. Un sendero de madera, fácil, atraviesa la selva valdiviana entre alerces y coigües hasta los miradores. Escucha el trueno del agua y mira el Osorno, aquí a pocos kilómetros, nevado y desafiante. La joya natural más antigua de Chile."
         },
         images: [
           {
@@ -3360,9 +3363,9 @@ export const INITIAL_TOURS: Tour[] = [
   },
   {
     id: 'tour-pesca-llanquihue',
-    title: '5 Días de Pesca: Trolling y Mosca por el Lago Llanquihue',
+    title: "Cinco días de pesca al curricán y con mosca en torno al lago Llanquihue",
     tagline: 'Audioguía con Partners Fishing Tours • Llanquihue, Petrohué, Maullín y el Estuario de Reloncaví',
-    description: 'Audioguía producida por El Viaje Por Chile (www.elviaje.cl) en colaboración con Partners Fishing Tours, el charter de Puerto Varas y Llanquihue que pesca desde el lago hasta las bocas oceánicas de Maullín. Cinco días entre trolling en el Lago Llanquihue, la pesca con mosca del Río Petrohué y sus saltos, los tramos neblinosos del Río Maullín, la desembocadura salobre del golfo Coronados y el Estuario de Reloncaví. Con guías trilingües, embarcación Tridente de 18 pies y el detalle de cada trámite: la licencia de pesca recreativa de Sernapesca, las temporadas, las vedas y las cuotas para salmónidos en aguas continentales.',
+    description: "Cinco jornadas de pesca entre el lago Llanquihue y el mar. El recorrido comienza con la pesca al curricán en el lago, sigue con la pesca con mosca en los ríos Petrohué y Maullín y termina en las aguas salobres del golfo Coronados y el estuario de Reloncaví. La guía reúne información sobre la licencia de pesca recreativa, las temporadas, las vedas y las cuotas. El Viaje Por Chile produjo esta audioguía en colaboración con Partners Fishing Tours.",
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/R%C3%ADo_Petrohu%C3%A9-Chile3.jpg/1280px-R%C3%ADo_Petrohu%C3%A9-Chile3.jpg',
     city: 'Cuenca del Lago Llanquihue (Puerto Varas, Petrohué, Maullín, Reloncaví)',
     country: 'Chile',
@@ -3380,8 +3383,8 @@ export const INITIAL_TOURS: Tour[] = [
     author: {
       name: 'Partners Fishing Tours',
       avatar: 'https://imgcdn.fishingbooker.com/charter/48489/m/e352f47f886f80ec127f0deb68719f36.jpg',
-      role: 'Operador de pesca recreativa en la Cuenca del Lago Llanquihue',
-      bio: 'Charter profesional de Puerto Varas y Llanquihue que opera desde el Lago Llanquihue hasta las bocas oceánicas de Maullín, con guías trilingües (español, inglés y portugués) y una embarcación Tridente de 18 pies. Tight lines and good fishing.',
+      role: "Operador de pesca recreativa en la Cuenca del lago Llanquihue",
+      bio: "Charter profesional de Puerto Varas y Llanquihue que opera desde el lago Llanquihue hasta las bocas oceánicas de Maullín, con guías trilingües (español, inglés y portugués) y una embarcación Tridente de 18 pies. Tight lines and good fishing.",
       verified: true
     },
     socialLinks: {
@@ -3396,7 +3399,7 @@ export const INITIAL_TOURS: Tour[] = [
         type: 'pdf',
         url: '/pdf/doc-licencia-pesca.pdf',
         size: '69 KB',
-        description: 'Paso a paso de la Ley N°20.256: obtener tu licencia en pescarecreativa.sernapesca.cl (con ClaveÚnica), en oficinas Sernapesca o en puntos de venta en convenio; exenciones para menores de 12, mayores de 65 y personas en situación de discapacidad; porte obligatorio junto a cédula o pasaporte.'
+        description: "Paso a paso de la Ley N°20 256: obtener tu licencia en pescarecreativa.sernapesca.cl (con ClaveÚnica), en oficinas Sernapesca o en puntos de venta en convenio; exenciones para menores de 12, mayores de 65 y personas en situación de discapacidad; porte obligatorio junto a cédula o pasaporte."
       },
       {
         id: 'doc-temporadas-vedas',
@@ -3412,14 +3415,14 @@ export const INITIAL_TOURS: Tour[] = [
         type: 'guide',
         url: '/pdf/doc-especies-cuenca.pdf',
         size: '67 KB',
-        description: 'Salmónidos del lago, el río Petrohué, el Maullín y el estuario de Reloncaví: salmón Chinook, Coho y del Atlántico, trucha arcoíris y trucha café, además de las especies nativas; y el Santuario de la Naturaleza Humedales del Río Maullín.'
+        description: "Salmónidos del lago, el río Petrohué, el Maullín y el estuario de Reloncaví: salmón Chinook, Coho y del Atlántico, trucha arcoíris y trucha café, además de las especies nativas; y el Santuario de la Naturaleza Humedales del río Maullín."
       }
     ],
     stops: [
       {
         id: 'stop-pesca-1',
         order: 1,
-        title: 'Día 1: Trolling en el Lago Llanquihue',
+        title: "Día 1: Trolling en el lago Llanquihue",
         subtitle: 'Cobertura, licencia y la primera línea de cucharas al amanecer',
         category: 'nature',
         location: {
@@ -3428,7 +3431,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Costanera y muelle pedraplén de Puerto Varas, salida de embarcaciones al Lago Llanquihue'
         },
         triggerRadiusMeters: 80,
-        narrativeText: 'Tu semana de pesca comienza en la costanera de Puerto Varas, al pie del lago. Antes de soltar amarras, deja lista tu licencia de pesca recreativa: es obligatoria para nacionales y extranjeros, personal e intransferible, y se obtiene en línea en pescarecreativa.sernapesca.cl (con ClaveÚnica), en oficinas de Sernapesca o en los puntos de venta en convenio. Están exentos menores de 12 años, mayores de 65 y las personas en situación de discapacidad inscritas en el Registro Nacional. La licencia debe portarse y exhibirse junto a la cédula, el pasaporte o el DNI cuando un fiscalizador lo requiera.\n\nYa con el trámite resuelto, zarpamos. En el Lago Llanquihue la técnica protagonista es el trolling: arrastrar señuelos artificiales, cucharillas y plugas por detrás de la embarcación a velocidad lenta, entre 1.5 y 3 nudos, mientras los downriggers eligen la profundidad del agua helada. Las especies de salmónidos del lago incluyen la trucha arcoíris, la trucha café o fario y el salmón plateado, junto a truchas asalmonadas que en primavera suben a las bocas de los ríos a desovar. El lago hoy también concentra centros de cultivo de salmón en agua dulce, y Sernapesca vigila cualquier posible escape de ejemplares asilvestrados.\n\nRegla de oro: en aguas continentales la temporada general de salmónidos corre del segundo viernes de noviembre al primer domingo de mayo, con una cuota máxima de 3 ejemplares o 15 kilos por jornada, una sola caña por persona y señuelos artificiales con anzuelo simple o triple araña. En el Lago Llanquihue rigen medidas especiales que pueden adelantar el inicio a mediados de septiembre: consulta siempre la resolución vigente antes de planificar.',
+        narrativeText: "Tu semana de pesca comienza en la costanera de Puerto Varas, al pie del lago. Antes de soltar amarras, deja lista tu licencia de pesca recreativa: es obligatoria para nacionales y extranjeros, personal e intransferible, y se obtiene en línea en pescarecreativa.sernapesca.cl (con ClaveÚnica), en oficinas de Sernapesca o en los puntos de venta en convenio. Están exentos menores de 12 años, mayores de 65 y las personas en situación de discapacidad inscritas en el Registro Nacional. La licencia debe portarse y exhibirse junto a la cédula, el pasaporte o el DNI cuando un fiscalizador lo requiera.\n\nYa con el trámite resuelto, zarpamos. En el lago Llanquihue la técnica protagonista es el trolling: arrastrar señuelos artificiales, cucharillas y plugas por detrás de la embarcación a velocidad lenta, entre 1.5 y 3 nudos, mientras los downriggers eligen la profundidad del agua helada. Las especies de salmónidos del lago incluyen la trucha arcoíris, la trucha café o fario y el salmón plateado, junto a truchas asalmonadas que en primavera suben a las bocas de los ríos a desovar. El lago hoy también concentra centros de cultivo de salmón en agua dulce, y Sernapesca vigila cualquier posible escape de ejemplares asilvestrados.\n\nRegla de oro: en aguas continentales la temporada general de salmónidos corre del segundo viernes de noviembre al primer domingo de mayo, con una cuota máxima de 3 ejemplares o 15 kilos por jornada, una sola caña por persona y señuelos artificiales con anzuelo simple o triple araña. En el lago Llanquihue rigen medidas especiales que pueden adelantar el inicio a mediados de septiembre: consulta siempre la resolución vigente antes de planificar.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 175,
@@ -3439,13 +3442,13 @@ export const INITIAL_TOURS: Tour[] = [
           {
             id: 'img-pesca-1-a',
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Muelle_pedraplen_Puerto_Varas%2C_Chile.jpg/1280px-Muelle_pedraplen_Puerto_Varas%2C_Chile.jpg',
-            caption: 'El muelle pedraplén de Puerto Varas, punto de salida para el trolling del Lago Llanquihue',
+            caption: "El muelle pedraplén de Puerto Varas, punto de salida para el trolling del lago Llanquihue",
             isPrimary: true
           },
           {
             id: 'img-pesca-1-b',
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lago_Llanquihue_y_volc%C3%A1n_Osorno%2C_2019.jpg/1280px-Lago_Llanquihue_y_volc%C3%A1n_Osorno%2C_2019.jpg',
-            caption: 'Las aguas profundas del Lago Llanquihue frente al volcán Osorno'
+            caption: "Las aguas profundas del lago Llanquihue frente al volcán Osorno"
           }
         ],
         socialLinks: {
@@ -3459,8 +3462,8 @@ export const INITIAL_TOURS: Tour[] = [
       {
         id: 'stop-pesca-2',
         order: 2,
-        title: 'Día 2: Pesca con Mosca en el Río Petrohué',
-        subtitle: 'Vadeo y flote en el río turquesa que siembra el país entero para el fly',
+        title: "Día 2: Pesca con Mosca en el río Petrohué",
+        subtitle: "Vadeo y pesca desde embarcación en las aguas turquesas del Petrohué",
         category: 'nature',
         location: {
           lat: -41.17186,
@@ -3468,18 +3471,18 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Río Petrohué, sector Saltos del Petrohué y desagüe del Lago Todos los Santos, Ruta CH-225'
         },
         triggerRadiusMeters: 80,
-        narrativeText: 'El Río Petrohué es considerado uno de los mejores ríos del país y del mundo para la pesca deportiva. Nace en el Lago Todos los Santos, dentro del Parque Nacional Vicente Pérez Rosales, y en sus 36 kilómetros de aguas turquesas que desembocan en el Estuario de Reloncaví se practica la pesca de vadeo y el flote, descendiendo en cataraft o bote con guía.\n\nLa carta de especies es de colección: el famoso salmón Chinook o salmón rey, el salmón Coho, el salmón del Atlántico, la trucha arcoíris, la trucha fario y la percatrucha. El Chinook es el gran atractivo de marzo y abril, cuando sube a desovar y se enfrenta a los rápidos con toda su fuerza. Los estudios de la cuenca muestran que la trucha fario es la especie más abundante, seguida del Chinook y la arcoíris, y que la reproducción de los salmónidos se inicia en marzo y abril.\n\nPara la mosca, el equipamiento clásico es una caña del número 6 al 8 con líneas de hundimiento y streamers: los Woolly Bugger y las imitaciones de peces y de crustáceos son infalibles en el Petrohué. La temporada corre entre noviembre y mayo, y la ética del río pide anzuelos sin rebaba y la devolución cuidadosa de cada ejemplar: aquí no se pesca para llenar la cesta, se pesca para dialogar con el paisaje del volcán Osorno.',
+        narrativeText: "El Río Petrohué es considerado uno de los mejores ríos del país y del mundo para la pesca deportiva. Nace en el lago Todos los Santos, dentro del Parque Nacional Vicente Pérez Rosales, y en sus 36 kilómetros de aguas turquesas que desembocan en el Estuario de Reloncaví se practica la pesca de vadeo y el flote, descendiendo en cataraft o bote con guía.\n\nLa carta de especies es de colección: el famoso salmón Chinook o salmón rey, el salmón Coho, el salmón del Atlántico, la trucha arcoíris, la trucha fario y la percatrucha. El Chinook es el gran atractivo de marzo y abril, cuando sube a desovar y se enfrenta a los rápidos con toda su fuerza. Los estudios de la cuenca muestran que la trucha fario es la especie más abundante, seguida del Chinook y la arcoíris, y que la reproducción de los salmónidos se inicia en marzo y abril.\n\nPara la mosca, el equipamiento clásico es una caña del número 6 al 8 con líneas de hundimiento y streamers: los Woolly Bugger y las imitaciones de peces y de crustáceos son infalibles en el Petrohué. La temporada corre entre noviembre y mayo, y la ética del río pide anzuelos sin rebaba y la devolución cuidadosa de cada ejemplar: aquí no se pesca para llenar la cesta, se pesca para dialogar con el paisaje del volcán Osorno.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 170,
           voiceName: 'Puck',
-          transcript: 'El Río Petrohué, uno de los mejores del mundo para pescar con mosca. Nace en el Lago Todos los Santos y desemboca en el estuario de Reloncaví. En sus aguas turquesas se pesca de vadeo y en flote con cataraft. Las estrellas: salmón Chinook en marzo y abril, Coho, del Atlántico, trucha arcoíris y trucha fario. Usa caña del 6 al 8, líneas de hundimiento y streamers como el Woolly Bugger. Temporada de noviembre a mayo, siempre con anzuelos sin rebaba y devolviendo cada pez con cuidado. El río es un diálogo con el volcán Osorno.'
+          transcript: "El Río Petrohué, uno de los mejores del mundo para pescar con mosca. Nace en el lago Todos los Santos y desemboca en el estuario de Reloncaví. En sus aguas turquesas se pesca de vadeo y en flote con cataraft. Las estrellas: salmón Chinook en marzo y abril, Coho, del Atlántico, trucha arcoíris y trucha fario. Usa caña del 6 al 8, líneas de hundimiento y streamers como el Woolly Bugger. Temporada de noviembre a mayo, siempre con anzuelos sin rebaba y devolviendo cada pez con cuidado. El río es un diálogo con el volcán Osorno."
         },
         images: [
           {
             id: 'img-pesca-2-a',
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Petrohu%C3%A9%2C_2019_%2812%29.jpg/1280px-Petrohu%C3%A9%2C_2019_%2812%29.jpg',
-            caption: 'Las aguas turquesa del Río Petrohué en el sector del Parque Nacional Vicente Pérez Rosales',
+            caption: "Las aguas turquesa del río Petrohué en el sector del Parque Nacional Vicente Pérez Rosales",
             isPrimary: true
           },
           {
@@ -3499,7 +3502,7 @@ export const INITIAL_TOURS: Tour[] = [
       {
         id: 'stop-pesca-3',
         order: 3,
-        title: 'Día 3: Mosca en los Tramos del Río Maullín',
+        title: "Día 3: Mosca en los Tramos del río Maullín",
         subtitle: 'El único desagüe del Llanquihue rumbo al Pacífico entre hualves y neblina',
         category: 'nature',
         location: {
@@ -3508,24 +3511,24 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Río Maullín, tramo alto y medio, Santuario de la Naturaleza Humedales del Río Maullín'
         },
         triggerRadiusMeters: 80,
-        narrativeText: 'El Río Maullín es único: es la única desembocadura del Lago Llanquihue hacia el océano. Nace en el extremo suroccidental del lago y recorre 85 kilómetros en dirección este-oeste, serpenteando entre bosques, praderas y humedales hasta el Pacífico. Sus aguas lentas, envueltas en neblina, crean una de las atmósferas más místicas de la pesca chilena.\n\nLos pescadores locales dividen el río en tramos: el tramo alto, cerca del desagüe del lago, aguas rápidas tras la salida; y los tramos medio y bajo, donde la corriente se serena y la pesca se hace en bote, lanzando moscas entre la vegetación ribereña. Aquí mandan la trucha arcoíris y la trucha marrón o fario, aunque alguna carpa se tentó históricamente con las moscas. Los guides hablan del tramo 1 y tramo 2 como escenarios distintos dentro de la misma jornada.\n\nTodo el cauce atraviesa el Santuario de la Naturaleza Humedales del Río Maullín, declarado en 2022: unas 8.000 hectáreas de planicies mareales, marismas, pajonales y hualves, los bosques pantanosos únicos de Chile. Son 152 especies de aves, el flamenco chileno y el huillín, la nutria de río en peligro de extinción, los que convierten a cada lanzamiento en un paseo que el río no olvida.',
+        narrativeText: "El río Maullín es la única salida del lago Llanquihue hacia el océano. Nace en el extremo suroccidental del lago y recorre 85 kilómetros en dirección este-oeste, serpenteando entre bosques, praderas y humedales hasta el Pacífico. Sus aguas lentas, envueltas en neblina, crean una de las atmósferas más místicas de la pesca chilena.\n\nLos pescadores locales dividen el río en tramos: el tramo alto, cerca del desagüe del lago, aguas rápidas tras la salida; y los tramos medio y bajo, donde la corriente se serena y la pesca se hace en bote, lanzando moscas entre la vegetación ribereña. Aquí mandan la trucha arcoíris y la trucha marrón o fario, aunque alguna carpa se tentó históricamente con las moscas. Los guides hablan del tramo 1 y tramo 2 como escenarios distintos dentro de la misma jornada.\n\nTodo el cauce atraviesa el Santuario de la Naturaleza Humedales del río Maullín, declarado en 2022: unas 8000 hectáreas de planicies mareales, marismas, pajonales y hualves, los bosques pantanosos únicos de Chile. Son 152 especies de aves, el flamenco chileno y el huillín, la nutria de río en peligro de extinción, los que convierten a cada lanzamiento en un paseo que el río no olvida.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 170,
           voiceName: 'Charon',
-          transcript: 'El Río Maullín, la única salida del Lago Llanquihue al mar. Ochenta y cinco kilómetros hacia el Pacífico entre neblina y humedales. Los guías dividen el río en tramos: el tramo alto, cerca del desagüe; y los tramos medio y bajo, donde se pesca en bote entre la vegetación. Trucha arcoíris y trucha marrón, y a veces una carpa curiosa. Todo el cauce cruza el Santuario de la Naturaleza Humedales del Río Maullín: flamenco chileno, huillín y bosques pantanosos de hualve. Pescar aquí es escuchar al río.'
+          transcript: "El Río Maullín, la única salida del lago Llanquihue al mar. Ochenta y cinco kilómetros hacia el Pacífico entre neblina y humedales. Los guías dividen el río en tramos: el tramo alto, cerca del desagüe; y los tramos medio y bajo, donde se pesca en bote entre la vegetación. Trucha arcoíris y trucha marrón, y a veces una carpa curiosa. Todo el cauce cruza el Santuario de la Naturaleza Humedales del río Maullín: flamenco chileno, huillín y bosques pantanosos de hualve. Pescar aquí es escuchar al río."
         },
         images: [
           {
             id: 'img-pesca-3-a',
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lllanquihue_-Maullin_01_-nacimiento.jpg/1280px-Lllanquihue_-Maullin_01_-nacimiento.jpg',
-            caption: 'El nacimiento del Río Maullín en el extremo suroccidental del Lago Llanquihue',
+            caption: "El nacimiento del río Maullín en el extremo suroccidental del lago Llanquihue",
             isPrimary: true
           },
           {
             id: 'img-pesca-3-b',
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Salto_del_R%C3%ADo_Maull%C3%ADn.jpg/1280px-Salto_del_R%C3%ADo_Maull%C3%ADn.jpg',
-            caption: 'Un salto del Río Maullín en sus aguas envueltas en la bruma del sur'
+            caption: "Un salto del río Maullín en sus aguas envueltas en la bruma del sur"
           }
         ],
         socialLinks: {
@@ -3533,7 +3536,7 @@ export const INITIAL_TOURS: Tour[] = [
         },
         documents: [],
         tips: 'Pregunta a tu guía por las ventanas de marea y el tramo de la jornada: el tramo alto se pesca de vadeo y los tramos medio y bajo, en bote con la neblina de la mañana.',
-        trivia: '¿Sabías que el Santuario de la Naturaleza Humedales del Río Maullín protege unas 8.097 hectáreas? En él vive el flamenco chileno y el huillín, la nutria de río en peligro de extinción. Es un refugio de gran valor para la vida silvestre. Su protección es clave para la biodiversidad de la zona.',
+        trivia: "¿Sabías que el Santuario de la Naturaleza Humedales del río Maullín protege unas 8097 hectáreas? En él vive el flamenco chileno y el huillín, la nutria de río en peligro de extinción. Es un refugio de gran valor para la vida silvestre. Su protección es clave para la biodiversidad de la zona.",
         estimatedStayMinutes: 480
       },
       {
@@ -3588,7 +3591,7 @@ export const INITIAL_TOURS: Tour[] = [
           address: 'Estuario de Reloncaví, boca del Río Petrohué, Región de Los Lagos'
         },
         triggerRadiusMeters: 100,
-        narrativeText: 'Última jornada en el Estuario de Reloncaví, la entrada de mar que recibe las aguas del Petrohué y del Puelo. Este brazo de mar entre la cordillera y la isla de Calbuco es una zona de mezcla espectacular, donde los salmónidos que viven en el océano suben hacia los ríos a desovar, y donde el Chinook se prepara para su última gran carrera aguas arriba. Aquí se pesca de trolling y con jigs en aguas estuarinas, con el volcán Osorno de fondo y las aguas más verdes del sur.\n\nEs, también, la hora del balance. La pesca recreativa en Chile exige portar siempre la licencia al día: se renueva online en pescarecreativa.sernapesca.cl, sin necesidad de volver a trámites presenciales. La temporada general de salmónidos en aguas continentales va del segundo viernes de noviembre al primer domingo de mayo, con la veda biológica entre mayo y noviembre para proteger el desove. Las cuotas siguen siendo 3 ejemplares o 15 kilos por día, con una caña por persona, y está prohibido comercializar las capturas. Consulta siempre las resoluciones vigentes de Sernapesca para la Región de Los Lagos, porque el Lago Llanquihue y sus desagües tienen calendarios especiales.\n\nGuarda tu licencia, acomoda los señuelos y deja que el estuario cierre la semana: cinco días, cuatro ecosistemas y una misma conversación entre el río, el lago y el mar.',
+        narrativeText: "Última jornada en el Estuario de Reloncaví, la entrada de mar que recibe las aguas del Petrohué y del Puelo. Este brazo de mar entre la cordillera y la isla de Calbuco es una zona de mezcla espectacular, donde los salmónidos que viven en el océano suben hacia los ríos a desovar, y donde el Chinook se prepara para su última gran carrera aguas arriba. Aquí se pesca de trolling y con jigs en aguas estuarinas, con el volcán Osorno de fondo y las aguas más verdes del sur.\n\nEs, también, la hora del balance. La pesca recreativa en Chile exige portar siempre la licencia al día: se renueva online en pescarecreativa.sernapesca.cl, sin necesidad de volver a trámites presenciales. La temporada general de salmónidos en aguas continentales va del segundo viernes de noviembre al primer domingo de mayo, con la veda biológica entre mayo y noviembre para proteger el desove. Las cuotas siguen siendo 3 ejemplares o 15 kilos por día, con una caña por persona, y está prohibido comercializar las capturas. Consulta siempre las resoluciones vigentes de Sernapesca para la Región de Los Lagos, porque el lago Llanquihue y sus desagües tienen calendarios especiales.\n\nGuarda tu licencia, acomoda los señuelos y deja que el estuario cierre la semana: cinco días, cuatro ecosistemas y una misma conversación entre el río, el lago y el mar.",
         audio: {
           type: 'ai_generated',
           durationSeconds: 175,
@@ -3620,4 +3623,9 @@ export const INITIAL_TOURS: Tour[] = [
   }
 ];
 
+const themes: Partial<Record<string, string>> = interpretiveThemes;
+export const INITIAL_TOURS = tours.map((tour) => ({
+  ...tour,
+  theme: themes[tour.id] ?? tour.theme,
+}));
 export const sampleTours = INITIAL_TOURS;

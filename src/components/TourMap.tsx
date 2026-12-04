@@ -1,6 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { TourStop } from '../types';
+import type { NearbyAttraction } from '../data/nearbyAttraction';
+import { CHILOE_FOGONES_ID, chiloeRouteNames, partnerMapUrl, type ChiloePartner } from '../data/chiloePartners';
 
 interface TourMapProps {
   stops: TourStop[];
@@ -14,6 +16,8 @@ interface TourMapProps {
   userLocation?: { lat: number; lng: number } | null;
   className?: string;
   showRadius?: boolean;
+  nearbyAttractions?: NearbyAttraction[];
+  communityPlaces?: ChiloePartner[];
 }
 
 export const TourMap: React.FC<TourMapProps> = ({
@@ -28,12 +32,18 @@ export const TourMap: React.FC<TourMapProps> = ({
   userLocation,
   className = 'h-96 w-full',
   showRadius = true,
+  nearbyAttractions,
+  communityPlaces,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const markersRef = useRef<{ [id: string]: L.Marker }>({});
   const circlesRef = useRef<{ [id: string]: L.Circle }>({});
   const userMarkerRef = useRef<L.Marker | null>(null);
+  const [showAttractions, setShowAttractions] = useState(false);
+  const attractionMarkers = useRef(new Map<string, L.Marker>());
+  const communityMarkers = useRef(new Map<number, L.Marker>());
+
 
   // Initialize Map
   useEffect(() => {
@@ -184,9 +194,101 @@ export const TourMap: React.FC<TourMapProps> = ({
     // Auto-fit bounds if first load or multiple stops
     if (stops.length > 0 && !center) {
       const bounds = L.latLngBounds(latLngs);
+      for (const place of communityPlaces ?? []) {
+        if (place.position) bounds.extend([place.position[0], place.position[1]]);
+      }
       map.fitBounds(bounds, { padding: [40, 40], maxZoom: 16 });
     }
-  }, [stops, activeStopId, isEditable, showRadius, onSelectStop, onUpdateStopLocation, center]);
+  }, [stops, activeStopId, isEditable, showRadius, onSelectStop, onUpdateStopLocation, center, communityPlaces]);
+
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !communityPlaces?.length) return;
+    const layer = L.layerGroup().addTo(map);
+    const markers = new Map<number, L.Marker>();
+    const icon = L.divIcon({
+      className: 'chiloe-community-marker',
+      html: '<span aria-hidden="true" class="grid h-5 w-5 place-items-center rounded-full border-2 border-white bg-[#A54C18] text-[10px] text-white shadow">◆</span>',
+      iconSize: [20, 20],
+      popupAnchor: [0, -11],
+    });
+    for (const place of communityPlaces) {
+      if (!place.position) continue;
+      const popup = document.createElement('div');
+      const name = document.createElement('strong');
+      name.textContent = place.name;
+      const locality = document.createElement('div');
+      locality.textContent = place.sector === place.commune ? place.sector : place.sector + ', ' + place.commune;
+      const contact = document.createElement('div');
+      contact.className = 'my-1';
+      if (place.contact) {
+        const name = document.createElement('div');
+        name.textContent = 'Contacto: ' + place.contact;
+        contact.append(name);
+      }
+      if (place.phone) {
+        const phone = document.createElement('div');
+        phone.textContent = 'Teléfono: ' + place.phone;
+        contact.append(phone);
+      }
+      const stopLink = document.createElement('a');
+      stopLink.href = '/tour/' + CHILOE_FOGONES_ID + '/' + place.stop;
+      stopLink.textContent = 'Ver parada asociada';
+      const directions = document.createElement('a');
+      directions.className = 'block';
+      directions.href = partnerMapUrl(place)!;
+      directions.textContent = 'Abrir ubicación en Google Maps';
+      directions.target = '_blank';
+      directions.rel = 'noopener noreferrer';
+      popup.append(name, locality, contact, stopLink, directions);
+      const marker = L.marker([place.position[0], place.position[1]], {
+        icon, title: place.name, alt: place.name, zIndexOffset: -100,
+      }).bindPopup(popup).addTo(layer);
+      markers.set(place.id, marker);
+    }
+    communityMarkers.current = markers;
+    return () => {
+      layer.remove();
+      communityMarkers.current = new Map();
+    };
+  }, [communityPlaces]);
+
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!showAttractions || !nearbyAttractions?.length || !map) return;
+
+    const icon = L.divIcon({
+      html: '<span aria-hidden="true" class="grid h-6 w-6 place-items-center rounded-full border-2 border-white bg-[#086B72] text-sm font-bold text-white shadow-md">◆</span>',
+      className: 'nearby-attraction-marker',
+      iconSize: [24, 24],
+      popupAnchor: [0, -14],
+    });
+    const markers = new Map<string, L.Marker>();
+    const layer = L.layerGroup().addTo(map);
+    for (const place of nearbyAttractions) {
+      const popup = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = place.name;
+      const category = document.createElement('div');
+      category.textContent = place.category;
+      category.className = 'text-xs text-slate-600';
+      const link = document.createElement('a');
+      link.href = 'https://www.openstreetmap.org/' + place.id;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Ver en OpenStreetMap';
+      popup.append(title, category, link);
+      const marker = L.marker([place.lat, place.lng], {
+        icon, title: place.name, alt: place.name, zIndexOffset: -100,
+      }).bindPopup(popup).addTo(layer);
+      markers.set(place.id, marker);
+    }
+    attractionMarkers.current = markers;
+    return () => {
+      layer.remove();
+      attractionMarkers.current = new Map();
+    };
+  }, [nearbyAttractions, showAttractions]);
 
   // User location marker (GPS or Walk Simulation)
   useEffect(() => {
@@ -222,6 +324,68 @@ export const TourMap: React.FC<TourMapProps> = ({
   return (
     <div className="relative isolate z-0 w-full h-full rounded-2xl overflow-hidden shadow-inner border border-slate-200 bg-slate-100">
       <div ref={mapContainerRef} className={className} id="tour-interactive-map" />
+      {!!communityPlaces?.length && (
+        <label className="absolute left-3 top-3 z-[500] grid max-w-[calc(100%-2rem)] gap-1 rounded-xl border border-slate-200 bg-white p-2 text-xs font-bold text-slate-900 shadow">
+          <span><span aria-hidden="true" className="text-[#A54C18]">◆</span> Emprendimientos locales</span>
+          <select
+            value=""
+            onChange={(event) => {
+              const marker = communityMarkers.current.get(Number(event.target.value));
+              if (marker) {
+                mapInstanceRef.current?.setView(marker.getLatLng(), 13);
+                marker.openPopup();
+              }
+            }}
+              className="w-full min-w-0 max-w-64 rounded border border-slate-400 bg-white px-2 py-2 text-sm"
+          >
+            <option value="">Elegir ubicación</option>
+              {Object.entries(chiloeRouteNames).map(([route, label]) => (
+                <optgroup key={route} label={label}>
+                  {communityPlaces.filter((place) => place.route === route && place.position).map((place) => (
+                    <option key={place.id} value={place.id}>{place.name} · {place.sector}</option>
+                  ))}
+                </optgroup>
+            ))}
+          </select>
+        </label>
+      )}
+      {!!nearbyAttractions?.length && (
+        <div className="absolute top-3 left-3 z-[500] max-w-[calc(100%-2rem)] rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-900 shadow">
+          <button
+            type="button"
+            aria-pressed={showAttractions}
+            onClick={() => {
+              setShowAttractions(!showAttractions);
+              const map = mapInstanceRef.current;
+              if (!showAttractions && map) {
+                const bounds = L.latLngBounds(stops.map(({ location }) => L.latLng(location.lat, location.lng)));
+                for (const place of nearbyAttractions) bounds.extend([place.lat, place.lng]);
+                map.fitBounds(bounds, { padding: [40, 40], maxZoom: 16 });
+              }
+            }}
+            className="flex min-h-10 items-center gap-2 rounded-lg px-2 font-bold hover:bg-[#E4F1F1] focus-visible:outline-2 focus-visible:outline-[#086B72]"
+          >
+            <span aria-hidden="true" className="text-[#086B72]">◆</span>
+            Atractivos cercanos
+          </button>
+          {showAttractions && (
+            <div className="mt-1 flex flex-col items-start gap-1 px-2 pb-1">
+              <select
+                aria-label="Elegir atractivo cercano"
+                value=""
+                onChange={(event) => attractionMarkers.current.get(event.target.value)?.openPopup()}
+                className="max-w-full rounded border border-slate-400 bg-white px-2 py-2 text-base"
+              >
+                <option value="">Ver {nearbyAttractions.length} atractivos</option>
+                {nearbyAttractions.map((place) => <option key={place.id} value={place.id}>{place.name}</option>)}
+              </select>
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline">
+                © Colaboradores de OpenStreetMap
+              </a>
+            </div>
+          )}
+        </div>
+      )}
       {isEditable && (
         <div className="absolute top-3 left-3 z-[400] bg-slate-900/85 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-lg shadow flex items-center gap-2 border border-slate-700">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>

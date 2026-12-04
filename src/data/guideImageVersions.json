@@ -1,0 +1,987 @@
+{
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Andean%20condor%20%28Vultur%20gryphus%29%20male%20Farellones.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Andean%20condor%20%28Vultur%20gryphus%29%20male%20Farellones.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Cauria%2C%20Pique%20Carlos%20Cousi%C3%B1o%2C%20Lota%2C%20Octava%20Regi%C3%B3n%2C%20Chile.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cauria%2C%20Pique%20Carlos%20Cousi%C3%B1o%2C%20Lota%2C%20Octava%20Regi%C3%B3n%2C%20Chile.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Ancud%20-%20Museo%20Iglesias%20Patrimoniales.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ancud%20-%20Museo%20Iglesias%20Patrimoniales.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20Dalcahue.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20Dalcahue.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20Quinchao.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20Quinchao.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20Santa%20Mar%C3%ADa%20de%20Ril%C3%A1n%2C%20o%20Iglesia%20de%20Ril%C3%A1n.%20Isla%20Grande%20de%20Chilo%C3%A9.%20Chile.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20Santa%20Mar%C3%ADa%20de%20Ril%C3%A1n%2C%20o%20Iglesia%20de%20Ril%C3%A1n.%20Isla%20Grande%20de%20Chilo%C3%A9.%20Chile.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Jeinimeni%20Lago.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeinimeni%20Lago.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20San%20Juan%2C%20Dalcahue%2C%20Isla%20Grande%20de%20Chilo%C3%A9%2C%20Regi%C3%B3n%20de%20Los%20Lagos%2C%20Chile.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20San%20Juan%2C%20Dalcahue%2C%20Isla%20Grande%20de%20Chilo%C3%A9%2C%20Regi%C3%B3n%20de%20Los%20Lagos%2C%20Chile.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Maull%C3%ADn%20(180532295).jpeg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Maull%C3%ADn%20(180532295).jpeg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Museo%20Gabriela%20Mistral%20-%20Vicu%C3%B1a.JPG?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Museo%20Gabriela%20Mistral%20-%20Vicu%C3%B1a.JPG?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Museo%20de%20las%20Iglesias%20-%20Flickr%20-%20Casper%20Abrilot.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Museo%20de%20las%20Iglesias%20-%20Flickr%20-%20Casper%20Abrilot.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Nocturna%20mamalluca%20obs.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nocturna%20mamalluca%20obs.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/PN%20alerce%20costero%2010.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/PN%20alerce%20costero%2010.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Parque%20Isidora%20Cousi%C3%B1o%20de%20Lota.JPG?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Parque%20Isidora%20Cousi%C3%B1o%20de%20Lota.JPG?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Plaza%20Sotomayor%2C%20Valpara%C3%ADso.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Plaza%20Sotomayor%2C%20Valpara%C3%ADso.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Phoenicopterus%20chilensis%20Flamenco%20chileno%20Chilean%20flamingo%2001.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Phoenicopterus%20chilensis%20Flamenco%20chileno%20Chilean%20flamingo%2001.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%ADo%20Maull%C3%ADn%201.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%ADo%20Maull%C3%ADn%201.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Reserva%20Nacional%20Lago%20Cochrane%2003.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Reserva%20Nacional%20Lago%20Cochrane%2003.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Torres%20del%20Paine%20puma%20JF2.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Torres%20del%20Paine%20puma%20JF2.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Valle%20de%20Chacabuco%2C%20Parque%20Patagonia.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Valle%20de%20Chacabuco%2C%20Parque%20Patagonia.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Valle%20de%20la%20Luna%2002.JPG?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Valle%20de%20la%20Luna%2002.JPG?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/040a6550-a32d-4013-bf35-fc924ee6d5f7_120x90.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/040a6550-a32d-4013-bf35-fc924ee6d5f7_1600x1200.jpg",
+    "useOnCards": true,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Vista%20a%C3%A9rea%20de%20la%20Iglesia%20de%20Maull%C3%ADn%202025.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vista%20a%C3%A9rea%20de%20la%20Iglesia%20de%20Maull%C3%ADn%202025.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20San%20Francisco%2C%20Castro%2C%20Isla%20de%20Chilo%C3%A9%2C%20Chile.JPG?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20San%20Francisco%2C%20Castro%2C%20Isla%20de%20Chilo%C3%A9%2C%20Chile.JPG?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/057233fa-c0a2-4167-b67d-62bb59733b9d_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/057233fa-c0a2-4167-b67d-62bb59733b9d_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/1e3344f9-251d-4315-97f3-ad7c2f8e2b57_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/1e3344f9-251d-4315-97f3-ad7c2f8e2b57_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Duna%20Mayor%2C%20Valle%20de%20la%20Luna%2C%20San%20Pedro%20de%20Atacama%2C%20Chile%2C%202016-02-01%2C%20DD%20173-175%20HDR.JPG?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Duna%20Mayor%2C%20Valle%20de%20la%20Luna%2C%20San%20Pedro%20de%20Atacama%2C%20Chile%2C%202016-02-01%2C%20DD%20173-175%20HDR.JPG?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/1f2f987d-acd0-41cd-8d22-1d5f65bc9726_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/1f2f987d-acd0-41cd-8d22-1d5f65bc9726_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Guanaco%20%28Lama%20guanicoe%29%20en%20el%20Parque%20Nacional%20Patagonia.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Guanaco%20%28Lama%20guanicoe%29%20en%20el%20Parque%20Nacional%20Patagonia.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/245d1def-2660-482f-a2ba-304f0cfc130e_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/245d1def-2660-482f-a2ba-304f0cfc130e_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Guanacos%20in%20Chacabuco%20valley%20Chilean%20Patagonia.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Guanacos%20in%20Chacabuco%20valley%20Chilean%20Patagonia.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/502dc2df-2248-4ec7-83f7-11deddf3a47d_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/502dc2df-2248-4ec7-83f7-11deddf3a47d_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/5146f7e4-8307-40e9-ad9b-d9b2a7a73216_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/5146f7e4-8307-40e9-ad9b-d9b2a7a73216_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Ci%C3%A9nago%20de%20Humedal%20del%20R%C3%ADo%20Maull%C3%ADn%2C%20Santuario%20de%20la%20Naturaleza.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ci%C3%A9nago%20de%20Humedal%20del%20R%C3%ADo%20Maull%C3%ADn%2C%20Santuario%20de%20la%20Naturaleza.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/5c554cce-1ff4-4797-9cb8-e0511027a41c_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/5c554cce-1ff4-4797-9cb8-e0511027a41c_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20San%20Francisco%20de%20Castro%20%281%29.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20San%20Francisco%20de%20Castro%20%281%29.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/815682dc-c64b-426e-b950-e23773916ccf_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/815682dc-c64b-426e-b950-e23773916ccf_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Guanacos%20Parque%20Patagonia%20%28248844965%29.jpeg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Guanacos%20Parque%20Patagonia%20%28248844965%29.jpeg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/89f04678-f3e0-4520-b2ae-052018befe24_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/89f04678-f3e0-4520-b2ae-052018befe24_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/84ee5cf8-f1c7-4204-a391-20c4a75aecde_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/84ee5cf8-f1c7-4204-a391-20c4a75aecde_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/8d9de1c8-8e03-4c9e-9ee8-3b0ed2acb095_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/8d9de1c8-8e03-4c9e-9ee8-3b0ed2acb095_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/912e6757-ebb8-487e-a0ed-18d652b58dc4_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/912e6757-ebb8-487e-a0ed-18d652b58dc4_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Cerro%20Tamango%20Reserva%20Nacional%20Lago%20Cochrane%2005.jpg?width=1280": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cerro%20Tamango%20Reserva%20Nacional%20Lago%20Cochrane%2005.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/98074fab-29be-4051-95c3-c01a2fc5d5f4_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/98074fab-29be-4051-95c3-c01a2fc5d5f4_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/abeda478-8a57-4b37-882e-63b2f9ec703b_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/abeda478-8a57-4b37-882e-63b2f9ec703b_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Foto%20huemul%20%28Jaime%20D%C3%ADaz%20Mancilla%29.jpg?width=1280": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Foto_huemul_%28Jaime_D%C3%ADaz_Mancilla%29.jpg/1920px-Foto_huemul_%28Jaime_D%C3%ADaz_Mancilla%29.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/ac90e04b-8940-4e0f-a6c8-b312182e3cf8_120x90.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/ac90e04b-8940-4e0f-a6c8-b312182e3cf8_1600x1200.jpg",
+    "useOnCards": true,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/afb3ccef-2d9c-4fef-a9b9-2c5799181f01_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/afb3ccef-2d9c-4fef-a9b9-2c5799181f01_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/bcc1c936-45e7-4995-8e8a-f31a3b5fabaf_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/bcc1c936-45e7-4995-8e8a-f31a3b5fabaf_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/c99bb062-9a7f-4b1d-ab9e-d32bd2e414ad_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/c99bb062-9a7f-4b1d-ab9e-d32bd2e414ad_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/d06b3e83-f28f-4251-ab1f-30399147c047_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/d06b3e83-f28f-4251-ab1f-30399147c047_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/fc6fb165-8c6e-474a-bc4a-7d655e7b6e81_120x90.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/fc6fb165-8c6e-474a-bc4a-7d655e7b6e81_1600x1200.jpg",
+    "useOnCards": true,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_2bba4aff937b47bc908d3e795d852663~mv2_d_3759_2817_s_4_2.jpg/v1/fill/w_1200,h_750,al_c,q_80/chena-virgen.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_2bba4aff937b47bc908d3e795d852663~mv2_d_3759_2817_s_4_2.jpg/v1/fill/w_1600,h_1000,al_c,q_80/chena-virgen.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/8399d918-98ad-4082-a265-166bde7004ea_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/8399d918-98ad-4082-a265-166bde7004ea_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/8ec6f7fc-c2cd-48ce-8a86-cfbb1a564129_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/8ec6f7fc-c2cd-48ce-8a86-cfbb1a564129_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_4bd1b4a81db1482381362d81dca4c75a~mv2.jpg/v1/fill/w_1200,h_750,al_c,q_80/cantera-cover.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_4bd1b4a81db1482381362d81dca4c75a~mv2.jpg/v1/fill/w_1600,h_1000,al_c,q_80/cantera-cover.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/cdc85739-c464-432e-a651-51c2a4918e5e_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/cdc85739-c464-432e-a651-51c2a4918e5e_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_0478e5942fbb402b9df014a706753575~mv2.jpg/v1/fill/w_900,h_650,al_c,q_80/cantera-lirio.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_0478e5942fbb402b9df014a706753575~mv2.jpg/v1/fill/w_1600,h_1156,al_c,q_80/cantera-lirio.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_4bd1b4a81db1482381362d81dca4c75a~mv2.jpg/v1/fill/w_1200,h_700,al_c,q_80/cantera-cima.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_4bd1b4a81db1482381362d81dca4c75a~mv2.jpg/v1/fill/w_1600,h_933,al_c,q_80/cantera-cima.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_6f767f37374041ff8845e2085c60f2cb~mv2_d_3680_2456_s_4_2.jpg/v1/fill/w_1200,h_750,al_c,q_80/chena-lagunas.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_6f767f37374041ff8845e2085c60f2cb~mv2_d_3680_2456_s_4_2.jpg/v1/fill/w_1600,h_1000,al_c,q_80/chena-lagunas.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_4e8629949dd14541bffce50e3e79865f~mv2.jpg/v1/fill/w_900,h_650,al_c,q_80/cantera-huilli.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_4e8629949dd14541bffce50e3e79865f~mv2.jpg/v1/fill/w_1600,h_1156,al_c,q_80/cantera-huilli.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/54044219-9e53-4dbb-a3c9-774e695c35cf_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/54044219-9e53-4dbb-a3c9-774e695c35cf_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_99bb54820c2b4ebbab4cc43257327dc8~mv2_d_2229_1549_s_2.jpg/v1/fill/w_1200,h_750,al_c,q_80/chena-parque.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_99bb54820c2b4ebbab4cc43257327dc8~mv2_d_2229_1549_s_2.jpg/v1/fill/w_1600,h_1000,al_c,q_80/chena-parque.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_7577c81c5d2c48be856c83529ec1c4bc~mv2_d_5616_3744_s_4_2.jpg/v1/fill/w_1200,h_750,al_c,q_80/chena-cover.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_7577c81c5d2c48be856c83529ec1c4bc~mv2_d_5616_3744_s_4_2.jpg/v1/fill/w_1600,h_1000,al_c,q_80/chena-cover.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_6f767f37374041ff8845e2085c60f2cb~mv2_d_3680_2456_s_4_2.jpg/v1/fill/w_1200,h_750,al_c,q_80/huaca-chena.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_6f767f37374041ff8845e2085c60f2cb~mv2_d_3680_2456_s_4_2.jpg/v1/fill/w_1600,h_1000,al_c,q_80/huaca-chena.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_7577c81c5d2c48be856c83529ec1c4bc~mv2_d_5616_3744_s_4_2.jpg/v1/fill/w_1200,h_750,al_c,q_80/chena-cumbre.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_7577c81c5d2c48be856c83529ec1c4bc~mv2_d_5616_3744_s_4_2.jpg/v1/fill/w_1600,h_1000,al_c,q_80/chena-cumbre.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/36584e76-c841-428b-a585-241e0854fcaf_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/36584e76-c841-428b-a585-241e0854fcaf_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_a3a3a77d280a48ab8ffa234d5d110916~mv2.jpg/v1/fill/w_1200,h_750,al_c,q_80/cantera-espejino.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_a3a3a77d280a48ab8ffa234d5d110916~mv2.jpg/v1/fill/w_1600,h_1000,al_c,q_80/cantera-espejino.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Wine_barrels_santiago_chile.jpg/1280px-Wine_barrels_santiago_chile.jpg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Wine_barrels_santiago_chile.jpg/1920px-Wine_barrels_santiago_chile.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Cucao_y_Desaguadero.jpg/1280px-Cucao_y_Desaguadero.jpg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Cucao_y_Desaguadero.jpg/1920px-Cucao_y_Desaguadero.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/b8c892e5-e308-4645-b1f6-844a64fc9ada_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/b8c892e5-e308-4645-b1f6-844a64fc9ada_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Pirque%2C_Chile_-_panoramio_%283%29.jpg/1280px-Pirque%2C_Chile_-_panoramio_%283%29.jpg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Pirque%2C_Chile_-_panoramio_%283%29.jpg/1920px-Pirque%2C_Chile_-_panoramio_%283%29.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_a3a3a77d280a48ab8ffa234d5d110916~mv2.jpg/v1/fill/w_1200,h_750,al_c,q_80/cantera-acceso.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_a3a3a77d280a48ab8ffa234d5d110916~mv2.jpg/v1/fill/w_1600,h_1000,al_c,q_80/cantera-acceso.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_cbe93c4111b54d2e93fbe14c59197293~mv2.jpg/v1/fill/w_900,h_650,al_c,q_80/cantera-chercan.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_cbe93c4111b54d2e93fbe14c59197293~mv2.jpg/v1/fill/w_1600,h_1156,al_c,q_80/cantera-chercan.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://static.wixstatic.com/media/8e4003_a5b8c799ddbb4b8fa2d43177ff707c05~mv2.jpg/v1/fill/w_900,h_1150,al_c,q_80/cantera-mirador.jpg": {
+    "url": "https://static.wixstatic.com/media/8e4003_a5b8c799ddbb4b8fa2d43177ff707c05~mv2.jpg/v1/fill/w_1252,h_1600,al_c,q_80/cantera-mirador.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/6cf0ca45-06ec-4144-84e2-90c8150ef02f_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/6cf0ca45-06ec-4144-84e2-90c8150ef02f_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/8d1957c1-cf2f-4411-865a-6229cb5d8f6d_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/8d1957c1-cf2f-4411-865a-6229cb5d8f6d_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Pirque_1532.jpg/1280px-Pirque_1532.jpg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Pirque_1532.jpg/1920px-Pirque_1532.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Lago_Cucao_desde_mirador_sendero_El_Tepual.jpg/1280px-Lago_Cucao_desde_mirador_sendero_El_Tepual.jpg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Lago_Cucao_desde_mirador_sendero_El_Tepual.jpg/1920px-Lago_Cucao_desde_mirador_sendero_El_Tepual.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/9661f130-c217-4865-bdd5-4dee79af6c41_800x600.jpg": {
+    "url": "https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/9661f130-c217-4865-bdd5-4dee79af6c41_1600x1200.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Carmenere.jpg/1280px-Carmenere.jpg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Carmenere.jpg/1920px-Carmenere.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Insignia_del_Ramal.JPG/1280px-Insignia_del_Ramal.JPG": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Insignia_del_Ramal.JPG/1920px-Insignia_del_Ramal.JPG",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Vi%C3%B1as_en_Tobalaba%2C_Pe%C3%B1alol%C3%A9n.JPG/1280px-Vi%C3%B1as_en_Tobalaba%2C_Pe%C3%B1alol%C3%A9n.JPG": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Vi%C3%B1as_en_Tobalaba%2C_Pe%C3%B1alol%C3%A9n.JPG/1920px-Vi%C3%B1as_en_Tobalaba%2C_Pe%C3%B1alol%C3%A9n.JPG",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Ugni_molinae.jpg/1280px-Ugni_molinae.jpg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Ugni_molinae.jpg/1920px-Ugni_molinae.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Playa_Cucao_Parque_Nacional_Chilo%C3%A9_13.jpg/1280px-Playa_Cucao_Parque_Nacional_Chilo%C3%A9_13.jpg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Playa_Cucao_Parque_Nacional_Chilo%C3%A9_13.jpg/1920px-Playa_Cucao_Parque_Nacional_Chilo%C3%A9_13.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Chile_-_Vi%C3%B1a_Undurraga.jpg/1280px-Chile_-_Vi%C3%B1a_Undurraga.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Chile_-_Vi%C3%B1a_Undurraga.jpg/1920px-Chile_-_Vi%C3%B1a_Undurraga.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Concha_Y_Toro.jpg/1280px-Concha_Y_Toro.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Concha_Y_Toro.jpg/1920px-Concha_Y_Toro.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Ramalencamino.JPG/1280px-Ramalencamino.JPG": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Ramalencamino.JPG/1920px-Ramalencamino.JPG",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Luma_apiculata_2019.jpg/1280px-Luma_apiculata_2019.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Luma_apiculata_2019.jpg/1920px-Luma_apiculata_2019.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Humedal_en_el_Parque_Nacional_Chilo%C3%A9_A74109320240108.jpg/1280px-Humedal_en_el_Parque_Nacional_Chilo%C3%A9_A74109320240108.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Humedal_en_el_Parque_Nacional_Chilo%C3%A9_A74109320240108.jpg/1920px-Humedal_en_el_Parque_Nacional_Chilo%C3%A9_A74109320240108.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Subiendo_al_ramal_Talca_Consti.jpg/1280px-Subiendo_al_ramal_Talca_Consti.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Subiendo_al_ramal_Talca_Consti.jpg/1920px-Subiendo_al_ramal_Talca_Consti.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Waiting_for_the_tasting_..._%2839316466421%29.jpg/1280px-Waiting_for_the_tasting_..._%2839316466421%29.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Waiting_for_the_tasting_..._%2839316466421%29.jpg/1920px-Waiting_for_the_tasting_..._%2839316466421%29.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Rio_Clarillo.jpg/1280px-Rio_Clarillo.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Rio_Clarillo.jpg/1920px-Rio_Clarillo.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Drimys_winteri.jpg/1280px-Drimys_winteri.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Drimys_winteri.jpg/1920px-Drimys_winteri.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Ramal_de_Constituci%C3%B3n_a_Talca.jpg/1280px-Ramal_de_Constituci%C3%B3n_a_Talca.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Ramal_de_Constituci%C3%B3n_a_Talca.jpg/1920px-Ramal_de_Constituci%C3%B3n_a_Talca.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Mirador_Sendero_El_Tepual.jpg/1280px-Mirador_Sendero_El_Tepual.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Mirador_Sendero_El_Tepual.jpg/1920px-Mirador_Sendero_El_Tepual.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Agua_limpia.JPG/1280px-Agua_limpia.JPG": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Agua_limpia.JPG/1920px-Agua_limpia.JPG",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/EFE_ADM_255_Corinto.jpg/1280px-EFE_ADM_255_Corinto.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/EFE_ADM_255_Corinto.jpg/1920px-EFE_ADM_255_Corinto.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Quebrada_de_Macul-20180612.jpg/1280px-Quebrada_de_Macul-20180612.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Quebrada_de_Macul-20180612.jpg/1920px-Quebrada_de_Macul-20180612.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Vi%C3%B1a_Santa_Rita_3.jpg/1280px-Vi%C3%B1a_Santa_Rita_3.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Vi%C3%B1a_Santa_Rita_3.jpg/1920px-Vi%C3%B1a_Santa_Rita_3.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Vi%C3%B1a_Cousi%C3%B1o_Mac%C3%BAl.jpg/1280px-Vi%C3%B1a_Cousi%C3%B1o_Mac%C3%BAl.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Vi%C3%B1a_Cousi%C3%B1o_Mac%C3%BAl.jpg/1920px-Vi%C3%B1a_Cousi%C3%B1o_Mac%C3%BAl.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/MH_RamalTalca_Constituci%C3%B3n_-_L%C3%ADnea_Ferrea_en_Gonzalez_Bast%C3%ADas.JPG/1280px-MH_RamalTalca_Constituci%C3%B3n_-_L%C3%ADnea_Ferrea_en_Gonzalez_Bast%C3%ADas.JPG": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/MH_RamalTalca_Constituci%C3%B3n_-_L%C3%ADnea_Ferrea_en_Gonzalez_Bast%C3%ADas.JPG/1920px-MH_RamalTalca_Constituci%C3%B3n_-_L%C3%ADnea_Ferrea_en_Gonzalez_Bast%C3%ADas.JPG",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Carmenere_grapes.jpg/1280px-Carmenere_grapes.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Carmenere_grapes.jpg/1920px-Carmenere_grapes.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Valle_del_maipo_%2815999604029%29.jpg/1280px-Valle_del_maipo_%2815999604029%29.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Valle_del_maipo_%2815999604029%29.jpg/1920px-Valle_del_maipo_%2815999604029%29.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Barrels_in_waiting_at_Matetic%2C_Chile_%2838439410825%29.jpg/1280px-Barrels_in_waiting_at_Matetic%2C_Chile_%2838439410825%29.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Barrels_in_waiting_at_Matetic%2C_Chile_%2838439410825%29.jpg/1920px-Barrels_in_waiting_at_Matetic%2C_Chile_%2838439410825%29.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Haras_de_Pirque_wine_cellars.jpg/1280px-Haras_de_Pirque_wine_cellars.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Haras_de_Pirque_wine_cellars.jpg/1920px-Haras_de_Pirque_wine_cellars.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Servicio_Talca_-_Constituci%C3%B3n_%2831381164190%29.jpg/1280px-Servicio_Talca_-_Constituci%C3%B3n_%2831381164190%29.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Servicio_Talca_-_Constituci%C3%B3n_%2831381164190%29.jpg/1920px-Servicio_Talca_-_Constituci%C3%B3n_%2831381164190%29.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/V%C3%ADa_f%C3%A9rrea_del_ramal_ferroviario_Talca-Constituci%C3%B3n.JPG/1280px-V%C3%ADa_f%C3%A9rrea_del_ramal_ferroviario_Talca-Constituci%C3%B3n.JPG": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/V%C3%ADa_f%C3%A9rrea_del_ramal_ferroviario_Talca-Constituci%C3%B3n.JPG/1920px-V%C3%ADa_f%C3%A9rrea_del_ramal_ferroviario_Talca-Constituci%C3%B3n.JPG",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Llolleo_Desembocadura_R%C3%ADo_Maipo.jpg/1280px-Llolleo_Desembocadura_R%C3%ADo_Maipo.jpg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Llolleo_Desembocadura_R%C3%ADo_Maipo.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Parque_Vi%C3%B1a_Cousi%C3%B1o_Macul_-_panoramio.jpg/1280px-Parque_Vi%C3%B1a_Cousi%C3%B1o_Macul_-_panoramio.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Parque_Vi%C3%B1a_Cousi%C3%B1o_Macul_-_panoramio.jpg/1920px-Parque_Vi%C3%B1a_Cousi%C3%B1o_Macul_-_panoramio.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Vi%C3%B1a_De_Martino%2C_Isla_de_Maipo_20240506.jpg/1280px-Vi%C3%B1a_De_Martino%2C_Isla_de_Maipo_20240506.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Vi%C3%B1a_De_Martino%2C_Isla_de_Maipo_20240506.jpg/1920px-Vi%C3%B1a_De_Martino%2C_Isla_de_Maipo_20240506.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Botanic_garden_UACh.JPG/1280px-Botanic_garden_UACh.JPG": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Botanic_garden_UACh.JPG/1920px-Botanic_garden_UACh.JPG",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/25-09-2013_Parque_Quebrada_de_Macul.jpg/1280px-25-09-2013_Parque_Quebrada_de_Macul.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/25-09-2013_Parque_Quebrada_de_Macul.jpg/1920px-25-09-2013_Parque_Quebrada_de_Macul.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/El_r%C3%ADo_Mapocho%2C_Talagante%2C_Regi%C3%B3n_Metropolitana_de_Santiago%2C_Chile.jpg/1280px-El_r%C3%ADo_Mapocho%2C_Talagante%2C_Regi%C3%B3n_Metropolitana_de_Santiago%2C_Chile.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/El_r%C3%ADo_Mapocho%2C_Talagante%2C_Regi%C3%B3n_Metropolitana_de_Santiago%2C_Chile.jpg/1920px-El_r%C3%ADo_Mapocho%2C_Talagante%2C_Regi%C3%B3n_Metropolitana_de_Santiago%2C_Chile.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Vi%C3%B1edo_Puente_Alto.jpg/1280px-Vi%C3%B1edo_Puente_Alto.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Vi%C3%B1edo_Puente_Alto.jpg/1920px-Vi%C3%B1edo_Puente_Alto.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/0/09/Capillas_de_M%C3%A1rmol_afuera.JPG": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Capillas%20de%20M%C3%A1rmol%20afuera.JPG?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Lago_Huelde_desde_mirador_01.jpg/1280px-Lago_Huelde_desde_mirador_01.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Lago_Huelde_desde_mirador_01.jpg/1920px-Lago_Huelde_desde_mirador_01.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Frente_Casa_Patronal_Concha_y_Toro.jpg/1280px-Frente_Casa_Patronal_Concha_y_Toro.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Frente_Casa_Patronal_Concha_y_Toro.jpg/1920px-Frente_Casa_Patronal_Concha_y_Toro.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/2/21/Puerto_Octay_2.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Puerto%20Octay%202.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/2/27/Capillas_de_M%C3%A1rmol_adentro.JPG": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Capillas%20de%20M%C3%A1rmol%20adentro.JPG?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/2/27/Peumo%2C_nativo_de_Chile.png": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Peumo%2C%20nativo%20de%20Chile.png?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/2/2d/Reserva_Nacional_R%C3%ADo_Clarillo.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Reserva%20Nacional%20R%C3%ADo%20Clarillo.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/4/42/R%C3%ADo_Clarillo_km.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%ADo%20Clarillo%20km.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/3/31/Mim_satelital.png": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mim%20satelital.png?width=1280",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/6/60/Horarios_ramal.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Horarios%20ramal.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/7/7f/Coche_Motor_Ferrostaal_01.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Coche%20Motor%20Ferrostaal%2001.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/9/91/Parque_del_Museo_Interactivo_Mirador.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Parque%20del%20Museo%20Interactivo%20Mirador.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/9/93/Pasarelas_de_Caleta_Tortel.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pasarelas%20de%20Caleta%20Tortel.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/9/99/EsculturaEduardoMorales.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/EsculturaEduardoMorales.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/a/ab/Parron_Chile_01.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Parron%20Chile%2001.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/a/af/Museo_Interactivo_Mirador.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Museo%20Interactivo%20Mirador.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/d/dc/Museo_Colchagua_Santa_Cruz_2.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Museo%20Colchagua%20Santa%20Cruz%202.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/c/c3/Capillas_de_M%C3%A1rmol_cueva.JPG": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Capillas%20de%20M%C3%A1rmol%20cueva.JPG?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/f/fd/Comunicaciones_mim.JPG": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Comunicaciones%20mim.JPG?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/f/fe/Planta_fotovoltaica_demostrativa_del_MIM.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Planta%20fotovoltaica%20demostrativa%20del%20MIM.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Glaciar_Grey%2C_Parque_Nacional_Torres_del_Paine%2C_Chile4.jpg/1280px-Glaciar_Grey%2C_Parque_Nacional_Torres_del_Paine%2C_Chile4.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Glaciar%20Grey%2C%20Parque%20Nacional%20Torres%20del%20Paine%2C%20Chile4.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Cuernos_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile5.jpg/1280px-Cuernos_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile5.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cuernos%20del%20Paine%2C%20Parque%20Nacional%20Torres%20del%20Paine%2C%20Chile5.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/R%C3%ADo_Petrohu%C3%A9-Chile3.jpg/1280px-R%C3%ADo_Petrohu%C3%A9-Chile3.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%ADo%20Petrohu%C3%A9-Chile3.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Chungara_Lake_and_Volcan_Sajama_Chile_Luca_Galuzzi_2006.jpg/1280px-Chungara_Lake_and_Volcan_Sajama_Chile_Luca_Galuzzi_2006.jpg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Chungara_Lake_and_Volcan_Sajama_Chile_Luca_Galuzzi_2006.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Frutillar-Theatro-del-Lago-1030909.jpg/1280px-Frutillar-Theatro-del-Lago-1030909.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Frutillar-Theatro-del-Lago-1030909.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Fuente_Neptuno_en_la_Terraza_del_Cerro_Santa_Luc%C3%ADa_II.jpg/1280px-Fuente_Neptuno_en_la_Terraza_del_Cerro_Santa_Luc%C3%ADa_II.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fuente%20Neptuno%20en%20la%20Terraza%20del%20Cerro%20Santa%20Luc%C3%ADa%20II.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Estuario_de_reloncav%C3%AD_%2834012429574%29.jpg/1280px-Estuario_de_reloncav%C3%AD_%2834012429574%29.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Estuario%20de%20reloncav%C3%AD%20%2834012429574%29.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Torres_del_Paine_massif_from_Laguna_Amarga.jpg/1280px-Torres_del_Paine_massif_from_Laguna_Amarga.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Torres%20del%20Paine%20massif%20from%20Laguna%20Amarga.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Centro_hist%C3%B3rico_de_Lolol_06.jpg/1280px-Centro_hist%C3%B3rico_de_Lolol_06.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Centro%20hist%C3%B3rico%20de%20Lolol%2006.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Estaci%C3%B3n_Toconey_%2830983607773%29.jpg/1280px-Estaci%C3%B3n_Toconey_%2830983607773%29.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Estaci%C3%B3n_Toconey_%2830983607773%29.jpg/1920px-Estaci%C3%B3n_Toconey_%2830983607773%29.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Anfiteatro%2C_Valle_de_la_Luna%2C_San_Pedro_de_Atacama%2C_Chile%2C_2016-02-01%2C_DD_149.JPG/1280px-Anfiteatro%2C_Valle_de_la_Luna%2C_San_Pedro_de_Atacama%2C_Chile%2C_2016-02-01%2C_DD_149.JPG": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Anfiteatro%2C%20Valle%20de%20la%20Luna%2C%20San%20Pedro%20de%20Atacama%2C%20Chile%2C%202016-02-01%2C%20DD%20149.JPG?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Ventisquero_Colgante_Parque_Nacional_Queulat.jpg/1280px-Ventisquero_Colgante_Parque_Nacional_Queulat.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ventisquero%20Colgante%20Parque%20Nacional%20Queulat.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Gato_andino.jpg/1280px-Gato_andino.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gato%20andino.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Glaciar_Grey%2C_Parque_Nacional_Torres_del_Paine%2C_Chile5.jpg/1280px-Glaciar_Grey%2C_Parque_Nacional_Torres_del_Paine%2C_Chile5.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Glaciar%20Grey%2C%20Parque%20Nacional%20Torres%20del%20Paine%2C%20Chile5.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Paseo_gervasoni_-_Valpara%C3%ADso.jpg/1280px-Paseo_gervasoni_-_Valpara%C3%ADso.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paseo%20gervasoni%20-%20Valpara%C3%ADso.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Grey_Glacier_icebergs_Stevage.jpg/1280px-Grey_Glacier_icebergs_Stevage.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Grey%20Glacier%20icebergs%20Stevage.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Volcan_Osorno_y_Lago_Llanquihue.JPG/1280px-Volcan_Osorno_y_Lago_Llanquihue.JPG": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Volcan%20Osorno%20y%20Lago%20Llanquihue.JPG?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Salto_del_R%C3%ADo_Maull%C3%ADn.jpg/1280px-Salto_del_R%C3%ADo_Maull%C3%ADn.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Salto%20del%20R%C3%ADo%20Maull%C3%ADn.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Palafitos_De_Castro_%2872870335%29.jpeg/1280px-Palafitos_De_Castro_%2872870335%29.jpeg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Palafitos%20De%20Castro%20%2872870335%29.jpeg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Puerto_Octay_Correos.jpg/1280px-Puerto_Octay_Correos.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Puerto%20Octay%20Correos.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Frutillar-Theatro-del-Lago-1030906-PSD.jpg/1280px-Frutillar-Theatro-del-Lago-1030906-PSD.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Frutillar-Theatro-del-Lago-1030906-PSD.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Mina_Chifl%C3%B3n_del_Diablo%2C_veta_carb%C3%B3n.JPG/1280px-Mina_Chifl%C3%B3n_del_Diablo%2C_veta_carb%C3%B3n.JPG": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mina%20Chifl%C3%B3n%20del%20Diablo%2C%20veta%20carb%C3%B3n.JPG?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/00_1691_Church_of_Puerto_Varas_%28Chile%29.jpg/1280px-00_1691_Church_of_Puerto_Varas_%28Chile%29.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/00%201691%20Church%20of%20Puerto%20Varas%20%28Chile%29.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Torres_del_Paine_%282051943559%29.jpg/1280px-Torres_del_Paine_%282051943559%29.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Torres%20del%20Paine%20%282051943559%29.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Cauria%2C_Pique_Carlos_Cousi%C3%B1o%2C_Lota%2C_Octava_Regi%C3%B3n%2C_Chile.jpg/1280px-Cauria%2C_Pique_Carlos_Cousi%C3%B1o%2C_Lota%2C_Octava_Regi%C3%B3n%2C_Chile.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cauria%2C%20Pique%20Carlos%20Cousi%C3%B1o%2C%20Lota%2C%20Octava%20Regi%C3%B3n%2C%20Chile.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Monumento_a_Gabriela_Mistral%2C_Monte_Grande%2C_Valle_del_Elqui.jpg/1280px-Monumento_a_Gabriela_Mistral%2C_Monte_Grande%2C_Valle_del_Elqui.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Monumento%20a%20Gabriela%20Mistral%2C%20Monte%20Grande%2C%20Valle%20del%20Elqui.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Volcan_Osorno%2C_Lago_Llanquihue%2C_Puerto_Varas.JPG/1280px-Volcan_Osorno%2C_Lago_Llanquihue%2C_Puerto_Varas.JPG": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Volcan%20Osorno%2C%20Lago%20Llanquihue%2C%20Puerto%20Varas.JPG?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Lago_Pehoe_y_Torres_del_Paine_-_panoramio.jpg/1280px-Lago_Pehoe_y_Torres_del_Paine_-_panoramio.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Pehoe%20y%20Torres%20del%20Paine%20-%20panoramio.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Torres_del_Paine%2C_Salto_Grande_1.jpg/1280px-Torres_del_Paine%2C_Salto_Grande_1.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Torres%20del%20Paine%2C%20Salto%20Grande%201.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Laguna_Amarga%2C_Torres_Del_Paine%2C_Chile_%2840227664191%29.jpg/1280px-Laguna_Amarga%2C_Torres_Del_Paine%2C_Chile_%2840227664191%29.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Laguna%20Amarga%2C%20Torres%20Del%20Paine%2C%20Chile%20%2840227664191%29.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Rio_Clarillo.jpg/1280px-Rio_Clarillo.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rio%20Clarillo.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Vi%C3%B1a_Montes_%2820348984418%29.jpg/1280px-Vi%C3%B1a_Montes_%2820348984418%29.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vi%C3%B1a%20Montes%20%2820348984418%29.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Muelle_pedraplen_Puerto_Varas%2C_Chile.jpg/1280px-Muelle_pedraplen_Puerto_Varas%2C_Chile.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Muelle%20pedraplen%20Puerto%20Varas%2C%20Chile.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Portezuelo_Ib%C3%A1%C3%B1ez%2C_Cerro_Castillo.jpg/1280px-Portezuelo_Ib%C3%A1%C3%B1ez%2C_Cerro_Castillo.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Portezuelo%20Ib%C3%A1%C3%B1ez%2C%20Cerro%20Castillo.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Camino_A_Los_Muermos.jpg/1280px-Camino_A_Los_Muermos.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Camino%20A%20Los%20Muermos.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Casa_Escuela_Gabriela_Mistral.jpg/1280px-Casa_Escuela_Gabriela_Mistral.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Casa%20Escuela%20Gabriela%20Mistral.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Torres_de_Paine_Valle_Frances_lago.jpg/1280px-Torres_de_Paine_Valle_Frances_lago.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Torres%20de%20Paine%20Valle%20Frances%20lago.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/R%C3%ADo_Baker%2C_sector_Balsa_Baker.jpg/1280px-R%C3%ADo_Baker%2C_sector_Balsa_Baker.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%ADo%20Baker%2C%20sector%20Balsa%20Baker.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Vista_de_Santiago_desde_el_cerro_Santa_Luc%C3%ADa.jpg/1280px-Vista_de_Santiago_desde_el_cerro_Santa_Luc%C3%ADa.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vista%20de%20Santiago%20desde%20el%20cerro%20Santa%20Luc%C3%ADa.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Ci%C3%A9nago_de_Humedal_del_R%C3%ADo_Maull%C3%ADn%2C_Santuario_de_la_Naturaleza.jpg/1280px-Ci%C3%A9nago_de_Humedal_del_R%C3%ADo_Maull%C3%ADn%2C_Santuario_de_la_Naturaleza.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ci%C3%A9nago%20de%20Humedal%20del%20R%C3%ADo%20Maull%C3%ADn%2C%20Santuario%20de%20la%20Naturaleza.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/%22El_Gran_Abuelo%22._Alerce_Milenario_de_3.500_a%C3%B1os_aprox.jpg/1280px-%22El_Gran_Abuelo%22._Alerce_Milenario_de_3.500_a%C3%B1os_aprox.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%22El%20Gran%20Abuelo%22.%20Alerce%20Milenario%20de%203.500%20a%C3%B1os%20aprox.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Torres_de_Paine_Valle_Frances_contraste.jpg/960px-Torres_de_Paine_Valle_Frances_contraste.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Torres%20de%20Paine%20Valle%20Frances%20contraste.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Vista_panor%C3%A1mica_de_Valpara%C3%ADso_1.jpg/1280px-Vista_panor%C3%A1mica_de_Valpara%C3%ADso_1.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vista%20panor%C3%A1mica%20de%20Valpara%C3%ADso%201.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Puerto_Varas_-Iglesia_del_Sagrado_Corazon_f01.jpg/1280px-Puerto_Varas_-Iglesia_del_Sagrado_Corazon_f01.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Puerto%20Varas%20-Iglesia%20del%20Sagrado%20Corazon%20f01.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lago_Llanquihue_y_volc%C3%A1n_Osorno%2C_2019.jpg/1280px-Lago_Llanquihue_y_volc%C3%A1n_Osorno%2C_2019.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Llanquihue%20y%20volc%C3%A1n%20Osorno%2C%202019.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Salto_Grande%2C_Torres_Del_Paine%2C_Chile_2.JPG/1280px-Salto_Grande%2C_Torres_Del_Paine%2C_Chile_2.JPG": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Salto%20Grande%2C%20Torres%20Del%20Paine%2C%20Chile%202.JPG?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Ascensor_Reina_Victoria2.JPG/1280px-Ascensor_Reina_Victoria2.JPG": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ascensor%20Reina%20Victoria2.JPG?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Palafitos_de_Castro%2C_Chilo%C3%A9.jpg/1280px-Palafitos_de_Castro%2C_Chilo%C3%A9.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Palafitos%20de%20Castro%2C%20Chilo%C3%A9.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lllanquihue_-Maullin_01_-nacimiento.jpg/1280px-Lllanquihue_-Maullin_01_-nacimiento.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lllanquihue%20-Maullin%2001%20-nacimiento.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Sendero_Alerces_Milenarios.jpg/1280px-Sendero_Alerces_Milenarios.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sendero%20Alerces%20Milenarios.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/R%C3%ADo_Maull%C3%ADn_1.jpg/1280px-R%C3%ADo_Maull%C3%ADn_1.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%ADo%20Maull%C3%ADn%201.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Saltos_del_Petrohue._%282010%29.JPG/1280px-Saltos_del_Petrohue._%282010%29.JPG": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Saltos%20del%20Petrohue.%20%282010%29.JPG?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Saltos_del_Petrohue_caida_libre.jpg/1280px-Saltos_del_Petrohue_caida_libre.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Saltos%20del%20Petrohue%20caida%20libre.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Petrohu%C3%A9%2C_2019_%2812%29.jpg/1280px-Petrohu%C3%A9%2C_2019_%2812%29.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Petrohu%C3%A9%2C%202019%20%2812%29.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Las_Torres%2C_Torres_del_Paine%2C_Chile.jpg/1280px-Las_Torres%2C_Torres_del_Paine%2C_Chile.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Las%20Torres%2C%20Torres%20del%20Paine%2C%20Chile.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Caballos_ante_los_Cuernos_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile1.jpg/1280px-Caballos_ante_los_Cuernos_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile1.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Caballos%20ante%20los%20Cuernos%20del%20Paine%2C%20Parque%20Nacional%20Torres%20del%20Paine%2C%20Chile1.jpg?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Alerce_Andino_National_Park.jpg/1280px-Alerce_Andino_National_Park.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Alerce%20Andino%20National%20Park.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Chilean_vineyard_in_Andes_foothills.jpg/1280px-Chilean_vineyard_in_Andes_foothills.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Chilean_vineyard_in_Andes_foothills.jpg/1920px-Chilean_vineyard_in_Andes_foothills.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/2/20/Iglesia_de_San_Pedro_de_Atacama_01.JPG": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20San%20Pedro%20de%20Atacama%2001.JPG?width=1920",
+    "useOnCards": true,
+    "originalAvailable": false
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Cuernos_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile1.jpg/1280px-Cuernos_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile1.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cuernos%20del%20Paine%2C%20Parque%20Nacional%20Torres%20del%20Paine%2C%20Chile1.jpg?width=1920",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Puente_ferroviario_sobre_el_r%C3%ADo_Maule_en_Constituci%C3%B3n.jpg/1280px-Puente_ferroviario_sobre_el_r%C3%ADo_Maule_en_Constituci%C3%B3n.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Puente_ferroviario_sobre_el_r%C3%ADo_Maule_en_Constituci%C3%B3n.jpg/1920px-Puente_ferroviario_sobre_el_r%C3%ADo_Maule_en_Constituci%C3%B3n.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Sendero_Rio_Clarillo.jpg/1280px-Sendero_Rio_Clarillo.jpg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Sendero_Rio_Clarillo.jpg/1920px-Sendero_Rio_Clarillo.jpg",
+    "useOnCards": false,
+    "originalAvailable": true
+  }
+}

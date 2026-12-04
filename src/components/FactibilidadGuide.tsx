@@ -294,8 +294,7 @@ export const FactibilidadGuide: React.FC<{ onBack: () => void }> = ({ onBack }) 
             <div>
               <h3 className="text-sm font-bold text-[#14281C]">¿Qué lograrás?</h3>
               <p className="text-xs text-slate-600 leading-relaxed mt-1">
-                Responder los 6 pasos y <strong>llenar la Matriz de Factibilidad</strong>, lista para contrastar en terreno y
-                presentar en la Evaluación Parcial N°2.
+                Completar los seis pasos y <strong>preparar la Matriz de Factibilidad</strong> para contrastar tu propuesta en terreno.
               </p>
             </div>
           </div>
@@ -603,7 +602,7 @@ export const FactibilidadGuide: React.FC<{ onBack: () => void }> = ({ onBack }) 
 
             <ol className="grid md:grid-cols-3 gap-4">
               {[
-                '¿Qué información será clave levantar en terreno para evaluar la factibilidad del prototipo?',
+                '¿Qué información necesitas reunir en terreno para saber si puedes llevar a cabo el prototipo?',
                 '¿Cómo este trabajo previo facilita la conexión entre teoría y práctica?',
                 '¿De qué manera esta preparación contribuye a una mejor toma de decisiones sobre la implementación de la experiencia?',
               ].map((q, i) => (
@@ -624,9 +623,13 @@ export const FactibilidadGuide: React.FC<{ onBack: () => void }> = ({ onBack }) 
                 <ArrowRight className="w-4 h-4 rotate-180" />
                 Volver a las rutas de Chile
               </button>
-              <span className="text-xs text-slate-400">
-                Tu audioguía es el prototipo · publica y valida en www.interpretaciondelpatrimonio.cl
-              </span>
+              <a
+                href="https://www.elviaje.cl/"
+                className="inline-flex items-center gap-2 rounded-2xl border border-white/40 px-6 py-3 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                Consultoría especializada con El Viaje
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

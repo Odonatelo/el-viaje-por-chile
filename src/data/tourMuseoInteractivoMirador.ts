@@ -2,11 +2,11 @@ import { Tour } from '../types';
 
 export const tourMuseoInteractivoMirador: Tour = {
   id: 'tour-museo-interactivo-mirador',
-  title: 'El MIM por Dentro: el Museo que se Toca',
+  title: "El MIM por dentro: el museo que se toca",
   tagline:
-    'Audioguía Oficial El Viaje Por Chile • Salas, péndulos, un planetario y un parque de ciencia: la educación experiencial hecha museo en la comuna de La Granja',
+    "Audioguía oficial de El Viaje Por Chile • Salas, péndulos, un planetario y un parque de ciencia: la educación experiencial hecha museo en la comuna de La Granja",
   description:
-    'Audioguía producida por el Equipo El Viaje Por Chile (www.elviaje.cl). El Museo Interactivo Mirador (MIM) es el primer museo interactivo de Chile y el más visitado de su tipo: siete mil metros cuadrados de salas, alrededor de trescientos módulos y un parque de trece hectáreas que invitan a aprender tocando, experimentando y equivocándose con alegría. Inaugurado en marzo del año 2000 gracias a la Fundación Tiempos Nuevos y al trabajo de arquitectos como Juan Ignacio Baixas y Enrique del Río, el MIM convirtió el aprendizaje en un juego donde cada visitante es protagonista. Este circuito de ocho paradas —explanada, salas de Tierra, Energía y Vida, el Museo Interactivo de Astronomía, la Plaza Solar Cruz del Sur, los Penetrables y el parque— interpreta cómo el museo diseña la experiencia del visitante y reúne las claves para planificar tu visita familiar.',
+    "Audioguía producida por el equipo de El Viaje Por Chile (www.elviaje.cl). El Museo Interactivo Mirador (MIM) es el primer museo interactivo de Chile y el más visitado de su tipo: siete mil metros cuadrados de salas, alrededor de trescientos módulos y un parque de trece hectáreas que invitan a aprender tocando, experimentando y equivocándose con alegría. Inaugurado en marzo del año 2000 gracias a la Fundación Tiempos Nuevos y al trabajo de arquitectos como Juan Ignacio Baixas y Enrique del río, el MIM convirtió el aprendizaje en un juego donde cada visitante es protagonista. Este circuito de ocho paradas —explanada, salas de Tierra, Energía y Vida, el Museo Interactivo de Astronomía, la Plaza Solar Cruz del Sur, los Penetrables y el parque— interpreta cómo el museo diseña la experiencia del visitante y reúne las claves para planificar tu visita familiar.",
   theme:
     'En el MIM nada se mira sin tocarse: la curiosidad se experimenta porque aprender es un juego con las manos.',
   coverImage:
@@ -68,13 +68,13 @@ export const tourMuseoInteractivoMirador: Tour = {
       },
       triggerRadiusMeters: 90,
       narrativeText:
-        'Mira el edificio de frente: no es un museo de vitrinas, es una casa abierta al barrio de La Granja. El Museo Interactivo Mirador abrió sus puertas en marzo del año 2000, gracias a la Fundación Tiempos Nuevos impulsada por la Primera Dama Marta Larraechea, y desde el primer día se planteó una misión clara: que la ciencia se aprenda haciendo, tocando y preguntando, como decía el pedagogo John Dewey. La arquitectura de Juan Ignacio Baixas y Enrique del Río creó volúmenes ligeros, pasarelas y luz natural, para que el museo fuera también una lección de diseño. En la explanada ya empieza la experiencia: el zócalo, las escalinatas y los módulos exteriores anuncian que aquí nada es solo para mirar. Fíjate en los grupos familiares: el MIM es uno de esos lugares donde un niño de cinco años y su abuela aprenden al mismo ritmo. Antes de entrar, decide tu estrategia: las salas Tierra, Energía y Vida en la planta principal, el Museo Interactivo de Astronomía en el sector sur y el parque como cierre.',
+        "Mira el edificio de frente: no es un museo de vitrinas, es una casa abierta al barrio de La Granja. El Museo Interactivo Mirador abrió sus puertas en marzo del año 2000, gracias a la Fundación Tiempos Nuevos impulsada por la Primera Dama Marta Larraechea, y desde el primer día se planteó una misión clara: que la ciencia se aprenda haciendo, tocando y preguntando, como decía el pedagogo John Dewey. La arquitectura de Juan Ignacio Baixas y Enrique del río creó volúmenes ligeros, pasarelas y luz natural, para que el museo fuera también una lección de diseño. En la explanada ya empieza la experiencia: el zócalo, las escalinatas y los módulos exteriores anuncian que aquí nada es solo para mirar. Fíjate en los grupos familiares: el MIM es uno de esos lugares donde un niño de cinco años y su abuela aprenden al mismo ritmo. Antes de entrar, decide tu estrategia: las salas Tierra, Energía y Vida en la planta principal, el Museo Interactivo de Astronomía en el sector sur y el parque como cierre.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 180,
         voiceName: 'Kore',
         transcript:
-          'Mira el edificio de frente: no es un museo de vitrinas, es una casa abierta al barrio de La Granja. El Museo Interactivo Mirador abrió en marzo del año dos mil, gracias a la Fundación Tiempos Nuevos, y desde el primer día propuso una misión: que la ciencia se aprenda haciendo, tocando y preguntando. La arquitectura de Baixas y del Río creó volúmenes ligeros, pasarelas y luz natural, para que el edificio fuera también una lección de diseño. En la explanada la experiencia ya empieza: aquí nada es solo para mirar. Decide tu estrategia: las salas Tierra, Energía y Vida en la planta principal, la astronomía en el sector sur y, al final, el parque.'
+          "Mira el edificio de frente: no es un museo de vitrinas, es una casa abierta al barrio de La Granja. El Museo Interactivo Mirador abrió en marzo del año dos mil, gracias a la Fundación Tiempos Nuevos, y desde el primer día propuso una misión: que la ciencia se aprenda haciendo, tocando y preguntando. La arquitectura de Baixas y del río creó volúmenes ligeros, pasarelas y luz natural, para que el edificio fuera también una lección de diseño. En la explanada la experiencia ya empieza: aquí nada es solo para mirar. Decide tu estrategia: las salas Tierra, Energía y Vida en la planta principal, la astronomía en el sector sur y, al final, el parque."
       },
       images: [
         {
@@ -187,7 +187,7 @@ export const tourMuseoInteractivoMirador: Tour = {
     {
       id: 'stop-mim-mahuida-volcan',
       order: 4,
-      title: 'Mahuida: el Volcán que se Sube',
+      title: "Mahuida: el volcán que se Sube",
       subtitle: 'La montaña interactiva, la sala de la Vida y el diálogo con los sentidos',
       category: 'museum',
       location: {
@@ -353,7 +353,7 @@ export const tourMuseoInteractivoMirador: Tour = {
     {
       id: 'stop-mim-parque-cierre',
       order: 8,
-      title: 'El Parque y la Rueda de Larmahue: Cierre en el Paisaje',
+      title: "El Parque y la Rueda de Larmahue: cierre en el Paisaje",
       subtitle: 'Los Penetrables, el bosque, la rueda de agua y la meditación final',
       category: 'nature',
       location: {

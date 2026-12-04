@@ -23,7 +23,8 @@ import {
   Eye,
 } from 'lucide-react';
 import { Tour, UserProfile, TourStop } from './types';
-import { sampleTours } from './data/sampleTours';
+import { sampleTours as baseTours } from './data/sampleTours';
+import narrationDurations from './data/staticNarration.json';
 import { CatalogView } from './components/CatalogView';
 import { HomeLanding } from './components/HomeLanding';
 import { TourDetailView } from './components/TourDetailView';
@@ -41,7 +42,6 @@ import { HeritageConsultingModal } from './components/HeritageConsultingModal';
 import { MembershipModal } from './components/MembershipModal';
 import { GoogleAuthModal } from './components/GoogleAuthModal';
 import { QRCodeModal } from './components/QRCodeModal';
-import { EntornoGallery } from './components/EntornoGallery';
 import { AchpiInscriptionModal } from './components/AchpiInscriptionModal';
 import { AchpiAdminModal } from './components/AchpiAdminModal';
 import { AuthorizationModal } from './components/AuthorizationModal';
@@ -53,6 +53,30 @@ import { DisenoExperienciasPage } from './components/DisenoExperienciasPage';
 // Modo estático (GitHub Pages): el catálogo se sirve embebido y se desactivan
 // las funciones que dependen del servidor (cuentas, pagos, Studio, IA).
 const STATIC_MODE = import.meta.env.VITE_STATIC_MODE === 'true';
+const narrationByStop: Record<string, number> = narrationDurations;
+const sampleTours: Tour[] = STATIC_MODE ? baseTours.map((tour) => ({
+  ...tour,
+  stops: tour.stops.map((stop) => {
+    const audio = stop.audio;
+    const durationSeconds = narrationByStop[stop.id];
+    if (!audio || audio.url || !durationSeconds) return stop;
+    const pilot = stop.id === 'stop-muermos-4';
+    const narrationRoot = `${import.meta.env.BASE_URL}audio/narraciones/`;
+    return {
+      ...stop,
+      audio: {
+        ...audio,
+        url: `${narrationRoot}${stop.id}${pilot ? '-editorial' : ''}.mp3`,
+        ...(pilot ? { soundscape: {
+          url: `${narrationRoot}stop-muermos-4-ambiente.mp3`,
+          creditUrl: 'https://freesound.org/people/RyanKingArt/sounds/843352/',
+        } } : {}),
+        durationSeconds,
+        voiceName: 'Español latinoamericano',
+      },
+    };
+  }),
+})) : baseTours;
 
 // Claves del menú que requieren backend y se ocultan en modo estático
 const STATIC_HIDDEN_NAV = new Set([
@@ -113,7 +137,8 @@ type HeaderNavItem = {
   iconClass?: string;
   labelCls?: string;
   variant: 'nav' | 'member' | 'gradient' | 'plain';
-  action: () => void;
+  action?: () => void;
+  href?: string;
 };
 
 export default function App() {
@@ -275,7 +300,6 @@ type ViewMode = 'home' | 'catalog' | 'detail' | 'studio' | 'myTours' | 'factibil
   const [showGlobalQrModal, setShowGlobalQrModal] = useState<boolean>(false);
 
   // Entorno (black-framed image gallery)
-  const [showEntornoModal, setShowEntornoModal] = useState<boolean>(false);
 
   // Membership States
   const [isMember, setIsMember] = useState<boolean>(!STATIC_MODE);
@@ -742,6 +766,7 @@ type ViewMode = 'home' | 'catalog' | 'detail' | 'studio' | 'myTours' | 'factibil
   const renderCatalogView = () => (
     <CatalogView
       tours={visibleTours}
+      showFeaturedGuides={currentRoutePath() === '/explorar'}
       onSelectTour={(tour) => {
         openTour(tour);
       }}
@@ -751,22 +776,13 @@ type ViewMode = 'home' | 'catalog' | 'detail' | 'studio' | 'myTours' | 'factibil
       onResetTours={handleResetTours}
       onOpenAIGenerator={handleOpenAiGenerator}
       onOpenConsultingModal={() => setShowConsultingModal(true)}
-      onOpenMembershipModal={() => setShowMembershipModal(true)}
-      onOpenAchpiModal={() => setShowAchpiModal(true)}
-      onOpenAchpiAdminModal={() => setShowAchpiAdminModal(true)}
       staticMode={STATIC_MODE}
       onOpenQRCode={(tour) => {
         setGlobalQrTour(tour);
         setGlobalQrStop(null);
         setShowGlobalQrModal(true);
       }}
-      isMember={isMember}
       isOwner={effectiveIsOwner}
-      currentUser={currentUser}
-      achpiStatus={achpiStatus}
-      achpiCode={achpiCode}
-      routeLimit={routeLimit}
-      routeUsage={routeUsage}
     />
   );
 
@@ -935,7 +951,7 @@ type ViewMode = 'home' | 'catalog' | 'detail' | 'studio' | 'myTours' | 'factibil
       title: 'Instagram @tiendaelviaje',
       variant: 'plain',
       labelCls: 'hidden md:inline',
-      action: () => window.open('https://www.instagram.com/tiendaelviaje/', '_blank', 'noopener,noreferrer'),
+      href: 'https://www.instagram.com/tiendaelviaje/',
     },
     ...(effectiveIsOwner
       ? [
@@ -1012,14 +1028,31 @@ type ViewMode = 'home' | 'catalog' | 'detail' | 'studio' | 'myTours' | 'factibil
     },
   ];
 
-  const headerNavItems = STATIC_MODE
-    ? headerNavItemsAll.filter((item) => !STATIC_HIDDEN_NAV.has(item.key))
-    : headerNavItemsAll;
+  const pageNavKeys = viewMode === 'detail'
+    ? ['catalog', 'filosofia', 'instagram']
+    : viewMode === 'catalog'
+      ? ['diseno', 'instagram']
+      : viewMode === 'diseno'
+        ? ['catalog', 'factibilidad', 'matriz', 'normativas', 'testeo', 'historia', 'filosofia', 'medios', 'tematica', 'organizaciones', 'analisis', 'diseno', 'instagram']
+        : undefined;
+  const headerNavItems = pageNavKeys
+    ? headerNavItemsAll.filter(({ key }) => pageNavKeys.includes(key)).map((item) => ({ ...item, labelCls: '' }))
+    : headerNavItemsAll.filter(({ key }) => !STATIC_MODE || !STATIC_HIDDEN_NAV.has(key));
 
   const renderHeaderNavItem = (item: HeaderNavItem) => {
     const Icon = item.icon;
     const base =
       'relative flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex-shrink-0 ';
+    if (item.href) {
+      return (
+        <a key={item.key} href={item.href} target="_blank" rel="noopener noreferrer"
+          className={base + 'text-slate-300 hover:text-white hover:bg-[#223F2C]'}
+          title={item.title} aria-label={item.label}>
+          <Icon className={'w-4 h-4 ' + (item.iconClass ?? '')} />
+          <span className={item.labelCls ?? ''}>{item.label}</span>
+        </a>
+      );
+    }
     if (item.variant === 'member') {
       return (
         <button
@@ -1150,7 +1183,7 @@ type ViewMode = 'home' | 'catalog' | 'detail' | 'studio' | 'myTours' | 'factibil
           <div className="flex flex-wrap items-center justify-end gap-1.5 max-w-4xl">{headerNavItems.map(renderHeaderNavItem)}</div>
 
           {/* Google Account Profile Button */}
-          {!STATIC_MODE && (
+          {!STATIC_MODE && !pageNavKeys && (
           <button
             onClick={() => setShowAuthModal(true)}
             className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-xl bg-[#1D3626] hover:bg-[#2E4E37] border border-[#40624A] transition-all ml-1 flex-shrink-0"
@@ -1369,12 +1402,6 @@ type ViewMode = 'home' | 'catalog' | 'detail' | 'studio' | 'myTours' | 'factibil
           setShowMembershipModal(false);
           setShowConsultingModal(true);
         }}
-      />
-
-      {/* Entorno (black-framed image gallery) */}
-      <EntornoGallery
-        isOpen={showEntornoModal}
-        onClose={() => setShowEntornoModal(false)}
       />
 
       {/* Heritage Consulting Modal */}

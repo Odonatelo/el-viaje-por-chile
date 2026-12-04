@@ -7,7 +7,7 @@ export const tourMaipoMedioHistorico: Tour = {
   tagline:
     'Ruta conectada • Buin, Paine y Talagante: 7 casas fundacionales entre casonas toscanas, parques centenarios, una colección precolombina y un carruaje francés de 1915',
   description:
-    'Segunda ruta conectada del valle del Maipo. Recorre el Maipo Central, el corazón histórico y cálido del valle, donde el siglo XIX sigue vivo. Reúne 7 viñas: Santa Rita y Carmen en Buin, Undurraga en Talagante, Tarapacá en Isla de Maipo y los proyectos de autor Chateau Potrero Seco, Caviahue y Ricardo Lowick. Experiencias clave: paseos en el carruaje francés Brick de 1915, la inmersión en el Museo Andino con más de 3.000 piezas precolombinas, la casona toscana de Tarapacá en un anfiteatro natural de viñedos, y asados campestres de tres tiempos maridados con los potentes Carmenère de Buin.',
+    "Segunda ruta conectada del valle del Maipo. Recorre el Maipo Central, el corazón histórico y cálido del valle, donde el siglo XIX sigue vivo. Reúne 7 viñas: Santa Rita y Carmen en Buin, Undurraga en Talagante, Tarapacá en Isla de Maipo y los proyectos de autor Chateau Potrero Seco, Caviahue y Ricardo Lowick. Experiencias clave: paseos en el carruaje francés Brick de 1915, la inmersión en el Museo Andino con más de 3000 piezas precolombinas, la casona toscana de Tarapacá en un anfiteatro natural de viñedos, y asados campestres de tres tiempos maridados con los potentes Carmenère de Buin.",
   theme:
     'El Maipo Central es la cámara del tiempo del vino chileno: aquí el siglo XIX sigue vivo en cada casona, parque y carruaje.',
   tora: {
@@ -74,7 +74,7 @@ export const tourMaipoMedioHistorico: Tour = {
       },
       triggerRadiusMeters: 130,
       narrativeText:
-        'Santa Rita, fundada en 1880, es el gran arcón patrimonial del Maipo Central. En su finca de Buin late la historia de Chile: durante la independencia, más de 120 patriotas se refugiaron en sus bodegas, episodio que la viña honra con su vino «120». Hoy resguarda la Casona Pompeyana —convertida en el Hotel Casa Real—, el Parque Renner de estilo neoclásico francés y el Museo Andino, con más de 3.000 piezas precolombinas. Su etiqueta ícono es Casa Real Cabernet Sauvignon. Y hay un detalle que transporta: los visitantes pueden pasear en el histórico carruaje francés Brick de 1915. Empieza la ruta por aquí, con tiempo: entre el museo, el parque y las bodegas, Santa Rita exige una jornada completa. Pregunta por la historia de los 120 y por el patrimonio vitivinícola que la viña certifica como 100 % sostenible.\n\nInformación para visitar (Viña Santa Rita): Dirección — Camino Padre Hurtado 0695, Alto Jahuel, Buin, Región Metropolitana. Horario de atención — Generalmente de lunes a domingo con recorridos programados; se recomienda reservar con antelación (varía según temporada). Experiencias ofrecidas — Recorridos patrimoniales, paseo en carruaje francés Brick de 1915, visita al Museo Andino, catas guiadas, experiencias gastronómicas y estadía en Hotel Casa Real. Reservas — A través del sitio oficial https://www.santarita.com/.',
+        "Santa Rita, fundada en 1880, es el gran arcón patrimonial del Maipo Central. En su finca de Buin late la historia de Chile: durante la independencia, más de 120 patriotas se refugiaron en sus bodegas, episodio que la viña honra con su vino «120». Hoy resguarda la Casona Pompeyana —convertida en el Hotel Casa Real—, el Parque Renner de estilo neoclásico francés y el Museo Andino, con más de 3000 piezas precolombinas. Su etiqueta ícono es Casa Real Cabernet Sauvignon. Y hay un detalle que transporta: los visitantes pueden pasear en el histórico carruaje francés Brick de 1915. Empieza la ruta por aquí, con tiempo: entre el museo, el parque y las bodegas, Santa Rita exige una jornada completa. Pregunta por la historia de los 120 y por el patrimonio vitivinícola que la viña certifica como 100 % sostenible.\n\nInformación para visitar (Viña Santa Rita): Dirección — Camino Padre Hurtado 0695, Alto Jahuel, Buin, Región Metropolitana. Horario de atención — Generalmente de lunes a domingo con recorridos programados; se recomienda reservar con antelación (varía según temporada). Experiencias ofrecidas — Recorridos patrimoniales, paseo en carruaje francés Brick de 1915, visita al Museo Andino, catas guiadas, experiencias gastronómicas y estadía en Hotel Casa Real. Reservas — A través del sitio oficial https://www.santarita.com/.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 160,
@@ -222,7 +222,7 @@ export const tourMaipoMedioHistorico: Tour = {
     {
       id: 'stop-central-potrero-seco',
       order: 5,
-      title: 'Chateau Potrero Seco: Proyecto Boutique de Talagante',
+      title: "Chateau Potrero Seco: proyecto Boutique de Talagante",
       subtitle: 'Producción limitada y trato directo en el valle',
       category: 'gastronomy',
       location: {
@@ -257,7 +257,7 @@ export const tourMaipoMedioHistorico: Tour = {
     {
       id: 'stop-central-caviahue',
       order: 6,
-      title: 'Caviahue Wines: Vinos de Autor en Talagante',
+      title: "Caviahue Wines: vinos de Autor en Talagante",
       subtitle: 'Pequeñas partidas y expresión de terroir central',
       category: 'gastronomy',
       location: {

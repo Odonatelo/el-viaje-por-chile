@@ -14,6 +14,7 @@ import {
   Mic
 } from 'lucide-react';
 import { StopAudio } from '../types';
+import { NarrativeText } from './NarrativeText';
 import { speakWithBrowserTts, stopBrowserTts } from '../utils/audioUtils';
 
 interface AudioGuidePlayerProps {
@@ -24,6 +25,7 @@ interface AudioGuidePlayerProps {
   onNextStop?: () => void;
   onPrevStop?: () => void;
   autoPlay?: boolean;
+  showPlaybackLabel?: boolean;
 }
 
 export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
@@ -34,6 +36,7 @@ export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
   onNextStop,
   onPrevStop,
   autoPlay = false,
+  showPlaybackLabel = false,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -47,21 +50,28 @@ export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
   const [premiumVoiceName, setPremiumVoiceName] = useState<string | null>(null);
   const [premiumFetching, setPremiumFetching] = useState(false);
   const [premiumFailed, setPremiumFailed] = useState(false);
+  const [audioFailed, setAudioFailed] = useState(false);
+  const [playbackMessage, setPlaybackMessage] = useState('');
+  const [soundscapeEnabled, setSoundscapeEnabled] = useState(true);
+  const [soundscapeVolume, setSoundscapeVolume] = useState(0.75);
+  const staticMode = import.meta.env.VITE_STATIC_MODE === 'true';
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const soundscapeRef = useRef<HTMLAudioElement | null>(null);
   const premiumSrcRef = useRef<string | null>(null);
 
   // Audio source URL: archivo persistido, o blob sintetizado con voz premium del servidor
-  const audioSrc = audio?.url || premiumSrc;
+  const audioSrc = audioFailed ? null : audio?.url || premiumSrc;
+  const soundscape = audioSrc ? audio?.soundscape : undefined;
+  const narrationText = audio?.transcript || fallbackText;
+  const canUseDeviceVoice = narrationText && (
+    staticMode || audioFailed || audio?.type !== 'ai_generated' || premiumFailed
+  );
 
   // Sintetiza con voz premium del servidor (Speechify o Gemini) en vez de la voz del navegador
   useEffect(() => {
     const shouldUseServerTts = audio?.type === 'ai_generated' && !audio?.url && fallbackText;
-    if (import.meta.env.VITE_STATIC_MODE === 'true') {
-      setPremiumFailed(true);
-      return;
-    }
-    if (!shouldUseServerTts) return;
+    if (staticMode || !shouldUseServerTts) return;
     let cancelled = false;
     setPremiumFetching(true);
     setPremiumFailed(false);
@@ -96,11 +106,13 @@ export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [audio?.type, audio?.url, audio?.voiceName, fallbackText]);
+  }, [audio?.type, audio?.url, audio?.voiceName, fallbackText, staticMode]);
 
   // Initialize or reset player when stop or audio changes
   useEffect(() => {
     setIsPlaying(false);
+    setAudioFailed(false);
+    setPlaybackMessage('');
     setCurrentTime(0);
     stopBrowserTts();
     setIsUsingBrowserTts(false);
@@ -129,6 +141,35 @@ export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
     }
   }, [audio, audio?.url, autoPlay]);
 
+  const pauseSoundscape = () => soundscapeRef.current?.pause();
+
+  const syncSoundscape = (enabled = soundscapeEnabled) => {
+    const voice = audioRef.current;
+    const background = soundscapeRef.current;
+    if (!voice || !background) return;
+    if (!enabled || voice.paused || voice.ended) {
+      background.pause();
+      return;
+    }
+    background.volume = soundscapeVolume;
+    background.muted = voice.muted;
+    background.playbackRate = voice.playbackRate;
+    if (Math.abs(background.currentTime - voice.currentTime) > 0.18) {
+      background.currentTime = voice.currentTime;
+    }
+    if (background.paused) void background.play().catch(() => {});
+  };
+
+  useEffect(() => {
+    const currentAudio = audioRef.current;
+    return () => currentAudio?.pause();
+  }, [audioSrc]);
+
+  useEffect(() => {
+    const background = soundscapeRef.current;
+    return () => background?.pause();
+  }, [soundscape?.url]);
+
   // Handle Play/Pause
   const togglePlay = () => {
     if (audioSrc && audioRef.current) {
@@ -136,25 +177,35 @@ export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
         audioRef.current.pause();
         setIsPlaying(false);
       } else {
-        audioRef.current.play().then(() => {
-          setIsPlaying(true);
-        }).catch(err => {
-          console.warn('Audio play error:', err);
+        setPlaybackMessage('');
+        const playing = audioRef.current.play();
+        syncSoundscape();
+        playing.then(() => setIsPlaying(true)).catch(() => {
+          setPlaybackMessage('No se pudo reproducir el audio. Vuelve a intentarlo.');
         });
       }
-    } else if (fallbackText && (audio?.type !== 'ai_generated' || premiumFailed)) {
-      // Web Speech API como respaldo solo si no hay voz premium disponible
-      if (isPlaying) {
-        stopBrowserTts();
+    } else if (canUseDeviceVoice) {
+      const finish = () => {
         setIsPlaying(false);
         setIsUsingBrowserTts(false);
-      } else {
+      };
+      if (isPlaying) {
+        stopBrowserTts();
+        finish();
+        return;
+      }
+      setPlaybackMessage('');
+      const speech = speakWithBrowserTts(narrationText, 'es-CL', finish, (event) => {
+        finish();
+        if (event.error !== 'canceled' && event.error !== 'interrupted') {
+          setPlaybackMessage('La voz del dispositivo no está disponible. Puedes leer la transcripción.');
+        }
+      });
+      if (speech) {
         setIsUsingBrowserTts(true);
         setIsPlaying(true);
-        speakWithBrowserTts(fallbackText, 'es-CL', () => {
-          setIsPlaying(false);
-          setIsUsingBrowserTts(false);
-        });
+      } else {
+        setPlaybackMessage('Este navegador no ofrece narración. Puedes leer la transcripción.');
       }
     }
   };
@@ -185,6 +236,8 @@ export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
     }
   };
 
+  const playLabel = isPlaying ? (isUsingBrowserTts ? 'Detener narración' : 'Pausar audio') : 'Reproducir audio';
+
   const formatTime = (secs: number) => {
     const mins = Math.floor(secs / 60);
     const remainingSecs = Math.floor(secs % 60);
@@ -193,11 +246,20 @@ export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
 
   return (
     <div className="w-full bg-gradient-to-r from-[#14281C] via-[#1D3626] to-[#14281C] text-white rounded-2xl p-4 sm:p-5 shadow-2xl border border-[#3A5C44]/60 transition-all font-sans">
+      {soundscape && <audio ref={soundscapeRef} src={soundscape.url} preload="metadata" />}
       {/* Hidden audio element */}
       {audioSrc && (
         <audio
           ref={audioRef}
           src={audioSrc}
+          preload="metadata"
+          onPlaying={() => syncSoundscape()}
+          onPause={pauseSoundscape}
+          onWaiting={pauseSoundscape}
+          onSeeking={pauseSoundscape}
+          onSeeked={() => syncSoundscape()}
+          onRateChange={() => syncSoundscape()}
+          onVolumeChange={() => syncSoundscape()}
           onTimeUpdate={() => {
             if (audioRef.current) {
               setCurrentTime(audioRef.current.currentTime);
@@ -208,7 +270,16 @@ export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
               setDuration(audioRef.current.duration);
             }
           }}
+          onError={() => {
+            pauseSoundscape();
+            setIsPlaying(false);
+            setAudioFailed(true);
+            setPlaybackMessage(narrationText
+              ? 'El archivo no cargó. Vuelve a pulsar para usar la voz del dispositivo.'
+              : 'El archivo de audio no está disponible.');
+          }}
           onEnded={() => {
+            pauseSoundscape();
             setIsPlaying(false);
             if (onNextStop) {
               onNextStop();
@@ -228,7 +299,7 @@ export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
             {audio?.type === 'ai_generated' && (
               <span
                 className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#2F5238]/40 text-[#A3E3B8] border border-[#2F5238]/50"
-                title="Narración con voz profesional generada por inteligencia artificial"
+                title="Narración generada por síntesis de voz"
               >
                 <Sparkles className="w-3 h-3 text-[#A3E3B8]" />
                 Voz IA · {premiumVoiceName || audio.voiceName || 'Estudio'}
@@ -272,6 +343,47 @@ export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
           ))}
         </div>
       </div>
+
+      {playbackMessage && <p className="mb-3 text-sm text-[#E4D8BF]" role="status">{playbackMessage}</p>}
+
+      {soundscape && (
+        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-white/15 px-3 py-2">
+          <button
+            type="button"
+            aria-pressed={soundscapeEnabled}
+            onClick={() => {
+              const enabled = !soundscapeEnabled;
+              setSoundscapeEnabled(enabled);
+              syncSoundscape(enabled);
+            }}
+            className="inline-flex min-h-9 items-center gap-2 rounded-md px-2 text-sm font-semibold text-white hover:bg-white/10"
+          >
+            {soundscapeEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+            Ambiente sonoro
+          </button>
+          <label className="inline-flex items-center gap-2 text-sm text-[#E4D8BF]">
+            Nivel
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value={soundscapeVolume}
+              disabled={!soundscapeEnabled}
+              onChange={(event) => {
+                const level = Number(event.target.value);
+                setSoundscapeVolume(level);
+                if (soundscapeRef.current) soundscapeRef.current.volume = level;
+              }}
+              className="w-20 accent-[#E8A58B] disabled:opacity-40"
+            />
+          </label>
+          <a href={soundscape.creditUrl} target="_blank" rel="noreferrer"
+            className="ml-auto text-xs text-[#E4D8BF] underline underline-offset-2">
+            Sonido de cocina: RyanKingArt (CC0)
+          </a>
+        </div>
+      )}
 
       {/* Progress Bar & Scrub */}
       <div className="space-y-1 mb-3">
@@ -325,9 +437,11 @@ export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
           <button
             onClick={togglePlay}
             id="btn-play-pause-audioguide"
-            className="w-12 h-12 flex items-center justify-center rounded-full bg-[#B04E2A] hover:bg-[#9A3F1E] text-white shadow-lg shadow-[#B04E2A]/40 hover:scale-105 active:scale-95 transition-all"
+            aria-label={playLabel}
+            className={`h-12 flex items-center justify-center rounded-full bg-[#B04E2A] hover:bg-[#9A3F1E] text-white shadow-lg shadow-[#B04E2A]/40 hover:scale-105 active:scale-95 transition-all ${showPlaybackLabel ? 'gap-2 px-3 text-xs font-semibold whitespace-nowrap' : 'w-12'}`}
           >
             {isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}
+            {showPlaybackLabel && <span>{playLabel}</span>}
           </button>
 
           <button
@@ -380,7 +494,9 @@ export const AudioGuidePlayer: React.FC<AudioGuidePlayerProps> = ({
             <Sparkles className="w-3 h-3 text-[#B04E2A]" />
             Transcripción del Audio Guía
           </div>
-          <p className="whitespace-pre-line">{audio?.transcript || fallbackText}</p>
+          <p className="whitespace-pre-line">
+            <NarrativeText text={narrationText} highlights={audio?.transcriptHighlights} />
+          </p>
         </div>
       )}
     </div>

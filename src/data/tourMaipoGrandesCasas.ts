@@ -64,7 +64,7 @@ export const tourMaipoGrandesCasas: Tour = {
     {
       id: 'stop-casas-san-pedro',
       order: 1,
-      title: 'Viña San Pedro (1865): Baluarte del Patrimonio Vitivinícola Nacional',
+      title: "Viña San Pedro (1865): baluarte del Patrimonio Vitivinícola Nacional",
       subtitle: 'Una línea que cruza fronteras y una historia fundacional',
       category: 'history',
       location: {

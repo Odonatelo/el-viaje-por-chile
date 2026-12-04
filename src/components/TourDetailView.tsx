@@ -1,3 +1,10 @@
+import { GuideFeedback } from './GuideFeedback';
+import nearbyAttractions from '../data/nearbyAttractions.json';
+import type { NearbyAttraction } from '../data/nearbyAttraction';
+import { LosMuermosCrossword } from './LosMuermosCrossword';
+import { MaullinCrossword } from './MaullinCrossword';
+import { ChiloeCrossword } from './ChiloeCrossword';
+import { GuideImage } from './GuideImage';
 import React, { useState, useEffect, useRef } from 'react';
 import { enhanceImageUrl } from '../utils/imageQuality';
 import { 
@@ -31,6 +38,7 @@ import {
 import confetti from 'canvas-confetti';
 import { Tour, TourStop } from '../types';
 import { TourMap } from './TourMap';
+import { chiloePartners } from '../data/chiloePartners';
 import { StopDetailModal } from './StopDetailModal';
 import { AudioGuidePlayer } from './AudioGuidePlayer';
 import { TourExportModal } from './TourExportModal';
@@ -54,6 +62,11 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
   relatedTours,
   onOpenTour,
 }) => {
+  const featuredAudio = tour.id === 'tour-los-muermos-paraiso-perdido';
+  const isChiloeFogones = tour.id === 'tour-chiloe-fogones-y-mareas';
+  const isMaullin = tour.id === 'tour-maullin-agua-memoria-sabor';
+  const offersFeedback = isMaullin || featuredAudio;
+  const attractions = (nearbyAttractions as Record<string, NearbyAttraction[]>)[tour.id];
   const [activeStop, setActiveStop] = useState<TourStop | null>(null);
   const [selectedStopModal, setSelectedStopModal] = useState<TourStop | null>(null);
   const [isFavorite, setIsFavorite] = useState(false);
@@ -199,7 +212,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
         }`}
       >
         <div className="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-slate-900 shadow-inner">
-          <img src={thumb} alt={stop.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
+          <GuideImage src={thumb} alt={stop.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
           <span className={`absolute top-1 left-1 w-5 h-5 rounded-full text-white font-bold text-[10px] flex items-center justify-center shadow ${
             isVisited ? 'bg-[#2F5238]' : 'bg-[#B04E2A]'
           }`}>
@@ -313,8 +326,9 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
       {/* Hero Header Banner */}
       <div className="relative bg-[#14281C] text-white">
         <div className="absolute inset-0 overflow-hidden">
-          <img
-            src={enhanceImageUrl(tour.coverImage)}
+          <GuideImage
+            detail
+            src={tour.coverImage}
             alt={tour.title}
             className="w-full h-full object-cover opacity-40 scale-105 filter blur-[1px]"
             referrerPolicy="no-referrer"
@@ -331,15 +345,29 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
               <MapPin className="w-3.5 h-3.5 text-[#E8A58B]" />
               {tour.city}, {tour.country}
             </span>
-            <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold flex items-center gap-1">
-              <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-              {tour.rating.toFixed(1)} ({tour.reviewsCount} reseñas)
-            </span>
+            {!isChiloeFogones && (
+              <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold flex items-center gap-1">
+                <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                {offersFeedback ? <a href="#opiniones" className="underline underline-offset-4">Dejar una opinión</a> : `${tour.rating.toFixed(1)} (${tour.reviewsCount} reseñas)`}
+              </span>
+            )}
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight max-w-4xl font-['Cormorant_Garamond',Georgia,serif]">
             {tour.title}
           </h1>
+
+          {isChiloeFogones && (
+            <a className="inline-flex w-fit items-center rounded-xl bg-[#E8A58B] px-4 py-2 text-sm font-bold text-[#14281C] hover:bg-[#F1BAA5]" href="/en/tour/tour-chiloe-fogones-y-mareas" lang="en" hrefLang="en">
+              English audio guide
+            </a>
+          )}
+
+          {tour.theme && (
+            <p className="max-w-3xl border-l-4 border-[#E8A58B] pl-4 text-base font-medium leading-relaxed text-white/95 sm:text-lg">
+              {tour.theme}
+            </p>
+          )}
 
           {tour.tagline && (
             <p className="text-sm sm:text-base text-[#E8A58B] font-medium max-w-3xl">
@@ -347,25 +375,16 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
             </p>
           )}
 
-          {tour.theme && (
-            <blockquote className="max-w-2xl px-4 py-3 rounded-2xl bg-white/10 backdrop-blur-md border-l-4 border-[#E8A58B] text-white/95 italic text-sm sm:text-base leading-relaxed">
-              “{tour.theme}”
-              <span className="block mt-1 text-[#E8A58B] text-xs font-semibold not-italic uppercase tracking-wider">
-                Tema interpretativo del recorrido
-              </span>
-            </blockquote>
-          )}
-
           {/* Quick Metrics Bar & Start Button */}
           <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#2A4533]">
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-300">
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-[#E8A58B]" />
-                <span>{tour.durationMinutes} min de recorrido</span>
+                <span>{tour.durationMinutes} min {isChiloeFogones ? 'en paradas' : 'de recorrido'}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Navigation className="w-4 h-4 text-amber-400" />
-                <span>{tour.distanceKm} km</span>
+                <span>{tour.distanceKm > 0 ? `${tour.distanceKm} km` : 'Distancia según el tramo'}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Layers className="w-4 h-4 text-emerald-400" />
@@ -374,6 +393,30 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
+              {(featuredAudio || isChiloeFogones) && (
+                <a
+                  href="#escuchar-audioguia"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-[#E8A58B] px-5 py-3 text-sm font-bold text-[#14281C] hover:bg-[#F1BAA5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <Play aria-hidden="true" className="h-4 w-4 fill-current" />
+                  Escuchar audioguía
+                </a>
+              )}
+              {featuredAudio && (
+                <a
+                  href="/en/tour/tour-los-muermos-paraiso-perdido"
+                  lang="en"
+                  hrefLang="en"
+                  className="inline-flex items-center rounded-2xl border border-white/30 bg-white/10 px-4 py-3 text-sm font-bold text-white hover:bg-white/20"
+                >
+                  English audio guide
+                </a>
+              )}
+              {(isMaullin || featuredAudio) && (
+                <a href={isMaullin ? '#crucigrama-maullin' : '#crucigrama-los-muermos'} className="inline-flex items-center rounded-2xl bg-[#E8A58B] px-5 py-3 text-sm font-bold text-[#14281C] hover:bg-[#F1BAA5]">
+                  Jugar al crucigrama
+                </a>
+              )}
               <button
                 onClick={() => setShowExportModal(true)}
                 className="flex items-center gap-2 px-4 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-2xl font-bold text-xs shadow-lg transition-all backdrop-blur-md cursor-pointer"
@@ -445,22 +488,24 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         {/* LEFT COLUMN: INTERACTIVE MAP & AUDIO PREVIEW (7 cols) */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="flex flex-col gap-6 lg:col-span-7">
           
-          <div className="bg-white rounded-3xl p-4 shadow-sm border border-[#E4D8BF] space-y-3">
+          <div id="mapa-recorrido" className="scroll-mt-28 bg-white rounded-3xl p-4 shadow-sm border border-[#E4D8BF] space-y-3">
             <div className="flex items-center justify-between px-2">
               <span className="text-xs font-bold text-[#14281C] uppercase tracking-wider flex items-center gap-1.5 font-['Cormorant_Garamond',Georgia,serif]">
                 <MapPin className="w-4 h-4 text-[#B04E2A]" />
                 Mapa de Ruta y Atractivos
               </span>
               <span className="text-xs text-slate-500">
-                Haz clic en los puntos para reproducir la audioguía
+                {isChiloeFogones ? 'Los números marcan las paradas de escucha y los rombos, los emprendimientos locales.' : 'Haz clic en los puntos para reproducir la audioguía'}
               </span>
             </div>
 
             <div className="hidden md:block h-[420px] w-full rounded-2xl overflow-hidden border border-[#E4D8BF]">
               <TourMap
                 stops={tour.stops}
+                nearbyAttractions={attractions}
+                communityPlaces={isChiloeFogones ? chiloePartners : undefined}
                 activeStopId={activeStop?.id}
                 onSelectStop={(stop) => {
                   setActiveStop(stop);
@@ -503,8 +548,32 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
           </div>
 
           {/* Quick Active Stop Player Card */}
-          {activeStop && (
-            <div className="bg-white rounded-3xl p-5 shadow-sm border border-[#E4D8BF] space-y-3">
+          {activeStop && (!featuredAudio || !selectedStopModal) && (
+            <div
+              id={featuredAudio || isChiloeFogones ? 'escuchar-audioguia' : undefined}
+              tabIndex={featuredAudio ? -1 : undefined}
+              className={`bg-white rounded-3xl p-5 shadow-sm border border-[#E4D8BF] space-y-3 ${featuredAudio ? 'order-first scroll-mt-24' : ''}`}
+            >
+              {featuredAudio && (
+                <div className="space-y-2">
+                  <h2 className="text-xl font-bold text-[#14281C]">Escucha las paradas de Los Muermos</h2>
+                  <label className="block text-sm font-semibold text-[#14281C]">
+                    Elige una parada
+                    <select
+                      value={activeStop.id}
+                      onChange={(event) => {
+                        const stop = tour.stops.find((item) => item.id === event.target.value);
+                        if (stop) setActiveStop(stop);
+                      }}
+                      className="mt-1 block w-full rounded-xl border border-[#BCA98E] bg-white px-3 py-2 text-[#14281C]"
+                    >
+                      {tour.stops.map((stop) => (
+                        <option key={stop.id} value={stop.id}>{stop.order}. {stop.title}</option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              )}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <span className="w-7 h-7 rounded-full bg-[#B04E2A] text-white font-bold text-xs flex items-center justify-center shadow">
@@ -533,6 +602,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
                 fallbackText={activeStop.narrativeText}
                 stopTitle={activeStop.title}
                 tourTitle={tour.title}
+                showPlaybackLabel={featuredAudio}
               />
             </div>
           )}
@@ -540,7 +610,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
           {/* Author Profile & Guide Info */}
           {tour.author && (
             <div className="bg-white rounded-3xl p-5 shadow-sm border border-[#E4D8BF] flex items-center gap-4">
-              <img
+              <GuideImage
                 src={tour.author.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80'}
                 alt={tour.author.name}
                 className="w-14 h-14 rounded-2xl object-cover border-2 border-[#B04E2A]/40 flex-shrink-0"
@@ -609,6 +679,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
                       </div>
                     )}
                     {routeStops.map((stop) => renderStopCard(stop, tour.stops.findIndex((s) => s.id === stop.id)))}
+                    {isChiloeFogones && <ChiloeCrossword routeId={route.id} />}
                   </div>
                 );
               })}
@@ -663,7 +734,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
             <div className="bg-white rounded-3xl p-5 shadow-sm border border-[#E4D8BF] space-y-3">
               <h3 className="text-xs font-bold text-[#14281C] uppercase tracking-wider flex items-center gap-1.5 font-['Cormorant_Garamond',Georgia,serif]">
                 <FileText className="w-4 h-4 text-[#B04E2A]" />
-                Mapas y Guías de Campo Tienda El Viaje ({tour.generalDocuments.length})
+                {isMaullin ? 'Recursos de los humedales' : isChiloeFogones ? 'Directorio del recorrido' : 'Mapas y Guías de Campo Tienda El Viaje'} ({tour.generalDocuments.length})
               </h3>
               <div className="space-y-2">
                 {tour.generalDocuments.map((doc) => (
@@ -676,7 +747,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-7 h-7 rounded-lg bg-[#B04E2A]/10 text-[#B04E2A] flex items-center justify-center font-bold text-xs">
-                        PDF
+                        {doc.url.startsWith('/audioguias/') ? 'Web' : 'PDF'}
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs font-bold text-slate-900 truncate group-hover:text-[#B04E2A]">
@@ -740,6 +811,10 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
 
       </main>
 
+      {isMaullin && <MaullinCrossword />}
+      {featuredAudio && <LosMuermosCrossword />}
+      {offersFeedback && <div key={tour.id}><GuideFeedback tourId={tour.id} /></div>}
+
       {/* Related Tours · Rutas conectadas de la colección */}
       {relatedTours && relatedTours.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
@@ -764,7 +839,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
                   className="group flex items-center gap-3.5 p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#E8A58B]/50 transition-all text-left cursor-pointer"
                 >
                   <div className="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-slate-900 shadow-inner">
-                    <img src={rt.coverImage} alt={rt.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
+                    <GuideImage src={rt.coverImage} alt={rt.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-bold text-white text-xs leading-snug line-clamp-2 font-['Cormorant_Garamond',Georgia,serif] group-hover:text-[#E8A58B] transition-colors">
@@ -869,6 +944,8 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
           <div className="flex-1 h-full">
             <TourMap
               stops={tour.stops}
+              nearbyAttractions={attractions}
+              communityPlaces={isChiloeFogones ? chiloePartners : undefined}
               activeStopId={activeStop?.id}
               onSelectStop={(stop) => {
                 setActiveStop(stop);

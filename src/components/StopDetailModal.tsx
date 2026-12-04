@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { GuideImage } from './GuideImage';
+import React, { useEffect, useState } from 'react';
 import { 
   X, 
   ChevronLeft, 
@@ -20,6 +21,9 @@ import {
 } from 'lucide-react';
 import { TourStop, Tour } from '../types';
 import { AudioGuidePlayer } from './AudioGuidePlayer';
+import { NarrativeText } from './NarrativeText';
+import { CHILOE_FOGONES_ID, chiloePartners, partnerMapUrl } from '../data/chiloePartners';
+import BiodiversityWidget from './BiodiversityWidget';
 import { getYouTubeEmbedUrl } from '../utils/audioUtils';
 import { enhanceImageUrl } from '../utils/imageQuality';
 
@@ -47,9 +51,10 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
   hasPrevStop = false,
 }) => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  useEffect(() => setSelectedImageIndex(0), [stop.id]);
 
   const images = stop.images || [];
-  const primaryImage = images[selectedImageIndex] || {
+  const primaryImage = images[selectedImageIndex] || images[0] || {
     url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Ventisquero_Colgante_Parque_Nacional_Queulat.jpg/1280px-Ventisquero_Colgante_Parque_Nacional_Queulat.jpg',
     caption: stop.title,
   };
@@ -129,8 +134,9 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
           {/* Main Visual Gallery & Hero Banner */}
           <div className="space-y-2">
             <div className="relative h-64 sm:h-80 md:h-96 w-full rounded-2xl overflow-hidden shadow-md bg-slate-900 group">
-              <img
-                src={enhanceImageUrl(primaryImage.url)}
+              <GuideImage
+                detail
+                src={primaryImage.url}
                 alt={primaryImage.caption || stop.title}
                 className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 bg-slate-900"
                 referrerPolicy="no-referrer"
@@ -179,7 +185,7 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
                         : 'border-transparent opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img src={enhanceImageUrl(img.url)} alt={img.caption} className="w-full h-full object-cover" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
+                    <GuideImage src={img.url} alt={img.caption} className="w-full h-full object-cover" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>
@@ -206,15 +212,43 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
             />
           </div>
 
+          <div key={stop.id}>
+            <BiodiversityWidget
+              routeId={tour.id}
+              stopId={stop.id}
+              lat={stop.location.lat}
+              lng={stop.location.lng}
+              radiusKm={stop.biodiversityWidget?.radiusKm}
+              iconicTaxa={stop.biodiversityWidget?.iconicTaxa}
+            />
+          </div>
+
           {/* Narrative Text Section */}
           <div className="space-y-3">
             <h3 className="text-sm font-bold text-[#14281C] uppercase tracking-wider flex items-center gap-2 font-['Cormorant_Garamond',Georgia,serif]">
               <Info className="w-4 h-4 text-[#B04E2A]" />
-              Historia & Guión del Recorrido
+              Historia y guion del recorrido
             </h3>
             <div className="bg-white p-5 rounded-2xl border border-[#E4D8BF] text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line shadow-sm">
-              {stop.narrativeText}
+              <NarrativeText text={stop.narrativeText} highlights={stop.audio?.transcriptHighlights} />
             </div>
+            {tour.id === CHILOE_FOGONES_ID && (
+              <section aria-labelledby="chiloe-stop-partners" className="rounded-2xl border border-[#E4D8BF] bg-[#FFF8EB] p-5 text-sm text-slate-800">
+                <h4 id="chiloe-stop-partners" className="font-bold text-[#14281C]">Emprendimientos del recorrido</h4>
+                <p className="mt-1">Estas son opciones de visita en los sectores vinculados con esta parada. Confirma la disponibilidad antes de desplazarte.</p>
+                <ul className="mt-3 list-disc space-y-2 pl-5">
+                  {chiloePartners.filter((place) => place.stop === stop.id).map((place) => {
+                    const mapUrl = partnerMapUrl(place);
+                    return (
+                      <li key={place.id}>
+                        <strong>{place.name}</strong> · {place.sector === place.commune ? place.sector : `${place.sector}, ${place.commune}`}
+                        {mapUrl && <a className="ml-2 underline" href={mapUrl} target="_blank" rel="noopener noreferrer">Ver ubicación</a>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
           </div>
 
           {/* YouTube Video Section */}

@@ -2,11 +2,11 @@ import { Tour } from '../types';
 
 export const tourRamalTalcaConstitucion: Tour = {
   id: 'tour-ramal-talca-constitucion-tren-del-vino',
-  title: 'Verano en el Buscarril: la Ruta Lenta del Ramal Talca–Constitución',
+  title: "Verano en el buscarril: la ruta lenta del ramal Talca–Constitución",
   tagline:
-    'Audioguía Oficial El Viaje Por Chile • Un Monumento Histórico que viaja: 88 kilómetros de bosque, viñedos de secano y río Maule a bordo del buscarril más querido de Chile',
+    "Audioguía oficial de El Viaje Por Chile • Un Monumento Histórico que viaja: 88 kilómetros de bosque, viñedos de secano y río Maule a bordo del buscarril más querido de Chile",
   description:
-    'Audioguía producida por el Equipo El Viaje Por Chile (www.elviaje.cl). El Ramal Talca–Constitución es uno de los últimos viajes en tren patrimonial del país: un Monumento Histórico Nacional de 88 kilómetros que une la ciudad de Talca con la costa de Constitución cruzando el secano vitivinícola del Maule, los parronales de Corinto y el puente sobre el río Maule. Este circuito de siete paradas te acompaña a bordo del buscarril Ferrostaal mientras el paisaje desacelera: historia ferroviaria, la tierra del poeta González Bastías, los viñedos de secano y la desembocadura del Maule. El recorrido interpreta cómo EFE transformó un ramal centenario en una experiencia lenta y sensorial, y reúne los momentos claves para planificar tu viaje: horarios, paradas y consejos del área protegida.',
+    "Audioguía producida por el equipo de El Viaje Por Chile (www.elviaje.cl). El Ramal Talca–Constitución es uno de los últimos viajes en tren patrimonial del país: un Monumento Histórico Nacional de 88 kilómetros que une la ciudad de Talca con la costa de Constitución cruzando el secano vitivinícola del Maule, los parronales de Corinto y el puente sobre el río Maule. Este circuito de siete paradas te acompaña a bordo del buscarril Ferrostaal mientras el paisaje desacelera: historia ferroviaria, la tierra del poeta González Bastías, los viñedos de secano y la desembocadura del Maule. El recorrido interpreta cómo EFE transformó un ramal centenario en una experiencia lenta y sensorial, y reúne los momentos clave para planificar tu viaje: horarios, paradas y consejos del área protegida.",
   theme:
     'El último tren patrimonial de Chile nos recuerda que la lentitud es la única velocidad verdadera para encontrar el paisaje.',
   coverImage:
@@ -228,7 +228,7 @@ export const tourRamalTalcaConstitucion: Tour = {
     {
       id: 'stop-ramal-chanquin-pichaman',
       order: 5,
-      title: 'Pichamán y el Cruce del Maule: Tierra de Río y Bosque',
+      title: "Pichamán y el Cruce del Maule: tierra de Río y Bosque",
       subtitle: 'El río que se cruza dos veces y la estación que mira al monte',
       category: 'viewpoint',
       location: {
@@ -310,7 +310,7 @@ export const tourRamalTalcaConstitucion: Tour = {
     {
       id: 'stop-ramal-constitucion-arrivo',
       order: 7,
-      title: 'Llegada a Constitución: el Río que se Encuentra con el Pacífico',
+      title: "Llegada a Constitución: el río que se Encuentra con el Pacífico",
       subtitle: 'El puente sobre el Maule, la bahía y el cierre del viaje lento',
       category: 'viewpoint',
       location: {

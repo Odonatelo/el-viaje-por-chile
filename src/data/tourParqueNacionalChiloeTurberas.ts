@@ -2,11 +2,11 @@ import { Tour } from '../types';
 
 export const tourParqueNacionalChiloeTurberas: Tour = {
   id: 'tour-parque-nacional-chiloe-turberas',
-  title: 'Turberas y Tepuales de Cucao: Pisar Suave en el Parque Nacional Chiloé',
+  title: "Turberas y tepuales de Cucao: pisar suave en el Parque Nacional Chiloé",
   tagline:
-    'Audioguía Oficial El Viaje Por Chile • Pasarelas sobre el bosque pantanoso, la turbera de sphagnum y la playa del Pacífico: cómo la estética del paisaje educa sin destruir',
+    "Audioguía oficial de El Viaje Por Chile • Pasarelas sobre el bosque pantanoso, la turbera de sphagnum y la playa del Pacífico: cómo la estética del paisaje educa sin destruir",
   description:
-    'Audioguía producida por el Equipo El Viaje Por Chile (www.elviaje.cl). El sector Cucao del Parque Nacional Chiloé resguarda uno de los ecosistemas más frágiles y bellos del sur de Chile: el bosque pantanoso de tepú (el tepual) y las grandes turberas de musgo Sphagnum magellanicum, que cubren una parte importante del territorio chilote. Creado en 1982, con cerca de 42.567 hectáreas, el parque administrado por CONAF protege, en su ribera occidental del lago Cucao, dos senderos emblemáticos: El Tepual y Dunas–Playa Cucao, ambos con pasarelas de madera que permiten caminar sobre el humedal sin dañarlo. Este circuito de siete paradas interpreta cómo un espacio altamente sensible se convierte en experiencia estética sin dejar huella, y reúne las claves para tu visita: control de acceso, tejido de pasarelas, mirador del lago Huelde, la ciencia de la turbera, dunas, playa y el cierre en el Desaguadero.',
+    "Audioguía producida por el equipo de El Viaje Por Chile (www.elviaje.cl). El sector Cucao del Parque Nacional Chiloé resguarda uno de los ecosistemas más frágiles y bellos del sur de Chile: el bosque pantanoso de tepú (el tepual) y las grandes turberas de musgo Sphagnum magellanicum, que cubren una parte importante del territorio chilote. Creado en 1982, con cerca de 42 567 hectáreas, el parque administrado por CONAF protege, en su ribera occidental del lago Cucao, dos senderos emblemáticos: El Tepual y Dunas–Playa Cucao, ambos con pasarelas de madera que permiten caminar sobre el humedal sin dañarlo. Este circuito de siete paradas interpreta cómo un espacio altamente sensible se convierte en experiencia estética sin dejar huella, y reúne las claves para tu visita: control de acceso, tejido de pasarelas, mirador del lago Huelde, la ciencia de la turbera, dunas, playa y el cierre en el Desaguadero.",
   theme:
     'Pisar suave sobre la turbera es la lección de Chiloé: el paisaje más frágil enseña a caminar sin dejar huella.',
   coverImage:
@@ -43,7 +43,7 @@ export const tourParqueNacionalChiloeTurberas: Tour = {
       type: 'guide',
       url: '/pdf/doc-chiloe-parque.pdf',
       size: '74 KB',
-      description: 'Historia del parque (DS 734 de 1982), las 42.567 hectáreas, el sector Cucao y los senderos El Tepual y Dunas–Playa Cucao.'
+      description: "Historia del parque (DS 734 de 1982), las 42 567 hectáreas, el sector Cucao y los senderos El Tepual y Dunas–Playa Cucao."
     },
     {
       id: 'doc-chiloe-turberas',
@@ -68,7 +68,7 @@ export const tourParqueNacionalChiloeTurberas: Tour = {
       },
       triggerRadiusMeters: 80,
       narrativeText:
-        'El primer consejo de este parque se da antes de entrar: aquí no se corre, se camina; no se grita, se escucha. En el control de acceso de Chanquín, los guardaparques de CONAF registran a cada visitante, explican las reglas del humedal y entregan el mapa de los senderos. El Parque Nacional Chiloé fue creado el 17 de noviembre de 1982, mediante el Decreto Supremo 734, y protege cerca de 42.567 hectáreas de bosque valdiviano del norte, bosque siempreverde, tepuales, turberas, playas y el lago Cucao en su ribera occidental. El registro no es un trámite: es la manera en que la administración protege un ecosistema donde cada pisada cuenta. Antes de continuar, decide la forma de tu visita: el sendero El Tepual, una pasarela de unos 1,1 kilómetros en circuito, o el sendero Dunas–Playa Cucao, que conecta con el mar. Si vienes en temporada alta, llega temprano: el suelo de madera tiene capacidad de carga y el parque regula los flujos.',
+        "El primer consejo de este parque se da antes de entrar: aquí no se corre, se camina; no se grita, se escucha. En el control de acceso de Chanquín, los guardaparques de CONAF registran a cada visitante, explican las reglas del humedal y entregan el mapa de los senderos. El Parque Nacional Chiloé fue creado el 17 de noviembre de 1982, mediante el Decreto Supremo 734, y protege cerca de 42 567 hectáreas de bosque valdiviano del norte, bosque siempreverde, tepuales, turberas, playas y el lago Cucao en su ribera occidental. El registro no es un trámite: es la manera en que la administración protege un ecosistema donde cada pisada cuenta. Antes de continuar, decide la forma de tu visita: el sendero El Tepual, una pasarela de unos 1,1 kilómetros en circuito, o el sendero Dunas–Playa Cucao, que conecta con el mar. Si vienes en temporada alta, llega temprano: el suelo de madera tiene capacidad de carga y el parque regula los flujos.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 180,
@@ -101,7 +101,7 @@ export const tourParqueNacionalChiloeTurberas: Tour = {
     {
       id: 'stop-chiloe-el-tepual',
       order: 2,
-      title: 'Sendero El Tepual: Bosque Pantanoso sobre las Aguas',
+      title: "Sendero El Tepual: bosque Pantanoso sobre las Aguas",
       subtitle: 'Tepú, pilpiles y la pasarela que cruza el humedal',
       category: 'nature',
       location: {
@@ -142,7 +142,7 @@ export const tourParqueNacionalChiloeTurberas: Tour = {
     {
       id: 'stop-chiloe-mirador-cucao',
       order: 3,
-      title: 'Mirador del Sendero: el Lago Cucao desde la Altura',
+      title: "Mirador del Sendero: el lago Cucao desde la Altura",
       subtitle: 'La vista de los humedales y la silueta de la isla',
       category: 'viewpoint',
       location: {
@@ -308,7 +308,7 @@ export const tourParqueNacionalChiloeTurberas: Tour = {
     {
       id: 'stop-chiloe-desaguadero-cierre',
       order: 7,
-      title: 'El Desaguadero y la Herencia Huilliche: Cierre del Circuito',
+      title: "El Desaguadero y la Herencia Huilliche: cierre del Circuito",
       subtitle: 'El río Cucao, la historia de la isla y la despedida',
       category: 'history',
       location: {

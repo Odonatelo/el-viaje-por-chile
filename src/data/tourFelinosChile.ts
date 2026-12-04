@@ -2,9 +2,9 @@ import { Tour } from '../types';
 
 export const tourFelinosChile: Tour = {
   id: 'tour-felinos-de-chile',
-  title: 'Felinos de Chile: De la Puna al Paine, Una Expedición Felina',
-  tagline: 'Audioguía Oficial El Viaje Por Chile • Gato andino, güiña y puma: 3.800 km por los santuarios de los cuatro felinos silvestres',
-  description: 'Audioguía producida por El Viaje Por Chile (www.elviaje.cl). Un recorrido de norte a sur por los ecosistemas que albergan a los cuatro felinos silvestres de Chile: el enigmático gato andino de los bofedales de la puna, el colocolo del secano, la güiña o kodkod —el felino más pequeño de América— y el puma, señor de la estepa patagónica. Siete paradas desde el Lago Chungará hasta Torres del Paine, con protocolos de avistamiento responsable, ciencia y conservación de la mano de SERNATUR, CONAF y los guías rastreadores locales.',
+  title: "Felinos de Chile: de la puna al Paine",
+  tagline: "Audioguía oficial de El Viaje Por Chile • Gato andino, güiña y puma: 3800 km por los santuarios de los cuatro felinos silvestres",
+  description: "Audioguía producida por El Viaje Por Chile (www.elviaje.cl). Un recorrido de norte a sur por los ecosistemas que albergan a los cuatro felinos silvestres de Chile: el enigmático gato andino de los bofedales de la puna, el colocolo del secano, la güiña o kodkod —el felino más pequeño de América— y el puma, señor de la estepa patagónica. Siete paradas desde el lago Chungará hasta Torres del Paine, con protocolos de avistamiento responsable, ciencia y conservación de la mano de SERNATUR, CONAF y los guías rastreadores locales.",
   coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Puma_-_49044464307.jpg/1280px-Puma_-_49044464307.jpg',
   city: 'Ruta de los Felinos de Chile',
   country: 'Chile',
@@ -55,7 +55,7 @@ export const tourFelinosChile: Tour = {
       id: 'stop-felinos-lauca-1',
       order: 1,
       title: 'Lago Chungará y Bofedales del Parque Nacional Lauca',
-      subtitle: 'El reino a 4.500 metros del gato andino (Leopardus jacobita)',
+      subtitle: "El reino a 4500 metros del gato andino (Leopardus jacobita)",
       category: 'nature',
       location: {
         lat: -18.2481,
@@ -63,24 +63,24 @@ export const tourFelinosChile: Tour = {
         address: 'Parque Nacional Lauca, Lago Chungará, Región de Arica y Parinacota'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'Estamos frente al Lago Chungará, a 4.517 metros de altitud, entre los lagos más altos del planeta. Rodeados de bofedales, tolares y los volcanes Parinacota y Pomerape, este es uno de los mejores territorios para buscar al gato andino, el felino más raro de América: una silueta de cola anillada que caza vizcachas y charcas al amanecer. Con un poco de calma andina, la puna también revelará vicuñas, flamencos y, con suerte, la mirada breve del colocolo.',
+      narrativeText: "Estamos frente al lago Chungará, a 4517 metros de altitud, entre los lagos más altos del planeta. Entre bofedales, tolares y los volcanes Parinacota y Pomerape, este es uno de los mejores territorios para buscar al gato andino, el felino más raro de América: una silueta de cola anillada que caza vizcachas y charcas al amanecer. Con un poco de calma andina, la puna también revelará vicuñas, flamencos y, con suerte, la mirada breve del colocolo.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 165,
         voiceName: 'Kore',
-        transcript: 'Respira el aire fino de la puna y recorre con la vista los bofedales del Chungará. Aquí, a más de cuatro mil quinientos metros, reina el gato andino, el felino más raro de América...'
+        transcript: "Respira el aire fino de la puna y recorre con la vista los bofedales del Chungará. Aquí, a más de cuatro mil quinientos metros, reina el gato andino, el felino más raro de América…"
       },
       images: [
         {
           id: 'img-felinos-chungara',
           url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Chungara_Lake_and_Volcan_Sajama_Chile_Luca_Galuzzi_2006.jpg/1280px-Chungara_Lake_and_Volcan_Sajama_Chile_Luca_Galuzzi_2006.jpg',
-          caption: 'El Lago Chungará y el Volcán Sajama al fondo, corazón del altiplano de Parinacota',
+          caption: "El Lago Chungará y el volcán Sajama al fondo, corazón del altiplano de Parinacota",
           isPrimary: true
         },
         {
           id: 'img-felinos-gatoandino',
           url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Gato_andino.jpg/1280px-Gato_andino.jpg',
-          caption: 'El gato andino (Leopardus jacobita), el felino más raro de América, habita solo sobre los 4.000 metros',
+          caption: "El gato andino (Leopardus jacobita), el felino más raro de América, habita solo sobre los 4000 metros",
           isPrimary: false
         }
       ],
@@ -88,7 +88,7 @@ export const tourFelinosChile: Tour = {
         website: 'https://www.conaf.cl'
       },
       documents: [],
-      tips: 'Aclimatiza una o dos noches en Putre (3.500 m) antes de subir; hidrátate y protégé la piel. La entrada al parque se reserva con Pase de Parques CONAF.',
+      tips: "Aclimatiza una o dos noches en Putre (3500 m) antes de subir; hidrátate y protégé la piel. La entrada al parque se reserva con Pase de Parques CONAF.",
       trivia: '¿Sabías que el gato andino es uno de los felinos más raros del planeta? Se estima que quedan menos de dos mil quinientos en toda la cordillera de los Andes, escondidos entre roqueríos y quebradas de gran altura. Chile es uno de sus últimos refugios, junto con Bolivia, Perú y Argentina. Verlo es un privilegio al alcance de muy pocos.',
       estimatedStayMinutes: 35
     },
@@ -104,12 +104,12 @@ export const tourFelinosChile: Tour = {
         address: 'Parque Nacional Bosque Fray Jorge, Comuna de Ovalle, Región de Coquimbo'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'Sobre los cerros costeros del secano de Coquimbo, a solo 100 kilómetros de La Serena, se levanta un milagro: un bosque valdiviano de olivillos y canelos sostenido por la camanchaca, la niebla del Pacífico que condensa más de 3.000 milímetros al año. Este relicto, Reserva de la Biósfera de la UNESCO desde 1977, custodia una pequeña pero estable población de pumas que caza quiques, pudúes y guanacos en los quebrados. Es el bosque más seco de América y, a la vez, una vitrina única del puma de la zona norte.',
+      narrativeText: "Sobre los cerros costeros del secano de Coquimbo, a solo 100 kilómetros de La Serena, se levanta un milagro: un bosque valdiviano de olivillos y canelos sostenido por la camanchaca, la niebla del Pacífico que condensa más de 3000 milímetros al año. Este relicto, Reserva de la Biósfera de la Unesco desde 1977, custodia una pequeña pero estable población de pumas que caza quiques, pudúes y guanacos en los quebrados. Es el bosque más seco de América y, a la vez, una vitrina única del puma de la zona norte.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 158,
         voiceName: 'Puck',
-        transcript: 'Camina por el sendero del bosque envuelto en niebla. Los troncos cubiertos de musgo ocultan los pasos del puma norteño, que aquí encuentra agua, sombra y alimento...'
+        transcript: "Camina por el sendero del bosque envuelto en niebla. Los troncos cubiertos de musgo ocultan los pasos del puma norteño, que aquí encuentra agua, sombra y alimento…"
       },
       images: [
         {
@@ -150,7 +150,7 @@ export const tourFelinosChile: Tour = {
         type: 'ai_generated',
         durationSeconds: 160,
         voiceName: 'Zephyr',
-        transcript: 'Detente y escucha. En la espesura de boldos y peumos, la güiña se desplaza sin hacer ruido: hoy la capital comparte su aires con el felino más pequeño de América...'
+        transcript: "Detente y escucha. En la espesura de boldos y peumos, la güiña se desplaza sin hacer ruido: hoy la capital comparte su aires con el felino más pequeño de América…"
       },
       images: [
         {
@@ -186,12 +186,12 @@ export const tourFelinosChile: Tour = {
         address: 'Parque Nacional Alerce Andino, Sector Correntoso, Región de Los Lagos'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'En los faldeos del volcán Calbuco se desliza uno de los bosques más antiguos del planeta: alerces de más de 3.000 años, el segundo árbol más longevo de la Tierra, con sus copas enredadas en la lluvia y la niebla valdiviana. Bajo esa catedral de fibras vive el puma, que aquí se gana el sustento cazando pudúes entre los helechos gigantes. Es uno de los mejores rincones del sur para intentar ver al felino, aunque el verdadero regalo sea caminar bajo la sombra de organismos que ya existían cuando nació Roma.',
+      narrativeText: "En los faldeos del volcán Calbuco se desliza uno de los bosques más antiguos del planeta: alerces de más de 3000 años, el segundo árbol más longevo de la Tierra, con sus copas enredadas en la lluvia y la niebla valdiviana. Bajo esa catedral de fibras vive el puma, que aquí se gana el sustento cazando pudúes entre los helechos gigantes. Es uno de los mejores rincones del sur para intentar ver al felino, aunque el verdadero regalo sea caminar bajo la sombra de organismos que ya existían cuando nació Roma.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 162,
         voiceName: 'Fenrir',
-        transcript: 'Sigue el sonido del agua entre los alerces. Este bosque milenario es el hogar del puma del sur, un cazador silencioso entre las sombras verdes de Los Lagos...'
+        transcript: "Sigue el sonido del agua entre los alerces. Este bosque milenario es el hogar del puma del sur, un cazador silencioso entre las sombras verdes de Los Lagos…"
       },
       images: [
         {
@@ -211,7 +211,7 @@ export const tourFelinosChile: Tour = {
         website: 'https://www.conaf.cl'
       },
       documents: [],
-      tips: 'Usa ropa impermeable: es una de las zonas más lluviosas de Chile. El sendero desde Correntoso hacia el Lago Sargo exige buen estado físico.',
+      tips: "Usa ropa impermeable: es una de las zonas más lluviosas de Chile. El sendero desde Correntoso hacia el lago Sargo exige buen estado físico.",
       trivia: '¿Sabías que el alerce puede vivir más de tres mil seiscientos años? Es uno de los seres vivos más longevos del planeta, y crece tan despacio que apenas gana un milímetro de grosor al año. Un solo ejemplar puede haber sido testigo de toda la historia humana de su entorno. Por eso, cortar un alerce es borrar siglos de vida.',
       estimatedStayMinutes: 45
     },
@@ -227,12 +227,12 @@ export const tourFelinosChile: Tour = {
         address: 'Parque Tepuhueico, Comuna de Chonchi, Isla de Chiloé, Región de Los Lagos'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'Entre la ribera del lago Tepuhueico y el océano Pacífico, la cordillera de Pirulil resguarda 20.000 hectáreas de bosque nativo en el corazón de Chiloé. Este parque privado es uno de los mejores lugares del mundo para buscar a la subespecie insular de la güiña, que aquí incluye un morfo negro casi mítico. Sus guardaparques conducen el programa "5 pequeños gigantes", una búsqueda crepuscular de kodkod, pudú, zorro chilote y el monito del monte, con el sonido del curanto y la marea como telón de fondo.',
+      narrativeText: "Entre la ribera del lago Tepuhueico y el océano Pacífico, la cordillera de Pirulil resguarda 20 000 hectáreas de bosque nativo en el corazón de Chiloé. Este parque privado es uno de los mejores lugares del mundo para buscar a la subespecie insular de la güiña, que aquí incluye un morfo negro casi mítico. Sus guardaparques conducen el programa «5 pequeños gigantes», una búsqueda crepuscular de kodkod, pudú, zorro chilote y el monito del monte, con el sonido del curanto y la marea como telón de fondo.",
       audio: {
         type: 'ai_generated',
         durationSeconds: 158,
         voiceName: 'Charon',
-        transcript: 'El bosque de Chiloé guarda uno de los secretos mejor guardados: la güiña negra, el kodkod melánico. Camina despacio, con los ojos en los troncos caídos y la mente en silencio...'
+        transcript: "El bosque de Chiloé guarda uno de los secretos mejor guardados: la güiña negra, el kodkod melánico. Camina despacio, con los ojos en los troncos caídos y la mente en silencio…"
       },
       images: [
         {
@@ -267,7 +267,7 @@ export const tourFelinosChile: Tour = {
         type: 'ai_generated',
         durationSeconds: 155,
         voiceName: 'Kore',
-        transcript: 'Mira la cara de granito del Cerro Castillo reflejada en la laguna. Entre esos paredones, el puma y el huemul escriben la historia más antigua de la Patagonia chilena...'
+        transcript: "Mira la cara de granito del Cerro Castillo reflejada en la laguna. Entre esos paredones, el puma y el huemul escriben la historia más antigua de la Patagonia chilena…"
       },
       images: [
         {
@@ -287,7 +287,7 @@ export const tourFelinosChile: Tour = {
         website: 'https://www.conaf.cl'
       },
       documents: [],
-      tips: 'La ruta a la Laguna Cerro Castillo exige condición media-alta y un cruce a los 1.550 metros; informa tu itinerario en la administración CONAF de la reserva.',
+      tips: "La ruta a la Laguna Cerro Castillo exige condición media-alta y un cruce a los 1550 metros; informa tu itinerario en la administración CONAF de la reserva.",
       trivia: '¿Sabías que el huemul figura en el escudo nacional pero está en peligro de extinción? Este ciervo nativo, que comparte con el cóndor el emblema de Chile, ha perdido gran parte de su territorio histórico. En estos bosques encuentra uno de sus últimos refugios, compartiendo el paisaje con el puma. Su supervivencia depende hoy de que protejamos estos ambientes.',
       estimatedStayMinutes: 50
     },
@@ -308,7 +308,7 @@ export const tourFelinosChile: Tour = {
         type: 'ai_generated',
         durationSeconds: 170,
         voiceName: 'Zephyr',
-        transcript: 'Respira la estepa austral y recuerda las reglas: distancia, silencio y espera. El puma de Torres del Paine es la culminación de cuatro mil kilómetros de naturaleza chilena...'
+        transcript: "Respira la estepa austral y recuerda las reglas: distancia, silencio y espera. El puma de Torres del Paine es la culminación de cuatro mil kilómetros de naturaleza chilena…"
       },
       images: [
         {
