@@ -35,10 +35,17 @@ export function ChiloeCrossword({ routeId, language = 'es' }: { routeId: string;
       url: english ? `/en${esUrl}#${stopId}` : `${esUrl}/${stopId}`,
     };
   });
-  return <DestinationCrossword
-    id={`${english ? 'crossword' : 'crucigrama'}-chiloe-${routeId}`}
-    title={english ? 'How much did you learn on this route?' : '¿Cuánto aprendiste en este recorrido?'}
-    language={language}
-    clues={clues}
-  />;
+  return (
+    <details className="rounded-3xl border border-[#E4D8BF] bg-[#FFFBF2] text-[#14281C]">
+      <summary className="cursor-pointer rounded-3xl p-4 font-['Cormorant_Garamond',Georgia,serif] text-2xl font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B04E2A] sm:p-6 sm:text-3xl">
+        {english ? 'How much did you learn on this route?' : '¿Cuánto aprendiste en este recorrido?'}
+      </summary>
+      <DestinationCrossword
+        id={`${english ? 'crossword' : 'crucigrama'}-chiloe-${routeId}`}
+        title={english ? 'Crossword' : 'Crucigrama'}
+        language={language}
+        clues={clues}
+      />
+    </details>
+  );
 }
