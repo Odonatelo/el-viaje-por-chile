@@ -609,11 +609,11 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
 
           {/* Author Profile & Guide Info */}
           {tour.author && (
-            <div className="bg-white rounded-3xl p-5 shadow-sm border border-[#E4D8BF] flex items-center gap-4">
+            <div className={`bg-white rounded-3xl p-5 shadow-sm border border-[#E4D8BF] flex gap-4 ${isChiloeFogones ? 'flex-col items-start sm:flex-row sm:items-center' : 'items-center'}`}>
               <GuideImage
                 src={tour.author.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80'}
                 alt={tour.author.name}
-                className="w-14 h-14 rounded-2xl object-cover border-2 border-[#B04E2A]/40 flex-shrink-0"
+                className={isChiloeFogones ? 'w-44 h-auto max-w-full object-contain flex-shrink-0' : 'w-14 h-14 rounded-2xl object-cover border-2 border-[#B04E2A]/40 flex-shrink-0'}
                 referrerPolicy="no-referrer"
               />
               <div className="min-w-0">
@@ -622,7 +622,8 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
                   {tour.author.verified && <ShieldCheck className="w-4 h-4 text-[#B04E2A] flex-shrink-0" />}
                 </div>
                 <p className="text-xs text-[#B04E2A] font-semibold">{tour.author.role || 'Guía Oficial de Rutas'}</p>
-                {tour.author.bio && <p className="text-xs text-slate-600 line-clamp-2 mt-0.5">{tour.author.bio}</p>}
+                {tour.author.bio && <p className={`text-xs text-slate-600 mt-0.5 ${isChiloeFogones ? 'leading-relaxed' : 'line-clamp-2'}`}>{tour.author.bio}</p>}
+                {isChiloeFogones && <a href="https://tourmaps.cl/nosotros/" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-semibold text-[#B04E2A] underline underline-offset-2">Conoce la misión de Tourmaps</a>}
               </div>
             </div>
           )}
