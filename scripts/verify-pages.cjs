@@ -23,4 +23,9 @@ for (const [, asset] of home.matchAll(/(?:src|href)="(\/landing\/assets\/[^"?#]+
 const app = fs.readFileSync(path.join(root, 'tours.html'), 'utf8');
 assert.match(app, /id="root"/);
 assert.ok(fs.existsSync(path.join(root, 'disenodeexperiencias.html')));
+assert.ok(fs.existsSync(path.join(root, 'favicon-el-viaje.png')));
+assert.ok(fs.existsSync(path.join(root, 'favicon.ico')));
+for (const html of [home, app]) {
+  assert.match(html, /rel="icon"[^>]*href="\/favicon-el-viaje\.png\?v=20261204"/);
+}
 console.log(`Landing, archivos, navegación y ${tours.length} audioguías verificados.`);

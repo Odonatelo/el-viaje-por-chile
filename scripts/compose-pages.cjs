@@ -67,4 +67,16 @@ write('_headers', headers.replace('frame-ancestors', "media-src 'self' blob: htt
 if (!tours.some((tour) => tour.id === featured && tour.stops.some((stop) => stop.id === 'stop-muermos-4'))) {
   throw new Error('Falta la parada gastronómica de Los Muermos');
 }
+
+const faviconTags = [
+  '<link rel="icon" type="image/png" sizes="256x256" href="/favicon-el-viaje.png?v=20261204">',
+  '<link rel="apple-touch-icon" href="/favicon-el-viaje.png?v=20261204">',
+].join('\n  ');
+for (const file of fs.readdirSync(root, { recursive: true })) {
+  if (!file.endsWith('.html')) continue;
+  const destination = path.join(root, file);
+  const html = fs.readFileSync(destination, 'utf8');
+  const withoutOldIcons = html.replace(/<link\b(?=[^>]*\brel=["'](?:icon|shortcut icon|apple-touch-icon)["'])[^>]*>/gi, '');
+  fs.writeFileSync(destination, withoutOldIcons.replace(/<\/head>/i, `  ${faviconTags}\n</head>`));
+}
 console.log('Rutas HTML:', pages.size, 'Audioguías:', tours.length);
