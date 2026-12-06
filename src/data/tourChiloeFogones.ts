@@ -25,6 +25,13 @@ export const tourChiloeFogones: Tour = {
   },
   "generalDocuments": [
     {
+      "id": "catalogo-indap-chiloe",
+      "name": "Descargar catálogo INDAP de Chiloé",
+      "type": "guide",
+      "url": "/catalogo-indap-chiloe.pdf",
+      "size": "PDF · 1,3 MB"
+    },
+    {
       "id": "recursos-chiloe-vivo",
       "name": "Directorio rural de Chiloé y créditos fotográficos",
       "type": "guide",
