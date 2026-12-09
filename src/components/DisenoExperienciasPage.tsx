@@ -976,6 +976,163 @@ export const DisenoExperienciasPage: React.FC<DisenoExperienciasPageProps> = ({ 
             miles de experiencias posibles — como el girasol, que organiza cientos de semillas en un
             mismo patrón.
           </p>
+          <p className="mt-4 text-sm text-slate-700 leading-relaxed">
+            Las experiencias turísticas actuales son <strong>híbridas</strong>. En una visita de calidad, el guía o intérprete lee las preguntas del grupo, adapta el relato y facilita el encuentro con el lugar. Los medios interpretativos, como un mapa, un panel o una guía de campo, ayudan a orientarse, observar y profundizar antes, durante y después de la visita. Su combinación puede variar según el público, el territorio y el momento del recorrido.
+          </p>
+          <section aria-labelledby="herramientas-prototipado" className="mt-8 border-t border-[#E4D8BF] pt-7">
+            <h4 id="herramientas-prototipado" className="text-xl font-extrabold text-[#14281C]">Herramientas para diseñar y prototipar experiencias turísticas</h4>
+            <p className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-700">
+              El design thinking de Stanford d.school propone empatizar, definir, idear, prototipar y probar. Estos modos se recorren de forma iterativa. En el ejemplo ilustrativo de una visita a un humedal, las cuatro herramientas ayudan a decidir dónde aporta el guía, qué medio apoya cada hito y cómo probar ambos en terreno.
+            </p>
+            <div className="mt-5 grid gap-4 lg:grid-cols-2">
+              <article className="rounded-xl border border-[#E4D8BF] bg-[#FFFCF6] p-4 sm:p-5">
+                <p className="text-xs font-bold text-[#8A3C28]">Empatizar</p>
+                <h5 className="mt-1 text-lg font-extrabold text-[#14281C]">Mapa de empatía</h5>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">Observa y entrevista a visitantes en el lugar. Separa citas y acciones observadas de lo que el equipo supone que piensan o sienten. Vuelve a preguntar para verificar esas hipótesis.</p>
+                <figure className="my-4">
+                  <svg viewBox="0 0 600 210" role="img" aria-labelledby="diagrama-empatia" className="w-full rounded-xl bg-[#F4F0E4]">
+                    <title id="diagrama-empatia">Mapa de empatía: Dice, «¿Dónde empieza la visita?». Hace, Reabre el mapa al llegar.. Piensa · hipótesis, «Tal vez entré por otro acceso».. Siente · hipótesis, Inseguridad al no ver un hito.</title>
+                    <g>
+                      <rect x="16" y="18" width="268" height="78" rx="10" fill="#E2ECE1" />
+                      <text x="29" y="48" fill="#153B2A" fontSize="20" fontWeight="700">Dice</text>
+                      <text x="29" y="72" fill="#284939" fontSize="16">«¿Dónde empieza la visita?»</text>
+                    </g>
+                    <g>
+                      <rect x="316" y="18" width="268" height="78" rx="10" fill="#E2ECE1" />
+                      <text x="329" y="48" fill="#153B2A" fontSize="20" fontWeight="700">Hace</text>
+                      <text x="329" y="72" fill="#284939" fontSize="16">Reabre el mapa al llegar.</text>
+                    </g>
+                    <g>
+                      <rect x="16" y="118" width="268" height="78" rx="10" fill="#E2ECE1" />
+                      <text x="29" y="148" fill="#153B2A" fontSize="20" fontWeight="700">Piensa · hipótesis</text>
+                      <text x="29" y="172" fill="#284939" fontSize="16">«Tal vez entré por otro acceso».</text>
+                    </g>
+                    <g>
+                      <rect x="316" y="118" width="268" height="78" rx="10" fill="#E2ECE1" />
+                      <text x="329" y="148" fill="#153B2A" fontSize="20" fontWeight="700">Siente · hipótesis</text>
+                      <text x="329" y="172" fill="#284939" fontSize="16">Inseguridad al no ver un hito.</text>
+                    </g>
+                  </svg>
+                  <figcaption className="mt-1 text-xs text-slate-600">Ejemplo ilustrativo de una visita al humedal.</figcaption>
+                </figure>
+                <p className="border-l-2 border-[#B04E2A] pl-3 text-sm leading-relaxed text-slate-700">Si varias personas buscan el inicio de la visita, prueba una bienvenida breve del guía y un mapa que se pueda consultar sin conexión.</p>
+              </article>
+              <article className="rounded-xl border border-[#E4D8BF] bg-[#FFFCF6] p-4 sm:p-5">
+                <p className="text-xs font-bold text-[#8A3C28]">Definir</p>
+                <h5 className="mt-1 text-lg font-extrabold text-[#14281C]">Ficha de arquetipo</h5>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">Agrupa patrones que se repiten en las entrevistas y observaciones. Resume el contexto, la meta, las conductas y las barreras. Anota qué evidencia respalda el perfil y qué casos requieren ajustar la ficha.</p>
+                <figure className="my-4">
+                  <svg viewBox="0 0 600 210" role="img" aria-labelledby="diagrama-arquetipo" className="w-full rounded-xl bg-[#F4F0E4]">
+                    <title id="diagrama-arquetipo">Ficha de arquetipo: Contexto, Primera visita al humedal.. Meta, Reconocer aves a su ritmo.. Conducta, Consulta el mapa al llegar.. Barrera, Señal irregular en el acceso.</title>
+                    <g>
+                      <rect x="16" y="18" width="268" height="78" rx="10" fill="#E2ECE1" />
+                      <text x="29" y="48" fill="#153B2A" fontSize="20" fontWeight="700">Contexto</text>
+                      <text x="29" y="72" fill="#284939" fontSize="16">Primera visita al humedal.</text>
+                    </g>
+                    <g>
+                      <rect x="316" y="18" width="268" height="78" rx="10" fill="#E2ECE1" />
+                      <text x="329" y="48" fill="#153B2A" fontSize="20" fontWeight="700">Meta</text>
+                      <text x="329" y="72" fill="#284939" fontSize="16">Reconocer aves a su ritmo.</text>
+                    </g>
+                    <g>
+                      <rect x="16" y="118" width="268" height="78" rx="10" fill="#E2ECE1" />
+                      <text x="29" y="148" fill="#153B2A" fontSize="20" fontWeight="700">Conducta</text>
+                      <text x="29" y="172" fill="#284939" fontSize="16">Consulta el mapa al llegar.</text>
+                    </g>
+                    <g>
+                      <rect x="316" y="118" width="268" height="78" rx="10" fill="#E2ECE1" />
+                      <text x="329" y="148" fill="#153B2A" fontSize="20" fontWeight="700">Barrera</text>
+                      <text x="329" y="172" fill="#284939" fontSize="16">Señal irregular en el acceso.</text>
+                    </g>
+                  </svg>
+                  <figcaption className="mt-1 text-xs text-slate-600">Ejemplo ilustrativo de una visita al humedal.</figcaption>
+                </figure>
+                <p className="border-l-2 border-[#B04E2A] pl-3 text-sm leading-relaxed text-slate-700">Para la persona que visita el humedal por primera vez, plantea el reto: ¿cómo orientarla al llegar y darle autonomía para observar aves a su ritmo?</p>
+              </article>
+              <article className="rounded-xl border border-[#E4D8BF] bg-[#FFFCF6] p-4 sm:p-5">
+                <p className="text-xs font-bold text-[#8A3C28]">Definir e idear</p>
+                <h5 className="mt-1 text-lg font-extrabold text-[#14281C]">Customer Journey Map</h5>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">Ordena los hitos antes, durante y después de la visita. En cada uno registra la acción, el punto de contacto, la emoción y la fricción. Prioriza los momentos con mayor efecto en la experiencia.</p>
+                <figure className="my-4">
+                  <svg viewBox="0 0 600 210" role="img" aria-labelledby="diagrama-journey" className="w-full rounded-xl bg-[#F4F0E4]">
+                    <title id="diagrama-journey">Customer Journey Map: Antes · reserva, Web · expectativa. Llegada · hito crítico, Acceso confuso · duda. Durante · mirador, Guía y lámina · asombro. Después · recuerdo, Comparte lo observado</title>
+                    <g>
+                      <rect x="16" y="18" width="268" height="78" rx="10" fill="#E2ECE1" />
+                      <text x="29" y="48" fill="#153B2A" fontSize="20" fontWeight="700">Antes · reserva</text>
+                      <text x="29" y="72" fill="#284939" fontSize="16">Web · expectativa</text>
+                    </g>
+                    <g>
+                      <rect x="316" y="18" width="268" height="78" rx="10" fill="#244D39" />
+                      <text x="329" y="48" fill="white" fontSize="20" fontWeight="700">Llegada · hito crítico</text>
+                      <text x="329" y="72" fill="white" fontSize="16">Acceso confuso · duda</text>
+                    </g>
+                    <g>
+                      <rect x="16" y="118" width="268" height="78" rx="10" fill="#E2ECE1" />
+                      <text x="29" y="148" fill="#153B2A" fontSize="20" fontWeight="700">Durante · mirador</text>
+                      <text x="29" y="172" fill="#284939" fontSize="16">Guía y lámina · asombro</text>
+                    </g>
+                    <g>
+                      <rect x="316" y="118" width="268" height="78" rx="10" fill="#E2ECE1" />
+                      <text x="329" y="148" fill="#153B2A" fontSize="20" fontWeight="700">Después · recuerdo</text>
+                      <text x="329" y="172" fill="#284939" fontSize="16">Comparte lo observado</text>
+                    </g>
+                    <path d="M288 57h18l-6-5m6 5-6 5M288 157h18l-6-5m6 5-6 5" fill="none" stroke="#A34B32" strokeWidth="2" />
+                  </svg>
+                  <figcaption className="mt-1 text-xs text-slate-600">Ejemplo ilustrativo de una visita al humedal.</figcaption>
+                </figure>
+                <p className="border-l-2 border-[#B04E2A] pl-3 text-sm leading-relaxed text-slate-700">La llegada concentra la incertidumbre. El mirador ofrece una oportunidad: una pregunta del guía y una lámina de aves ayudan a convertir la pausa en un momento memorable.</p>
+              </article>
+              <article className="rounded-xl border border-[#E4D8BF] bg-[#FFFCF6] p-4 sm:p-5">
+                <p className="text-xs font-bold text-[#8A3C28]">Idear, prototipar y probar</p>
+                <h5 className="mt-1 text-lg font-extrabold text-[#14281C]">Service Blueprint</h5>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">Para cada hito, cruza las acciones del visitante con las evidencias del servicio, las interacciones visibles (frontstage), el trabajo interno (backstage) y los procesos de apoyo. La línea de interacción separa las acciones del visitante y del equipo. La línea de visibilidad separa el frontstage del backstage.</p>
+                <figure className="my-4">
+                  <svg viewBox="0 0 600 275" role="img" aria-labelledby="diagrama-blueprint" className="w-full rounded-xl bg-[#F4F0E4]">
+                    <title id="diagrama-blueprint">Service Blueprint: Evidencia, Mapa y señal de acceso. Visitante, Reconoce el inicio del sendero. Frontstage, El guía recibe y orienta. Backstage, El equipo actualiza el mapa. Apoyo, Gestión de permisos y señales</title>
+                    <g>
+                      <rect x="16" y="14" width="568" height="42" rx="10" fill="#E2ECE1" />
+                      <text x="29" y="40" fill="#153B2A" fontSize="17" fontWeight="700">Evidencia</text>
+                      <text x="175" y="40" fill="#284939" fontSize="17">Mapa y señal de acceso</text>
+                    </g>
+                    <g>
+                      <rect x="16" y="66" width="568" height="42" rx="10" fill="#E2ECE1" />
+                      <text x="29" y="92" fill="#153B2A" fontSize="17" fontWeight="700">Visitante</text>
+                      <text x="175" y="92" fill="#284939" fontSize="17">Reconoce el inicio del sendero</text>
+                    </g>
+                    <g>
+                      <rect x="16" y="118" width="568" height="42" rx="10" fill="#244D39" />
+                      <text x="29" y="144" fill="white" fontSize="17" fontWeight="700">Frontstage</text>
+                      <text x="175" y="144" fill="white" fontSize="17">El guía recibe y orienta</text>
+                    </g>
+                    <g>
+                      <rect x="16" y="170" width="568" height="42" rx="10" fill="#E2ECE1" />
+                      <text x="29" y="196" fill="#153B2A" fontSize="17" fontWeight="700">Backstage</text>
+                      <text x="175" y="196" fill="#284939" fontSize="17">El equipo actualiza el mapa</text>
+                    </g>
+                    <g>
+                      <rect x="16" y="222" width="568" height="42" rx="10" fill="#E2ECE1" />
+                      <text x="29" y="248" fill="#153B2A" fontSize="17" fontWeight="700">Apoyo</text>
+                      <text x="175" y="248" fill="#284939" fontSize="17">Gestión de permisos y señales</text>
+                    </g>
+                    <path d="M16 113H584 M16 165H584" stroke="#A34B32" strokeWidth="2" strokeDasharray="6 5" />
+                  </svg>
+                  <figcaption className="mt-1 text-xs text-slate-600">Ejemplo ilustrativo de una visita al humedal. Las líneas punteadas marcan interacción y visibilidad.</figcaption>
+                </figure>
+                <p className="border-l-2 border-[#B04E2A] pl-3 text-sm leading-relaxed text-slate-700">Para probar la llegada, asigna responsables y revisa conectividad, accesibilidad, aforo, permisos y costos. Simula un cierre para verificar quién actualiza el mapa, quién avisa y qué alternativa ofrece el guía.</p>
+              </article>
+            </div>
+            <div className="mt-5 rounded-xl bg-[#E8EFE4] p-4 sm:p-5">
+              <h5 className="font-extrabold text-[#14281C]">Prueba conjunta en terreno</h5>
+              <p className="mt-1 text-sm leading-relaxed text-slate-700">Ensaya con visitantes una bienvenida del guía, un mapa del acceso sin conexión y una lámina para el mirador. Observa si encuentran el sendero, dónde piden ayuda y qué significado recuerdan al salir. Ensaya también cómo se comunica un cierre. Usa los resultados para ajustar el guion, los medios y la operación.</p>
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-slate-600">
+              Fuentes metodológicas{' '}
+              <a className="underline" href="https://dschool.stanford.edu/tools/design-thinking-bootleg">Stanford d.school</a>,{' '}
+              <a className="underline" href="https://www.ideo.com/methodology/design-thinking">IDEO</a>,{' '}
+              <a className="underline" href="https://xplane.com/worksheet/empathy-map-worksheet/">XPLANE</a> y{' '}
+              <a className="underline" href="https://doi.org/10.2307/41166446">Bitner, Ostrom y Morgan (2008)</a>.
+            </p>
+          </section>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
             {['Senderismo', 'Enoturismo', 'Granjas educativas', 'Gastronomía Km 0', 'Kayak / aventura', 'Avistamiento de aves', 'Fotografía', 'Patrimonio industrial', 'Familia con niños', 'Turismo de proximidad'].map((t) => (
               <span key={t} className="px-3 py-1 rounded-full bg-[#F6F1E5] border border-[#E4D8BF] text-[#14281C]">
