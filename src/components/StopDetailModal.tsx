@@ -17,7 +17,8 @@ import {
   Info,
   Navigation,
   Compass,
-  LayoutList
+  LayoutList,
+  Star
 } from 'lucide-react';
 import { TourStop, Tour } from '../types';
 import { AudioGuidePlayer } from './AudioGuidePlayer';
@@ -28,6 +29,77 @@ import { getYouTubeEmbedUrl } from '../utils/audioUtils';
 import { enhanceImageUrl } from '../utils/imageQuality';
 
 const FALLBACK_IMAGE = 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Ventisquero_Colgante_Parque_Nacional_Queulat.jpg/1280px-Ventisquero_Colgante_Parque_Nacional_Queulat.jpg';
+
+const chiloeTripadvisorReviews: Partial<Record<string, { name: string; url: string }[]>> = {
+  'stop-chiloe-vivo-ancud': [
+    {
+      name: 'Fuerte San Antonio',
+      url: 'https://www.tripadvisor.cl/Attraction_Review-g317803-d7018908-Reviews-Fuerte_San_Antonio-Ancud_Isla_Chiloe_Los_Lagos_Region.html',
+    },
+  ],
+  'stop-chiloe-vivo-punihuil': [
+    {
+      name: 'Islotes de Puñihuil',
+      url: 'https://www.tripadvisor.com/Attraction_Review-g303671-d2329218-Reviews-Islotes_de_Punihuil-Isla_Chiloe_Los_Lagos_Region.html',
+    },
+  ],
+  'stop-chiloe-vivo-aucar': [
+    {
+      name: 'Isla Aucar',
+      url: 'https://www.tripadvisor.cl/Attraction_Review-g6620899-d7147222-Reviews-Isla_Aucar-Quemchi_Isla_Chiloe_Los_Lagos_Region.html',
+    },
+  ],
+  'stop-chiloe-vivo-dalcahue': [
+    {
+      name: 'Feria Artesanal de Dalcahue',
+      url: 'https://www.tripadvisor.com/Attraction_Review-g3468256-d8041933-Reviews-Feria_Artesanal_Dalcahue-Dalcahue_Isla_Chiloe_Los_Lagos_Region.html',
+    },
+    {
+      name: 'Cocinerías de Dalcahue',
+      url: 'https://www.tripadvisor.com/Restaurant_Review-g3468256-d6537042-Reviews-Cocinerias_De_Dalcahue-Dalcahue_Isla_Chiloe_Los_Lagos_Region.html',
+    },
+  ],
+  'stop-chiloe-vivo-castro': [
+    {
+      name: 'Mercado Municipal Lillo',
+      url: 'https://www.tripadvisor.cl/Attraction_Review-g317804-d9975350-Reviews-or10-Mercado_Municipal_Lillo-Castro_Isla_Chiloe_Los_Lagos_Region.html',
+    },
+  ],
+  'stop-chiloe-vivo-achao': [
+    {
+      name: 'Mirador Alto La Paloma',
+      url: 'https://www.tripadvisor.cl/Attraction_Review-g2695202-d7815214-Reviews-Mirador_Alto_La_Paloma-Achao_Isla_Quinchao_Los_Rios_Region.html',
+    },
+    {
+      name: 'Iglesia de Santa María de Loreto',
+      url: 'https://www.tripadvisor.cl/Attraction_Review-g2695202-d13558204-Reviews-Iglesia_de_Santa_Maria_de_Loreto-Achao_Isla_Quinchao_Los_Rios_Region.html',
+    },
+  ],
+  'stop-chiloe-vivo-lemuy': [
+    {
+      name: 'Mirador La Voladora',
+      url: 'https://www.tripadvisor.cl/Attraction_Review-g12830827-d19564716-Reviews-Mirador_La_Voladora-Puqueldon_Isla_Lemuy_Los_Lagos_Region.html',
+    },
+  ],
+  'stop-chiloe-vivo-chonchi': [
+    {
+      name: 'Museo de las Tradiciones Chonchinas',
+      url: 'https://www.tripadvisor.co/Attraction_Review-g1440265-d4872512-Reviews-Museo_de_las_Tradiciones_Chonchinas-Chonchi_Isla_Chiloe_Los_Lagos_Region.html',
+    },
+  ],
+  'stop-chiloe-vivo-cucao': [
+    {
+      name: 'Parque Nacional Chiloé',
+      url: 'https://www.tripadvisor.cl/Attraction_Review-g303671-d315645-Reviews-or10-Parque_Nacional_Chiloe-Isla_Chiloe_Los_Lagos_Region.html',
+    },
+  ],
+  'stop-chiloe-vivo-quellon': [
+    {
+      name: 'Hito Cero',
+      url: 'https://www.tripadvisor.cl/Attraction_Review-g1833165-d8761075-Reviews-Hito_Cero-Quellon_Isla_Chiloe_Los_Lagos_Region.html',
+    },
+  ],
+};
 
 interface StopDetailModalProps {
   stop: TourStop;
@@ -52,6 +124,8 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
 }) => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   useEffect(() => setSelectedImageIndex(0), [stop.id]);
+
+  const tripadvisorReviews = tour.id === CHILOE_FOGONES_ID ? chiloeTripadvisorReviews[stop.id] : undefined;
 
   const images = stop.images || [];
   const primaryImage = images[selectedImageIndex] || images[0] || {
@@ -232,6 +306,23 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
             <div className="bg-white p-5 rounded-2xl border border-[#E4D8BF] text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line shadow-sm">
               <NarrativeText text={stop.narrativeText} highlights={stop.audio?.transcriptHighlights} />
             </div>
+            {tripadvisorReviews && (
+              <ul aria-label="Reseñas en Tripadvisor" className="flex flex-wrap gap-2">
+                {tripadvisorReviews.map(({ name, url }) => (
+                  <li key={url}>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg border border-[#E4D8BF] bg-[#FFF8EB] px-3 py-2 text-sm font-semibold text-[#14281C] hover:underline focus-visible:ring-2 focus-visible:ring-[#B04E2A]"
+                    >
+                      <Star aria-hidden="true" className="h-4 w-4 shrink-0 fill-amber-400 text-amber-700" />
+                      {name} · Reseñas en Tripadvisor
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
             {tour.id === CHILOE_FOGONES_ID && (
               <section aria-labelledby="chiloe-stop-partners" className="rounded-2xl border border-[#E4D8BF] bg-[#FFF8EB] p-5 text-sm text-slate-800">
                 <h4 id="chiloe-stop-partners" className="font-bold text-[#14281C]">Emprendimientos del recorrido</h4>
