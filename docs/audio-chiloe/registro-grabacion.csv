@@ -1,0 +1,10 @@
+parada;id;ruta;guion_aprobado;v1_grabada;v2_grabada;editado;lufs;duracion_s;mp3;json;qa;izi;notas
+1;stop-chiloe-1;castro;si;tts;tts;si;-16,3;88;si;si;si;pendiente;TTS es-CL (Catalina y Lorenzo); reemplazar por voz humana antes de publicar en izi
+2;stop-chiloe-2;castro;si;tts;tts;si;-16,3;75;si;si;si;pendiente;TTS es-CL (Catalina y Lorenzo); reemplazar por voz humana antes de publicar en izi
+3;stop-chiloe-mercado-castro;castro;si;tts;tts;si;-16,3;91;si;si;si;pendiente;TTS es-CL (Catalina y Lorenzo); reemplazar por voz humana antes de publicar en izi
+4;stop-chiloe-curanto-nercon;castro;si;tts;tts;si;-16,3;85;si;si;si;pendiente;TTS es-CL (Catalina y Lorenzo); reemplazar por voz humana antes de publicar en izi
+5;stop-chiloe-3;dalcahue;si;tts;tts;si;-16,3;80;si;si;si;pendiente;TTS es-CL (Catalina y Lorenzo); reemplazar por voz humana antes de publicar en izi
+6;stop-chiloe-cocinerias-dalcahue;dalcahue;si;tts;tts;si;-16,3;76;si;si;si;pendiente;TTS es-CL (Catalina y Lorenzo); reemplazar por voz humana antes de publicar en izi
+7;stop-chiloe-achao-mesa;dalcahue;si;tts;tts;si;-16,3;75;si;si;si;pendiente;TTS es-CL (Catalina y Lorenzo); reemplazar por voz humana antes de publicar en izi
+8;stop-chiloe-papa-nativa;lemuy;si;tts;tts;si;-16,3;77;si;si;si;pendiente;TTS es-CL (Catalina y Lorenzo); reemplazar por voz humana antes de publicar en izi
+9;stop-chiloe-chonchi-sabores;lemuy;si;tts;tts;si;-16,3;80;si;si;si;pendiente;TTS es-CL (Catalina y Lorenzo); reemplazar por voz humana antes de publicar en izi

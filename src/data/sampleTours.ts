@@ -1431,28 +1431,29 @@ const tours: Tour[] = [
   },
   {
     id: 'tour-chiloe-magico',
-    title: "Chiloé mágico: iglesias de madera, palafitos y mitos",
-    tagline: 'Tejuelas de alerce, iglesias sin clavos de metal y la cosmovisión del archipiélago',
-    description: "Recorre los palafitos de Gamboa, en Castro, y escucha cómo las mareas marcan la vida en la ribera. Sigue hasta las iglesias de madera y la feria de Dalcahue para descubrir cómo el trabajo de la carpintería reúne a las comunidades. En el camino aparecen también el Caleuche, el Trauco y otras historias del archipiélago.",
+    title: 'Chiloé mágico: iglesias de madera, palafitos y sabores del archipiélago',
+    tagline: 'Tejuelas de alerce, fogones de curanto y una mesa que se comparte junto al canal',
+    description: 'Recorre los palafitos de Gamboa, en Castro, y escucha cómo las mareas marcan la vida en la ribera. Sigue hasta las iglesias de madera y la feria de Dalcahue para descubrir cómo el trabajo de la carpintería reúne a las comunidades. En el camino aparecen también el Caleuche, el Trauco y otras historias del archipiélago.\n\nEsta versión de la ruta pone la cocina chilota en el centro: el mercado de Castro, el curanto que se cocina bajo tierra, las cocinerías de Dalcahue, las papas nativas de Lemuy y los dulces de manzana y murta de Chonchi. En cada parada hay algo que mirar, oler y probar. Pregunta qué está en temporada y quién lo preparó: la respuesta suele contar más que el plato.',
+    theme: 'En Chiloé, la cocina es una forma de leer el territorio: la papa nativa, el marisco que deja la marea, la huerta y el bosque se encuentran en el fogón, y cada plato conserva la memoria de una minga, un viaje en lancha o una mañana de cosecha.',
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Palafitos_de_Castro%2C_Chilo%C3%A9.jpg/1280px-Palafitos_de_Castro%2C_Chilo%C3%A9.jpg',
     city: 'Castro / Chiloé',
     country: 'Chile',
     category: 'history',
     language: 'Español',
-    durationMinutes: 140,
-    distanceKm: 18.0,
-    difficulty: 'easy',
+    durationMinutes: 330,
+    distanceKm: 150,
+    difficulty: 'moderate',
     rating: 4.9,
     reviewsCount: 210,
     featured: true,
     published: true,
     createdAt: '2026-02-01T10:00:00Z',
-    updatedAt: '2026-02-26T14:10:00Z',
+    updatedAt: '2026-12-11T12:00:00Z',
     author: {
-      name: 'Culturas del Sur & Tienda El Viaje',
-      avatar: '/entorno/Recurso-6.png',
-      role: 'Investigadores de Tradición Chilota (CMS 37121)',
-      bio: 'Promotores de la carpintería de ribera y la mitología de Chiloé.',
+      name: 'Equipo Tourmaps',
+      avatar: '/images/medios/tourmaps/TOURMAPS-LOGO-2022.png',
+      role: 'Interpretación del patrimonio gastronómico de Chiloé',
+      bio: 'Tourmaps crea experiencias significativas para residentes y visitantes, promoviendo el desarrollo sostenible, la valoración del patrimonio cultural y natural y la participación activa de las comunidades.',
       verified: true
     },
     socialLinks: {
@@ -1467,6 +1468,37 @@ const tours: Tour[] = [
         url: '/pdf/doc-mapa-iglesias-chiloe.pdf',
         size: '81 KB',
         description: 'Tipologías de ensambles en madera, tejuelas cortadas a mano y estilos jesuítico-franciscanos.'
+      },
+      {
+        id: 'catalogo-indap-chiloe',
+        name: 'Descargar catálogo INDAP de Chiloé',
+        type: 'guide',
+        url: '/catalogo-indap-chiloe.pdf',
+        size: 'PDF · 1,3 MB',
+        description: 'Productos, emprendimientos rurales y sabores del archipiélago para planificar la ruta.'
+      }
+    ],
+    routes: [
+      {
+        id: 'castro',
+        title: 'Castro y Nercón',
+        subtitle: 'Palafitos · mercado · fogones',
+        description: 'La ciudad, su ribera y la cocina que se comparte en una mesa larga.',
+        order: 1
+      },
+      {
+        id: 'dalcahue',
+        title: 'Dalcahue y Quinchao',
+        subtitle: 'Feria · cocinerías · Achao',
+        description: 'El canal como despensa: mariscos, cazuelas y el cruce a la isla Quinchao.',
+        order: 2
+      },
+      {
+        id: 'lemuy',
+        title: 'Lemuy y Chonchi',
+        subtitle: 'Papa nativa · manzana y murta',
+        description: 'La huerta de Lemuy y los sabores dulces del sur de la Isla Grande.',
+        order: 3
       }
     ],
     stops: [
@@ -1485,9 +1517,9 @@ const tours: Tour[] = [
         narrativeText: 'Los palafitos de Castro son la estampa más célebre de Chiloé. Construidos sobre pilotes de maderas duras de luma y ciprés de las Guaitecas anclados al fondo marino, permiten a los habitantes pescar directamente desde sus balcones durante la marea alta y acceder a pie durante la bajamar.',
         audio: {
           type: 'ai_generated',
-          durationSeconds: 145,
-          voiceName: 'Zephyr',
-          transcript: "Observa la oscilación de la marea. En Chiloé, la diferencia entre marea alta y baja puede superar los 6 metros…"
+          durationSeconds: 88,
+          voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          transcript: 'Estás en el borde costero de Castro, frente a los palafitos de Gamboa. Antes de mirar las fachadas de colores, mira el suelo: bajo tus pies, la marea acaba de descubrir el fondo. En Chiloé, la diferencia entre marea alta y baja puede superar los seis metros.\n\n—Aquí uno pesca desde el balcón cuando el agua sube. Cuando baja, se camina por abajo.\n\nLos palafitos se construyeron sobre pilotes de maderas duras, luma y ciprés de las Guaitecas, anclados al fondo marino. Así, la casa queda a salvo de la marea y del suelo blando. Durante generaciones, familias de pescadores vivieron sobre el agua: la lancha amarrada al pie de la escalera, la ropa tendida al viento y el fuego encendido en la cocina.\n\n—La madera aguanta, pero hay que cuidarla. Cada cierto tiempo se cambian los pilotes.\n\nCastro creció de espaldas al agua y de cara al agua a la vez. Los palafitos son la estampa más célebre de Chiloé, pero también son una solución práctica: una casa que sube con la marea sin mojarse.\n\nCamina por la pasarela y observa los balcones, las escaleras y los colores. Piensa que cada casa fue construida por carpinteros que conocían el bosque y el mar. Antes de irte, mira cómo cambia el paisaje según la hora: la misma calle puede ser playa o canal.'
         },
         images: [
           {
@@ -1503,7 +1535,8 @@ const tours: Tour[] = [
         documents: [],
         tips: 'Prueba la gastronomía tradicional en los cafés y bistrós ubicados dentro de los propios palafitos.',
         trivia: '¿Sabías que las tejuelas de alerce llevan diseños decorativos? En las fachadas se ven figuras como punta de flecha, cola de castor y media luna. Cada diseño es una seña de identidad de los carpinteros y sus familias. La geometría decora y a la vez cuenta quién construyó.',
-        estimatedStayMinutes: 30
+        estimatedStayMinutes: 30,
+        routeId: 'castro'
       },
       {
         id: 'stop-chiloe-2',
@@ -1520,9 +1553,9 @@ const tours: Tour[] = [
         narrativeText: "Frente a la Plaza de Armas de Castro se eleva la iglesia de San Francisco, la más grande de las iglesias de madera de Chiloé inscritas en la Lista del Patrimonio Mundial de la Unesco. Fue proyectada a inicios del siglo XX por el arquitecto italiano Eduardo Provasoli, conjugando el gótico europeo con la carpintería chilota: maderas nobles unidas a caja y espiga, techo de tejuelas y su característico torreón pintado de fucsia que domina el centro de la ciudad.",
         audio: {
           type: 'ai_generated',
-          durationSeconds: 155,
-          voiceName: 'Fenrir',
-          transcript: "Levanta la vista hasta la torre de tejuelas. La madera que la cubre fue cortada a hacha y labrada en los astilleros de la isla…"
+          durationSeconds: 75,
+          voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          transcript: 'Estás frente a la Plaza de Armas de Castro, delante de la iglesia de San Francisco. Levanta la vista hasta la torre: está cubierta de tejuelas y pintada de fucsia. Es la iglesia de madera más grande de Chiloé.\n\n—Todo esto es madera. No hay piedra que sostenga la torre.\n\nEl templo fue proyectado a inicios del siglo XX por el arquitecto italiano Eduardo Provasoli. Él trajo las formas del gótico europeo y las puso en manos de la carpintería chilota: maderas nobles unidas a caja y espiga, y un techo de tejuelas que protege la nave.\n\nEn el año 2000, la Unesco inscribió dieciséis iglesias de madera de Chiloé en la Lista del Patrimonio Mundial. No protegió solo cada templo: reconoció un sistema de fe, comunidad y trabajo en madera que sigue vivo.\n\n—Aquí se celebra, se reza y también se arregla el techo entre todos.\n\nEntra si está abierta y mira la altura de la nave. Después rodea el templo por el pasaje Gamboa: desde ahí, la torre fucsia y los palafitos aparecen en la misma postal. La iglesia no está sola: pertenece a un pueblo que la construyó y la mantiene.'
         },
         images: [
           {
@@ -1536,11 +1569,92 @@ const tours: Tour[] = [
         documents: [],
         tips: 'Desde el pasaje Gamboa, detrás del templo, obtendrás una postal que reúne la torre de la iglesia y los palafitos a la vez.',
         trivia: "¿Sabías que las iglesias de madera de Chiloé son Patrimonio Mundial? El conjunto fue inscrito por la Unesco el año 2000. No se protegió solo cada templo, sino todo un sistema de fe y comunidad en madera. Es un reconocimiento a una cultura única.",
-        estimatedStayMinutes: 20
+        estimatedStayMinutes: 20,
+        routeId: 'castro'
+      },
+      {
+        id: 'stop-chiloe-mercado-castro',
+        order: 3,
+        title: 'Mercado Municipal de Castro y la despensa de la isla',
+        subtitle: 'Curanto en olla, milcaos y papas de todos los colores',
+        category: 'gastronomy',
+        location: {
+          lat: -42.48349,
+          lng: -73.75972,
+          address: 'Mercado Municipal, calle Eusebio Lillo, Castro'
+        },
+        triggerRadiusMeters: 40,
+        narrativeText: 'Sube al segundo piso y detente antes de mirar las vitrinas. Escucha la cuchara contra la olla, el vapor que sube y las voces que ofrecen una mesa libre.\n\nEl Mercado Municipal de Castro es una de las despensas del archipiélago. Aquí llegan papas nativas, cholgas, almejas, luche y hortalizas de las huertas cercanas. En las cocinerías, el curanto se sirve también «en olla»: los mismos mariscos, carnes y papas del curanto al hoyo, cocinados en capas y con un caldo que se bebe al final.\n\nPide un plato y mira lo que trae. Busca una papa de color, un trozo de milcao y algo que venga del mar. El milcao mezcla papa rallada y papa cocida; el chapalele, papa y harina. Ninguno se parece a lo que comiste antes.\n\nAntes de irte, pregunta a quien te atendió qué producto está en su mejor momento este mes. La respuesta cambia con la marea, con la lluvia y con la estación.\n\nAhí empieza el viaje: una mesa puede contar cómo se trabaja la tierra y cómo se espera el mar.',
+        audio: {
+          type: 'ai_generated',
+          durationSeconds: 91,
+          voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          transcript: 'Estás en el Mercado Municipal de Castro, en la calle Eusebio Lillo, a pocas cuadras de la plaza. Sube al segundo piso y detente un momento antes de mirar las vitrinas. Escucha: la cuchara golpea la olla, el vapor sube, alguien ofrece una mesa libre.\n\n—Pase, joven. Hoy hay curanto en olla, con cholga, almeja, pollo, cerdo y papa. Y milcao, recién hecho.\n\nEl mercado es una de las despensas del archipiélago. Aquí llegan papas nativas, cholgas, almejas, luche y hortalizas de las huertas cercanas. En las cocinerías, el curanto también se sirve en olla: los mismos mariscos, carnes y papas del curanto al hoyo, cocinados por capas, con un caldo que se bebe al final.\n\nPide un plato y mira lo que trae. Busca una papa de color, un trozo de milcao y algo que venga del mar. El milcao mezcla papa rallada y papa cocida; el chapalele, papa y harina. Ninguno se parece a lo que comiste antes.\n\n—¿Quiere probar la papa con piel? Así se siente el sabor.\n\nAntes de irte, pregunta qué producto está en su mejor momento este mes. La respuesta cambia con la marea, con la lluvia y con la estación. Ahí empieza el viaje: una mesa puede contar cómo se trabaja la tierra y cómo se espera el mar.',
+          transcriptHighlights: [
+            'mercado de Castro',
+            'curanto en olla',
+            'milcao',
+            'papas nativas'
+          ]
+        },
+        images: [
+          {
+            id: 'img-chiloe-mercado-castro',
+            url: '/images/chiloe-vivo/castro.jpg',
+            caption: 'La iglesia de San Francisco, a pocas cuadras del mercado de Castro · Rodrigo Gillibrand · CC BY-SA 3.0',
+            isPrimary: true
+          }
+        ],
+        socialLinks: {},
+        documents: [],
+        tips: 'Las cocinerías abren al mediodía y se llenan temprano. Pregunta por el horario de la olla del día y por los platos que se acaban primero.',
+        trivia: '¿Sabías que el curanto en olla respeta el mismo orden que el curanto al hoyo? Primero los mariscos, luego las carnes, las papas y las masas. En la olla, el caldo queda al fondo y se sirve aparte. Así, el plato guarda la lógica de la cocina bajo tierra.',
+        estimatedStayMinutes: 30,
+        routeId: 'castro'
+      },
+      {
+        id: 'stop-chiloe-curanto-nercon',
+        order: 4,
+        title: 'El curanto al hoyo en Nercón',
+        subtitle: 'Piedras calientes, hojas de pangue y una mesa compartida',
+        category: 'gastronomy',
+        location: {
+          lat: -42.50122,
+          lng: -73.78543,
+          address: 'Sector Nercón, Castro, junto a la iglesia de Nuestra Señora de Gracia'
+        },
+        triggerRadiusMeters: 60,
+        narrativeText: 'Al llegar a Nercón, sigue el humo. Si hay curanto, el olor aparece antes que la mesa: leña, tierra húmeda y hojas verdes calentándose.\n\nEl curanto se cocina en un hoyo con piedras que se calientan al fuego. Sobre ellas se ponen mariscos, carnes, papas, milcaos y chapaleles, separados por capas de hojas de pangue o nalca, y todo se cubre con tierra y ramas. El vapor hace el resto. Abrir el hoyo es el momento que reúne a la familia y a los vecinos.\n\nPregunta cuánto tiempo estuvo tapado y qué ingredientes trajo cada casa. El curanto no se prepara para una persona: es una comida de minga, de trabajo compartido y de visita.\n\nSi no alcanzas a probarlo aquí, busca una cocinería que lo sirva en olla y guarda la diferencia para el final del viaje.\n\nAntes de irte, mira la iglesia de Nercón y el bosque alrededor: la madera, el fuego y la huerta son parte de la misma cocina.',
+        audio: {
+          type: 'ai_generated',
+          durationSeconds: 85,
+          voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          transcript: 'Estás en Nercón, a unos cinco kilómetros al sur de Castro, junto a la iglesia de Nuestra Señora de Gracia. Si hay curanto, el olor aparece antes que la mesa: leña, tierra húmeda y hojas verdes calentándose.\n\n—El hoyo se prepara desde temprano. Se calientan las piedras al fuego y se van acomodando.\n\nEl curanto se cocina en un hoyo con piedras que se calientan hasta ponerse al rojo. Sobre ellas se ponen mariscos, carnes, papas, milcaos y chapaleles, separados por capas de hojas de pangue o nalca. Todo se cubre con tierra y ramas. El vapor hace el resto.\n\nAbrir el hoyo es el momento que reúne a la familia y a los vecinos. Se retiran las hojas con cuidado, y el aroma sale de golpe.\n\n—Ya está. Sirva no más, sin apuro.\n\nPregunta cuánto tiempo estuvo tapado y qué ingredientes trajo cada casa. El curanto no se prepara para una persona: es una comida de minga, de trabajo compartido y de visita. Si no alcanzas a probarlo aquí, busca una cocinería que lo sirva en olla y guarda la diferencia para el final del viaje.\n\nAntes de irte, mira la iglesia y el bosque alrededor: la madera, el fuego y la huerta son parte de la misma cocina.',
+          transcriptHighlights: [
+            'Nercón',
+            'curanto al hoyo',
+            'piedras calientes',
+            'minga'
+          ]
+        },
+        images: [
+          {
+            id: 'img-chiloe-curanto-nercon',
+            url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Curanto%20al%20Hoyo%2C%20Chilo%C3%A9.JPG?width=1280',
+            caption: 'Curanto al hoyo con mariscos, carnes, papas, milcaos y chapaleles · Fabiola Cárcamo · CC BY-SA 3.0',
+            isPrimary: true
+          }
+        ],
+        socialLinks: {},
+        documents: [],
+        tips: 'El curanto se encarga con anticipación: avisa el día anterior. Si llueve, el hoyo se cubre y la cocción sigue.',
+        trivia: '¿Sabías que el pangue y la nalca son la misma planta? Sus hojas, de casi un metro, cubren el hoyo y atrapan el vapor. Se retiran antes de servir y dejan su aroma en las papas. También se usan en el curanto en olla.',
+        estimatedStayMinutes: 60,
+        routeId: 'castro'
       },
       {
         id: 'stop-chiloe-3',
-        order: 3,
+        order: 5,
         title: 'Iglesia de Dalcahue y su Feria Artesanal',
         subtitle: 'Herencia jesuita frente al canal de Quinchao',
         category: 'church',
@@ -1553,9 +1667,9 @@ const tours: Tour[] = [
         narrativeText: 'En la plaza de Dalcahue se encuentra otra joya de la Lista del Patrimonio Mundial: la iglesia parroquial levantada a mediados del siglo XIX bajo la influencia de la Compañía de Jesús, con su fachada blanca de arcos y su torre de madera. Junto al templo, la feria del canal despliega la vida más auténtica del archipiélago: lancheros descargando mercancía, tejedoras en telar y puestos de curanto, hortalizas y tejidos que mantienen viva la economía campesina insular.',
         audio: {
           type: 'ai_generated',
-          durationSeconds: 150,
-          voiceName: 'Kore',
-          transcript: "Mira el canal que separa Dalcahue de la isla Quinchao. Las lanchas de pasajeros zarpan cada pocos minutos con el trapicheo de la feria…"
+          durationSeconds: 80,
+          voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          transcript: 'Estás en la plaza de Dalcahue, frente a la iglesia parroquial. Su fachada blanca de arcos y su torre de madera miran al canal que separa la Isla Grande de Quinchao.\n\n—La lancha cruza a Quinchao varias veces al día. Aquí todo llega y sale por el agua.\n\nEl templo se levantó a mediados del siglo XIX bajo la influencia de la Compañía de Jesús. Es una de las iglesias de madera inscritas por la Unesco, y su arquitectura mezcla la nave amplia de los jesuitas con la carpintería local.\n\nJunto al templo, la feria del canal muestra la vida del archipiélago: lancheros que descargan mercancía, tejedoras en telar y puestos de curanto, hortalizas y tejidos. No es una feria para turistas: es el mercado donde se abastece el pueblo.\n\n—El curanto se vende por porción. Y la papa, por kilo.\n\nRecorre los puestos y fíjate en lo que cambia con la estación: en invierno aparecen los productos guardados, en verano los frescos. Pregunta de dónde viene lo que compras y quién lo hizo.\n\nAntes de cruzar a Quinchao, mira el movimiento del canal. Dalcahue vive de ese paso: la feria, la iglesia y las lanchas comparten el mismo borde de agua.'
         },
         images: [
           {
@@ -1569,7 +1683,173 @@ const tours: Tour[] = [
         documents: [],
         tips: 'Cruza a Quinchao en la lancha del canal: en 10 minutos llegarás a la iglesia de Santa María de Loreto de Achao, una de las más antiguas de Chiloé.',
         trivia: '¿Sabías que la iglesia de Dalcahue no usa clavos de metal? Está construida enteramente en maderas nativas unidas a caja y espiga, un ensamble tradicional de carpintería. Los maestros chilotas dominan esta técnica desde hace generaciones. La unión sin clavos es más flexible y resistente.',
-        estimatedStayMinutes: 25
+        estimatedStayMinutes: 25,
+        routeId: 'dalcahue'
+      },
+      {
+        id: 'stop-chiloe-cocinerias-dalcahue',
+        order: 6,
+        title: 'Cocinerías de Dalcahue: el humo y el luche',
+        subtitle: 'Cazuela de cordero, mariscos y el canal servido en la mesa',
+        category: 'gastronomy',
+        location: {
+          lat: -42.3807,
+          lng: -73.649,
+          address: 'Costanera de Dalcahue, junto a la feria artesanal'
+        },
+        triggerRadiusMeters: 40,
+        narrativeText: 'Camina por la costanera y elige una mesa con vista al canal. Antes de pedir, mira las ollas: el humo y el color del caldo dicen qué se cocinó hoy.\n\nEn Dalcahue la cocina mira al agua. La cazuela de cordero con luche junta la carne del campo con un alga que se cosecha en la orilla; el curanto, los mariscos y las papas llegan en las mismas lanchas que cruzan a Quinchao. El luche se lava varias veces y aporta un sabor salino que reemplaza parte de la sal.\n\nPregunta de dónde viene el marisco y si el cordero es del campo cercano. Si puedes, prueba un plato de mariscos y otro de cordero: son dos formas de leer el mismo paisaje.\n\nCuando termines, cruza a la feria y mira los tejidos y las papas. La comida y la artesanía comparten mesa en este pueblo.\n\nAquí el canal no es solo paisaje: es la despensa que llega cada mañana.',
+        audio: {
+          type: 'ai_generated',
+          durationSeconds: 76,
+          voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          transcript: 'Estás en la costanera de Dalcahue, junto a la feria artesanal, mirando el canal que separa la Isla Grande de Quinchao. Antes de pedir, mira las ollas: el humo y el color del caldo dicen qué se cocinó hoy.\n\n—Hay cazuela de cordero con luche. El luche lo lavamos varias veces, para que no quede tan salado.\n\nEn Dalcahue la cocina mira al agua. La cazuela de cordero con luche junta la carne del campo con un alga que se cosecha en la orilla. El curanto, los mariscos y las papas llegan en las mismas lanchas que cruzan a Quinchao.\n\nPregunta de dónde viene el marisco y si el cordero es del campo cercano. Si puedes, prueba un plato de mariscos y otro de cordero: son dos formas de leer el mismo paisaje.\n\n—Si quiere, después cruza a la feria. Ahí están los tejidos y las papas.\n\nCuando termines, camina entre los puestos y mira los tejidos, las papas y las conservas. La comida y la artesanía comparten mesa en este pueblo.\n\nAquí el canal no es solo paisaje: es la despensa que llega cada mañana, y el horario de la lancha también ordena el almuerzo.',
+          transcriptHighlights: [
+            'costanera de Dalcahue',
+            'cazuela de cordero con luche',
+            'canal',
+            'mariscos'
+          ]
+        },
+        images: [
+          {
+            id: 'img-chiloe-cocinerias-dalcahue',
+            url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Feria%20y%20cociner%C3%ADas%20de%20Dalcahue%20en%20la%20tarde.jpg?width=1280',
+            caption: 'Feria y cocinerías de Dalcahue al atardecer · Lin linao · CC BY-SA 4.0',
+            isPrimary: true
+          },
+          {
+            id: 'img-chiloe-cazuela-luche',
+            url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cazuela%20de%20luche.JPG?width=1280',
+            caption: 'Cazuela de luche con carne de cordero, comida típica chilota · FelipeBergmann · CC BY-SA 3.0'
+          }
+        ],
+        socialLinks: {},
+        documents: [],
+        tips: 'Prueba la cazuela de cordero con luche y pregunta si el marisco es del día. En verano, reserva mesa antes de las 13:30.',
+        trivia: '¿Sabías que el luche se vende seco y se hidrata antes de cocinar? Es un alga de la orilla que también se usa en ensaladas. Su sabor salino es parte del caldo chilote.',
+        estimatedStayMinutes: 50,
+        routeId: 'dalcahue'
+      },
+      {
+        id: 'stop-chiloe-achao-mesa',
+        order: 7,
+        title: 'Achao: el mercado del canal y la mesa quinchana',
+        subtitle: 'Mariscos, lanchas y una iglesia de madera frente al agua',
+        category: 'gastronomy',
+        location: {
+          lat: -42.471,
+          lng: -73.48808,
+          address: 'Plaza de Achao, Isla Quinchao'
+        },
+        triggerRadiusMeters: 45,
+        narrativeText: 'Baja de la lancha y camina hasta la plaza. Achao fue puerto de intercambio antes que pueblo turístico: aquí llegaban embarcaciones con papas, mariscos y tejidos de las islas vecinas.\n\nHoy el mercado es pequeño, pero la cocina sigue mirando al canal. Busca picorocos, cholgas y erizos cuando sea temporada; pregunta cómo se preparan y con qué papas. En las cocinerías cercanas, el pescado y el marisco se sirven con ensalada de luche o papas cocidas.\n\nAntes de comer, entra a la iglesia de Santa María de Loreto, una de las más antiguas del archipiélago. Su madera y sus naves recuerdan que la fe y la carpintería también organizaron este pueblo.\n\nAl salir, mira las lanchas y piensa en lo que traen: la comida de Achao empieza en el agua y en la huerta de Quinchao.\n\nSi te quedas hasta la tarde, pregunta a qué hora vuelve la lancha. El canal marca el horario del regreso.',
+        audio: {
+          type: 'ai_generated',
+          durationSeconds: 75,
+          voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          transcript: 'Bajaste de la lancha en Achao, en la isla Quinchao. Camina hasta la plaza. Este fue puerto de intercambio antes que pueblo turístico: aquí llegaban embarcaciones con papas, mariscos y tejidos de las islas vecinas.\n\n—Mire, hoy hay cholga, picoroco y erizo. Todo del día.\n\nHoy el mercado es pequeño, pero la cocina sigue mirando al canal. Busca picorocos, cholgas y erizos cuando sea temporada; pregunta cómo se preparan y con qué papas. En las cocinerías cercanas, el pescado y el marisco se sirven con ensalada de luche o papas cocidas.\n\nAntes de comer, entra a la iglesia de Santa María de Loreto, una de las más antiguas del archipiélago. Su madera y sus naves recuerdan que la fe y la carpintería también organizaron este pueblo.\n\nAl salir, mira las lanchas y piensa en lo que traen: la comida de Achao empieza en el agua y en la huerta de Quinchao.\n\n—Y no se olvide: la última lancha no espera.\n\nSi te quedas hasta la tarde, pregunta a qué hora vuelve la lancha. El canal marca el horario del regreso.',
+          transcriptHighlights: [
+            'Achao',
+            'mercado del canal',
+            'picorocos',
+            'iglesia de Santa María de Loreto'
+          ]
+        },
+        images: [
+          {
+            id: 'img-chiloe-achao-mesa',
+            url: '/images/chiloe-vivo/achao.jpg',
+            caption: 'Iglesia Santa María de Loreto, Achao · Pedro Rebolledo Rubilar (Pedrebol) · CC BY 2.5',
+            isPrimary: true
+          }
+        ],
+        socialLinks: {},
+        documents: [],
+        tips: 'Cruza desde Dalcahue en lancha y confirma el horario de regreso antes de almorzar. En temporada, pregunta por erizos y picorocos del día.',
+        trivia: '¿Sabías que la iglesia de Achao está entre las más antiguas de las iglesias de madera de Chiloé? Su construcción combinó técnicas jesuitas y carpintería local. La madera permitió levantar naves amplias sin piedra.',
+        estimatedStayMinutes: 40,
+        routeId: 'dalcahue'
+      },
+      {
+        id: 'stop-chiloe-papa-nativa',
+        order: 8,
+        title: 'Puqueldón y la ruta de la papa nativa',
+        subtitle: 'Cientos de variedades, una huerta y la memoria de la minga',
+        category: 'gastronomy',
+        location: {
+          lat: -42.59926,
+          lng: -73.67627,
+          address: 'Puqueldón, Isla Lemuy'
+        },
+        triggerRadiusMeters: 60,
+        narrativeText: 'Al llegar a Lemuy, fíjate en los colores de la feria. Las papas no son todas iguales: hay rojas, azules, alargadas y redondas, y cada una tiene su nombre y su sabor.\n\nEn Chiloé se conservan cientos de variedades de papa nativa. En Puqueldón, la papa es parte de la vida diaria y de las fiestas: la ruta de la papa nativa, los jardines de variedades y las guardianas de semillas mantienen ese conocimiento vivo. El trabajo se hace en minga, con vecinos que colaboran y comparten la comida.\n\nPrueba una papa cocida sola, sin salsa, para sentir la diferencia. Pregunta por el milcao y por el chapalele, y por los platos de invierno, como el yoco del reite.\n\nSi vienes en enero, busca la fiesta «En Lemuy está la papa». Si vienes en otra época, pregunta qué se cosechó esta semana.\n\nCada variedad que llega a la mesa guarda una decisión de quien la sembró.',
+        audio: {
+          type: 'ai_generated',
+          durationSeconds: 77,
+          voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          transcript: 'Llegaste a Puqueldón, en la isla Lemuy. Fíjate en los colores de la feria: las papas no son todas iguales. Hay rojas, azules, alargadas y redondas, y cada una tiene su nombre y su sabor.\n\n—Esta es la papa nativa. Se da aquí, con la tierra y el clima de la isla.\n\nEn Chiloé se conservan cientos de variedades de papa nativa. En Puqueldón, la papa es parte de la vida diaria y de las fiestas: la ruta de la papa nativa, los jardines de variedades y las guardianas de semillas mantienen ese conocimiento vivo. El trabajo se hace en minga, con vecinos que colaboran y comparten la comida.\n\nPrueba una papa cocida sola, sin salsa, para sentir la diferencia. Pregunta por el milcao y por el chapalele, y por los platos de invierno, como el yoco del reite.\n\n—En enero hacemos la fiesta. Ahí está la papa en todas sus formas.\n\nSi vienes en enero, busca la fiesta “En Lemuy está la papa”. Si vienes en otra época, pregunta qué se cosechó esta semana. Cada variedad que llega a la mesa guarda una decisión de quien la sembró.',
+          transcriptHighlights: [
+            'papa nativa',
+            'Puqueldón',
+            'minga',
+            'variedades'
+          ]
+        },
+        images: [
+          {
+            id: 'img-chiloe-papa-nativa',
+            url: '/images/chiloe-vivo/lemuy.jpg',
+            caption: 'Iglesia de Puqueldón, isla Lemuy · Rjcastillo · CC BY-SA 4.0',
+            isPrimary: true
+          }
+        ],
+        socialLinks: {},
+        documents: [],
+        tips: 'Consulta la fecha de la fiesta «En Lemuy está la papa» (enero) y las ferias costumbristas. Compra papa nativa directamente a quienes la cultivan.',
+        trivia: '¿Sabías que Chiloé es reconocido por la FAO como Sistema Importante del Patrimonio Agrícola Mundial (SIPAM)? Ese reconocimiento valora el cultivo de papa nativa y el conocimiento campesino asociado.',
+        estimatedStayMinutes: 45,
+        routeId: 'lemuy'
+      },
+      {
+        id: 'stop-chiloe-chonchi-sabores',
+        order: 9,
+        title: 'Chonchi: manzanas, murta y la cocina de los tres pisos',
+        subtitle: 'Sidra, licores caseros y el dulce del sur',
+        category: 'gastronomy',
+        location: {
+          lat: -42.624,
+          lng: -73.77234,
+          address: 'Plaza de Armas de Chonchi'
+        },
+        triggerRadiusMeters: 45,
+        narrativeText: 'Sube por las calles de Chonchi y mira las casas de tres pisos. Aquí la madera también ordena la mesa: despensas, cocinas y huertos se apilan en la ladera.\n\nChonchi creció entre manzanos y bosque. La manzana se convirtió en chicha y sidra, y la murta en licor y mermelada. En las cocinerías de la plaza y la costanera, el pescado, el cordero y los dulces conviven con esas bebidas.\n\nPregunta cómo se hace la chicha en esta casa y si la manzana es del huerto. En Chiloé, majar la manzana es una faena colectiva: se machaca la fruta en un dornajo de madera y se deja fermentar.\n\nPrueba una sidra o un licor de murta en pequeña cantidad y acompaña con algo salado. El dulce del sur se entiende mejor junto al mar.\n\nAntes de volver, asómate a la costanera: el mismo canal que trajo la madera y la manzana sigue moviendo las lanchas.',
+        audio: {
+          type: 'ai_generated',
+          durationSeconds: 80,
+          voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          transcript: 'Estás en la plaza de Chonchi. Levanta la vista: las casas de tres pisos, con sus balcones y escaleras de madera, son la seña de este pueblo. Aquí la madera también ordena la mesa: despensas, cocinas y huertos se apilan en la ladera.\n\n—La chicha se hace con manzana del huerto. Se majan las manzanas y se dejan fermentar.\n\nChonchi creció entre manzanos y bosque. La manzana se convirtió en chicha y sidra, y la murta en licor y mermelada. En las cocinerías de la plaza y la costanera, el pescado, el cordero y los dulces conviven con esas bebidas.\n\nPregunta cómo se hace la chicha en esta casa y si la manzana es del huerto. En Chiloé, majar la manzana es una faena colectiva: se machaca la fruta en un dornajo de madera, una canoa de una sola pieza, y se deja fermentar.\n\n—Pruebe la murta. Es ácida, pero con azúcar queda distinta.\n\nPrueba una sidra o un licor de murta en pequeña cantidad y acompáñalo con algo salado. El dulce del sur se entiende mejor junto al mar. Antes de volver, asómate a la costanera: el mismo canal que trajo la madera y la manzana sigue moviendo las lanchas.',
+          transcriptHighlights: [
+            'Chonchi',
+            'chicha y sidra',
+            'murta',
+            'dornajo'
+          ]
+        },
+        images: [
+          {
+            id: 'img-chiloe-chonchi-sabores',
+            url: '/images/chiloe-vivo/chonchi.jpg',
+            caption: 'Iglesia de Chonchi · Pedro Rebolledo Rubilar (Pedrebol) · CC BY 2.5',
+            isPrimary: true
+          }
+        ],
+        socialLinks: {},
+        documents: [],
+        tips: 'Prueba la sidra o la chicha de la temporada y el licor de murta con moderación. Pregunta por las ferias costumbristas de verano.',
+        trivia: '¿Sabías que en Chiloé la molienda de manzanas se llama «maja»? Se machacan las frutas en un dornajo, una canoa de madera de una sola pieza. De ahí sale la chicha que acompaña las fiestas.',
+        estimatedStayMinutes: 40,
+        routeId: 'lemuy'
       }
     ],
   },

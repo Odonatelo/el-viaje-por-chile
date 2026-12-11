@@ -122,9 +122,9 @@
   "stop-alerce-1": 8,
   "stop-alerce-2": 10,
   "stop-alerce-3": 10,
-  "stop-chiloe-1": 9,
-  "stop-chiloe-2": 9,
-  "stop-chiloe-3": 10,
+  "stop-chiloe-1": 88,
+  "stop-chiloe-2": 75,
+  "stop-chiloe-3": 80,
   "stop-iglesias-ancud-1": 44,
   "stop-iglesias-castro-2": 43,
   "stop-iglesias-chonchi-3": 35,
@@ -173,5 +173,11 @@
   "stop-chiloe-vivo-lemuy": 38,
   "stop-chiloe-vivo-chonchi": 38,
   "stop-chiloe-vivo-cucao": 36,
-  "stop-chiloe-vivo-quellon": 41
+  "stop-chiloe-vivo-quellon": 41,
+  "stop-chiloe-mercado-castro": 91,
+  "stop-chiloe-curanto-nercon": 85,
+  "stop-chiloe-cocinerias-dalcahue": 76,
+  "stop-chiloe-achao-mesa": 75,
+  "stop-chiloe-papa-nativa": 77,
+  "stop-chiloe-chonchi-sabores": 80
 }
