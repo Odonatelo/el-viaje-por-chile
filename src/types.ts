@@ -65,6 +65,17 @@ export interface StopBiodiversityOptions {
   iconicTaxa?: string;
 }
 
+export interface StopGame {
+  /** URL del juego (idealmente relativa al dominio, ej. '/juego-felinos-de-chile.html?embed=1') */
+  src: string;
+  /** Título del popup del juego */
+  title: string;
+  /** Texto del botón que abre el juego */
+  ctaLabel?: string;
+  /** Bajada breve sobre el juego */
+  description?: string;
+}
+
 export interface TourStop {
   biodiversityWidget?: StopBiodiversityOptions;
   id: string;
@@ -82,6 +93,7 @@ export interface TourStop {
   audio?: StopAudio;
   images: StopImage[];
   youtubeUrl?: string;
+  game?: StopGame;
   socialLinks?: SocialLinks;
   documents: TourDocument[];
   tips?: string;

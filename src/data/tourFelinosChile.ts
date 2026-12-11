@@ -331,6 +331,44 @@ export const tourFelinosChile: Tour = {
       tips: 'Busca pumas al amanecer y el crepúsculo con guías rastreadores autorizados del sector Laguna Amarga; respeta siempre el protocolo de avistamiento responsable.',
       trivia: '¿Sabías que Torres del Paine alberga la mayor concentración de pumas de Sudamérica? Estos felinos, que en casi todo el continente son dificilísimos de ver, aquí son relativamente abundantes y se han vuelto un atractivo mundial. Desde 2025 rige el primer protocolo del mundo para el avistamiento responsable de pumas. Así, el turismo se convierte en un aliado de la conservación.',
       estimatedStayMinutes: 45
+    },
+    {
+      id: 'stop-felinos-juego-8',
+      order: 8,
+      title: 'Juega y reconoce a los felinos de Chile',
+      subtitle: 'Un mini Pac-Man de los años 80 para aprender jugando: puma, gato andino y gato colo colo',
+      category: 'nature',
+      location: {
+        lat: -18.2481,
+        lng: -69.1694,
+        address: 'Parada lúdica virtual: se juega desde cualquier lugar del recorrido'
+      },
+      triggerRadiusMeters: 60,
+      narrativeText: 'Has recorrido Chile de norte a sur siguiendo a sus felinos: el gato andino en la puna, el puma en Fray Jorge y la Patagonia, la güiña en el bosque templado. Para cerrar el viaje jugando, te invitamos a un mini Pac-Man de los años ochenta: elige al puma (Puma concolor), al gato andino (Leopardus jacobita) o al gato colo colo (Leopardus colocolo) y recorre tres zonas recogiendo huellas, ahuyentando con refugios seguros al cazador con escopeta, al hombre con la motosierra, a la retroexcavadora y a la trampa con dientes. Al encontrar a las tres especies desbloquearás sus fichas con nombre científico, territorio y estado de conservación.',
+      images: [
+        {
+          id: 'img-felinos-juego-andino',
+          url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Gato_andino.jpg/1280px-Gato_andino.jpg',
+          caption: 'El gato andino (Leopardus jacobita), el felino más raro de América',
+          isPrimary: true
+        },
+        {
+          id: 'img-felinos-juego-puma',
+          url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Puma_-_49044464307.jpg/1280px-Puma_-_49044464307.jpg',
+          caption: 'El puma (Puma concolor), el felino más grande de Chile',
+          isPrimary: false
+        }
+      ],
+      documents: [],
+      game: {
+        src: '/juego-felinos-de-chile.html?embed=1',
+        title: 'Felinos de Chile · mini Pac-Man',
+        ctaLabel: 'Jugar: Felinos de Chile',
+        description: 'Elige al puma, al gato andino o al gato colo colo, recorre tres zonas de Chile recogiendo huellas y ahuyenta a las amenazas con refugios seguros. Al encontrar a las tres especies, desbloqueas sus fichas con nombre científico y estado de conservación.'
+      },
+      tips: 'Usa las flechas del teclado o desliza el dedo en el celular. En la naturaleza real, a estos felinos se los observa de lejos, sin alimentarlos ni perseguirlos.',
+      trivia: '¿Sabías que en Chile viven cinco felinos silvestres nativos? Hoy jugaste con tres de ellos: el puma (Puma concolor), el gato andino (Leopardus jacobita), el felino más amenazado de América, y el gato colo colo (Leopardus colocolo), nocturno y buen trepador.',
+      estimatedStayMinutes: 20
     }
   ]
 };

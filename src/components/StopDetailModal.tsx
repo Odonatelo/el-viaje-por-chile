@@ -18,13 +18,15 @@ import {
   Navigation,
   Compass,
   LayoutList,
-  Star
+  Star,
+  Gamepad2
 } from 'lucide-react';
 import { TourStop, Tour } from '../types';
 import { AudioGuidePlayer } from './AudioGuidePlayer';
 import { NarrativeText } from './NarrativeText';
 import { CHILOE_FOGONES_ID, chiloePartners, partnerMapUrl } from '../data/chiloePartners';
 import BiodiversityWidget from './BiodiversityWidget';
+import { GamePopup } from './GamePopup';
 import { getYouTubeEmbedUrl } from '../utils/audioUtils';
 import { enhanceImageUrl } from '../utils/imageQuality';
 
@@ -123,7 +125,13 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
   hasPrevStop = false,
 }) => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  useEffect(() => setSelectedImageIndex(0), [stop.id]);
+  const [gameOpen, setGameOpen] = useState(false);
+  const [gameDone, setGameDone] = useState(false);
+  useEffect(() => {
+    setSelectedImageIndex(0);
+    setGameOpen(false);
+    setGameDone(false);
+  }, [stop.id]);
 
   const tripadvisorReviews = tour.id === CHILOE_FOGONES_ID ? chiloeTripadvisorReviews[stop.id] : undefined;
 
@@ -361,6 +369,32 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
             </div>
           )}
 
+          {/* Juego interactivo (iframe en pop-up) */}
+          {stop.game && (
+            <div className="bg-[#14281C] rounded-2xl p-5 shadow-md">
+              <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2 font-['Cormorant_Garamond',Georgia,serif]">
+                <Gamepad2 className="w-4 h-4 text-[#FFB000]" />
+                Juega y aprende en esta parada
+              </h3>
+              {stop.game.description && (
+                <p className="mt-2 text-sm text-[#E8E3D3] leading-relaxed">{stop.game.description}</p>
+              )}
+              {gameDone && (
+                <p className="mt-3 block rounded-xl bg-[#14532d] text-[#dcfce7] px-3 py-2 text-xs font-bold leading-relaxed">
+                  🎉 ¡Parada completada! Jugaste y aprendiste: puma, gato andino y gato colo colo ya son parte de tu recorrido. Sigue la audioguía ▶
+                </p>
+              )}
+              <button
+                onClick={() => setGameOpen(true)}
+                className="mt-4 inline-flex items-center gap-2 bg-[#FFB000] hover:bg-[#ffc233] text-[#14281C] font-bold text-sm px-5 py-3 rounded-xl transition-colors"
+              >
+                <Gamepad2 className="w-5 h-5" />
+                {stop.game.ctaLabel || 'Jugar'}
+              </button>
+              <p className="mt-2 text-[11px] text-white/60">2–3 minutos · Flechas del teclado o desliza el dedo en el celular</p>
+            </div>
+          )}
+
           {/* Tips & Trivia Cards */}
           {(stop.tips || stop.trivia) && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -503,6 +537,17 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
+
+        {stop.game && (
+          <GamePopup
+            src={stop.game.src}
+            title={stop.game.title}
+            subtitle="Mini Pac-Man de la biodiversidad chilena"
+            isOpen={gameOpen}
+            onClose={() => setGameOpen(false)}
+            onWin={() => setGameDone(true)}
+          />
+        )}
 
       </div>
     </div>
