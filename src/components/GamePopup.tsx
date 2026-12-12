@@ -20,6 +20,7 @@ interface GamePopupProps {
  * Botón + ventana pop-up con un iframe-juego dentro de la parada de la audioguía.
  * El juego (ej. /juego-felinos-de-chile.html) avisa al terminar vía postMessage:
  *   { type: 'felinos-chile-game', event: 'win' }
+ *   { type: 'mago-botica-uach-game', event: 'win' } (Jardín Botánico UACh)
  * para marcar la parada como completada.
  */
 export const GamePopup: React.FC<GamePopupProps> = ({
@@ -44,7 +45,7 @@ export const GamePopup: React.FC<GamePopupProps> = ({
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin) return;
       const data = e.data as { type?: string; event?: string } | null;
-      if (data?.type === 'felinos-chile-game' && data.event === 'win') onWin?.();
+      if ((data?.type === 'felinos-chile-game' || data?.type === 'mago-botica-uach-game') && data.event === 'win') onWin?.();
     };
     document.addEventListener('keydown', onKey);
     window.addEventListener('message', onMessage);

@@ -22,3 +22,10 @@
   Cache-Control: no-store
 /tour/*
   Cache-Control: no-cache, must-revalidate
+
+# Juego El Mago de la Botica Viva: GPS del modo visita real solo dentro del juego
+/juego-mago-botica-uach.html
+  Cache-Control: no-cache, must-revalidate
+  Permissions-Policy: geolocation=(self), microphone=(), camera=(), payment=(self)
+/juego-mago-botica-uach.js
+  Cache-Control: no-cache, must-revalidate

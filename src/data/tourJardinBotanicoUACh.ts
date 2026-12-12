@@ -140,6 +140,12 @@ export const tourJardinBotanicoUACh: Tour = {
         website: 'https://www.elviaje.cl'
       },
       documents: [],
+      game: {
+        src: '/juego-mago-botica-uach.html?embed=1',
+        title: 'El Mago de la Botica Viva · Jardín Botánico UACh',
+        ctaLabel: 'Jugar: El Mago de la Botica Viva',
+        description: 'Sé el mago aprendiz del lawen: recorre el jardín junto al Cau-Cau, recolecta la esencia del canelo, el matico, el arrayán, la murta, la nalca y el boldo, escucha esta parada dentro del juego y crea las 4 pociones en el caldero de la Botica. En el bosque, la amanita muscaria es venenosa (-1 vida) y el loyo da energía (+1 vida).'
+      },
       tips: 'No recolectes ni dañes las plantas: estas colecciones sostienen la investigación y la docencia del herbario VALD. Para la meditación, elige una sola especie y quédate con ella uno o dos minutos.',
       trivia: '¿Sabías que el canelo es el árbol sagrado del pueblo mapuche? Su corteza aromática fue una de las primeras medicinas del sur que la ciencia europea registró, y hoy da nombre a la especie Drimys winteri. Crece junto a otras plantas medicinales en la botica viva del jardín, donde cada hoja guarda un uso antiguo. Para la cultura mapuche, curar y agradecer a la planta van siempre de la mano.',
       estimatedStayMinutes: 40
