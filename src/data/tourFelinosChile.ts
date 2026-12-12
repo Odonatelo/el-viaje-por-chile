@@ -5,7 +5,7 @@ export const tourFelinosChile: Tour = {
   title: "Felinos de Chile: de la puna al Paine",
   tagline: "Audioguía oficial de El Viaje Por Chile • Gato andino, güiña y puma: 3800 km por los santuarios de los cuatro felinos silvestres",
   description: "Audioguía producida por El Viaje Por Chile (www.elviaje.cl). Un recorrido de norte a sur por los ecosistemas que albergan a los cuatro felinos silvestres de Chile: el enigmático gato andino de los bofedales de la puna, el colocolo del secano, la güiña o kodkod —el felino más pequeño de América— y el puma, señor de la estepa patagónica. Siete paradas desde el lago Chungará hasta Torres del Paine, con protocolos de avistamiento responsable, ciencia y conservación de la mano de SERNATUR, CONAF y los guías rastreadores locales.",
-  coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Puma_-_49044464307.jpg/1280px-Puma_-_49044464307.jpg',
+  coverImage: '/images/felinos-pacman-portada.png',
   city: 'Ruta de los Felinos de Chile',
   country: 'Chile',
   category: 'nature',
@@ -347,9 +347,9 @@ export const tourFelinosChile: Tour = {
       narrativeText: 'Has recorrido Chile de norte a sur siguiendo a sus felinos: el gato andino en la puna, el puma en Fray Jorge y la Patagonia, la güiña en el bosque templado. Para cerrar el viaje jugando, te invitamos a un mini Pac-Man de los años ochenta: elige al puma (Puma concolor), al gato andino (Leopardus jacobita) o al gato colo colo (Leopardus colocolo) y recorre tres zonas recogiendo huellas, ahuyentando con refugios seguros al cazador con escopeta, al hombre con la motosierra, a la retroexcavadora y a la trampa con dientes. Al encontrar a las tres especies desbloquearás sus fichas con nombre científico, territorio y estado de conservación.',
       images: [
         {
-          id: 'img-felinos-juego-andino',
-          url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Gato_andino.jpg/1280px-Gato_andino.jpg',
-          caption: 'El gato andino (Leopardus jacobita), el felino más raro de América',
+          id: 'img-felinos-juego-portada',
+          url: '/images/felinos-pacman-portada.png',
+          caption: 'Portada de Aprende Jugando con Felinos de Chile Pac-Man Game',
           isPrimary: true
         },
         {
