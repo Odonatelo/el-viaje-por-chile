@@ -87,6 +87,7 @@ export const tourJardinBotanicoUACh: Tour = {
         website: 'https://ciencias.uach.cl/jardinbotanico'
       },
       documents: [],
+      biodiversityWidget: { enabledByDefault: true, radiusKm: 2 },
       tips: 'Horario de visita 09:00 a 19:00; el acceso es con aporte voluntario y no se permite el ingreso de mascotas. Puedes agendar una visita guiada y descargar el plano del jardín escribiendo a visitas.jardinbotanico@uach.cl.',
       trivia: "¿Sabías que este jardín fue elegido uno de los «Siete Tesoros del Patrimonio Cultural de Valdivia»? Nació en 1957 y hoy reúne cerca de 950 especies de plantas, muchas de ellas nativas del sur. Su herbario tiene un código internacional, VALD, que las universidades del mundo reconocen. Un pulmón verde de diez hectáreas a la orilla del río, en pleno campus universitario.",
       estimatedStayMinutes: 30
@@ -146,6 +147,7 @@ export const tourJardinBotanicoUACh: Tour = {
         ctaLabel: 'Jugar: El Mago de la Botica Viva',
         description: 'Sé el mago aprendiz del lawen: recorre el jardín junto al Cau-Cau, recolecta la esencia del canelo, el matico, el arrayán, la murta, la nalca y el boldo, escucha esta parada dentro del juego y crea las 4 pociones en el caldero de la Botica. En el bosque, la amanita muscaria es venenosa (-1 vida) y el loyo da energía (+1 vida).'
       },
+      biodiversityWidget: { enabledByDefault: true, radiusKm: 1, iconicTaxa: 'Plantae' },
       tips: 'No recolectes ni dañes las plantas: estas colecciones sostienen la investigación y la docencia del herbario VALD. Para la meditación, elige una sola especie y quédate con ella uno o dos minutos.',
       trivia: '¿Sabías que el canelo es el árbol sagrado del pueblo mapuche? Su corteza aromática fue una de las primeras medicinas del sur que la ciencia europea registró, y hoy da nombre a la especie Drimys winteri. Crece junto a otras plantas medicinales en la botica viva del jardín, donde cada hoja guarda un uso antiguo. Para la cultura mapuche, curar y agradecer a la planta van siempre de la mano.',
       estimatedStayMinutes: 40
@@ -157,9 +159,9 @@ export const tourJardinBotanicoUACh: Tour = {
       subtitle: "El bosque templado junto al Cau-Cau: reflexión y momentos clave de la visita",
       category: 'nature',
       location: {
-        lat: -39.806,
-        lng: -73.2483,
-        address: 'Sector Bosque Valdiviano, Jardín Botánico UACh, junto al canal interior y el río Cau-Cau, Valdivia'
+        lat: -39.8037,
+        lng: -73.2494,
+        address: 'Selva Valdiviana y canal interior, Jardín Botánico UACh, Valdivia'
       },
       triggerRadiusMeters: 60,
       narrativeText: "Has llegado al umbral del bosque valdiviano, la selva templada más rica del planeta, custodiada aquí por el canal interior y el río Cau-Cau. Los helechos gigantes, los olivillos y los ulmos forman una catedral de fibras que filtra la luz y el ruido de la ciudad. Este es el momento de la reflexión. Si quieres, siéntate o camina muy despacio: observa cómo el agua se mueve entre las piedras, cómo el musgo sube por los troncos y cómo cambia tu respiración. Tres preguntas para llevarte contigo: ¿qué planta de la botica sigue contigo?, ¿qué quietud encuentras aquí que no encuentras en otros lugares?, ¿qué te gustaría volver a ver en tu próxima visita? Anota lo que sientas y decide cómo continuar: una visita guiada con los monitores del jardín, una jornada de «Jardineo en el Botánico» para ayudar a conservar, o simplemente volver mañana con alguien con quien compartir este descubrimiento. El jardín te ha ofrecido su botica viva; ahora es tuya. Gracias por recorrer con el Equipo El Viaje.",
@@ -193,6 +195,7 @@ export const tourJardinBotanicoUACh: Tour = {
         website: 'https://ciencias.uach.cl/jardinbotanico'
       },
       documents: [],
+      biodiversityWidget: { enabledByDefault: true, radiusKm: 2 },
       tips: "Agenda una visita guiada con los monitores del jardín o participa de «Jardineo en el Botánico» para aportar a la conservación. El sector del canal interior es un buen contemplatorio para cerrar la experiencia con quietud.",
       trivia: '¿Sabías que el bosque valdiviano es uno de los ecosistemas templados más ricos del planeta? Aquí lo tienes a pocos pasos, dentro de un campus universitario y a orillas del río Cau-Cau. Helechos gigantes, olivillos y ulmos forman un bosque húmedo que sobrevive en muy pocos lugares del mundo. Poder verlo sin salir de la ciudad es una verdadera rareza.',
       estimatedStayMinutes: 35

@@ -25,7 +25,7 @@ loadSprites();
 const TOUR_URL = "https://www.interpretaciondelpatrimonio.cl/tour/tour-jardin-botanico-uach-plantas-medicinales";
 const STOPS = [
   {
-    id:"stop-botanico-entrada-1", order:1, gx:3, gy:20,
+    id:"stop-botanico-entrada-1", order:1, gx:1, gy:20,
     title:"La Puerta del Jardín: Un Pulmón Verde entre el Campus y el Cau-Cau",
     subtitle:"Introducción al Jardín Botánico UACh y planificación de tu visita",
     lat:-39.8036, lng:-73.2506, triggerRadiusMeters:60,
@@ -51,7 +51,7 @@ const STOPS = [
     stay:"quédate ~40 min en esta parada"
   },
   {
-    id:"stop-botanico-cierre-3", order:3, gx:22, gy:18,
+    id:"stop-botanico-cierre-3", order:3, gx:21, gy:14,
     title:"Catedral de Fibras: meditación y Cierre en la Selva Valdiviana",
     subtitle:"El bosque templado junto al Cau-Cau: reflexión y momentos clave de la visita",
     lat:-39.8060, lng:-73.2483, triggerRadiusMeters:60,
@@ -92,7 +92,7 @@ const RECIPES = [
 // ---------- Mapa isométrico (plano simplificado del jardín) ----------
 const MW=28, MH=28, TW=64, TH=32;
 const CAULDRON = {gx:14, gy:10};
-const WALK_START = {gx:3.5, gy:20};
+const WALK_START = {gx:1.5, gy:20}; // acceso oeste (sendero perimetral, señalética ≡ del plano)
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const rng = mulberry32(1957); // año de fundación del jardín
 function inRect(gx,gy,x0,y0,x1,y1){return gx>=x0&&gx<=x1&&gy>=y0&&gy<=y1}
@@ -103,12 +103,12 @@ function isWater(gx,gy){
   return false;
 }
 function isPath(gx,gy){
-  if (inRect(gx,gy,2,20,11,20)) return true;                 // sendero entrada→centro
-  if (inRect(gx,gy,10,9,10,20)) return true;                 // eje sur-norte
-  if (inRect(gx,gy,10,9,16,9)) return true;                  // hacia la Botica
+  if (inRect(gx,gy,0,20,11,20)) return true;                 // sendero acceso oeste (Estación 1)→centro
+  if (inRect(gx,gy,10,9,10,27)) return true;                 // eje sur-norte (acceso sur en gy=27)
+  if (inRect(gx,gy,10,9,27,9)) return true;                  // hacia la Botica y acceso oriente (gx=27)
   if (inRect(gx,gy,12,15,21,15)) return true;                // hacia el bosque (cruza el canal)
   if (inRect(gx,gy,21,15,21,18)) return true;
-  if (inRect(gx,gy,2,20,3,22)) return true;                  // plaza de la puerta
+  if (inRect(gx,gy,0,19,1,22)) return true;                  // plaza del acceso oeste
   if (gx===19 && gy===12) return true;                       // puente sobre el canal
   return false;
 }
@@ -117,7 +117,7 @@ function tileKind(gx,gy){
   if (inRect(gx,gy,11,5,17,8)) return "bed";                 // bancales medicinales
   if (gx===19 && gy>=4 && gy<=16) return "bridge";
   if (isPath(gx,gy)) return "path";
-  if (inRect(gx,gy,2,19,5,23)) return "plaza";
+  if (inRect(gx,gy,0,19,3,22)) return "plaza";
   if (gx>=16 && gy>=12) return "forest";                     // selva valdiviana
   if (inRect(gx,gy,8,13,11,17)) return "myrtle";             // Mirtáceas
   return "grass";
@@ -137,7 +137,7 @@ for (let i=0;i<26;i++){ // parque / colecciones
   const k=gx+","+gy;
   if (isWater(gx,gy)||isPath(gx,gy)||tileKind(gx,gy)==="bed") continue;
   if (inRect(gx,gy,11,4,18,9)) continue;
-  if (inRect(gx,gy,2,19,5,23)) continue;
+  if (inRect(gx,gy,0,19,3,22)) continue;
   if (trees.has(k)) continue;
   let type="parque";
   if (inRect(gx,gy,8,13,11,17)) type="arrayanT";
@@ -148,13 +148,16 @@ for (let i=0;i<26;i++){ // parque / colecciones
 }
 // un canelo grande junto a la Botica (decorativo, cima de la Parada 2)
 plantTree(11,4,"caneloT"); plantTree(18,4,"caneloT");
-const ESCULTURA = {gx:2, gy:19};
+const ESCULTURA = {gx:1, gy:19};
+// Accesos al jardín (señalética ≡ del plano oficial): oeste = Estación 1, oriente (Facultad de Ciencias) y sur
+const GATES = [ {gx:0, gy:20}, {gx:27, gy:9}, {gx:10, gy:27} ];
 function isBlocked(gx,gy){
   if (gx<0||gy<0||gx>=MW||gy>=MH) return true;
   if (isWater(gx,gy)) return true;
   if (trees.has(gx+","+gy)) return true;
   if (gx===CAULDRON.gx&&gy===CAULDRON.gy) return true;
   if (gx===ESCULTURA.gx&&gy===ESCULTURA.gy) return true;
+  for (const g of GATES) if (gx===g.gx&&gy===g.gy) return true;
   return false;
 }
 // Nodos de flora recolectable (esencia etérea: la planta permanece)
@@ -170,8 +173,13 @@ const NODES = [
 ].map((n,i)=>({...n, id:i, ready:true, regrowAt:0, ph:rng()*6.28}));
 // Los hongos y la flora siempre visibles: ningún árbol pisa un nodo recolectable
 for (const n of NODES) trees.delete(n.gx+","+n.gy);
+for (const s of STOPS) trees.delete(s.gx+","+s.gy);
+for (const g of GATES) trees.delete(g.gx+","+g.gy);
+trees.delete(CAULDRON.gx+","+CAULDRON.gy); trees.delete(ESCULTURA.gx+","+ESCULTURA.gy);
 const ZONE_LABELS = [
-  {gx:2.5, gy:22.6, txt:"PUERTA DEL JARDÍN · ①", color:"#ffe9a8", size:13},
+  {gx:1.5, gy:23.4, txt:"PUERTA DEL JARDÍN · ①", color:"#ffe9a8", size:13},
+  {gx:25.6,gy:10.4, txt:"Acceso oriente",         color:"#d9f99d", size:10},
+  {gx:10,  gy:26.0, txt:"Acceso sur",             color:"#d9f99d", size:10},
   {gx:14,  gy:4.4,  txt:"BOTICA · LAWEN · ②",    color:"#ffe9a8", size:13},
   {gx:22,  gy:20.6, txt:"BOSQUE VALDIVIANO · ③", color:"#ffe9a8", size:13},
   {gx:13,  gy:1.2,  txt:"RÍO CAU-CAU",            color:"#a5f3fc", size:12},
@@ -464,6 +472,17 @@ function drawFox(dt){
   ctx.beginPath(); ctx.moveTo(6,-4); ctx.lineTo(6,0); ctx.stroke();
   ctx.restore();
 }
+// Accesos al jardín: poste con señalización ≡ (como los íconos del plano oficial)
+function drawGate(sx, sy, main){
+  ctx.save(); ctx.translate(sx,sy);
+  ctx.fillStyle="#5b3a24"; ctx.fillRect(-13,-30,4,30); ctx.fillRect(9,-30,4,30);
+  ctx.fillStyle="#6b4429"; ctx.fillRect(-15,-34,30,8);
+  ctx.fillStyle="#14281c"; ctx.fillRect(-11,-27,22,17);
+  ctx.strokeStyle=main?"#ffe9a8":"#e8dcc0"; ctx.lineWidth=2;
+  for (let i=0;i<3;i++){ ctx.beginPath(); ctx.moveTo(-7,-23+i*5); ctx.lineTo(7,-23+i*5); ctx.stroke(); }
+  if (main){ ctx.fillStyle="#ffe9a8"; ctx.font="bold 9px sans-serif"; ctx.textAlign="center"; ctx.fillText("ENTRADA 1",0,-38); }
+  ctx.restore();
+}
 // Mago 2DPIXX (spritesheet 4×4, frame 128×160) o procedural de respaldo
 function drawWizardProcedural(sx, feetY, row, moving){
   const bob = moving? Math.abs(Math.sin(G.animT*10))*2.5 : Math.sin(G.animT*2)*0.8;
@@ -645,6 +664,7 @@ function render(){
   for (const n of NODES) objs.push({d:n.gx+n.gy+0.1, f:()=>{ const p=toScreen(n.gx+0.5,n.gy+0.85); drawPlantNode(n,p.x,p.y); }});
   objs.push({d:CAULDRON.gx+CAULDRON.gy+0.2, f:()=>{ const p=toScreen(CAULDRON.gx+0.5,CAULDRON.gy+0.9); drawCauldron(p.x,p.y); }});
   objs.push({d:ESCULTURA.gx+ESCULTURA.gy+0.2, f:()=>{ const p=toScreen(ESCULTURA.gx+0.5,ESCULTURA.gy+0.9); drawEscultura(p.x,p.y); }});
+  for (const g of GATES) objs.push({d:g.gx+g.gy+0.2, f:()=>{ const p=toScreen(g.gx+0.5,g.gy+0.9); drawGate(p.x,p.y, g.gx===0); }});
   objs.push({d:G.px+G.py+0.15, f:()=>drawWizard()});
   objs.sort((a,b)=>a.d-b.d).forEach(o=>o.f());
   drawFox(1/60 * (G.started?1:0));
@@ -853,6 +873,7 @@ function setCurrentStop(id, fromWalk){
   document.getElementById("stopTranscript").textContent = s.transcript;
   document.getElementById("stopTrivia").textContent = "💡 "+s.trivia;
   document.getElementById("stopTips").textContent = "🥾 "+s.tips;
+  document.getElementById("stopBioLink").href = `https://www.inaturalist.org/observations?lat=${s.lat}&lng=${s.lng}&radius=${s.order===2?1:2}${s.order===2?"&iconic_taxa=Plantae":""}`;
   const img=document.getElementById("stopImg");
   img.src=s.img; img.alt=s.imgCaption; img.style.display="block"; img.onerror=()=>{img.style.display="none";};
   document.getElementById("audioMeta").textContent = `Voz IA original: ${s.voiceName} · ${s.durationSeconds}s · radio parada: ${s.triggerRadiusMeters} m`;
@@ -891,6 +912,9 @@ function drawMinimap(){
   for (const n of NODES){ if(!n.ready) continue; mmx.fillStyle=spData(n.sp).color; mmx.beginPath(); mmx.arc((n.gx+0.5)*sx,(n.gy+0.5)*sy,2.6,0,6.29); mmx.fill(); }
   // caldero
   mmx.fillStyle="#e86a4c"; mmx.beginPath(); mmx.arc((CAULDRON.gx+0.5)*sx,(CAULDRON.gy+0.5)*sy,4,0,6.29); mmx.fill();
+  // accesos (señalización ≡)
+  mmx.fillStyle="#ffffff";
+  for (const g of GATES){ mmx.fillRect((g.gx+0.5)*sx-2.5,(g.gy+0.5)*sy-2.5,5,5); }
   // paradas
   for (const s of STOPS){
     mmx.fillStyle=G.currentStop===s.id?"#ffe9a8":"#e8b64c";
