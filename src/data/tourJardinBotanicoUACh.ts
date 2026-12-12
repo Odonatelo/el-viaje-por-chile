@@ -199,6 +199,45 @@ export const tourJardinBotanicoUACh: Tour = {
       tips: "Agenda una visita guiada con los monitores del jardín o participa de «Jardineo en el Botánico» para aportar a la conservación. El sector del canal interior es un buen contemplatorio para cerrar la experiencia con quietud.",
       trivia: '¿Sabías que el bosque valdiviano es uno de los ecosistemas templados más ricos del planeta? Aquí lo tienes a pocos pasos, dentro de un campus universitario y a orillas del río Cau-Cau. Helechos gigantes, olivillos y ulmos forman un bosque húmedo que sobrevive en muy pocos lugares del mundo. Poder verlo sin salir de la ciudad es una verdadera rareza.',
       estimatedStayMinutes: 35
+    },
+    {
+      id: 'stop-botanico-juego-4',
+      order: 4,
+      title: 'Juega en la Botica Viva: sé el mago del lawen',
+      subtitle: 'Un mini RPG isométrico para armar pociones con la flora nativa del jardín',
+      category: 'nature',
+      location: {
+        lat: -39.8046,
+        lng: -73.2494,
+        address: 'Parada lúdica virtual: se juega desde cualquier lugar del recorrido'
+      },
+      triggerRadiusMeters: 60,
+      narrativeText: 'Esta botica no solo se escucha: también se juega. Para cerrar el recorrido jugando, te invitamos a un mini RPG isométrico de fantasía: eres el mago aprendiz del lawen y caminas este mismo jardín —del río Cau-Cau al canal interior y la selva valdiviana— recolectando la esencia del canelo, el matico, el arrayán, la murta, la nalca y el boldo. Escucha las tres paradas de la audioguía sin salir del juego y enciende el caldero de la Botica para crear cuatro pociones. En el bosque, la amanita muscaria es venenosa y te quita una vida; el loyo, en cambio, es comestible y te devuelve energía.',
+      images: [
+        {
+          id: 'img-botanico-juego-portada',
+          url: '/images/mago-botica-portada.png',
+          caption: 'Portada del juego El Mago de la Botica Viva · Jardín Botánico UACh',
+          isPrimary: true
+        },
+        {
+          id: 'img-botanico-juego-canelo',
+          url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Drimys_winteri.jpg/1280px-Drimys_winteri.jpg',
+          caption: 'El canelo (Drimys winteri), árbol sagrado del pueblo mapuche y emblema del lawen',
+          isPrimary: false
+        }
+      ],
+      documents: [],
+      game: {
+        src: '/juego-mago-botica-uach.html?embed=1',
+        title: 'El Mago de la Botica Viva · Jardín Botánico UACh',
+        ctaLabel: 'Jugar: El Mago de la Botica Viva',
+        description: 'Sé el mago aprendiz del lawen: recorre el jardín junto al Cau-Cau, recolecta la esencia del canelo, el matico, el arrayán, la murta, la nalca y el boldo, escucha esta parada dentro del juego y crea las 4 pociones en el caldero de la Botica. En el bosque, la amanita muscaria es venenosa (-1 vida) y el loyo da energía (+1 vida).'
+      },
+      biodiversityWidget: { enabledByDefault: true, radiusKm: 1, iconicTaxa: 'Plantae' },
+      tips: 'Usa las flechas del teclado o desliza el dedo en el celular. En el jardín real no se cortan las plantas: son la colección científica del herbario VALD; en el juego, el mago recoge solo su esencia etérea.',
+      trivia: '¿Sabías que el lawen es a la vez el remedio y la planta que lo entrega? Hoy preparaste cuatro pociones con seis plantas del sur: canelo (Drimys winteri), matico (Buddleja globosa), arrayán (Luma apiculata), murta (Ugni molinae), nalca (Gunnera tinctoria) y boldo (Peumus boldus).',
+      estimatedStayMinutes: 5
     }
   ]
 };
