@@ -148,7 +148,7 @@ for (let i=0;i<26;i++){ // parque / colecciones
 }
 // un canelo grande junto a la Botica (decorativo, cima de la Parada 2)
 plantTree(11,4,"caneloT"); plantTree(18,4,"caneloT");
-const ESCULTURA = {gx:1, gy:19};
+const ESCULTURA = {gx:0, gy:19};
 // Accesos al jardín (señalética ≡ del plano oficial): oeste = Estación 1, oriente (Facultad de Ciencias) y sur
 const GATES = [ {gx:0, gy:20}, {gx:27, gy:9}, {gx:10, gy:27} ];
 function isBlocked(gx,gy){
@@ -587,6 +587,10 @@ function update(dt){
   if (keys.ArrowRight||keys.KeyD) sx+=1;
   if (touchDir.up) sy-=1; if (touchDir.down) sy+=1;
   if (touchDir.left) sx-=1; if (touchDir.right) sx+=1;
+  if (joy && Math.hypot(joy.dx,joy.dy)>8){
+    sx=Math.max(-1,Math.min(1,joy.dx/55));
+    sy=Math.max(-1,Math.min(1,joy.dy/55));
+  }
   let dgx=0, dgy=0;
   if (sx||sy){ G.target=null; const m=Math.hypot(sx,sy); sx/=m; sy/=m; dgx=sx+sy; dgy=sy-sx; }
   else if (G.target){
@@ -601,6 +605,12 @@ function update(dt){
     else if (sx<0) G.dirRow = 2;              // izquierda pura en pantalla = NW
     const sp=4.4*dt;
     tryMove(dgx*sp, 0); tryMove(0, dgy*sp);
+  }
+  // watchdog: si el tap-to-move quedó pegado contra un árbol, soltar el destino
+  if (G.target){
+    const now2=performance.now();
+    if (distTiles(G.px,G.py,stuckRef.x,stuckRef.y)>0.25){ stuckRef.x=G.px; stuckRef.y=G.py; stuckRef.t=now2; }
+    else if (now2-stuckRef.t>1100){ G.target=null; stuckRef.t=now2; }
   }
   // regrow de nodos
   const now=performance.now();
@@ -620,15 +630,25 @@ function update(dt){
   updateParticles(dt);
   drawMinimapThrottled();
 }
-function tryMove(dx,dy){
+function circleHitsBlocked(cx,cy){
+  // Círculo del jugador vs AABB de cada tile: no se pega en esquinas convexas
   const r=0.32;
-  const nx=G.px+dx, ny=G.py+dy;
-  const corners=[[nx-r,ny-r],[nx+r,ny-r],[nx-r,ny+r],[nx+r,ny+r]];
-  for (const [cx,cy] of corners) if (isBlocked(Math.floor(cx),Math.floor(cy))) return;
-  G.px=nx; G.py=ny;
+  const x0=Math.floor(cx-r), x1=Math.floor(cx+r), y0=Math.floor(cy-r), y1=Math.floor(cy+r);
+  for (let gx=x0;gx<=x1;gx++) for (let gy=y0;gy<=y1;gy++){
+    if (!isBlocked(gx,gy)) continue;
+    const nx=Math.max(gx,Math.min(cx,gx+1)), ny=Math.max(gy,Math.min(cy,gy+1));
+    if ((cx-nx)*(cx-nx)+(cy-ny)*(cy-ny) < r*r) return true;
+  }
+  return false;
+}
+function tryMove(dx,dy){
+  if (dx && !circleHitsBlocked(G.px+dx, G.py)) G.px+=dx;
+  if (dy && !circleHitsBlocked(G.px, G.py+dy)) G.py+=dy;
 }
 function keysMoving(){ return keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight||keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||touchDir.up||touchDir.down||touchDir.left||touchDir.right; }
 const touchDir={up:false,down:false,left:false,right:false};
+let joy=null, suppressClick=false;
+const stuckRef={x:0,y:0,t:0};
 function fmtTime(s){ const m=Math.floor(s/60), ss=Math.floor(s%60); return m+":"+String(ss).padStart(2,"0"); }
 
 function render(){
@@ -685,6 +705,15 @@ function render(){
     ctx.beginPath(); ctx.arc(p.x,p.y-14+Math.sin(Date.now()/700+m.ph)*2,1.6,0,6.29); ctx.fill();
   }
   drawParticles();
+  if (joy){
+    const jx1=joy.cx0+(joy.cx-joy.cx0), jy1=joy.cy0+(joy.cy-joy.cy0);
+    const jdx=jx1-joy.cx0, jdy=jy1-joy.cy0, jm=Math.hypot(jdx,jdy), jmax=44;
+    const jkx=jm>jmax? joy.cx0+jdx/jm*jmax : jx1, jky=jm>jmax? joy.cy0+jdy/jm*jmax : jy1;
+    ctx.strokeStyle="rgba(255,255,255,.45)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(joy.cx0,joy.cy0,34,0,6.29); ctx.stroke();
+    ctx.fillStyle="rgba(255,233,168,.85)";
+    ctx.beginPath(); ctx.arc(jkx,jky,15,0,6.29); ctx.fill();
+  }
 }
 
 // ---------- Interacciones ----------
@@ -835,12 +864,12 @@ function renderRecipes(){
 }
 function renderObjectives(){
   const objs=[
-    {done:G.visitedStops.size>=1, txt:"Llega a la Puerta del Jardín (Parada ①) y escucha su relato"},
-    {done:Object.keys(SPECIES).every(k=>G.bag[k]+ (countBrewed(k)) >0), txt:"Recolecta la esencia de las 6 plantas del lawen"},
-    {done:RECIPES.slice(0,3).every(r=>G.brewed[r.id]), txt:"Prepara las 3 pociones simples en el caldero"},
-    {done:G.heardStops.size>=3, txt:"Escucha las 3 paradas de la audioguía (`🎧`) hasta el final"},
-    {done:!!G.ateLoyo, txt:"Come un loyo del bosque para recuperar una vida (y esquiva la amanita 🍄)"},
-    {done:!!G.brewed["maestra"], txt:"Crea la Poción Maestra · Botica Viva"}
+    {done:G.visitedStops.has("stop-botanico-entrada-1"), txt:"🎧 Escucha la Parada 1"},
+    {done:Object.keys(SPECIES).every(k=>G.bag[k]+ (countBrewed(k)) >0), txt:"🌿 Junta las 6 plantas"},
+    {done:RECIPES.slice(0,3).every(r=>G.brewed[r.id]), txt:"🧪 Haz las 3 pociones simples"},
+    {done:G.heardStops.size>=3, txt:"🎧 Escucha las 3 paradas completas"},
+    {done:!!G.ateLoyo, txt:"🍄 Come un loyo. Evita la amanita"},
+    {done:!!G.brewed["maestra"], txt:"🏆 Crea la Poción Maestra"}
   ];
   const wrap=document.getElementById("objectives"); wrap.innerHTML="";
   for (const o of objs){
@@ -967,8 +996,31 @@ window.addEventListener("keydown",e=>{
   if (e.code==="Space" && !onButton && G.currentStop){ const s=STOPS.find(x=>x.id===G.currentStop); if (ttsPlaying) pauseSpeech(); else speakStop(s); }
 });
 window.addEventListener("keyup",e=>{ keys[e.code]=false; });
+// Joystick táctil: arrastrar en el lienzo mueve al mago en esa dirección (tap corto = caminar allí)
+cv.addEventListener("pointerdown", e=>{
+  if (e.pointerType==="mouse" && e.button!==0) return;
+  const r=cv.getBoundingClientRect(), k=cv.width/r.width;
+  joy={id:e.pointerId, x0:e.clientX, y0:e.clientY, dx:0, dy:0, t:performance.now(),
+       cx0:(e.clientX-r.left)*k, cy0:(e.clientY-r.top)*k, cx:(e.clientX-r.left)*k, cy:(e.clientY-r.top)*k, k};
+  try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+  G.target=null;
+});
+cv.addEventListener("pointermove", e=>{
+  if (!joy || e.pointerId!==joy.id) return;
+  joy.dx=e.clientX-joy.x0; joy.dy=e.clientY-joy.y0;
+  joy.cx=joy.cx0+joy.dx*joy.k; joy.cy=joy.cy0+joy.dy*joy.k;
+});
+function endJoy(e){
+  if (!joy || e.pointerId!==joy.id) return;
+  const moved=Math.hypot(joy.dx,joy.dy), dt=performance.now()-joy.t;
+  if (moved>14 || dt>280) suppressClick=true; // fue joystick, no tap: ignorar el click
+  joy=null;
+  setTimeout(()=>{ suppressClick=false; }, 60);
+}
+cv.addEventListener("pointerup", endJoy);
+cv.addEventListener("pointercancel", endJoy);
 cv.addEventListener("click",e=>{
-  if (!G.started) return;
+  if (!G.started || suppressClick) return;
   const r=cv.getBoundingClientRect();
   const mx=(e.clientX-r.left)*cv.width/r.width, my=(e.clientY-r.top)*cv.height/r.height;
   const g=screenToGrid(mx,my);
@@ -977,12 +1029,18 @@ cv.addEventListener("click",e=>{
   cv.focus({preventScroll:true});
 });
 document.querySelectorAll(".dpad button[data-dir]").forEach(b=>{
-  const dir=b.dataset.dir;
-  const on=e=>{ e.preventDefault(); touchDir[dir]=true; G.target=null; };
-  const off=e=>{ e.preventDefault(); touchDir[dir]=false; };
-  b.addEventListener("pointerdown",on); b.addEventListener("pointerup",off);
-  b.addEventListener("pointerleave",off); b.addEventListener("pointercancel",off);
+  const dir=b.dataset.dir; let pid=null;
+  b.addEventListener("pointerdown", e=>{
+    e.preventDefault(); pid=e.pointerId;
+    try{ b.setPointerCapture(pid); }catch(err){}
+    touchDir[dir]=true; G.target=null;
+  });
+  const off=e=>{ if (pid!==null && e.pointerId!==pid) return; pid=null; touchDir[dir]=false; };
+  b.addEventListener("pointerup", off);
+  b.addEventListener("pointercancel", off);
+  b.addEventListener("lostpointercapture", off);
 });
+document.querySelector(".dpad").addEventListener("contextmenu", e=>e.preventDefault());
 document.getElementById("dpadAct").addEventListener("click",action);
 
 // ---------- Botones ----------

@@ -204,7 +204,7 @@ export const tourJardinBotanicoUACh: Tour = {
       id: 'stop-botanico-juego-4',
       order: 4,
       title: 'Juega en la Botica Viva: sé el mago del lawen',
-      subtitle: 'Un mini RPG isométrico para armar pociones con la flora nativa del jardín',
+      subtitle: 'Arma pociones con la flora nativa del jardín',
       category: 'nature',
       location: {
         lat: -39.8046,
@@ -212,7 +212,7 @@ export const tourJardinBotanicoUACh: Tour = {
         address: 'Parada lúdica virtual: se juega desde cualquier lugar del recorrido'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'Esta botica no solo se escucha: también se juega. Para cerrar el recorrido jugando, te invitamos a un mini RPG isométrico de fantasía: eres el mago aprendiz del lawen y caminas este mismo jardín —del río Cau-Cau al canal interior y la selva valdiviana— recolectando la esencia del canelo, el matico, el arrayán, la murta, la nalca y el boldo. Escucha las tres paradas de la audioguía sin salir del juego y enciende el caldero de la Botica para crear cuatro pociones. En el bosque, la amanita muscaria es venenosa y te quita una vida; el loyo, en cambio, es comestible y te devuelve energía.',
+      narrativeText: 'Esta botica no solo se escucha: también se juega. Para cerrar el recorrido jugando, te invitamos a jugar a ser el mago aprendiz del lawen y caminas este mismo jardín —del río Cau-Cau al canal interior y la selva valdiviana— recolectando la esencia del canelo, el matico, el arrayán, la murta, la nalca y el boldo. Escucha las tres paradas de la audioguía sin salir del juego y enciende el caldero de la Botica para crear cuatro pociones. En el bosque, la amanita muscaria es venenosa y te quita una vida; el loyo, en cambio, es comestible y te devuelve energía.',
       images: [
         {
           id: 'img-botanico-juego-portada',
