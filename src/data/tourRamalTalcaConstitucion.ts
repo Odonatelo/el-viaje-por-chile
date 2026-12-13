@@ -10,7 +10,7 @@ export const tourRamalTalcaConstitucion: Tour = {
   theme:
     'El último tren patrimonial de Chile nos recuerda que la lentitud es la única velocidad verdadera para encontrar el paisaje.',
   coverImage:
-    'https://upload.wikimedia.org/wikipedia/commons/0/02/Ramal_talca_constituci%C3%B3n_06.jpg',
+    '/images/ramal-portada-mejorada.jpg',
   city: 'Talca – Constitución, Región del Maule',
   country: 'Chile',
   category: 'history',
