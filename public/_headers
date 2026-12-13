@@ -29,3 +29,13 @@
   Permissions-Policy: geolocation=(self), microphone=(), camera=(), payment=(self)
 /juego-mago-botica-uach.js
   Cache-Control: no-cache, must-revalidate
+
+# Juegos Ramal Conecta y Lento por la Fauna: siempre la versión recién desplegada
+/juego-ramal-conecta.html
+  Cache-Control: no-cache, must-revalidate
+/juego-ramal-conecta.js
+  Cache-Control: no-cache, must-revalidate
+/juego-lento-fauna.html
+  Cache-Control: no-cache, must-revalidate
+/juego-lento-fauna.js
+  Cache-Control: no-cache, must-revalidate

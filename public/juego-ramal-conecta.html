@@ -74,7 +74,7 @@
   #prompt.show{display:block}
   .overlay{
     position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:10px; text-align:center; padding:22px; background:rgba(6,20,12,.88); border-radius:10px; z-index:7; overflow-y:auto;
+    gap:8px; text-align:center; padding:14px; background:rgba(6,20,12,.88); border-radius:10px; z-index:7; overflow-y:auto;
   }
   .overlay[hidden]{display:none}
   .overlay h2{margin:0; color:#ffe9a8; font-family:Georgia,serif; font-size:clamp(20px,3.6vw,30px)}
@@ -84,6 +84,7 @@
     font-family:inherit; font-weight:800; padding:12px 26px; cursor:pointer; font-size:15px;
   }
   .bigbtn:hover{background:#296544}
+  .playbig{width:min(94%,360px);min-height:64px;font-size:22px;letter-spacing:.5px;padding:14px 22px}
   .keys{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; font-size:12px; color:#a9d3ba}
   .keys kbd{background:#0b1d12; border:1px solid #3f7a58; border-bottom-width:2px; border-radius:5px; padding:1px 7px; font-family:inherit; color:#ffe9a8}
   aside{display:flex; flex-direction:column; gap:12px; width:min(96vw,340px)}
@@ -174,18 +175,11 @@
       <div id="toast" role="status"></div>
       <div id="prompt"></div>
       <div class="overlay" id="ovStart">
-        <div style="font-size:42px">🚆🌿</div>
+        <div style="font-size:34px">🚆🌊</div>
         <h2>De Talca al Pacífico en tren</h2>
-        <p><b>🧙 Tu misión:</b><br>🚆 Conecta Talca → Constitución, estación a estación<br>🧑‍🤝‍🧑 Lleva pasajeros y gana $ para mejorar<br>🎧 Escucha las 7 paradas de la audioguía</p>
-        <p style="font-size:12.5px; color:#a9d3ba">🌿 1892–1915: 88 km de vía métrica que sobrevivieron al cierre de casi todos los ramales de Chile; Monumento Histórico desde 2007.</p>
-        <p style="font-size:12.5px; color:#a9d3ba">El buscarril parte solo cuando la vía esté lista. Los pasajeros esperan en el andén: si esperan demasiado, se van.</p>
-        <button class="bigbtn" id="btnStart">✨ Comenzar el viaje</button>
-        <div class="keys">
-          <span>🖱️/📱 <kbd>arrastra</kbd> entre estaciones para construir</span>
-          <span>o <kbd>toca</kbd> dos estaciones seguidas</span>
-          <span><kbd>Espacio</kbd> pausa</span>
-          <span><kbd>rueda</kbd> zoom</span>
-        </div>
+        <p>🚆 Conecta estación a estación<br>🧑‍🤝‍🧑 Lleva pasajeros y gana $<br>🎧 Escucha las 7 paradas</p>
+        <button class="bigbtn playbig" id="btnStart">▶ JUGAR</button>
+        <p style="font-size:11.5px; color:#a9d3ba">🌿 1892–1915 · 88 km · Monumento Histórico 2007 · Arrastra o toca dos estaciones para tender la vía</p>
       </div>
       <div class="overlay" id="ovWin" hidden>
         <div style="font-size:42px">🏆🚆🌊</div>

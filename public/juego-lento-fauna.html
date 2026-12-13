@@ -59,7 +59,7 @@
   #toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
   .overlay{
     position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:10px; text-align:center; padding:22px; background:rgba(6,20,12,.88); border-radius:10px; z-index:7; overflow-y:auto;
+    gap:8px; text-align:center; padding:14px; background:rgba(6,20,12,.88); border-radius:10px; z-index:7; overflow-y:auto;
   }
   .overlay[hidden]{display:none}
   .overlay h2{margin:0; color:#ffe9a8; font-family:Georgia,serif; font-size:clamp(20px,3.6vw,30px)}
@@ -69,6 +69,8 @@
     font-family:inherit; font-weight:800; padding:12px 26px; cursor:pointer; font-size:15px;
   }
   .bigbtn:hover{background:#296544}
+  .playbig{width:min(94%,360px);min-height:64px;font-size:22px;letter-spacing:.5px;padding:14px 22px}
+  @media (max-width:640px){ .overlay .keys{display:none} }
   .keys{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; font-size:12px; color:#a9d3ba}
   .keys kbd{background:#0b1d12; border:1px solid #3f7a58; border-bottom-width:2px; border-radius:5px; padding:1px 7px; font-family:inherit; color:#ffe9a8}
   .dpad{display:flex; gap:8px; justify-content:center; align-items:center; margin-top:2px; touch-action:none; -webkit-user-select:none; user-select:none}
@@ -153,11 +155,11 @@
       <canvas id="game" width="720" height="640" tabindex="0" aria-label="Juego Lento por la Fauna. Usa las flechas para saltar y cruzar la carretera."></canvas>
       <div id="toast" role="status"></div>
       <div class="overlay" id="ovStart">
-        <div style="font-size:42px">🦙🦌🐦🦊🐆</div>
+        <div style="font-size:32px">🦙🦌🐦🦊🐆</div>
         <h2>Lento por la Fauna</h2>
         <p><b>🧙 Tu misión:</b><br>1️⃣ Elige un animal de la guía<br>2️⃣ Cruza la carretera y el río sin que te toquen 🚗<br>3️⃣ Cruza con los 5 animales 🏆</p>
-        <p style="font-size:12.5px; color:#a9d3ba">En el parque real se maneja lento: los animales cruzan cuando menos lo esperas. Acá, tú los guías saltito a saltito.</p>
-        <button class="bigbtn" id="btnStart">✨ Comenzar a cruzar</button>
+        <p style="font-size:11.5px; color:#a9d3ba">En el parque real se maneja lento: la fauna cruza cuando menos lo esperas 🐾</p>
+        <button class="bigbtn playbig" id="btnStart">▶ JUGAR</button>
         <div class="keys">
           <span><kbd>↑↓←→</kbd> / <kbd>WASD</kbd> saltar</span>
           <span>📱 <kbd>desliza</kbd> o botones</span>
