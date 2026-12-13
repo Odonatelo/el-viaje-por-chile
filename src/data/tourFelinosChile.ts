@@ -371,7 +371,8 @@ export const tourFelinosChile: Tour = {
         src: '/juego-felinos-de-chile.html?embed=1',
         title: 'Felinos de Chile · mini Pac-Man',
         ctaLabel: 'Jugar: Felinos de Chile',
-        description: 'Elige al puma, al gato andino o al gato colo colo, recorre tres zonas de Chile recogiendo huellas y ahuyenta a las amenazas con refugios seguros. Al encontrar a las tres especies, desbloqueas sus fichas con nombre científico y estado de conservación.'
+        description: 'Elige al puma, al gato andino o al gato colo colo, recorre tres zonas de Chile recogiendo huellas y ahuyenta a las amenazas con refugios seguros. Al encontrar a las tres especies, desbloqueas sus fichas con nombre científico y estado de conservación.',
+          subtitle: 'Mini Pac-Man de la biodiversidad chilena'
       },
       tips: 'Usa las flechas del teclado o desliza el dedo en el celular. En la naturaleza real, a estos felinos se los observa de lejos, sin alimentarlos ni perseguirlos.',
       trivia: '¿Sabías que en Chile viven cinco felinos silvestres nativos? Hoy jugaste con tres de ellos: el puma (Puma concolor), el gato andino (Leopardus jacobita), el felino más amenazado de América, y el gato colo colo (Leopardus colocolo), nocturno y buen trepador.',

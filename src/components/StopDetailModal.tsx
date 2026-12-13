@@ -542,7 +542,7 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
           <GamePopup
             src={stop.game.src}
             title={stop.game.title}
-            subtitle="Mini Pac-Man de la biodiversidad chilena"
+            subtitle={stop.game.subtitle}
             isOpen={gameOpen}
             onClose={() => setGameOpen(false)}
             onWin={() => setGameDone(true)}

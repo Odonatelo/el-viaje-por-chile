@@ -362,7 +362,7 @@ export const tourRamalTalcaConstitucion: Tour = {
         address: 'Parada lúdica virtual: se juega desde cualquier lugar del recorrido'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'Has recorrido los 88 kilómetros del ramal: viñedos de Corinto, paraderos del secano, el pueblo del poeta y el cruce del Maule. Para cerrar el viaje jugando, te invitamos a tender la vía tú mismo: arrastra entre estación y estación —Talca, Corinto, Curtiduría, González Bastías, Pichamán, Maquehua— hasta cruzar el puente y llegar a Constitución. El buscarril lleva pasajeros automáticamente: gana pasajes, compra un segundo tren y mejora los andenes, mientras escuchas los relatos de esta audioguía sin salir del juego.',
+      narrativeText: 'Has recorrido los 88 kilómetros del ramal: viñedos de Corinto, paraderos del secano, el pueblo del poeta y el cruce del Maule. Un poco de historia: el primer tramo se construyó en 1892 y el tren llegó al mar hacia 1915, con el puente sobre el Maule. Esos 88 km de vía métrica sobrevivieron al cierre de casi todos los ramales del país y en 2024 fueron declarados Monumento Histórico Nacional; hoy el buscarril Ferrostaal, de los años sesenta, sigue siendo parte viva del transporte local. Para cerrar el viaje jugando, te invitamos a tender la vía tú mismo: arrastra entre estación y estación —Talca, Corinto, Curtiduría, González Bastías, Pichamán, Maquehua— hasta cruzar el puente y llegar a Constitución. El buscarril lleva pasajeros automáticamente: gana pasajes, compra un segundo tren y mejora los andenes, mientras escuchas los relatos de esta audioguía sin salir del juego.',
       images: [
         {
           id: 'img-ramal-juego-portada',
@@ -382,7 +382,8 @@ export const tourRamalTalcaConstitucion: Tour = {
         src: '/juego-ramal-conecta.html?embed=1',
         title: 'Ramal Conecta · Talca–Constitución',
         ctaLabel: 'Jugar: Ramal Conecta',
-        description: 'Tiende la vía estación a estación de Talca a Constitución, lleva pasajeros en el buscarril, gana $ para comprar trenes y mejoras, y escucha las 7 paradas de esta audioguía sin salir del juego.'
+        description: 'Tiende la vía estación a estación de Talca a Constitución, lleva pasajeros en el buscarril, gana $ para comprar trenes y mejoras, y escucha las 7 paradas de esta audioguía sin salir del juego.',
+        subtitle: 'Conecta Talca con el Pacífico'
       },
       biodiversityWidget: { enabledByDefault: true, radiusKm: 2 },
       tips: 'Arrastra entre estaciones para construir (o toca dos vecinas). En el ramal real, revisa horarios en EFE: el servicio funciona por la mañana y el viaje completo dura cerca de tres horas.',

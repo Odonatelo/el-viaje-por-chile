@@ -74,6 +74,8 @@ export interface StopGame {
   ctaLabel?: string;
   /** Bajada breve sobre el juego */
   description?: string;
+  /** Subtítulo visible en el popup del juego */
+  subtitle?: string;
 }
 
 export interface TourStop {
