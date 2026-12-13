@@ -333,6 +333,46 @@ export const tourParqueNacionalPatagonia: Tour = {
       tips: "Descarga la «Guía de campo | Parque Nacional Patagonia» incluida en esta ruta (Fundación Rewilding Chile) y lleva tus avistamientos a las casetas CONAF: participas del monitoreo de huemules, guanacos y pumas.",
       trivia: '¿Sabías que el programa de monitoreo de pumas del parque comenzó en 2008? Nació con el apoyo de National Geographic y la Universidad de California en Davis, y con los años se ha convertido en uno de los estudios de largo plazo más importantes de Sudamérica. Gracias a él se ha aprendido muchísimo sobre la vida de estos felinos. La observación paciente también es una forma de proteger.',
       estimatedStayMinutes: 25
+    },
+    {
+      id: 'stop-pnp-juego-8',
+      order: 8,
+      title: 'Juega a cruzar: Lento por la Fauna',
+      subtitle: 'Ayuda a cruzar la carretera y el río Baker a los animales del parque',
+      category: 'nature',
+      location: {
+        lat: -47.11,
+        lng: -72.39,
+        address: 'Parada lúdica virtual: se juega desde cualquier lugar del recorrido'
+      },
+      triggerRadiusMeters: 60,
+      narrativeText: 'Has recorrido los tres sectores del Parque Nacional Patagonia: el Valle Chacabuco, Tamango y Jeinimeni. Para cerrar el viaje jugando, te invitamos a ponerte en la piel de sus animales: elige al guanaco, al huemul, al choique, al zorro culpeo o al puma, y ayúdalo a cruzar la carretera saltito a saltito, esquivando vehículos y cruzando el río Baker sobre los troncos. Cada animal llega con su propia parada de la audioguía: escúchala sin salir del juego y repite el cruce hasta guiar a los cinco al otro lado. Maneja lento en la ruta real: la fauna cruza cuando menos lo esperas.',
+      images: [
+        {
+          id: 'img-pnp-juego-portada',
+          url: '/images/lento-fauna-portada.png',
+          caption: 'Portada del juego Lento por la Fauna · Parque Nacional Patagonia',
+          isPrimary: true
+        },
+        {
+          id: 'img-pnp-juego-guanaco',
+          url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Guanaco%20%28Lama%20guanicoe%29%20en%20el%20Parque%20Nacional%20Patagonia.jpg?width=1280',
+          caption: 'Guanaco (Lama guanicoe) ramoneando ñirres en el Parque Nacional Patagonia',
+          isPrimary: false
+        }
+      ],
+      documents: [],
+      game: {
+        src: '/juego-lento-fauna.html?embed=1',
+        title: 'Lento por la Fauna · Parque Nacional Patagonia',
+        ctaLabel: 'Jugar: Lento por la Fauna',
+        description: 'Elige al guanaco, huemul, choique, zorro o puma y ayúdalo a cruzar la carretera y el río Baker esquivando el tráfico. Cruza con los 5 animales y escucha las 7 paradas de esta guía sin salir del juego.',
+        subtitle: 'Cruza la carretera con los animales del parque'
+      },
+      biodiversityWidget: { enabledByDefault: true, radiusKm: 2 },
+      tips: 'Usa las flechas del teclado, desliza el dedo en el celular o toca los botones de salto. En el parque real maneja lento y atento: los animales cruzan la ruta cuando menos lo esperas.',
+      trivia: '¿Sabías que en este parque vive cerca del 10 % de los huemules que quedan en Chile? Por eso cruzar con un huemul en el juego es practicar la paciencia que el parque pide al manejar: bajar la velocidad también es conservar.',
+      estimatedStayMinutes: 5
     }
   ]
 };

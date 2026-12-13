@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lento por la Fauna · Parque Nacional Patagonia</title>
+<!--
+  LENTO POR LA FAUNA — juego de cruce estilo Cross That Road (Minijuegos)
+  adaptado a la audioguía del Parque Nacional Patagonia de El Viaje Por Chile:
+  https://www.interpretaciondelpatrimonio.cl/tour/tour-pn-patagonia-fauna
+  Controlas animales de la guía (guanaco, huemul, choique, zorro, puma) y los
+  ayudas a cruzar la carretera y el río Baker sin que los toquen los vehículos.
+  Uso previsto: iframe/pop-up dentro de la audioguía. Al cruzar con los 5
+  animales envía postMessage {type:'lento-fauna-game', event:'win', ...}.
+-->
+<style>
+  :root{
+    --cream:#f6f1e5; --ink:#14281c; --panel:#10231a; --panel2:#173325;
+    --accent:#e8b64c; --leaf:#57c65a; --lawen:#39d98a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#0a1f14; color:var(--cream);
+    font-family:system-ui,"Segoe UI",sans-serif;
+    background-image:radial-gradient(1200px 600px at 50% -10%, #1d4a32 0%, #0a1f14 60%);
+    min-height:100vh; padding:14px 10px 30px;
+  }
+  body.embed{padding:6px 6px 12px}
+  body.embed .topbar{display:none}
+  .topbar{text-align:center; max-width:1060px; margin:0 auto 10px}
+  .topbar h1{
+    margin:2px 0 4px; font-size:clamp(22px,4.4vw,38px); color:#ffe9a8;
+    font-family:Georgia,"Cormorant Garamond",serif; text-shadow:0 2px 0 #14281c, 0 0 22px rgba(232,182,76,.35);
+  }
+  .topbar p{margin:0; font-size:13.5px; color:#bfe3c8}
+  .topbar .by{font-size:11px; color:#8fb89d; margin-top:4px}
+  .layout{display:flex; gap:14px; align-items:flex-start; justify-content:center; flex-wrap:wrap; max-width:1180px; margin:0 auto}
+  .stage-wrap{display:flex; flex-direction:column; gap:8px; width:min(96vw,680px)}
+  .stage{position:relative}
+  canvas#game{
+    width:100%; height:auto; display:block; background:#123c26; border:3px solid #2b6b46; border-radius:12px;
+    box-shadow:0 10px 34px rgba(0,0,0,.55); touch-action:none; outline:none;
+  }
+  canvas#game:focus{border-color:var(--accent)}
+  .hud{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:12.5px;
+    background:var(--panel); border:1px solid #2b6b46; border-radius:10px; padding:8px 12px;
+  }
+  .hud b{color:#ffe9a8}
+  .hud .sep{color:#3f7a58}
+  .smallbtn{background:#0b1d12; color:#a7f3c9; border:1.5px solid #2b6b46; border-radius:8px; font-family:inherit; font-weight:700; padding:7px 12px; cursor:pointer; font-size:12.5px}
+  .smallbtn:hover{background:#173325}
+  #toast{
+    position:absolute; top:12px; left:50%; transform:translateX(-50%) translateY(-8px);
+    background:rgba(20,40,26,.95); border:1.5px solid var(--lawen); color:#c9f7dd;
+    padding:9px 18px; border-radius:10px; font-size:14px; font-weight:700; opacity:0;
+    transition:opacity .25s, transform .25s; pointer-events:none; text-align:center; max-width:92%; z-index:6;
+  }
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  .overlay{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; text-align:center; padding:22px; background:rgba(6,20,12,.88); border-radius:10px; z-index:7; overflow-y:auto;
+  }
+  .overlay[hidden]{display:none}
+  .overlay h2{margin:0; color:#ffe9a8; font-family:Georgia,serif; font-size:clamp(20px,3.6vw,30px)}
+  .overlay p{margin:0; font-size:14px; line-height:1.65; max-width:560px; color:#d8efe0}
+  .bigbtn{
+    background:#1d4a32; color:#a7f3c9; border:2px solid var(--lawen); border-radius:10px;
+    font-family:inherit; font-weight:800; padding:12px 26px; cursor:pointer; font-size:15px;
+  }
+  .bigbtn:hover{background:#296544}
+  .keys{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; font-size:12px; color:#a9d3ba}
+  .keys kbd{background:#0b1d12; border:1px solid #3f7a58; border-bottom-width:2px; border-radius:5px; padding:1px 7px; font-family:inherit; color:#ffe9a8}
+  .dpad{display:flex; gap:8px; justify-content:center; align-items:center; margin-top:2px; touch-action:none; -webkit-user-select:none; user-select:none}
+  .dpad button{
+    width:58px; height:58px; border-radius:50%; border:2px solid #2b6b46;
+    background:rgba(23,51,37,.95); color:#ffe9a8; font-size:22px; cursor:pointer; font-family:inherit;
+  }
+  .dpad button:active{background:#296544}
+  .dpad .mid{min-width:110px; text-align:center; font-size:12px; line-height:1.35; color:#9fc7ab}
+  aside{display:flex; flex-direction:column; gap:12px; width:min(96vw,340px)}
+  .panel{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid #2b6b46; border-radius:12px; padding:12px 14px}
+  .panel h3{margin:0 0 8px; font-size:13px; letter-spacing:1.6px; color:#ffd97a; text-transform:uppercase}
+  .panel p{font-size:13px; line-height:1.55; margin:6px 0}
+  #stopTitle{font-family:Georgia,serif; font-size:16px; color:#ffe9a8; margin:2px 0 2px; line-height:1.3}
+  #stopSub{font-size:12px; color:#9fc7ab; margin:0 0 8px; font-style:italic}
+  #stopImg{width:100%; height:110px; object-fit:cover; border-radius:8px; border:1px solid #2b6b46; display:none; margin-bottom:8px}
+  #stopTranscript{
+    font-size:13px; line-height:1.6; color:#e6f4ea; background:rgba(0,0,0,.25);
+    border-radius:8px; padding:9px 11px; max-height:150px; overflow-y:auto; margin:8px 0;
+  }
+  .audiocontrols{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  .abtn{
+    background:#1d4a32; color:#a7f3c9; border:1.5px solid var(--lawen); border-radius:8px;
+    font-family:inherit; font-weight:700; padding:8px 13px; cursor:pointer; font-size:13px;
+  }
+  .abtn:hover{background:#296544}
+  .abtn:disabled{opacity:.45; cursor:default}
+  .abtn.primary{background:var(--accent); border-color:#ffe9a8; color:#14281c}
+  .abtn.primary.pulse{animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,182,76,.7)}50%{box-shadow:0 0 0 9px rgba(232,182,76,0)}}
+  #audioProgWrap{height:8px; background:#0b1d12; border:1px solid #2b6b46; border-radius:99px; overflow:hidden; margin:8px 0 4px}
+  #audioProg{height:100%; width:0%; background:linear-gradient(90deg,var(--lawen),var(--accent)); transition:width .3s}
+  #audioMeta{font-size:11.5px; color:#8fb89d}
+  #stopTrivia{font-size:12.5px; line-height:1.55; color:#ffe1a8; background:rgba(232,182,76,.10); border-left:3px solid var(--accent); padding:7px 10px; border-radius:0 8px 8px 0; margin:8px 0 0}
+  #stopTips{font-size:12px; line-height:1.5; color:#a9d3ba; margin:8px 0 0}
+  .stopsrow{display:flex; gap:5px; margin-bottom:8px; flex-wrap:wrap}
+  .stopchip{
+    flex:1; min-width:38px; background:#0b1d12; color:#9fc7ab; border:1.5px solid #2b6b46; border-radius:8px;
+    font-family:inherit; font-weight:700; font-size:11px; padding:6px 2px; cursor:pointer;
+  }
+  .stopchip.active{border-color:var(--accent); color:#ffe9a8}
+  .stopchip.heard{background:#14532d; color:#a7f3c9; border-color:var(--lawen)}
+  .animals{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+  .animalbtn{
+    display:flex; align-items:center; gap:8px; text-align:left; cursor:pointer;
+    background:rgba(0,0,0,.28); border:1.5px solid #2b6b46; border-radius:10px; padding:8px 10px; color:var(--cream); font-family:inherit;
+  }
+  .animalbtn:hover{border-color:var(--accent)}
+  .animalbtn.sel{border-color:var(--accent); background:rgba(232,182,76,.14)}
+  .animalbtn .em{font-size:24px}
+  .animalbtn .nm{font-weight:800; font-size:13px}
+  .animalbtn .ds{display:block; font-size:10.5px; color:#9fc7ab; line-height:1.35}
+  .animalbtn .done{margin-left:auto; color:var(--lawen); font-weight:800}
+  .foot{max-width:1060px; margin:16px auto 0; text-align:center; font-size:11.5px; color:#7fa891; line-height:1.7}
+  .foot a{color:#a7f3c9}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1>🚦 Lento por la Fauna</h1>
+  <p>Ayuda a los animales del **Parque Nacional Patagonia** a cruzar la carretera… ¡y el río Baker!</p>
+  <p class="by">Inspirado en Cross That Road · Audioguía: «Avistamiento de fauna en el Parque Nacional Patagonia» · Equipo El Viaje — interpretaciondelpatrimonio.cl</p>
+</div>
+
+<div class="layout">
+  <div class="stage-wrap">
+    <div class="hud" aria-live="polite">
+      <span>❤️ <b id="hudLives">3</b> vidas</span><span class="sep">|</span>
+      <span>🏁 Cruces: <b id="hudCross">0</b></span><span class="sep">|</span>
+      <span>⭐ <b id="hudScore">0</b> pts</span><span class="sep">|</span>
+      <span>🐾 <b id="hudAnimal">Guanaco</b></span><span class="sep">|</span>
+      <span>🎧 <b id="hudStops">0 / 7</b></span><span class="sep">|</span>
+      <span>⏱ <b id="hudTime">0:00</b></span>
+      <span style="margin-left:auto; display:flex; gap:6px; flex-wrap:wrap">
+        <button class="smallbtn" id="btnPause" title="Pausar / seguir">⏸</button>
+        <button class="smallbtn" id="btnSound" title="Sonido">🔊</button>
+        <button class="smallbtn" id="btnRestart" title="Reiniciar">↺</button>
+      </span>
+    </div>
+
+    <div class="stage">
+      <canvas id="game" width="720" height="640" tabindex="0" aria-label="Juego Lento por la Fauna. Usa las flechas para saltar y cruzar la carretera."></canvas>
+      <div id="toast" role="status"></div>
+      <div class="overlay" id="ovStart">
+        <div style="font-size:42px">🦙🦌🐦🦊🐆</div>
+        <h2>Lento por la Fauna</h2>
+        <p><b>🧙 Tu misión:</b><br>1️⃣ Elige un animal de la guía<br>2️⃣ Cruza la carretera y el río sin que te toquen 🚗<br>3️⃣ Cruza con los 5 animales 🏆</p>
+        <p style="font-size:12.5px; color:#a9d3ba">En el parque real se maneja lento: los animales cruzan cuando menos lo esperas. Acá, tú los guías saltito a saltito.</p>
+        <button class="bigbtn" id="btnStart">✨ Comenzar a cruzar</button>
+        <div class="keys">
+          <span><kbd>↑↓←→</kbd> / <kbd>WASD</kbd> saltar</span>
+          <span>📱 <kbd>desliza</kbd> o botones</span>
+          <span><kbd>Espacio</kbd> escuchar parada</span>
+        </div>
+      </div>
+      <div class="overlay" id="ovWin" hidden>
+        <div style="font-size:42px">🏆🦙🌊</div>
+        <h2>¡Los 5 cruzaron sanos y salvos!</h2>
+        <p id="winStats">—</p>
+        <p>Guanaco, huemul, choique, zorro y puma llegaron al otro lado. Como dice la audioguía: aquí, observar también es conservar.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center">
+          <button class="bigbtn" id="btnKeepPlaying">Seguir jugando</button>
+          <button class="bigbtn" id="btnPlayAgain">Jugar de nuevo</button>
+          <a class="bigbtn" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.interpretaciondelpatrimonio.cl/tour/tour-pn-patagonia-fauna">🎧 Audioguía original</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dpad" aria-label="Controles táctiles">
+      <button data-dir="left" aria-label="Saltar a la izquierda">◀</button>
+      <div class="mid"><span id="dpadAnimal">🦙 Guanaco</span><br><span style="color:#8fb89d">salta con las flechas</span></div>
+      <button data-dir="up" aria-label="Saltar hacia adelante (cruzar)">▲</button>
+      <button data-dir="down" aria-label="Saltar hacia atrás">▼</button>
+      <button data-dir="right" aria-label="Saltar a la derecha">▶</button>
+    </div>
+  </div>
+
+  <aside>
+    <section class="panel" aria-label="Elige tu animal">
+      <h3>🐾 Elige tu animal</h3>
+      <div class="animals" id="animals"></div>
+      <p style="font-size:11.5px;color:#8fb89d">Cada animal tiene su parada en la audioguía: al elegirlo, su relato queda listo para escuchar.</p>
+    </section>
+
+    <section class="panel" aria-label="Audioguía">
+      <h3>🎧 Audioguía · El Viaje Por Chile</h3>
+      <div class="stopsrow" id="stopChips"></div>
+      <img id="stopImg" alt="" loading="lazy">
+      <h4 id="stopTitle">Centro de Visitantes</h4>
+      <p id="stopSub"></p>
+      <div id="stopTranscript">El relato aparecerá aquí. Pulsa <b>▶ Escuchar</b> para oírlo con voz IA en español.</div>
+      <div id="audioProgWrap"><div id="audioProg"></div></div>
+      <div class="audiocontrols">
+        <button class="abtn primary pulse" id="btnPlayStop">▶ Escuchar parada</button>
+        <button class="abtn" id="btnPauseStop" disabled>⏸ Pausa</button>
+        <button class="abtn" id="btnStopStop" disabled>■ Detener</button>
+        <span id="audioMeta"></span>
+      </div>
+      <p id="stopTrivia"></p>
+      <p id="stopTips"></p>
+      <p style="margin:8px 0 0"><a id="stopBioLink" class="abtn" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://www.inaturalist.org/observations">🌿 Ver biodiversidad de esta zona ↗</a></p>
+      <p id="stopExternalWrap" style="margin:8px 0 0;display:none"><a class="abtn primary" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://www.interpretaciondelpatrimonio.cl/tour/tour-pn-patagonia-fauna">🎧 Escuchar en la audioguía original ↗</a></p>
+      <p style="font-size:11px;color:#8fb89d;margin:6px 0 0">Si no se oye, revisa que el teléfono no esté en modo silencio 📳</p>
+    </section>
+
+    <section class="panel" aria-label="Misión">
+      <h3>📜 Tu misión</h3>
+      <div id="objectives"></div>
+      <p style="font-size:11.5px;color:#8fb89d">Tip de la ruta: en la platina del medio los conductores frenan por la fauna 🚗🐾</p>
+    </section>
+  </aside>
+</div>
+
+<p class="foot">
+  Juego fan-made con fines educativos, inspirado en Cross That Road (Minijuegos). Guiones, fotos y datos: audioguía «Avistamiento de fauna en el Parque Nacional Patagonia» del Equipo El Viaje Por Chile — <a href="https://www.interpretaciondelpatrimonio.cl/tour/tour-pn-patagonia-fauna" target="_blank" rel="noopener">interpretaciondelpatrimonio.cl</a> (fotos Wikimedia Commons).<br>
+  Entradas y horarios oficiales: <a href="https://www.pasesparques.cl" target="_blank" rel="noopener">pasesparques.cl</a> (CONAF) · <a href="https://www.conaf.cl/parque_nacionales/parque-nacional-patagonia" target="_blank" rel="noopener">Parque Nacional Patagonia</a>.
+</p>
+
+<script src="juego-lento-fauna.js"></script>
+</html>

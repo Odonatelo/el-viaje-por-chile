@@ -22,6 +22,7 @@ interface GamePopupProps {
  *   { type: 'felinos-chile-game', event: 'win' }
  *   { type: 'mago-botica-uach-game', event: 'win' } (Jardín Botánico UACh)
  *   { type: 'ramal-conecta-game', event: 'win' } (Ramal Talca–Constitución)
+ *   { type: 'lento-fauna-game', event: 'win' } (PN Patagonia)
  * para marcar la parada como completada.
  */
 export const GamePopup: React.FC<GamePopupProps> = ({
@@ -46,7 +47,7 @@ export const GamePopup: React.FC<GamePopupProps> = ({
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin) return;
       const data = e.data as { type?: string; event?: string } | null;
-      if ((data?.type === 'felinos-chile-game' || data?.type === 'mago-botica-uach-game' || data?.type === 'ramal-conecta-game') && data.event === 'win') onWin?.();
+      if ((data?.type === 'felinos-chile-game' || data?.type === 'mago-botica-uach-game' || data?.type === 'ramal-conecta-game' || data?.type === 'lento-fauna-game') && data.event === 'win') onWin?.();
     };
     document.addEventListener('keydown', onKey);
     window.addEventListener('message', onMessage);
