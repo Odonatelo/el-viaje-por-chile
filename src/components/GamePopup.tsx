@@ -108,6 +108,7 @@ export const GamePopup: React.FC<GamePopupProps> = ({
               className="absolute inset-0 w-full h-full"
               src={src}
               title={title}
+              allow="autoplay"
               allowFullScreen
             />
           )}

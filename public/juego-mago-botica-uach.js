@@ -228,14 +228,33 @@ function pickVoice(){
   return vs.find(v=>/es[-_]cl/i.test(v.lang)) || vs.find(v=>/^es/i.test(v.lang)) || null;
 }
 if (window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{};
+let ttsPrimed=false;
+function primeSpeech(){
+  // Desbloquea la voz de Chrome/iOS en el primer gesto (click/touch); sin esto,
+  // en algunos móviles la síntesis dentro del iframe nunca suena.
+  if (ttsPrimed || !("speechSynthesis" in window)) return;
+  try{
+    const pu=new SpeechSynthesisUtterance(" ");
+    pu.volume=0; pu.rate=2;
+    speechSynthesis.speak(pu);
+    ttsPrimed=true;
+  }catch(e){}
+}
+function showSpeechFallback(){
+  const w=document.getElementById("stopExternalWrap");
+  if (w) w.style.display="block";
+  toast("🔇 Tu navegador bloqueó la voz en esta ventana. Ábrela en la audioguía original 👇");
+}
 function speakStop(stop){
-  if (!("speechSynthesis" in window)){ toast("Este navegador no tiene síntesis de voz; lee el guión en el panel."); return; }
-  speechSynthesis.cancel();
+  if (!("speechSynthesis" in window)){ toast("Este navegador no tiene síntesis de voz; lee el guión en el panel."); showSpeechFallback(); return; }
+  primeSpeech();
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(stop.transcript);
   u.lang = "es-CL";
   const v = pickVoice(); if (v) u.voice = v;
   u.rate = 1.02; u.pitch = 1.0;
   currentUtter = u; ttsPlaying = true; ttsPaused = false;
+  let uStarted=false;
   const t0 = Date.now();
   const prog = document.getElementById("audioProg");
   clearInterval(ttsTimer);
@@ -244,12 +263,25 @@ function speakStop(stop){
     const el=(Date.now()-t0)/1000;
     prog.style.width = Math.min(100, el/stop.durationSeconds*100)+"%";
   },250);
-  u.onend = ()=>{ finishUtterance(stop,true); };
-  u.onerror = ()=>{ finishUtterance(stop,false); };
+  u.onstart = ()=>{ uStarted=true; };
+  u.onend = ()=>{ if (currentUtter===u) finishUtterance(stop,true); };
+  u.onerror = (e)=>{
+    if (currentUtter!==u) return;
+    finishUtterance(stop,false);
+    if (!e || !e.error || (e.error!=="interrupted" && e.error!=="canceled")) showSpeechFallback();
+  };
   speechSynthesis.speak(u);
   setAudioUI("playing");
   document.getElementById("audioMeta").textContent = `Voz IA: ${stop.voiceName} (original) · ${stop.durationSeconds}s`;
   blip(660,0.1);
+  // Watchdog: si a los 2,5 s la voz nunca partió, el navegador la bloqueó (iframe/móvil)
+  setTimeout(()=>{
+    if (currentUtter!==u || !ttsPlaying || uStarted) return;
+    if (!speechSynthesis.speaking && !speechSynthesis.pending){
+      stopSpeech();
+      showSpeechFallback();
+    }
+  }, 2500);
 }
 function finishUtterance(stop, completed){
   clearInterval(ttsTimer); ttsPlaying=false; ttsPaused=false;
@@ -903,6 +935,7 @@ function setCurrentStop(id, fromWalk){
   document.getElementById("stopTrivia").textContent = "💡 "+s.trivia;
   document.getElementById("stopTips").textContent = "🥾 "+s.tips;
   document.getElementById("stopBioLink").href = `https://www.inaturalist.org/observations?lat=${s.lat}&lng=${s.lng}&radius=${s.order===2?1:2}${s.order===2?"&iconic_taxa=Plantae":""}`;
+  document.getElementById("stopExternalWrap").style.display="none";
   const img=document.getElementById("stopImg");
   img.src=s.img; img.alt=s.imgCaption; img.style.display="block"; img.onerror=()=>{img.style.display="none";};
   document.getElementById("audioMeta").textContent = `Voz IA original: ${s.voiceName} · ${s.durationSeconds}s · radio parada: ${s.triggerRadiusMeters} m`;
@@ -999,6 +1032,7 @@ window.addEventListener("keyup",e=>{ keys[e.code]=false; });
 // Joystick táctil: arrastrar en el lienzo mueve al mago en esa dirección (tap corto = caminar allí)
 cv.addEventListener("pointerdown", e=>{
   if (e.pointerType==="mouse" && e.button!==0) return;
+  primeSpeech();
   const r=cv.getBoundingClientRect(), k=cv.width/r.width;
   joy={id:e.pointerId, x0:e.clientX, y0:e.clientY, dx:0, dy:0, t:performance.now(),
        cx0:(e.clientX-r.left)*k, cy0:(e.clientY-r.top)*k, cx:(e.clientX-r.left)*k, cy:(e.clientY-r.top)*k, k};
@@ -1046,6 +1080,7 @@ document.getElementById("dpadAct").addEventListener("click",action);
 // ---------- Botones ----------
 document.getElementById("btnStart").addEventListener("click",()=>{
   G.started=true;
+  primeSpeech();
   document.getElementById("ovStart").hidden=true;
   cv.focus({preventScroll:true});
   setCurrentStop("stop-botanico-entrada-1", false);
