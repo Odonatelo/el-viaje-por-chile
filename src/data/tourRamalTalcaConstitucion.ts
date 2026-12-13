@@ -349,6 +349,45 @@ export const tourRamalTalcaConstitucion: Tour = {
       tips: 'En Constitución puedes almorzar en los restaurantes de la costanera y, si el día acompaña, subir a los miradores de la zona alta para ver la barra del Maule desde el cerro. El regreso a Talca suele tener su última salida en la tarde: confirma el horario al llegar.',
       trivia: '¿Sabías que todo el ramal fue declarado Monumento Histórico Nacional? La protección incluye la línea, las estaciones y el propio buscarril. Es una de las pocas veces en que se resguarda al tren, a la vía y a la forma de viajar completa. Así, el patrimonio no es solo un objeto, sino toda una experiencia.',
       estimatedStayMinutes: 30
+    },
+    {
+      id: 'stop-ramal-juego-8',
+      order: 8,
+      title: 'Juega en el Ramal: conecta Talca con el Pacífico',
+      subtitle: 'Un juego de trenes para tender la vía estación a estación',
+      category: 'history',
+      location: {
+        lat: -35.4272,
+        lng: -71.6652,
+        address: 'Parada lúdica virtual: se juega desde cualquier lugar del recorrido'
+      },
+      triggerRadiusMeters: 60,
+      narrativeText: 'Has recorrido los 88 kilómetros del ramal: viñedos de Corinto, paraderos del secano, el pueblo del poeta y el cruce del Maule. Para cerrar el viaje jugando, te invitamos a tender la vía tú mismo: arrastra entre estación y estación —Talca, Corinto, Curtiduría, González Bastías, Pichamán, Maquehua— hasta cruzar el puente y llegar a Constitución. El buscarril lleva pasajeros automáticamente: gana pasajes, compra un segundo tren y mejora los andenes, mientras escuchas los relatos de esta audioguía sin salir del juego.',
+      images: [
+        {
+          id: 'img-ramal-juego-portada',
+          url: '/images/ramal-conecta-portada.png',
+          caption: 'Portada del juego Ramal Conecta · Talca–Constitución',
+          isPrimary: true
+        },
+        {
+          id: 'img-ramal-juego-buscarril',
+          url: 'https://upload.wikimedia.org/wikipedia/commons/7/7f/Coche_Motor_Ferrostaal_01.jpg',
+          caption: 'El buscarril Ferrostaal azul y blanco, el personaje que recorre el ramal',
+          isPrimary: false
+        }
+      ],
+      documents: [],
+      game: {
+        src: '/juego-ramal-conecta.html?embed=1',
+        title: 'Ramal Conecta · Talca–Constitución',
+        ctaLabel: 'Jugar: Ramal Conecta',
+        description: 'Tiende la vía estación a estación de Talca a Constitución, lleva pasajeros en el buscarril, gana $ para comprar trenes y mejoras, y escucha las 7 paradas de esta audioguía sin salir del juego.'
+      },
+      biodiversityWidget: { enabledByDefault: true, radiusKm: 2 },
+      tips: 'Arrastra entre estaciones para construir (o toca dos vecinas). En el ramal real, revisa horarios en EFE: el servicio funciona por la mañana y el viaje completo dura cerca de tres horas.',
+      trivia: '¿Sabías que todo el ramal fue declarado Monumento Histórico Nacional en 2024, línea, estaciones y buscarril incluidos? Es uno de los últimos trenes patrimoniales del mundo que aún transporta pasajeros a diario.',
+      estimatedStayMinutes: 5
     }
   ]
 };
