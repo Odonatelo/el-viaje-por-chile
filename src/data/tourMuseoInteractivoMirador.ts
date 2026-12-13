@@ -42,7 +42,7 @@ export const tourMuseoInteractivoMirador: Tour = {
       name: 'Dossier: Historia del Museo Interactivo Mirador.pdf',
       type: 'guide',
       url: '/pdf/doc-mim-historia.pdf',
-      size: '72 KB',
+      size: '43 KB',
       description: 'Del Centro Interactivo de Ciencias de 1996 al museo de 2000: arquitectura, fundación y los hitos de un museo que nació para ser tocado.'
     },
     {
@@ -50,7 +50,7 @@ export const tourMuseoInteractivoMirador: Tour = {
       name: 'Guía Rápida de Salas y Experiencias MIM.pdf',
       type: 'pdf',
       url: '/pdf/doc-mim-salas.pdf',
-      size: '66 KB',
+      size: '43 KB',
       description: 'Mapa de las salas del museo y del parque, con las edades recomendadas y las experiencias imperdibles de cada sector.'
     }
   ],

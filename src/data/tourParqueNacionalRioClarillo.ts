@@ -42,7 +42,7 @@ export const tourParqueNacionalRioClarillo: Tour = {
       name: 'Dossier: Parque Nacional Río Clarillo.pdf',
       type: 'guide',
       url: '/pdf/doc-rio-clarillo-parque.pdf',
-      size: '68 KB',
+      size: '39 KB',
       description: "Historia de la protección del bosque esclerófilo de Pirque, las 13 134 hectáreas y el rol del parque como primera área silvestre protegida metropolitana."
     },
     {
@@ -50,7 +50,7 @@ export const tourParqueNacionalRioClarillo: Tour = {
       name: 'Guía de Senderos: Jorquera, Arboretum y Trikau.pdf',
       type: 'pdf',
       url: '/pdf/doc-rio-clarillo-senderos.pdf',
-      size: '72 KB',
+      size: '39 KB',
       description: 'Descripción de los senderos del parque, sus dificultades y la práctica del baño de bosque (shinrin-yoku) estación por estación.'
     }
   ],

@@ -42,7 +42,7 @@ export const tourParqueNacionalChiloeTurberas: Tour = {
       name: 'Dossier: Parque Nacional Chiloé y sus senderos.pdf',
       type: 'guide',
       url: '/pdf/doc-chiloe-parque.pdf',
-      size: '74 KB',
+      size: '40 KB',
       description: "Historia del parque (DS 734 de 1982), las 42 567 hectáreas, el sector Cucao y los senderos El Tepual y Dunas–Playa Cucao."
     },
     {
@@ -50,7 +50,7 @@ export const tourParqueNacionalChiloeTurberas: Tour = {
       name: 'Guía: Tepuales y Turberas de Sphagnum.pdf',
       type: 'pdf',
       url: '/pdf/doc-chiloe-turberas.pdf',
-      size: '70 KB',
+      size: '40 KB',
       description: 'Diferencia entre el bosque pantanoso de tepú y la turbera de Sphagnum magellanicum, con las claves para recorrerlos sin dañarlos.'
     }
   ],

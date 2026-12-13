@@ -38,7 +38,7 @@ export const tourFelinosChile: Tour = {
       name: 'Guía de Campo: Los 4 Felinos Silvestres de Chile.pdf',
       type: 'guide',
       url: '/pdf/doc-guia-felinos.pdf',
-      size: '72 KB',
+      size: '21 KB',
       description: 'Fichas de campo del puma, gato andino, güiña y colocolo: identificación, huellas, hábitat y estatus de conservación.'
     },
     {
@@ -46,7 +46,7 @@ export const tourFelinosChile: Tour = {
       name: 'Protocolo de Avistamiento Responsable de Pumas (Reserva de la Biósfera Torres del Paine).pdf',
       type: 'pdf',
       url: '/pdf/doc-protocolo-avistamiento.pdf',
-      size: '68 KB',
+      size: '21 KB',
       description: 'Buenas prácticas de distancia, silencio y comportamiento acordadas por la municipalidad, Panthera, TNC, Legacy Fund y SERNATUR.'
     }
   ],

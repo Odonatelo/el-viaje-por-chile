@@ -42,7 +42,7 @@ export const tourRamalTalcaConstitucion: Tour = {
       name: 'Dossier: Historia del Ramal Talca–Constitución.pdf',
       type: 'guide',
       url: '/pdf/doc-ramal-historia.pdf',
-      size: '88 KB',
+      size: '39 KB',
       description: 'Línea de tiempo del ramal: del primer tramo de 1892 al Monumento Histórico Nacional, con el detalle de las 18 estaciones y paraderos del recorrido.'
     },
     {
@@ -50,7 +50,7 @@ export const tourRamalTalcaConstitucion: Tour = {
       name: 'Ficha Técnica: Buscarril Ferrostaal SB-56.pdf',
       type: 'pdf',
       url: '/pdf/doc-buscarril-ferrostaal.pdf',
-      size: '64 KB',
+      size: '25 KB',
       description: 'Características del buscarril alemán que recorre el ramal desde la década de 1960 y consejos para viajar cómodo en sus asientos de madera.'
     }
   ],
@@ -362,7 +362,7 @@ export const tourRamalTalcaConstitucion: Tour = {
         address: 'Parada lúdica virtual: se juega desde cualquier lugar del recorrido'
       },
       triggerRadiusMeters: 60,
-      narrativeText: 'Has recorrido los 88 kilómetros del ramal: viñedos de Corinto, paraderos del secano, el pueblo del poeta y el cruce del Maule. Un poco de historia: el primer tramo se construyó en 1892 y el tren llegó al mar hacia 1915, con el puente sobre el Maule. Esos 88 km de vía métrica sobrevivieron al cierre de casi todos los ramales del país y en 2024 fueron declarados Monumento Histórico Nacional; hoy el buscarril Ferrostaal, de los años sesenta, sigue siendo parte viva del transporte local. Para cerrar el viaje jugando, te invitamos a tender la vía tú mismo: arrastra entre estación y estación —Talca, Corinto, Curtiduría, González Bastías, Pichamán, Maquehua— hasta cruzar el puente y llegar a Constitución. El buscarril lleva pasajeros automáticamente: gana pasajes, compra un segundo tren y mejora los andenes, mientras escuchas los relatos de esta audioguía sin salir del juego.',
+      narrativeText: 'Has recorrido los 88 kilómetros del ramal: viñedos de Corinto, paraderos del secano, el pueblo del poeta y el cruce del Maule. Un poco de historia: el primer tramo se construyó en 1892 y el tren llegó al mar hacia 1915, con el puente sobre el Maule. Esos 88 km de vía métrica sobrevivieron al cierre de casi todos los ramales del país y en 2007 fueron declarados Monumento Histórico Nacional (Decreto 1030); hoy el buscarril Ferrostaal, de los años sesenta, sigue siendo parte viva del transporte local. Para cerrar el viaje jugando, te invitamos a tender la vía tú mismo: arrastra entre estación y estación —Talca, Corinto, Curtiduría, González Bastías, Pichamán, Maquehua— hasta cruzar el puente y llegar a Constitución. El buscarril lleva pasajeros automáticamente: gana pasajes, compra un segundo tren y mejora los andenes, mientras escuchas los relatos de esta audioguía sin salir del juego.',
       images: [
         {
           id: 'img-ramal-juego-portada',
