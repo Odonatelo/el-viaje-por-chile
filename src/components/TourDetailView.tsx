@@ -31,6 +31,7 @@ import {
   Radio,
   QrCode,
   ExternalLink,
+  BookOpen,
   LayoutList,
   X,
   Route
@@ -730,8 +731,36 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
             </div>
           )}
 
+          {/* Publicidad Tienda El Viaje: producto destacado (reemplaza la sección de documentos) */}
+          {tour.featuredProduct && (
+            <div className="bg-white rounded-3xl p-5 shadow-sm border border-[#E4D8BF] space-y-3">
+              <h3 className="text-xs font-bold text-[#14281C] uppercase tracking-wider flex items-center gap-1.5 font-['Cormorant_Garamond',Georgia,serif]">
+                <BookOpen className="w-4 h-4 text-[#B04E2A]" />
+                Guía de campo destacada · Tienda El Viaje
+              </h3>
+              <a
+                href={tour.featuredProduct.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col sm:flex-row gap-4 p-3 rounded-xl bg-[#F6F1E5] hover:bg-[#EEE6D3] border border-[#E4D8BF] transition-colors group"
+              >
+                <div className="shrink-0 mx-auto sm:mx-0 w-36 sm:w-32 aspect-[4/5] rounded-lg overflow-hidden bg-white border border-[#E4D8BF]">
+                  <img src={tour.featuredProduct.image} alt={tour.featuredProduct.name} className="w-full h-full object-contain" loading="lazy" />
+                </div>
+                <div className="min-w-0 flex flex-col">
+                  <p className="text-sm font-bold text-slate-900 group-hover:text-[#B04E2A]">{tour.featuredProduct.name}</p>
+                  <p className="text-xs text-slate-600 leading-relaxed mt-1">{tour.featuredProduct.description}</p>
+                  <span className="mt-auto pt-3 inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-lg bg-[#B04E2A] text-white text-xs font-bold">
+                    Ver en Tienda El Viaje{tour.featuredProduct.price ? ` · ${tour.featuredProduct.price}` : ''}
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </a>
+            </div>
+          )}
+
           {/* Downloadable Documents */}
-          {tour.generalDocuments && tour.generalDocuments.length > 0 && (
+          {!tour.featuredProduct && tour.generalDocuments && tour.generalDocuments.length > 0 && (
             <div className="bg-white rounded-3xl p-5 shadow-sm border border-[#E4D8BF] space-y-3">
               <h3 className="text-xs font-bold text-[#14281C] uppercase tracking-wider flex items-center gap-1.5 font-['Cormorant_Garamond',Georgia,serif]">
                 <FileText className="w-4 h-4 text-[#B04E2A]" />

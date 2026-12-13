@@ -50,6 +50,13 @@ export const tourFelinosChile: Tour = {
       description: 'Buenas prácticas de distancia, silencio y comportamiento acordadas por la municipalidad, Panthera, TNC, Legacy Fund y SERNATUR.'
     }
   ],
+  featuredProduct: {
+    name: 'Chile Nativo: La naturaleza de su evolución',
+    description: 'Guía desplegable de bolsillo sobre evolución y biodiversidad chilena: mapas de biorregiones, Gondwana y los Andes, y 50 especies nativas ilustradas.',
+    price: '$5.000',
+    url: 'https://www.tiendaelviaje.cl/chile-nativo-la-naturaleza-de-su-evolucion-el-viaje',
+    image: 'https://images.jumpseller.com/store/el-viaje/30109669/Your_paragraph_text__1_.png?1748892767'
+  },
   stops: [
     {
       id: 'stop-felinos-lauca-1',

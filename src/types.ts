@@ -127,6 +127,14 @@ export interface TourRoute {
   coverImage?: string;
 }
 
+export interface TourFeaturedProduct {
+  name: string;
+  description: string;
+  price?: string;
+  url: string;
+  image: string;
+}
+
 export interface Tour {
   id: string;
   title: string;
@@ -146,6 +154,7 @@ export interface Tour {
   authorEmail?: string;
   socialLinks: SocialLinks;
   generalDocuments: TourDocument[];
+  featuredProduct?: TourFeaturedProduct;
   stops: TourStop[];
   routes?: TourRoute[];
   wikilocRoutes?: Array<{ name: string; url: string }>;
