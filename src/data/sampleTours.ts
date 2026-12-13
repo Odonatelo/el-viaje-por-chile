@@ -1519,6 +1519,7 @@ const tours: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 88,
           voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          url: '/audio/narraciones/stop-chiloe-1.mp3',
           transcript: 'Estás en el borde costero de Castro, frente a los palafitos de Gamboa. Antes de mirar las fachadas de colores, mira el suelo: bajo tus pies, la marea acaba de descubrir el fondo. En Chiloé, la diferencia entre marea alta y baja puede superar los seis metros.\n\n—Aquí uno pesca desde el balcón cuando el agua sube. Cuando baja, se camina por abajo.\n\nLos palafitos se construyeron sobre pilotes de maderas duras, luma y ciprés de las Guaitecas, anclados al fondo marino. Así, la casa queda a salvo de la marea y del suelo blando. Durante generaciones, familias de pescadores vivieron sobre el agua: la lancha amarrada al pie de la escalera, la ropa tendida al viento y el fuego encendido en la cocina.\n\n—La madera aguanta, pero hay que cuidarla. Cada cierto tiempo se cambian los pilotes.\n\nCastro creció de espaldas al agua y de cara al agua a la vez. Los palafitos son la estampa más célebre de Chiloé, pero también son una solución práctica: una casa que sube con la marea sin mojarse.\n\nCamina por la pasarela y observa los balcones, las escaleras y los colores. Piensa que cada casa fue construida por carpinteros que conocían el bosque y el mar. Antes de irte, mira cómo cambia el paisaje según la hora: la misma calle puede ser playa o canal.'
         },
         images: [
@@ -1555,6 +1556,7 @@ const tours: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 75,
           voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          url: '/audio/narraciones/stop-chiloe-2.mp3',
           transcript: 'Estás frente a la Plaza de Armas de Castro, delante de la iglesia de San Francisco. Levanta la vista hasta la torre: está cubierta de tejuelas y pintada de fucsia. Es la iglesia de madera más grande de Chiloé.\n\n—Todo esto es madera. No hay piedra que sostenga la torre.\n\nEl templo fue proyectado a inicios del siglo XX por el arquitecto italiano Eduardo Provasoli. Él trajo las formas del gótico europeo y las puso en manos de la carpintería chilota: maderas nobles unidas a caja y espiga, y un techo de tejuelas que protege la nave.\n\nEn el año 2000, la Unesco inscribió dieciséis iglesias de madera de Chiloé en la Lista del Patrimonio Mundial. No protegió solo cada templo: reconoció un sistema de fe, comunidad y trabajo en madera que sigue vivo.\n\n—Aquí se celebra, se reza y también se arregla el techo entre todos.\n\nEntra si está abierta y mira la altura de la nave. Después rodea el templo por el pasaje Gamboa: desde ahí, la torre fucsia y los palafitos aparecen en la misma postal. La iglesia no está sola: pertenece a un pueblo que la construyó y la mantiene.'
         },
         images: [
@@ -1589,6 +1591,7 @@ const tours: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 91,
           voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          url: '/audio/narraciones/stop-chiloe-mercado-castro.mp3',
           transcript: 'Estás en el Mercado Municipal de Castro, en la calle Eusebio Lillo, a pocas cuadras de la plaza. Sube al segundo piso y detente un momento antes de mirar las vitrinas. Escucha: la cuchara golpea la olla, el vapor sube, alguien ofrece una mesa libre.\n\n—Pase, joven. Hoy hay curanto en olla, con cholga, almeja, pollo, cerdo y papa. Y milcao, recién hecho.\n\nEl mercado es una de las despensas del archipiélago. Aquí llegan papas nativas, cholgas, almejas, luche y hortalizas de las huertas cercanas. En las cocinerías, el curanto también se sirve en olla: los mismos mariscos, carnes y papas del curanto al hoyo, cocinados por capas, con un caldo que se bebe al final.\n\nPide un plato y mira lo que trae. Busca una papa de color, un trozo de milcao y algo que venga del mar. El milcao mezcla papa rallada y papa cocida; el chapalele, papa y harina. Ninguno se parece a lo que comiste antes.\n\n—¿Quiere probar la papa con piel? Así se siente el sabor.\n\nAntes de irte, pregunta qué producto está en su mejor momento este mes. La respuesta cambia con la marea, con la lluvia y con la estación. Ahí empieza el viaje: una mesa puede contar cómo se trabaja la tierra y cómo se espera el mar.',
           transcriptHighlights: [
             'mercado de Castro',
@@ -1629,6 +1632,7 @@ const tours: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 85,
           voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          url: '/audio/narraciones/stop-chiloe-curanto-nercon.mp3',
           transcript: 'Estás en Nercón, a unos cinco kilómetros al sur de Castro, junto a la iglesia de Nuestra Señora de Gracia. Si hay curanto, el olor aparece antes que la mesa: leña, tierra húmeda y hojas verdes calentándose.\n\n—El hoyo se prepara desde temprano. Se calientan las piedras al fuego y se van acomodando.\n\nEl curanto se cocina en un hoyo con piedras que se calientan hasta ponerse al rojo. Sobre ellas se ponen mariscos, carnes, papas, milcaos y chapaleles, separados por capas de hojas de pangue o nalca. Todo se cubre con tierra y ramas. El vapor hace el resto.\n\nAbrir el hoyo es el momento que reúne a la familia y a los vecinos. Se retiran las hojas con cuidado, y el aroma sale de golpe.\n\n—Ya está. Sirva no más, sin apuro.\n\nPregunta cuánto tiempo estuvo tapado y qué ingredientes trajo cada casa. El curanto no se prepara para una persona: es una comida de minga, de trabajo compartido y de visita. Si no alcanzas a probarlo aquí, busca una cocinería que lo sirva en olla y guarda la diferencia para el final del viaje.\n\nAntes de irte, mira la iglesia y el bosque alrededor: la madera, el fuego y la huerta son parte de la misma cocina.',
           transcriptHighlights: [
             'Nercón',
@@ -1669,6 +1673,7 @@ const tours: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 80,
           voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          url: '/audio/narraciones/stop-chiloe-3.mp3',
           transcript: 'Estás en la plaza de Dalcahue, frente a la iglesia parroquial. Su fachada blanca de arcos y su torre de madera miran al canal que separa la Isla Grande de Quinchao.\n\n—La lancha cruza a Quinchao varias veces al día. Aquí todo llega y sale por el agua.\n\nEl templo se levantó a mediados del siglo XIX bajo la influencia de la Compañía de Jesús. Es una de las iglesias de madera inscritas por la Unesco, y su arquitectura mezcla la nave amplia de los jesuitas con la carpintería local.\n\nJunto al templo, la feria del canal muestra la vida del archipiélago: lancheros que descargan mercancía, tejedoras en telar y puestos de curanto, hortalizas y tejidos. No es una feria para turistas: es el mercado donde se abastece el pueblo.\n\n—El curanto se vende por porción. Y la papa, por kilo.\n\nRecorre los puestos y fíjate en lo que cambia con la estación: en invierno aparecen los productos guardados, en verano los frescos. Pregunta de dónde viene lo que compras y quién lo hizo.\n\nAntes de cruzar a Quinchao, mira el movimiento del canal. Dalcahue vive de ese paso: la feria, la iglesia y las lanchas comparten el mismo borde de agua.'
         },
         images: [
@@ -1703,6 +1708,7 @@ const tours: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 76,
           voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          url: '/audio/narraciones/stop-chiloe-cocinerias-dalcahue.mp3',
           transcript: 'Estás en la costanera de Dalcahue, junto a la feria artesanal, mirando el canal que separa la Isla Grande de Quinchao. Antes de pedir, mira las ollas: el humo y el color del caldo dicen qué se cocinó hoy.\n\n—Hay cazuela de cordero con luche. El luche lo lavamos varias veces, para que no quede tan salado.\n\nEn Dalcahue la cocina mira al agua. La cazuela de cordero con luche junta la carne del campo con un alga que se cosecha en la orilla. El curanto, los mariscos y las papas llegan en las mismas lanchas que cruzan a Quinchao.\n\nPregunta de dónde viene el marisco y si el cordero es del campo cercano. Si puedes, prueba un plato de mariscos y otro de cordero: son dos formas de leer el mismo paisaje.\n\n—Si quiere, después cruza a la feria. Ahí están los tejidos y las papas.\n\nCuando termines, camina entre los puestos y mira los tejidos, las papas y las conservas. La comida y la artesanía comparten mesa en este pueblo.\n\nAquí el canal no es solo paisaje: es la despensa que llega cada mañana, y el horario de la lancha también ordena el almuerzo.',
           transcriptHighlights: [
             'costanera de Dalcahue',
@@ -1748,6 +1754,7 @@ const tours: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 75,
           voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          url: '/audio/narraciones/stop-chiloe-achao-mesa.mp3',
           transcript: 'Bajaste de la lancha en Achao, en la isla Quinchao. Camina hasta la plaza. Este fue puerto de intercambio antes que pueblo turístico: aquí llegaban embarcaciones con papas, mariscos y tejidos de las islas vecinas.\n\n—Mire, hoy hay cholga, picoroco y erizo. Todo del día.\n\nHoy el mercado es pequeño, pero la cocina sigue mirando al canal. Busca picorocos, cholgas y erizos cuando sea temporada; pregunta cómo se preparan y con qué papas. En las cocinerías cercanas, el pescado y el marisco se sirven con ensalada de luche o papas cocidas.\n\nAntes de comer, entra a la iglesia de Santa María de Loreto, una de las más antiguas del archipiélago. Su madera y sus naves recuerdan que la fe y la carpintería también organizaron este pueblo.\n\nAl salir, mira las lanchas y piensa en lo que traen: la comida de Achao empieza en el agua y en la huerta de Quinchao.\n\n—Y no se olvide: la última lancha no espera.\n\nSi te quedas hasta la tarde, pregunta a qué hora vuelve la lancha. El canal marca el horario del regreso.',
           transcriptHighlights: [
             'Achao',
@@ -1788,6 +1795,7 @@ const tours: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 77,
           voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          url: '/audio/narraciones/stop-chiloe-papa-nativa.mp3',
           transcript: 'Llegaste a Puqueldón, en la isla Lemuy. Fíjate en los colores de la feria: las papas no son todas iguales. Hay rojas, azules, alargadas y redondas, y cada una tiene su nombre y su sabor.\n\n—Esta es la papa nativa. Se da aquí, con la tierra y el clima de la isla.\n\nEn Chiloé se conservan cientos de variedades de papa nativa. En Puqueldón, la papa es parte de la vida diaria y de las fiestas: la ruta de la papa nativa, los jardines de variedades y las guardianas de semillas mantienen ese conocimiento vivo. El trabajo se hace en minga, con vecinos que colaboran y comparten la comida.\n\nPrueba una papa cocida sola, sin salsa, para sentir la diferencia. Pregunta por el milcao y por el chapalele, y por los platos de invierno, como el yoco del reite.\n\n—En enero hacemos la fiesta. Ahí está la papa en todas sus formas.\n\nSi vienes en enero, busca la fiesta “En Lemuy está la papa”. Si vienes en otra época, pregunta qué se cosechó esta semana. Cada variedad que llega a la mesa guarda una decisión de quien la sembró.',
           transcriptHighlights: [
             'papa nativa',
@@ -1828,6 +1836,7 @@ const tours: Tour[] = [
           type: 'ai_generated',
           durationSeconds: 80,
           voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+          url: '/audio/narraciones/stop-chiloe-chonchi-sabores.mp3',
           transcript: 'Estás en la plaza de Chonchi. Levanta la vista: las casas de tres pisos, con sus balcones y escaleras de madera, son la seña de este pueblo. Aquí la madera también ordena la mesa: despensas, cocinas y huertos se apilan en la ladera.\n\n—La chicha se hace con manzana del huerto. Se majan las manzanas y se dejan fermentar.\n\nChonchi creció entre manzanos y bosque. La manzana se convirtió en chicha y sidra, y la murta en licor y mermelada. En las cocinerías de la plaza y la costanera, el pescado, el cordero y los dulces conviven con esas bebidas.\n\nPregunta cómo se hace la chicha en esta casa y si la manzana es del huerto. En Chiloé, majar la manzana es una faena colectiva: se machaca la fruta en un dornajo de madera, una canoa de una sola pieza, y se deja fermentar.\n\n—Pruebe la murta. Es ácida, pero con azúcar queda distinta.\n\nPrueba una sidra o un licor de murta en pequeña cantidad y acompáñalo con algo salado. El dulce del sur se entiende mejor junto al mar. Antes de volver, asómate a la costanera: el mismo canal que trajo la madera y la manzana sigue moviendo las lanchas.',
           transcriptHighlights: [
             'Chonchi',

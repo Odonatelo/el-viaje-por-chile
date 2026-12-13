@@ -64,6 +64,16 @@
   }
   .hud b{color:#ffe9a8}
   .hud .sep{color:#3f7a58}
+  #guideBar{
+    display:flex; gap:9px; align-items:flex-start;
+    background:linear-gradient(180deg,#2a2110,#1d1a0e); border:1.5px solid var(--accent); border-radius:10px;
+    padding:9px 12px; font-size:12.5px; line-height:1.45; color:#f3e7c3;
+  }
+  #guideBar .guide-ico{font-size:19px; line-height:1.2}
+  #guideBar .guide-main{flex:1; min-width:0}
+  #guideTitle{color:#ffe9a8; font-weight:800}
+  #guideText{color:#e8dcb8}
+  #btnGuideAction{white-space:nowrap}
   .smallbtn{background:#0b1d12; color:#a7f3c9; border:1.5px solid #2b6b46; border-radius:8px; font-family:inherit; font-weight:700; padding:7px 12px; cursor:pointer; font-size:12.5px}
   .smallbtn:hover{background:#173325}
   #toast{
@@ -179,6 +189,12 @@
         <button class="smallbtn" id="btnSound" title="Sonido">🔊</button>
         <button class="smallbtn" id="btnRestart" title="Reiniciar">↺</button>
       </span>
+    </div>
+
+    <div id="guideBar" aria-live="polite">
+      <span class="guide-ico">🧭</span>
+      <div class="guide-main"><b id="guideTitle">▶ Pulsa JUGAR</b><div id="guideText">Te guiaré paso a paso: primero funda tu aldea.</div></div>
+      <button class="smallbtn" id="btnGuideAction" hidden></button>
     </div>
 
     <div class="stage">

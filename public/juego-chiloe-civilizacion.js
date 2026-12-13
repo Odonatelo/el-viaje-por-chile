@@ -200,7 +200,7 @@ const G={
   units:[], villages:[], selected:null, selKind:null,
   explored:new Set(), visible:new Set(),
   unescoSeen:new Set(), gastro:new Set(),
-  currentStop:0, heard:new Set(), sound:true,
+  currentStop:0, heard:new Set(), sound:true, missionVisited:false,
   eventsDone:new Set(), startCol:0, startRow:0
 };
 const UNIT_DEFS={
@@ -552,7 +552,7 @@ function refreshHUD(){
   document.getElementById("hudUnesco").textContent=unescoBuiltCount()+"/16";
   document.getElementById("hudStops").textContent=G.heard.size+" / 9";
   document.getElementById("hudScore").textContent=G.score;
-  renderTech(); renderObjectives(); renderChurchList(); renderGastroList();
+  renderTech(); renderObjectives(); renderChurchList(); renderGastroList(); renderGuide();
 }
 function renderTech(){
   const now=TECHS[G.techIdx];
@@ -602,6 +602,50 @@ function renderObjectives(){
     wrap.appendChild(d);
   }
 }
+function focusTile(r,c){
+  if (view.s<1.45) applyZoom(1.55);
+  view.ox=cv.width/2-(c*TILE+TILE/2)*view.s;
+  view.oy=cv.height/2-(r*TILE+TILE/2)*view.s;
+  clampView();
+}
+function firstOfType(type){ return G.units.find(u=>u.type===type)||null; }
+function guideInfo(){
+  const pob=firstOfType("poblador"), dal=firstOfType("dalca"), mis=firstOfType("misionero");
+  const v0=G.villages[0]||null;
+  const unescoVillage=G.villages.find(v=>v.site)||null;
+  const anyFogon=G.villages.some(v=>v.fogon);
+  const anyIglesia=G.villages.some(v=>v.iglesia);
+  const maxPop=G.villages.reduce((a,v)=>Math.max(a,v.pop),0);
+  if (!G.started) return {title:"▶ Pulsa JUGAR", text:"Al empezar te mostraré, paso a paso, qué tocar primero.", label:"▶ Jugar ahora", act:()=>document.getElementById("btnStart").click()};
+  if (!G.villages.length) return {title:"1 · Funda tu primera aldea", text:pob?"Tu poblador 🧑‍🌾 ya viene seleccionado: pulsa «🛖 Fundar aldea aquí». Si puedes, hazlo junto a un marcador ⛪ UNESCO o cerca de la costa.":"No queda ningún poblador libre: termina el turno y produce uno en tu aldea.", label:pob?"Centrar al poblador":null, act:pob?()=>{ selectUnit(pob,false); focusTile(pob.r,pob.c); }:null};
+  if (G.techsDone.size===0) return {title:"2 · Termina turnos e investiga 🔬", text:"Pulsa ⏭ Fin del turno: cada aldea suma ciencia y producción. La primera meta es Cerámica huilliche; con el Enfoque 🔬 Ciencia avanzas más rápido.", label:"Ir a mi aldea", act:()=>{ selectVillage(v0); focusTile(v0.r,v0.c); }};
+  if (!hasTech("pesca")) return {title:"3 · Rumbo a la Pesca y el curanto 🍲", text:"Sigue terminando turnos hasta completar Pesca y marisqueo. La dalca 🛶 ya explora el mar: selecciónala y muévela por casillas doradas de agua para descubrir sitios.", label:dal?"Ver la dalca":"Ir a mi aldea", act:dal?()=>{ selectUnit(dal,false); focusTile(dal.r,dal.c); }:()=>{ selectVillage(v0); focusTile(v0.r,v0.c); }};
+  if (!anyFogon) return {title:"4 · Enciende el fogón comunitario 🍲", text:"Toca tu aldea y elige «🍲 Fogón y curanto comunitario»: suma comida y deja el curanto en tu ruta de sabores. Después sigue investigando la papa.", label:"Ir a producir", act:()=>{ selectVillage(v0); focusTile(v0.r,v0.c); }};
+  if (!hasTech("papa")) return {title:"5 · Investiga la papa nativa 🥔", text:"La Agricultura de la papa te dará el milcao y más comida. Mientras tanto, produce un Poblador extra y funda una segunda aldea en la costa o sobre un sitio UNESCO.", label:"Ir a mi aldea", act:()=>{ selectVillage(v0); focusTile(v0.r,v0.c); }};
+  if (!G.gastro.has("chochoca") && maxPop<3) return {title:"6 · Haz crecer una aldea 🌱", text:"Al llegar una aldea a población 3 se enciende el fogón de la chochoca, asada al palo chochoquero. Termina turnos: la comida sobrante hace crecer a tu gente.", label:"Enfoque alimentos", act:()=>setFocus("food")};
+  if (!hasTech("mision")) return {title:"7 · Meta mayor: la Misión circular jesuita ⛪", text:"Completa Trueque y luego Misión circular. Entrará un misionero que navega en dalca entre islas, y podrás levantar iglesias de madera en minga con su fiscal.", label:"Enfoque ciencia", act:()=>setFocus("sci")};
+  if (!anyIglesia) return {title:"8 · Levanta tu primera iglesia en minga ⛪", text:unescoVillage?("Tu aldea de "+unescoVillage.name+" está sobre un sitio UNESCO: tócala y produce «⛪ Iglesia de madera en minga». Su nombre completo será "+unescoVillage.unescoChurch+"."):"Toca una aldea y produce «⛪ Iglesia de madera en minga». La comunidad la levantará y elegirá a su fiscal.", label:"Ir a construirla", act:()=>{ const v=unescoVillage||v0; selectVillage(v); focusTile(v.r,v.c); }};
+  if (mis && !G.missionVisited) return {title:"9 · El misionero ya navega 🛶", text:"Toca al misionero jesuita ⛪ y muévelo por tierra y mar hasta entrar a una aldea: bendecirá la capilla, saludará a su fiscal y sumará 🔬.", label:"Ir al misionero", act:()=>{ selectUnit(mis,false); focusTile(mis.r,mis.c); }};
+  if (unescoBuiltCount()===0) return {title:"10 · Ahora, una iglesia UNESCO con nombre 🏛️", text:unescoVillage?"Ya tienes una aldea sobre un sitio UNESCO: construye allí su iglesia para sumarla a tu colección.":"Busca marcadores ⛪ dorados en el mapa: lleva un poblador hasta uno, funda la aldea allí y luego construye su iglesia en minga.", label:unescoVillage?"Ir a la aldea UNESCO":"Ver la isla completa", act:unescoVillage?()=>{ selectVillage(unescoVillage); focusTile(unescoVillage.r,unescoVillage.c); }:()=>fitView()};
+  if (G.villages.length<3) return {title:"11 · Expándete por tierra y mar 🗺️", text:"Produce otro Poblador en una aldea, muévelo por casillas doradas y funda en la costa o sobre otro sitio UNESCO. Las dalcas te conectan entre islas.", label:"Ir a producir", act:()=>{ selectVillage(v0); focusTile(v0.r,v0.c); }};
+  if (G.gastro.size<4){
+    const missing=GASTRO.filter(g=>!G.gastro.has(g.id)).map(g=>g.name).join(", ");
+    return {title:"12 · Sabores que faltan: "+missing, text:"Pesca y fogón = curanto · papa = milcao · población 3 = chochoca · trueque o 1567 = reitimiento. Revisa el panel de sabores para ver las pistas de cada plato.", label:"Ver sabores", act:()=>document.getElementById("gastroList")?.scrollIntoView({behavior:"smooth",block:"center"})};
+  }
+  if (hasTech("madera") && !G.villages.some(v=>v.granIglesia)) return {title:"13 · Prepara la Gran Iglesia 🏆", text:"Elige una aldea con iglesia y produce la Maravilla (400🔨). Junta producción con el Enfoque 🔨 cerca de bosques, fogón y muelle; al terminarla ganarás la partida.", label:"Enfoque producción", act:()=>setFocus("prod")};
+  if (unescoBuiltCount()<16) return {title:"14 · Colección UNESCO "+unescoBuiltCount()+"/16 🏛️", text:"Te faltan iglesias por nombre: descubre marcadores ⛪, funda sobre ese sitio y repite la iglesia en minga. La lista completa está en el panel UNESCO.", label:"Ver lista UNESCO", act:()=>document.getElementById("churchList")?.scrollIntoView({behavior:"smooth",block:"center"})};
+  return {title:"🎧 Historia casi completa", text:"Ya recorriste la isla, las misiones y los fogones. Escucha la parada actual de la audioguía o sigue jugando en modo libre hasta 1826.", label:"🎧 Escuchar parada", act:()=>speakStop(STOPS[G.currentStop])};
+}
+function renderGuide(){
+  const titleEl=document.getElementById("guideTitle"), textEl=document.getElementById("guideText"), btn=document.getElementById("btnGuideAction");
+  if (!titleEl || !textEl || !btn) return;
+  const g=guideInfo();
+  titleEl.textContent=g.title;
+  textEl.textContent=g.text;
+  btn.hidden=!g.label;
+  btn.textContent=g.label||"";
+  btn.onclick=g.act?()=>g.act():null;
+}
 function selectUnit(u, announce=true){
   G.selected=u; G.selKind="unit";
   const def=UNIT_DEFS[u.type];
@@ -626,6 +670,7 @@ function selectUnit(u, announce=true){
   if (best!==G.currentStop) setCurrentStop(best,false);
   if (announce) blip(760,0.08,"sine",0.04);
   renderReachable();
+  renderGuide();
 }
 function selectVillage(v){
   G.selected=v; G.selKind="village";
@@ -660,6 +705,7 @@ function selectVillage(v){
   let best=0, bd=1e9;
   STOPS.forEach((s,i)=>{ const d=Math.hypot(s.lat-ll.lat,s.lng-ll.lng); if(d<bd){bd=d;best=i;} });
   if (best!==G.currentStop) setCurrentStop(best,false);
+  renderGuide();
 }
 let reachMap=null;
 function renderReachable(){
@@ -682,6 +728,7 @@ function showSiteInfo(site){
 function setCurrentStop(idx, announce=true){
   const s=STOPS[idx]; if(!s) return;
   const changed=G.currentStop!==idx;
+  if (changed && ttsPlaying) stopSpeech();
   G.currentStop=idx;
   const glyphs=["①","②","③","④","⑤","⑥","⑦","⑧","⑨"];
   document.getElementById("stopTitle").textContent=`${glyphs[idx]} ${s.title}`;
@@ -694,7 +741,7 @@ function setCurrentStop(idx, announce=true){
   img.onerror=()=>{img.style.display="none";};
   document.getElementById("stopBioLink").href=`https://www.inaturalist.org/observations?lat=${s.lat}&lng=${s.lng}&radius=2${s.taxa?`&iconic_taxa=${s.taxa}`:""}`;
   document.getElementById("stopExternalWrap").style.display="none";
-  document.getElementById("audioMeta").textContent=`Voz IA original: ${s.voiceName} · ${s.durationSeconds}s`;
+  document.getElementById("audioMeta").textContent=`🎧 ${s.voiceName} · audio del tour · ${s.durationSeconds}s`;
   document.getElementById("btnPlayStop").classList.add("pulse");
   renderStopsChips();
   if (changed && announce) postMsg("audioguide-stop-enter",{stopId:s.id, order:s.order});
@@ -716,6 +763,11 @@ function pickVoice(){
 }
 if (window.speechSynthesis) speechSynthesis.onvoiceschanged=()=>{};
 let ttsTimer=null, ttsPlaying=false, ttsPaused=false, currentUtter=null, ttsPrimed=false;
+let audioMode=null, currentAudioStop=null;
+const stopAudioEl=new Audio();
+stopAudioEl.preload="metadata";
+stopAudioEl.addEventListener("ended",()=>{ if (currentAudioStop && audioMode==="mp3") finishUtterance(currentAudioStop,true); });
+stopAudioEl.addEventListener("error",()=>{ if (currentAudioStop && audioMode==="mp3"){ const s=currentAudioStop; audioMode=null; speakStopWithTts(s); } });
 function primeSpeech(){
   if (ttsPrimed || !("speechSynthesis" in window)) return;
   try{ const pu=new SpeechSynthesisUtterance(" "); pu.volume=0; pu.rate=2; speechSynthesis.speak(pu); ttsPrimed=true; }catch(e){}
@@ -725,9 +777,11 @@ function showSpeechFallback(){
   if (w) w.style.display="block";
   toast("🔇 Tu navegador bloqueó la voz en esta ventana. Ábrela en la audioguía original 👇");
 }
-function speakStop(stop){
+function speakStopWithTts(stop){
   if (!("speechSynthesis" in window)){ toast("Este navegador no tiene síntesis de voz; lee el guión en el panel."); showSpeechFallback(); return; }
   primeSpeech();
+  try{ stopAudioEl.pause(); }catch(e){}
+  audioMode="tts"; currentAudioStop=stop;
   if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(stop.transcript);
   u.lang="es-CL";
@@ -757,8 +811,31 @@ function speakStop(stop){
     if (!speechSynthesis.speaking && !speechSynthesis.pending){ stopSpeech(); showSpeechFallback(); }
   },2500);
 }
+function speakStop(stop){
+  const src=stop.audioUrl||`/audio/narraciones/${stop.id}.mp3`;
+  playStopMp3(stop,src);
+}
+function playStopMp3(stop,src){
+  stopSpeech();
+  audioMode="mp3"; currentAudioStop=stop; ttsPlaying=true; ttsPaused=false;
+  stopAudioEl.src=src;
+  stopAudioEl.playbackRate=1;
+  try{ stopAudioEl.currentTime=0; }catch(e){}
+  const prog=document.getElementById("audioProg");
+  clearInterval(ttsTimer);
+  ttsTimer=setInterval(()=>{
+    if (ttsPaused) return;
+    const d=stopAudioEl.duration||stop.durationSeconds;
+    if (d && isFinite(d)) prog.style.width=Math.min(100,stopAudioEl.currentTime/d*100)+"%";
+  },250);
+  setAudioUI("playing");
+  document.getElementById("audioMeta").textContent=`🎧 Voces Catalina y Lorenzo (audio del tour) · ${stop.durationSeconds}s`;
+  blip(660,0.1);
+  const p=stopAudioEl.play();
+  if (p && p.catch) p.catch(()=>{ if (currentAudioStop===stop && audioMode==="mp3"){ audioMode=null; speakStopWithTts(stop); } });
+}
 function finishUtterance(stop, completed){
-  clearInterval(ttsTimer); ttsPlaying=false; ttsPaused=false;
+  clearInterval(ttsTimer); ttsPlaying=false; ttsPaused=false; audioMode=null; currentAudioStop=null;
   document.getElementById("audioProg").style.width=completed?"100%":"0%";
   setAudioUI("idle");
   if (completed && !G.heard.has(stop.order)){
@@ -770,10 +847,22 @@ function finishUtterance(stop, completed){
 }
 function pauseSpeech(){
   if(!ttsPlaying) return;
+  if (audioMode==="mp3"){
+    if (stopAudioEl.paused){
+      const p=stopAudioEl.play();
+      if (p && p.catch) p.catch(()=>{ if (currentAudioStop) speakStopWithTts(currentAudioStop); });
+      ttsPaused=false; document.getElementById("btnPauseStop").textContent="⏸ Pausa";
+    } else {
+      stopAudioEl.pause(); ttsPaused=true; document.getElementById("btnPauseStop").textContent="▶ Sigue";
+    }
+    return;
+  }
   if(ttsPaused){ speechSynthesis.resume(); ttsPaused=false; document.getElementById("btnPauseStop").textContent="⏸ Pausa"; }
   else { speechSynthesis.pause(); ttsPaused=true; document.getElementById("btnPauseStop").textContent="▶ Sigue"; }
 }
 function stopSpeech(){
+  try{ stopAudioEl.pause(); stopAudioEl.currentTime=0; }catch(e){}
+  audioMode=null; currentAudioStop=null;
   if (window.speechSynthesis) speechSynthesis.cancel();
   clearInterval(ttsTimer); ttsPlaying=false; ttsPaused=false;
   document.getElementById("audioProg").style.width="0%";
@@ -784,6 +873,7 @@ function setAudioUI(state){
   document.getElementById("btnStopStop").disabled=state!=="playing";
   const play=document.getElementById("btnPlayStop");
   play.textContent=state==="playing"?"▶ Escuchar de nuevo":"▶ Escuchar parada";
+  if (state==="idle") document.getElementById("btnPauseStop").textContent="⏸ Pausa";
   if (state==="playing") play.classList.remove("pulse");
 }
 
@@ -985,7 +1075,7 @@ function tryMoveSelected(r,c){
   }
   if (u.type==="misionero"){
     const vil=villageAt(r,c);
-    if (vil){
+    if (vil){ G.missionVisited=true;
       if (vil.iglesia && !vil.fiscal){
         vil.fiscal=true; G.sciPool+=12; addScore(10);
         toast(`🧭 El misionero reconoce a un <b>fiscal</b> para ${vil.name}: guiará la oración y cuidará la iglesia todo el año · +12🔬 +10 pts`);
@@ -1072,6 +1162,7 @@ document.getElementById("btnStart").addEventListener("click",()=>{
   G.started=true;
   primeSpeech();
   document.getElementById("ovStart").hidden=true;
+  renderGuide();
   cv.focus({preventScroll:true});
   toast("🧑‍🌾 Toca al <b>Poblador</b> (ya está seleccionado) y funda tu primera aldea en tierra firme —ideal junto a un sitio ⛪ UNESCO o a la costa para el fogón.");
   blip(523,0.12,"triangle",0.05);
