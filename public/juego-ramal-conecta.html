@@ -139,6 +139,13 @@
     .stopchip{min-height:44px}
     .bigbtn{min-height:52px}
   }
+  @media (max-width:640px){
+    #ovStart{gap:5px;padding:10px}
+    #ovStart>div:first-child{display:none}
+    #ovStart .histline{display:none}
+    #ovStart p{margin:2px 0}
+    #ovStart .bigbtn{min-height:58px}
+  }
 </style>
 </head>
 <body>
@@ -179,7 +186,7 @@
         <h2>De Talca al Pacífico en tren</h2>
         <p>🚆 Conecta estación a estación<br>🧑‍🤝‍🧑 Lleva pasajeros y gana $<br>🎧 Escucha las 7 paradas</p>
         <button class="bigbtn playbig" id="btnStart">▶ JUGAR</button>
-        <p style="font-size:11.5px; color:#a9d3ba">🌿 1892–1915 · 88 km · Monumento Histórico 2007 · Arrastra o toca dos estaciones para tender la vía</p>
+        <p class="histline" style="font-size:11.5px; color:#a9d3ba">🌿 1892–1915 · 88 km · Monumento Histórico 2007 · Arrastra o toca dos estaciones para tender la vía</p>
       </div>
       <div class="overlay" id="ovWin" hidden>
         <div style="font-size:42px">🏆🚆🌊</div>

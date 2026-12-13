@@ -58,7 +58,7 @@ export const shopProducts: ShopProduct[] = [
     name: 'Hojas Nativas del Sur de Chile',
     brand: 'El Viaje',
     price: '$4.780',
-    image: 'https://cdnx.jumpseller.com/el-viaje/image/78970975/resize/480/480?1784591073',
+    image: '/images/hojas-nativas-sur-cuadrada.jpg',
     url: `${STORE_BASE}/hojas-nativas-del-sur-de-chile-el-viaje`,
     tag: 'Guía de Bolsillo',
     zones: ['Sur de Chile', 'Patagonia'],
