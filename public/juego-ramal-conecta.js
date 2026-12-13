@@ -78,6 +78,7 @@ STOPS.forEach((s,i)=>{
   s.km = i===0 ? 0 : STOPS[i-1].km + haversKm(STOPS[i-1], s);
 });
 const view={s:1, ox:0, oy:0};
+let stationScale=1;
 function w2s(x,y){ return {x:x*view.s+view.ox, y:y*view.s+view.oy}; }
 function s2w(x,y){ return {x:(x-view.ox)/view.s, y:(y-view.oy)/view.s}; }
 function clientToWorld(e){
@@ -406,7 +407,7 @@ function drawTrack(){
 function drawStation(s, i){
   const puls = (i===G.builtCount && i>0 && !G.built[i-1]) || (i===G.builtCount && i===0);
   const isNext = (i===G.builtCount+1);
-  ctx.save(); ctx.translate(s.x,s.y);
+  ctx.save(); ctx.translate(s.x,s.y); ctx.scale(stationScale, stationScale);
   // andén
   ctx.fillStyle="rgba(0,0,0,.25)";
   ctx.beginPath(); ctx.ellipse(0,10,24,9,0,0,6.29); ctx.fill();
@@ -512,6 +513,7 @@ function render(){
     ctx.setLineDash([]);
   }
   for (const tr of G.trains) drawTrain(tr);
+  stationScale=Math.max(1, Math.min(1.9, 680/Math.max(300, cv.clientWidth||680)));
   STOPS.forEach((s,i)=>drawStation(s,i));
   ctx.restore();
   drawFloatsAndParticles(0);
@@ -552,7 +554,7 @@ function updatePrompt(){
   let html="";
   if (G.builtCount<6){
     const a=STOPS[G.builtCount], b=STOPS[G.builtCount+1];
-    html=`🚆 Arrastra de <b>${a.name}</b> a <b>${b.name}</b> para tender la vía`;
+    html=`🚆 Toca <b>${a.name}</b> y luego <b>${b.name}</b> (o arrastra entre ellas)`;
   } else {
     html=`🌊 ¡Línea completa! El buscarril corre Talca ↔ Constitución`;
   }
@@ -572,18 +574,33 @@ function winGame(){
 }
 
 // ---------- Entrada: arrastrar para conectar (mouse/touch), tap-tap, zoom/pan ----------
-let drag=null, panDrag=null;
+let drag=null, panDrag=null, pinch=null;
+const activePointers=new Map();
 function nearestStation(w, maxD){
   let best=-1, bd=1e9;
   STOPS.forEach((s,i)=>{ const d=Math.hypot(s.x-w.x,s.y-w.y); if(d<bd){bd=d;best=i;} });
   return bd<=maxD? best : -1;
 }
+function hitRadiusWorld(){
+  // ~52 px de pantalla (tamaño cómodo para el dedo), convertido a unidades del mundo
+  const r=cv.getBoundingClientRect();
+  if (!r.width) return 38/view.s;
+  return Math.max(38, 52*(cv.width/r.width)) / view.s;
+}
 cv.addEventListener("pointerdown", e=>{
   if (e.pointerType==="mouse" && e.button!==0) return;
   primeSpeech();
-  const w=clientToWorld(e);
-  const hit=nearestStation(w, 34/view.s);
+  activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+  if (activePointers.size===2){
+    drag=null; panDrag=null;
+    const pts=[...activePointers.values()];
+    pinch={d0:Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y)||1, s0:view.s};
+    return;
+  }
+  if (activePointers.size>2) return;
+  const w=clientToWorld(e);
+  const hit=nearestStation(w, hitRadiusWorld());
   if (hit>=0){
     drag={from:hit, wx:w.x, wy:w.y, moved:false, t:performance.now(), id:e.pointerId};
   } else if (view.s>1){
@@ -591,6 +608,16 @@ cv.addEventListener("pointerdown", e=>{
   }
 });
 cv.addEventListener("pointermove", e=>{
+  if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if (pinch && activePointers.size===2){
+    const pts=[...activePointers.values()];
+    const d=Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+    const r=cv.getBoundingClientRect();
+    const mx=((pts[0].x+pts[1].x)/2-r.left)*cv.width/r.width;
+    const my=((pts[0].y+pts[1].y)/2-r.top)*cv.height/r.height;
+    applyZoom(pinch.s0*d/pinch.d0, mx, my);
+    return;
+  }
   const w=clientToWorld(e);
   if (drag && e.pointerId===drag.id){
     drag.wx=w.x; drag.wy=w.y;
@@ -603,9 +630,14 @@ cv.addEventListener("pointermove", e=>{
   }
 });
 function endPointer(e){
+  const wasPinch=!!pinch;
+  activePointers.delete(e.pointerId);
+  if (activePointers.size<2) pinch=null;
+  else return;
+  if (wasPinch) return; // al soltar tras una pinza no conectar por arrastre
   if (drag && e.pointerId===drag.id){
     const w=clientToWorld(e);
-    const target=nearestStation(w, 38/view.s);
+    const target=nearestStation(w, hitRadiusWorld());
     const from=drag.from, wasMoved=drag.moved;
     drag=null;
     if (target>=0 && target!==from){
@@ -790,6 +822,7 @@ if (new URLSearchParams(location.search).get("embed")==="1") document.body.class
 
 // ---------- Arranque ----------
 renderStopsChips(); renderObjectives(); renderRoutebar(); renderUpgrades();
+if (cv.clientWidth && cv.clientWidth<560) applyZoom(1.65);
 setCurrentStop(0,false);
 document.getElementById("btnPlayStop").classList.remove("pulse");
 requestAnimationFrame(step);
