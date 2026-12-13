@@ -1028,16 +1028,20 @@ type ViewMode = 'home' | 'catalog' | 'detail' | 'studio' | 'myTours' | 'factibil
     },
   ];
 
+  // Menú raíz: solo Explorar Rutas, Filosofía, Diseño de Experiencias e Instagram
+  const ROOT_MENU_KEYS = ['catalog', 'filosofia', 'diseno', 'instagram'];
   const pageNavKeys = viewMode === 'detail'
     ? ['catalog', 'filosofia', 'instagram']
     : viewMode === 'catalog'
       ? ['diseno', 'instagram']
       : viewMode === 'diseno'
-        ? ['catalog', 'factibilidad', 'matriz', 'normativas', 'testeo', 'historia', 'filosofia', 'medios', 'tematica', 'organizaciones', 'analisis', 'diseno', 'instagram']
-        : undefined;
+        ? ROOT_MENU_KEYS
+        : viewMode === 'home'
+          ? ROOT_MENU_KEYS
+          : undefined;
   const headerNavItems = pageNavKeys
     ? headerNavItemsAll.filter(({ key }) => pageNavKeys.includes(key)).map((item) => ({ ...item, labelCls: '' }))
-    : headerNavItemsAll.filter(({ key }) => !STATIC_MODE || !STATIC_HIDDEN_NAV.has(key));
+    : headerNavItemsAll.filter(({ key }) => !STATIC_MODE || ROOT_MENU_KEYS.includes(key));
 
   const renderHeaderNavItem = (item: HeaderNavItem) => {
     const Icon = item.icon;
