@@ -366,8 +366,8 @@ export const tourRamalTalcaConstitucion: Tour = {
       images: [
         {
           id: 'img-ramal-juego-portada',
-          url: '/images/ramal-conecta-portada.png',
-          caption: 'Portada del juego Ramal Conecta · Talca–Constitución',
+          url: '/images/ramal-juego-accion.jpg',
+          caption: 'El juego Ramal Conecta en acción: el buscarril entre Corinto y Curtiduría, con el río Maule y la ruta a Constitución',
           isPrimary: true
         },
         {
