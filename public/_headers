@@ -39,3 +39,9 @@
   Cache-Control: no-cache, must-revalidate
 /juego-lento-fauna.js
   Cache-Control: no-cache, must-revalidate
+
+# Juego Chiloé: Una historia increíble (Civ por turnos + audioguía)
+/juego-chiloe-civilizacion.html
+  Cache-Control: no-cache, must-revalidate
+/juego-chiloe-civilizacion.js
+  Cache-Control: no-cache, must-revalidate

@@ -1850,6 +1850,46 @@ const tours: Tour[] = [
         trivia: '¿Sabías que en Chiloé la molienda de manzanas se llama «maja»? Se machacan las frutas en un dornajo, una canoa de madera de una sola pieza. De ahí sale la chicha que acompaña las fiestas.',
         estimatedStayMinutes: 40,
         routeId: 'lemuy'
+      },
+      {
+        id: 'stop-chiloe-juego-10',
+        order: 10,
+        title: 'Juega: Chiloé, una historia increíble',
+        subtitle: 'Un Civilization I en el archipiélago: dalcas, misiones circulares y las 16 iglesias UNESCO',
+        category: 'history',
+        location: {
+          lat: -42.48194,
+          lng: -73.76250,
+          address: 'Parada lúdica virtual: se juega desde cualquier lugar del recorrido'
+        },
+        triggerRadiusMeters: 60,
+        narrativeText: 'Has recorrido los palafitos, las cocinerías y las iglesias de madera de esta ruta. Para cerrar jugando, te invitamos a un juego de estrategia por turnos estilo Civilization I (1991) sobre la Isla Grande, Quinchao y Lemuy: funda aldeas, investiga por eras y navega en dalca como los bogadores chonos que unían las islas. Desde 1608 los jesuitas recorren el archipiélago en misión circular: llegan en embarcación a cada capilla, permanecen unos días y parten; entre visita y visita, la comunidad levanta su iglesia de madera en minga y la mantiene con su fiscal, el laico que reza, enseña la doctrina y cuida el templo todo el año. En el mapa reconocerás por nombre las 16 iglesias UNESCO —Santa María de Loreto de Achao, Nuestra Señora de Gracia de Villa Quinchao, San Francisco de Castro, Santa María de Rilán, Nuestra Señora de Gracia de Nercón, Jesús Nazareno de Aldachildo, Natividad de María de Ichuac, Santiago Apóstol de Detif, San Antonio de Vilupulli, Nuestra Señora del Rosario de Chonchi, Nuestra Señora del Patrocinio de Tenaún, San Antonio de Colo, San Juan Bautista de San Juan, Nuestra Señora de los Dolores de Dalcahue, Nuestra Señora del Rosario de Chelín y Jesús Nazareno de Caguach— y en el fogón sumarás el curanto al hoyo, el milcao de papa rallada y cocida, la chochoca asada al palo chochoquero y el reitimiento o yoco del chancho. Escucha las 9 paradas de esta audioguía sin salir del juego y levanta la Gran Iglesia de Madera.',
+        images: [
+          {
+            id: 'img-chiloe-civ-quinchao',
+            url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia%20de%20Quinchao.jpg?width=1280',
+            caption: 'Iglesia Nuestra Señora de Gracia de Villa Quinchao, una de las 16 iglesias UNESCO que el juego reconoce por nombre',
+            isPrimary: true
+          },
+          {
+            id: 'img-chiloe-civ-achao',
+            url: '/images/chiloe-vivo/achao.jpg',
+            caption: 'Iglesia Santa María de Loreto de Achao · Pedro Rebolledo Rubilar (Pedrebol) · CC BY 2.5',
+            isPrimary: false
+          }
+        ],
+        documents: [],
+        game: {
+          src: '/juego-chiloe-civilizacion.html?embed=1',
+          title: 'Chiloé: Una historia increíble',
+          ctaLabel: 'Jugar: Chiloé, una historia increíble',
+          description: 'Guía a tu pueblo desde el año 900 hasta 1826 o la Gran Iglesia: explora en dalca entre islas, sigue la misión circular de los jesuitas, construye iglesias UNESCO en minga con su fiscal y conoce el curanto, el milcao, la chochoca y el reitimiento, escuchando las 9 paradas de esta guía sin salir del juego.',
+          subtitle: 'Dalcas, misiones circulares, 16 iglesias UNESCO y sabores de Chiloé'
+        },
+        biodiversityWidget: { enabledByDefault: true, radiusKm: 2 },
+        tips: 'Toca una unidad y luego una casilla dorada para moverte; usa +/−/Isla o pellizca con dos dedos para acercar el mapa. Funda tu aldea sobre un sitio ⛪ UNESCO y, tras investigar la Misión circular jesuita, levanta allí su iglesia para conocer a su fiscal.',
+        trivia: '¿Sabías que las iglesias de Chiloé no dependían solo del sacerdote que pasaba una vez al año? Entre visita y visita, el fiscal —un vecino reconocido por su comunidad— guiaba la oración, enseñaba la doctrina, bautizaba en peligro de muerte y cuidaba la capilla y el cementerio. Esa red laica, nacida con los jesuitas, sigue viva hoy.',
+        estimatedStayMinutes: 30
       }
     ],
   },
