@@ -294,6 +294,32 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
             />
           </div>
 
+          {/* Juego interactivo (iframe en pop-up): a la vista apenas se abre la parada */}
+          {stop.game && (
+            <div className="bg-[#14281C] rounded-2xl p-5 shadow-md">
+              <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2 font-['Cormorant_Garamond',Georgia,serif]">
+                <Gamepad2 className="w-4 h-4 text-[#FFB000]" />
+                Juega y aprende en esta parada
+              </h3>
+              {stop.game.description && (
+                <p className="mt-2 text-sm text-[#E8E3D3] leading-relaxed">{stop.game.description}</p>
+              )}
+              {gameDone && (
+                <p className="mt-3 block rounded-xl bg-[#14532d] text-[#dcfce7] px-3 py-2 text-xs font-bold leading-relaxed">
+                  🎉 ¡Parada completada! Completaste el juego de esta parada. Sigue la audioguía ▶
+                </p>
+              )}
+              <button
+                onClick={() => setGameOpen(true)}
+                className="mt-4 inline-flex items-center gap-2 bg-[#FFB000] hover:bg-[#ffc233] text-[#14281C] font-bold text-sm px-5 py-3 rounded-xl transition-colors"
+              >
+                <Gamepad2 className="w-5 h-5" />
+                {stop.game.ctaLabel || 'Jugar'}
+              </button>
+              <p className="mt-2 text-[11px] text-white/60">2–3 minutos · Flechas del teclado o desliza el dedo en el celular</p>
+            </div>
+          )}
+
           <div key={stop.id}>
             <BiodiversityWidget
               routeId={tour.id}
@@ -369,31 +395,7 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
             </div>
           )}
 
-          {/* Juego interactivo (iframe en pop-up) */}
-          {stop.game && (
-            <div className="bg-[#14281C] rounded-2xl p-5 shadow-md">
-              <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2 font-['Cormorant_Garamond',Georgia,serif]">
-                <Gamepad2 className="w-4 h-4 text-[#FFB000]" />
-                Juega y aprende en esta parada
-              </h3>
-              {stop.game.description && (
-                <p className="mt-2 text-sm text-[#E8E3D3] leading-relaxed">{stop.game.description}</p>
-              )}
-              {gameDone && (
-                <p className="mt-3 block rounded-xl bg-[#14532d] text-[#dcfce7] px-3 py-2 text-xs font-bold leading-relaxed">
-                  🎉 ¡Parada completada! Jugaste y aprendiste: puma, gato andino y gato colo colo ya son parte de tu recorrido. Sigue la audioguía ▶
-                </p>
-              )}
-              <button
-                onClick={() => setGameOpen(true)}
-                className="mt-4 inline-flex items-center gap-2 bg-[#FFB000] hover:bg-[#ffc233] text-[#14281C] font-bold text-sm px-5 py-3 rounded-xl transition-colors"
-              >
-                <Gamepad2 className="w-5 h-5" />
-                {stop.game.ctaLabel || 'Jugar'}
-              </button>
-              <p className="mt-2 text-[11px] text-white/60">2–3 minutos · Flechas del teclado o desliza el dedo en el celular</p>
-            </div>
-          )}
+          {/* Juego interactivo: movido arriba, tras el reproductor de audio */}
 
           {/* Tips & Trivia Cards */}
           {(stop.tips || stop.trivia) && (

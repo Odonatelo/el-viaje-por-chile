@@ -1114,4 +1114,5 @@ renderBag(); renderRecipes(); renderObjectives(); renderStopsChips(); renderLive
 setCurrentStop("stop-botanico-entrada-1", false);
 document.getElementById("btnPlayStop").classList.remove("pulse");
 cam.x=iso(G.px,G.py).x; cam.y=iso(G.px,G.py).y;
+if (new URLSearchParams(location.search).get("embed")==="1") document.getElementById("btnStart")?.click();
 requestAnimationFrame(step);

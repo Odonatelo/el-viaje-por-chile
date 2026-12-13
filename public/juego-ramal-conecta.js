@@ -825,4 +825,5 @@ renderStopsChips(); renderObjectives(); renderRoutebar(); renderUpgrades();
 if (cv.clientWidth && cv.clientWidth<560) applyZoom(1.65);
 setCurrentStop(0,false);
 document.getElementById("btnPlayStop").classList.remove("pulse");
+if (new URLSearchParams(location.search).get("embed")==="1") document.getElementById("btnStart")?.click();
 requestAnimationFrame(step);

@@ -739,4 +739,5 @@ makeObstacles();
 renderAnimals(); renderStopsChips(); renderObjectives(); refreshHUD();
 setCurrentStop(ANIMALS[0].stop,false);
 document.getElementById("btnPlayStop").classList.remove("pulse");
+if (new URLSearchParams(location.search).get("embed")==="1") document.getElementById("btnStart")?.click();
 requestAnimationFrame(step);
