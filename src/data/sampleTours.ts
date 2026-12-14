@@ -3428,6 +3428,46 @@ const tours: Tour[] = [
         tips: 'Si vienes desde el terminal de buses, los colectivos Bellavista-Miraflores te dejan en el sector de la animita.',
         trivia: '¿Sabías que bastó pedir un favor al espíritu en pena? Desde entonces, su hogar se colmó de casitas, placas y velas. La devoción popular crece con cada milagro atribuido. La fe de la gente transforma un lugar en un santuario.',
         estimatedStayMinutes: 30
+      },
+      {
+        id: 'stop-puertomontt-juego-14',
+        order: 14,
+        title: 'Juega: Puerto Montt Bizarro — ¡Están llegando!',
+        subtitle: 'Defensa zombie: 13 noches, una por cada historia inquietante de esta ruta',
+        category: 'secret',
+        location: {
+          lat: -41.4747,
+          lng: -72.9391,
+          address: 'Parada lúdica virtual: se juega desde cualquier lugar del recorrido'
+        },
+        triggerRadiusMeters: 60,
+        narrativeText: 'Has recorrido los nombres prohibidos, los fantasmas y los ovnis de Puerto Montt. Para cerrar jugando, te invitamos a un juego de defensa zombie por oleadas estilo They Are Coming: defiéndete con disparos, patadas, barricadas, pinchos, minas y torretas, gana dinero por cada baja y gástalo entre noches en mejores armas. Cada una de las 13 etapas está inspirada en una parada de esta audioguía: los obreros del Astillero de Melipulli, los leñadores veloces del Monumento y Pichi Juan, las sombras de la Gobernación, la plaza que siempre se remodela, los endemoniados de la Catedral, los fantasmas de Casa Pauly, los ahogados del muelle que mira al sur y Monte Verde, los pololos de Sentados frente al mar, los edificios fantasma de la Casa del Arte, la horda sin nombre de Cayenel, las siluetas del exhospital de la Intendencia —con respeto por su memoria—, la luz violácea de Pelluco y, al final, el Ánima en pena de la animita de Bellavista. En cada etapa suena el audio original de su parada, sin salir del juego.',
+        images: [
+          {
+            id: 'img-puertomontt-zombies-sentados',
+            url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/5146f7e4-8307-40e9-ad9b-d9b2a7a73216_800x600.jpg',
+            caption: 'Los pololos de Sentados frente al mar: escenario de una de las 13 noches del juego',
+            isPrimary: true
+          },
+          {
+            id: 'img-puertomontt-zombies-pelluco',
+            url: 'https://media.izi.travel/8644e3da-5d68-4ec5-b191-3b789bb05899/245d1def-2660-482f-a2ba-304f0cfc130e_800x600.jpg',
+            caption: 'El balneario de Pelluco y su luz violácea: la etapa 12 del juego',
+            isPrimary: false
+          }
+        ],
+        documents: [],
+        game: {
+          src: '/juego-puerto-montt-zombies.html?embed=1',
+          title: 'Puerto Montt Bizarro: ¡Están llegando!',
+          ctaLabel: 'Jugar: Puerto Montt Bizarro zombie',
+          description: 'Sobrevive 13 oleadas nocturnas —una por cada parada de esta ruta— disparando, pateando y fortificando tu línea con barricadas, pinchos, minas y torretas. Gana dinero por baja, compra escopeta, rifle y francotirador entre etapas, y escucha el audio original de cada parada sin salir del juego, hasta enfrentar al Ánima en pena en Bellavista.',
+          subtitle: '13 noches de defensa zombie: de Melipulli a la animita'
+        },
+        biodiversityWidget: { enabledByDefault: true, radiusKm: 2 },
+        tips: 'En el celular: joystick para moverte y botón DISPARAR para tirar al zombi más cercano; en PC usa flechas/WASD, mouse para apuntar y clic para disparar. Recarga en los huecos, patea para alejar a los que se peguen y gasta entre etapas tanto en armas como en barricada.',
+        trivia: '¿Sabías que Puerto Montt tiene una luz propia en sus noches de historia? La gran luz violácea de Pelluco de 1965 y las velas de la animita de Fructuoso Soto son dos formas de alumbrar los misterios de la ciudad: en el juego, ambas se vuelven escenarios de defensa.',
+        estimatedStayMinutes: 30
       }
     ],
   },

@@ -45,3 +45,9 @@
   Cache-Control: no-cache, must-revalidate
 /juego-chiloe-civilizacion.js
   Cache-Control: no-cache, must-revalidate
+
+# Juego Puerto Montt Bizarro: ¡Están llegando! (defensa zombie por oleadas)
+/juego-puerto-montt-zombies.html
+  Cache-Control: no-cache, must-revalidate
+/juego-puerto-montt-zombies.js
+  Cache-Control: no-cache, must-revalidate
