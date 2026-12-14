@@ -113,7 +113,7 @@ const ZTYPES={
   mammoth:{name:"Mamut", emoji:"🦣", hp:340, speed:20, dmg:20, reward:80, scale:1.9},
   dino:{name:"Dinosaurio", emoji:"🦕", hp:190, speed:27, dmg:14, reward:60, scale:1.65},
   raptor:{name:"Rapaz prehistórico", emoji:"🦖", hp:85, speed:72, dmg:12, reward:50, scale:1.3},
-  boss:{name:"Ánima en pena", emoji:"🧌", hp:680, speed:17, dmg:24, reward:320, scale:1.72}
+  boss:{name:"Pulpo rojo de ojos gigantes", emoji:"🐙", hp:720, speed:17, dmg:24, reward:320, scale:1.85}
 };
 const STAGES=[
   {name:"Astillero de Melipulli", intro:"1853: la bahía fundacional. Zombis con ropa de obreros llegan por la playa.", sky:["#2c4a63","#7fb0c9"], far:"#3d5a6b", ground:"#4a463c", accent:"#c9a86a", prop:"⛵", sea:true, mix:{walker:8}},
@@ -128,7 +128,7 @@ const STAGES=[
   {name:"El nombre secreto: Cayenel", intro:"Calles que cambian de nombre: la horda sale por ambos lados de Antonio Varas.", sky:["#1f2733","#55606e"], far:"#2e3947", ground:"#39414b", accent:"#a8c0d8", prop:"🚏", sea:false, mix:{walker:11,runner:8,ghost:3,mib:2}},
   {name:"La Intendencia y la morgue", intro:"Siluetas del exhospital: de noche, los brutos avanzan sin prisa y sin miedo. Una pausa de respeto: aquí se recuerda a los muertos de la ciudad.", sky:["#20242c","#4a5058"], far:"#2c313a", ground:"#3a3f47", accent:"#cfd8e0", prop:"🕯️", sea:false, mix:{walker:9,brute:3,chancho:1,possessed:4,ghost:3,mib:2}},
   {name:"Pelluco: la luz violácea", intro:"31 de julio de 1965: la luz palpitante acelera a los zombis abducidos.", sky:["#171126","#4b2a63"], far:"#2c1c40", ground:"#332a38", accent:"#c99df0", prop:"🛸", sea:true, mix:{walker:9,salmon:3,runner:7,possessed:4,ghost:4,mib:3}},
-  {name:"La animita de Bellavista", intro:"Fructuoso Soto y las velas de las ánimas: pasa junto a la animita para ganar +1 vida… pero galopan los jinetes asesinos. La noche final, con el Ánima en pena.", sky:["#2a2118","#7a5a34"], far:"#453322", ground:"#4a3a26", accent:"#ffd97a", prop:"🕯️", sea:false, mix:{walker:10,runner:7,brute:3,chancho:1,salmon:3,jinete:4,ghost:4,possessed:5,mib:2}, boss:true}
+  {name:"La animita de Bellavista", intro:"Fructuoso Soto y las velas de las ánimas: pasa junto a la animita para ganar +1 vida… pero galopan los jinetes asesinos y, al final, emerge el pulpo rojo de ojos gigantes con gorro de viejo pascuero.", sky:["#2a2118","#7a5a34"], far:"#453322", ground:"#4a3a26", accent:"#ffd97a", prop:"🕯️", sea:false, mix:{walker:10,runner:7,brute:3,chancho:1,salmon:3,jinete:4,ghost:4,possessed:5,mib:2}, boss:true}
 ];
 const WEAPONS={
   pistola:{name:"Pistola", emoji:"🔫", dmg:17, rate:3.2, mag:8, reload:0.9, spread:0.02, pellets:1, speed:620, price:0, desc:"Tu arma inicial. Equilibrada."},
@@ -1390,6 +1390,52 @@ function drawBatLocal(z){
   ctx.beginPath(); ctx.moveTo(-2,3); ctx.lineTo(0,7); ctx.lineTo(2,3); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
+function drawOctopusLocal(z){
+  const now=Date.now();
+  ctx.save(); ctx.scale(z.scale*0.82,z.scale*0.82);
+  ctx.lineCap="round";
+  // tentáculos ondulantes con ventosas
+  for(let i=0;i<6;i++){
+    const bx=-25+i*10;
+    const wave=Math.sin(now/240+i*1.1)*7;
+    ctx.strokeStyle="#c23b2e"; ctx.lineWidth=8;
+    ctx.beginPath(); ctx.moveTo(bx,16);
+    ctx.quadraticCurveTo(bx-6+wave,34,bx-12+wave*1.4,46+Math.sin(now/300+i)*4);
+    ctx.stroke();
+    ctx.fillStyle="rgba(255,220,200,.85)";
+    for(let d=0;d<3;d++){ ctx.beginPath(); ctx.arc(bx-4+wave*(0.4+d*0.3),24+d*8,2.2,0,6.29); ctx.fill(); }
+  }
+  // cuerpo rojo brillante
+  const og=ctx.createLinearGradient(0,-52,0,22);
+  og.addColorStop(0,"#e85a44"); og.addColorStop(1,"#b02a20");
+  ctx.fillStyle=og;
+  ctx.beginPath(); ctx.ellipse(0,-14,34,34,0,0,6.29); ctx.fill();
+  ctx.fillStyle="rgba(140,25,18,.45)";
+  for(const [mx,my,mr] of [[-20,-30,6],[16,-38,5],[24,-12,4]]){ ctx.beginPath(); ctx.arc(mx,my,mr,0,6.29); ctx.fill(); }
+  // ojos gigantes que miran al detective
+  const lookX=Math.max(-4,Math.min(4,(G.player.x-z.x)/60));
+  const lookY=Math.max(-2,Math.min(3,(G.player.y-60-z.y)/160));
+  for(const ex of [-13,13]){
+    ctx.fillStyle="#fff8e8";
+    ctx.beginPath(); ctx.arc(ex,-20,12.5,0,6.29); ctx.fill();
+    ctx.strokeStyle="#7a1a12"; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle="#181008";
+    ctx.beginPath(); ctx.arc(ex+lookX,-19+lookY,6,0,6.29); ctx.fill();
+    ctx.fillStyle="#fff";
+    ctx.beginPath(); ctx.arc(ex+lookX+2,-22+lookY,2.2,0,6.29); ctx.fill();
+  }
+  ctx.fillStyle="#5a1008";
+  ctx.beginPath(); ctx.ellipse(0,-1,5.5,4,0,0,6.29); ctx.fill();
+  // gorro de viejo pascuero ladeado, con pompón
+  ctx.save(); ctx.translate(10,-44); ctx.rotate(0.38);
+  ctx.fillStyle="#c62f24";
+  ctx.beginPath(); ctx.moveTo(-24,4); ctx.quadraticCurveTo(-6,-30,26,-26); ctx.quadraticCurveTo(38,-22,30,2); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#fff6ea";
+  ctx.beginPath(); ctx.ellipse(2,4,27,7.5,0,0,6.29); ctx.fill();
+  ctx.beginPath(); ctx.arc(31,-19,7.5,0,6.29); ctx.fill();
+  ctx.restore();
+  ctx.restore();
+}
 function drawEntities(){
   const st=STAGES[Math.min(G.stage,STAGES.length-1)];
   // pinchos
@@ -1463,6 +1509,7 @@ function drawEntities(){
     }
     ctx.font=`${44*z.scale}px serif`; ctx.textAlign="center"; ctx.textBaseline="middle";
     if (["walker","runner","brute","possessed","mib","demon"].includes(z.type)) drawHumanoidLocal(z);
+    else if (z.type==="boss") drawOctopusLocal(z);
     else if (z.type==="bat") drawBatLocal(z);
     else ctx.fillText(z.emoji,0,0);
     if (z.type==="jinete"){
@@ -1485,10 +1532,7 @@ function drawEntities(){
       ctx.font=`bold ${17*z.scale}px sans-serif`; ctx.fillStyle="#ff6b6b";
       ctx.fillText("¡!",0,-40*z.scale);
     }
-    if (z.type==="boss"){
-      ctx.font=`${26*z.scale}px serif`;
-      ctx.fillText("👑",0,-46*z.scale);
-    }
+    // el pulpo jefe usa su gorro de viejo pascuero (ver drawOctopusLocal)
     ctx.restore();
     ctx.filter="none"; ctx.globalAlpha=1;
     const bw=42*z.scale;
@@ -1497,7 +1541,7 @@ function drawEntities(){
     ctx.fillRect(z.x-bw/2,z.y-76*z.scale-bobY,bw*Math.max(0,z.hp/z.maxHp),6);
     if (z.type==="boss"){
       ctx.font="bold 11px sans-serif"; ctx.textAlign="center"; ctx.fillStyle="#ffb84d";
-      ctx.fillText("ÁNIMA EN PENA",z.x,z.y-90*z.scale-bobY);
+      ctx.fillText("PULPO ROJO",z.x,z.y-90*z.scale-bobY);
     }
   }
   // jugador
