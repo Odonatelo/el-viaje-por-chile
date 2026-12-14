@@ -150,7 +150,7 @@ const G={
   player:{x:190,y:GROUND_Y,vx:0,face:1,cool:0,reload:0,mag:8,meleeCd:0,fireFlash:0,meleeAnim:0,walk:0},
   milcaos:3, milcaoShots:[],
   dimension:false, dimTimer:0, dimKills:0, dimensionDone:false, upsideDone:false, abducted:false, beamT:0, pendingDimension:false, pendingKind:"prehistoric", savedQueue:[], stageKills:0,
-  ally:null, family:null, ghostAllies:[], pickups:[],
+  ally:null, family:null, allyArrived:false, familyArrived:false, ghostAllies:[], pickups:[],
   lives:3, sanctumDone:false, animitaDone:false, caletaMarks:[],
   weapon:"pistola", ownedWeapons:new Set(["pistola"]),
   zombies:[], bullets:[], enemyBullets:[], particles:[], queue:[], spawnT:0, mibSeen:false, mibKills:0,
@@ -211,13 +211,14 @@ function startStage(idx){
   if (G.maxArmor>0) G.armor=G.maxArmor;
   G.stun=0;
   if (idx>=1&&!G.ally){
-    G.ally={x:Math.max(50,G.player.x-78),y:GROUND_Y,cd:0.6,dogCd:1.0,swing:0};
+    G.ally={x:Math.max(50,G.player.x-78),y:GROUND_Y,cd:0.6,dogCd:1.0,swing:0,dogLunge:0,dogTargetX:0};
     G.family={x:Math.max(50,G.player.x-150),y:GROUND_Y,cd:1.0,hits:0,swing:0};
-    setTimeout(()=>toast("🪓🐕🌾 <b>Pichi Juan, su perro y una familia de colonos alemanes</b> se suman a tu defensa: hacha, azada y horqueta contra la horda."),600);
+    setTimeout(()=>toast("🪓🐕🌾 <b>Pichi Juan, su perro y una familia de colonos alemanes</b> están cerca: llegarán corriendo a rescatarte cuando la horda te apriete."),600);
     postMsg("ally-joined",{ally:"Pichi Juan",dog:true,family:"colonos alemanes"});
   }
   if (G.ally){ G.ally.x=Math.max(50,Math.min(W-50,G.player.x-G.player.face*78)); G.ally.y=GROUND_Y; }
   if (G.family){ G.family.x=Math.max(46,Math.min(W-46,G.player.x-G.player.face*152)); G.family.y=GROUND_Y; }
+  G.allyArrived=false; G.familyArrived=false;
   document.getElementById("ovStart").hidden=true;
   document.getElementById("ovClear").hidden=true;
   document.getElementById("ovOver").hidden=true;
@@ -641,11 +642,28 @@ function nearestZombieNear(x,maxD){
   return best;
 }
 function updateAllies(dt,p){
-  if (G.ally){
+  const nearCount=(maxD)=>G.zombies.filter(z=>!z.dead&&Math.abs(z.x-p.x)<=maxD).length;
+  const heavyNear=G.zombies.some(z=>!z.dead&&["brute","chancho","boss","salmon","jinete","demon","mib"].includes(z.type)&&Math.abs(z.x-p.x)<320);
+  if (G.ally&&!G.allyArrived&&(p.hp<=45||nearCount(240)>=3||heavyNear)){
+    G.allyArrived=true;
+    G.ally.x=Math.max(40,Math.min(W-40,p.x-p.face*320));
+    toast("🪓🐕 <b>¡Pichi Juan y su perro llegan a rescatarte!</b>");
+    blip(520,0.14,"triangle",0.06);
+    postMsg("ally-arrived",{ally:"Pichi Juan"});
+  }
+  if (G.family&&!G.familyArrived&&(p.hp<=32||nearCount(220)>=4||G.zombies.some(z=>!z.dead&&(z.type==="boss"||z.type==="chancho")&&Math.abs(z.x-p.x)<280))){
+    G.familyArrived=true;
+    G.family.x=Math.max(40,Math.min(W-40,p.x-p.face*380));
+    toast("🌾 <b>¡La familia de colonos corre a ayudarte!</b> Azada y horqueta en mano.");
+    blip(660,0.14,"triangle",0.06);
+    postMsg("family-arrived",{family:"colonos alemanes"});
+  }
+  if (G.ally&&G.allyArrived){
     const a=G.ally;
     const tx=Math.max(46,Math.min(W-46,p.x-p.face*78));
     a.x+=(tx-a.x)*Math.min(1,dt*4); a.y=GROUND_Y;
     a.swing=Math.max(0,(a.swing||0)-dt);
+    a.dogLunge=Math.max(0,(a.dogLunge||0)-dt);
     a.cd-=dt;
     if (a.cd<=0){
       const z=nearestZombieNear(a.x,185);
@@ -655,11 +673,11 @@ function updateAllies(dt,p){
     a.dogCd-=dt;
     if (a.dogCd<=0){
       const z=nearestZombieNear(a.x+p.face*30,155);
-      if (z){ damageZombie(z,9,Math.sign(z.x-a.x)||1); if(!z.dead) z.stunT=Math.max(z.stunT||0,0.6); a.dogCd=1.5; burst(z.x,z.y-24,"#ffd97a",4); }
+      if (z){ damageZombie(z,9,Math.sign(z.x-a.x)||1); if(!z.dead) z.stunT=Math.max(z.stunT||0,0.6); a.dogCd=1.5; a.dogLunge=0.38; a.dogTargetX=z.x; burst(z.x,z.y-24,"#ffd97a",4); }
       else a.dogCd=0.4;
     }
   }
-  if (G.family){
+  if (G.family&&G.familyArrived){
     const f=G.family;
     const tx=Math.max(52,Math.min(W-52,p.x-p.face*152));
     f.x+=(tx-f.x)*Math.min(1,dt*3.2); f.y=GROUND_Y;
@@ -955,64 +973,231 @@ function drawBackground(){
     ctx.fillStyle=fg; ctx.fillRect(0,GROUND_Y-170,W,170);
   }
 }
+function limbLine(x1,y1,x2,y2,w,color){
+  ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+}
+function drawLegs(hipY,phase,pants,shoe,drag=1){
+  for(const side of [0,1]){
+    const ph=phase+side*Math.PI;
+    const thigh=Math.sin(ph)*0.52*drag;
+    const knee=Math.max(0,Math.sin(ph+0.7))*0.55*drag;
+    ctx.save(); ctx.translate(side?6:-6,hipY); ctx.rotate(thigh);
+    limbLine(0,0,0,19,6.5,pants);
+    ctx.translate(0,19); ctx.rotate(knee);
+    limbLine(0,0,0,16,5.5,pants);
+    ctx.fillStyle=shoe;
+    ctx.beginPath(); ctx.ellipse(3,17,6.5,3.2,0,0,6.29); ctx.fill();
+    ctx.restore();
+  }
+}
+function drawDog(x,y,face,lungeP){
+  const now=Date.now();
+  const trot=Math.sin(now/85);
+  ctx.save(); ctx.translate(x,y); ctx.scale(face*(1+(lungeP||0)*0.16),1);
+  // patas al trote (pares diagonales)
+  const legCols=["#17181d","#23242a"];
+  for(const [lx,ph2] of [[13,trot],[-13,-trot],[7,-trot],[-7,trot]]){
+    limbLine(lx,-13,lx+ph2*5,-2,4.4,legCols[0]);
+  }
+  // cuerpo y cola
+  ctx.fillStyle="#17181d";
+  ctx.beginPath(); ctx.ellipse(0,-20,22,11.5,0,0,6.29); ctx.fill();
+  ctx.fillStyle="#23242a";
+  ctx.beginPath(); ctx.ellipse(10,-22,13,9.5,0,0,6.29); ctx.fill();
+  ctx.save(); ctx.translate(-20,-25); ctx.rotate(-0.55+Math.sin(now/95)*0.45);
+  limbLine(0,0,-17,-7,4.4,"#17181d"); ctx.restore();
+  // cabeza con hocico y oreja
+  ctx.fillStyle="#17181d";
+  ctx.beginPath(); ctx.arc(19,-28,10.5,0,6.29); ctx.fill();
+  ctx.fillStyle="#23242a";
+  ctx.beginPath(); ctx.ellipse(28,-25,8,5.5,0,0,6.29); ctx.fill();
+  ctx.fillStyle="#000";
+  ctx.beginPath(); ctx.arc(35,-27,2.6,0,6.29); ctx.fill();
+  ctx.save(); ctx.translate(13,-33); ctx.rotate(0.45);
+  ctx.fillStyle="#0c0c10";
+  ctx.beginPath(); ctx.ellipse(0,5,5.5,10,0,0,6.29); ctx.fill();
+  ctx.restore();
+  ctx.fillStyle="#ffb84d";
+  ctx.beginPath(); ctx.arc(21,-30,1.9,0,6.29); ctx.fill();
+  if ((lungeP||0)>0.25){
+    ctx.fillStyle="#5a1414";
+    ctx.beginPath(); ctx.ellipse(30,-19,5,3,0,0,6.29); ctx.fill();
+  }
+  // pañuelo rojo al cuello, con nudo y punta al viento
+  const flut=Math.sin(now/115)*2.4;
+  ctx.fillStyle="#d94f3d";
+  ctx.beginPath(); ctx.moveTo(7,-33); ctx.lineTo(24,-30); ctx.lineTo(14,-15); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(13,-17); ctx.lineTo(21,-9+flut); ctx.lineTo(8,-11); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.arc(9,-32,3.6,0,6.29); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  ctx.beginPath(); ctx.arc(14,-27,1.3,0,6.29); ctx.arc(17,-22,1.1,0,6.29); ctx.fill();
+  ctx.restore();
+}
+function drawPichiJuan(x,y,face,swing,now){
+  const ph=now/165+x*0.013;
+  const bob=-Math.abs(Math.sin(ph))*2.5;
+  ctx.save(); ctx.translate(x,y+bob); ctx.scale(face,1);
+  drawLegs(-34,ph,"#4a3a28","#2a1e12");
+  // pelo largo tras la espalda
+  ctx.fillStyle="#17130f"; ctx.fillRect(-14,-88,7,38);
+  // poncho a rayas con rombos
+  ctx.fillStyle="#7a3b2e";
+  ctx.beginPath(); ctx.moveTo(-16,-70); ctx.lineTo(16,-70); ctx.lineTo(23,-34); ctx.lineTo(-23,-34); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="rgba(217,201,168,.85)"; ctx.fillRect(-18,-60,36,5);
+  ctx.fillStyle="#2e2a26"; ctx.fillRect(-20,-48,40,5);
+  ctx.fillStyle="#b0413e"; ctx.fillRect(-21,-39,42,4);
+  ctx.fillStyle="#e9e2d0";
+  for(const dx of [-11,0,11]){ ctx.save(); ctx.translate(dx,-54); ctx.rotate(Math.PI/4); ctx.fillRect(-3,-3,6,6); ctx.restore(); }
+  ctx.fillStyle="#a52a22"; ctx.fillRect(-16,-36,32,6);
+  // cuello y camisa
+  ctx.fillStyle="#d8cfc0";
+  ctx.beginPath(); ctx.moveTo(-6,-70); ctx.lineTo(6,-70); ctx.lineTo(1,-56); ctx.closePath(); ctx.fill();
+  // brazo trasero con contrapeso
+  const armBack=Math.sin(ph)*7;
+  limbLine(-11,-62,-19,-40+armBack,7,"#6a3327");
+  ctx.fillStyle="#a96f43";
+  ctx.beginPath(); ctx.arc(-19,-38+armBack,4,0,6.29); ctx.fill();
+  // cabeza con trarilonko
+  ctx.fillStyle="#a96f43";
+  ctx.beginPath(); ctx.arc(3,-80,11,0,6.29); ctx.fill();
+  ctx.fillStyle="#17130f";
+  ctx.fillRect(-9,-92,23,9);
+  ctx.fillRect(-9,-86,5,20); ctx.fillRect(11,-86,5,16);
+  ctx.fillStyle="#b0413e"; ctx.fillRect(-9,-88,23,6);
+  ctx.fillStyle="#fff";
+  for(const dx of [-4,3,10]){ ctx.beginPath(); ctx.arc(dx,-85,1.2,0,6.29); ctx.fill(); }
+  limbLine(-9,-86,-16,-68,3.4,"#b0413e");
+  ctx.fillStyle="#17130f";
+  ctx.beginPath(); ctx.arc(7,-80,1.5,0,6.29); ctx.fill();
+  ctx.strokeStyle="#6e4a2c"; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(10,-77); ctx.lineTo(7,-74); ctx.stroke();
+  // brazo delantero e hacha en acción
+  limbLine(11,-62,22,-52,7,"#6a3327");
+  ctx.fillStyle="#a96f43";
+  ctx.beginPath(); ctx.arc(23,-52,4.2,0,6.29); ctx.fill();
+  const aa=swing>0?(-1.2+(0.3-swing)/0.3*2.1):-0.45;
+  ctx.save(); ctx.translate(23,-52); ctx.rotate(aa);
+  limbLine(0,10,0,-26,5,"#6b4e2e");
+  ctx.fillStyle="#c8d2dc";
+  ctx.beginPath(); ctx.arc(6,-24,12,-1.1,1.1); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="#7a8794"; ctx.lineWidth=1.3; ctx.stroke();
+  ctx.restore();
+  if (swing>0){
+    ctx.strokeStyle=`rgba(220,232,242,${0.5*(swing/0.3)})`; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.arc(23,-52,42,-1.1,aa+0.4); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawColonistMan(x,y,face,swing,now){
+  const ph=now/170+x*0.013;
+  const bob=-Math.abs(Math.sin(ph))*2.5;
+  ctx.save(); ctx.translate(x,y+bob); ctx.scale(face,1);
+  drawLegs(-34,ph,"#453d33","#241a10");
+  // chaleco del siglo XIX sobre camisa blanca
+  ctx.fillStyle="#e6ddc8"; ctx.fillRect(-12,-68,24,34);
+  ctx.fillStyle="#3d4a3a";
+  ctx.fillRect(-13,-68,8.5,34); ctx.fillRect(4.5,-68,8.5,34);
+  ctx.fillStyle="#2e2a24"; ctx.fillRect(-13,-40,26,5);
+  ctx.fillStyle="#d8c9a0";
+  for(const by of [-60,-52,-44]){ ctx.beginPath(); ctx.arc(0,by,1.7,0,6.29); ctx.fill(); }
+  const armBack=Math.sin(ph+Math.PI)*7;
+  limbLine(-11,-60,-18,-38+armBack,6.5,"#e6ddc8");
+  ctx.fillStyle="#e8b98a";
+  ctx.beginPath(); ctx.arc(-18,-36+armBack,3.8,0,6.29); ctx.fill();
+  // cabeza con sombrero de fieltro
+  ctx.beginPath(); ctx.arc(2,-79,10.5,0,6.29); ctx.fill();
+  ctx.fillStyle="#2e2a24";
+  ctx.beginPath(); ctx.ellipse(2,-87,19,5,0,0,6.29); ctx.fill();
+  ctx.fillRect(-8,-99,20,13);
+  ctx.fillStyle="#5a3a22"; ctx.fillRect(-8,-89,20,4.5);
+  ctx.fillStyle="#2a2118";
+  ctx.beginPath(); ctx.arc(6,-79,1.4,0,6.29); ctx.fill();
+  // brazo delantero y azada
+  limbLine(11,-60,22,-50,6.5,"#e6ddc8");
+  ctx.fillStyle="#e8b98a";
+  ctx.beginPath(); ctx.arc(23,-50,4,0,6.29); ctx.fill();
+  const fa=swing>0?(-1.1+(0.32-swing)/0.32*1.9):-0.5;
+  ctx.save(); ctx.translate(23,-50); ctx.rotate(fa);
+  limbLine(0,0,30,16,4.6,"#7a5a33");
+  ctx.fillStyle="#9aa2ac"; ctx.fillRect(26,12,16,6);
+  ctx.restore();
+  ctx.restore();
+}
+function drawColonistWoman(x,y,face,swing,now){
+  const ph=now/175+x*0.017;
+  const bob=-Math.abs(Math.sin(ph+0.6))*2;
+  ctx.save(); ctx.translate(x,y+bob); ctx.scale(face,1);
+  // zapatos que asoman bajo la falda
+  ctx.fillStyle="#241a10";
+  ctx.beginPath(); ctx.ellipse(-9+Math.sin(ph)*5,-2,6.5,3,0,0,6.29); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(9+Math.sin(ph+Math.PI)*5,-2,6.5,3,0,0,6.29); ctx.fill();
+  // falda larga y delantal
+  ctx.fillStyle="#4a5a74";
+  ctx.beginPath(); ctx.moveTo(-12,-44); ctx.lineTo(12,-44); ctx.lineTo(21,0); ctx.lineTo(-21,0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#e9e2d0";
+  ctx.beginPath(); ctx.moveTo(-11,-42); ctx.lineTo(11,-42); ctx.lineTo(15,-10); ctx.lineTo(-15,-10); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="rgba(120,100,80,.6)"; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.rect(-8,-30,16,12); ctx.stroke();
+  // blusa y chal
+  ctx.fillStyle="#d8cfc0"; ctx.fillRect(-11,-68,22,26);
+  ctx.fillStyle="#8a4a3a";
+  ctx.beginPath(); ctx.moveTo(-13,-68); ctx.lineTo(13,-68); ctx.lineTo(4,-50); ctx.lineTo(-4,-50); ctx.closePath(); ctx.fill();
+  const armBack=Math.sin(ph)*6;
+  limbLine(-11,-60,-18,-38+armBack,6,"#d8cfc0");
+  ctx.fillStyle="#e8b98a";
+  ctx.beginPath(); ctx.arc(-18,-36+armBack,3.8,0,6.29); ctx.fill();
+  // cabeza con pañuelo y moño
+  ctx.beginPath(); ctx.arc(2,-79,10.5,0,6.29); ctx.fill();
+  ctx.fillStyle="#6e4a2c";
+  ctx.beginPath(); ctx.arc(-9,-84,5,0,6.29); ctx.fill();
+  ctx.fillStyle="#a52a22";
+  ctx.beginPath(); ctx.arc(2,-81,11.5,Math.PI,0); ctx.closePath(); ctx.fill();
+  ctx.fillRect(-10,-83,23,5);
+  ctx.beginPath(); ctx.arc(13,-80,3.4,0,6.29); ctx.fill();
+  ctx.fillStyle="#fff";
+  for(const dx of [-5,2,9]){ ctx.beginPath(); ctx.arc(dx,-87,1.2,0,6.29); ctx.fill(); }
+  ctx.fillStyle="#2a2118";
+  ctx.beginPath(); ctx.arc(6,-77,1.4,0,6.29); ctx.fill();
+  // brazo delantero y horqueta
+  limbLine(11,-60,22,-50,6,"#d8cfc0");
+  ctx.fillStyle="#e8b98a";
+  ctx.beginPath(); ctx.arc(23,-50,4,0,6.29); ctx.fill();
+  const wa=swing>0?(-0.9+(0.32-swing)/0.32*1.7):-0.35;
+  ctx.save(); ctx.translate(23,-50); ctx.rotate(wa);
+  limbLine(0,0,32,-6,4.6,"#7a5a33");
+  ctx.strokeStyle="#c8d2dc"; ctx.lineWidth=2.4;
+  for(const dy of [-7,0,7]){ ctx.beginPath(); ctx.moveTo(32,-6+dy); ctx.lineTo(45,-8+dy); ctx.stroke(); }
+  ctx.restore();
+  ctx.restore();
+}
 function drawAllies(){
   const now=Date.now();
   ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
-  if (G.family){
+  if (G.family&&G.familyArrived){
     const f=G.family, face=G.player.face;
-    const bob=Math.sin(now/170)*2;
     ctx.fillStyle="rgba(0,0,0,.4)";
     ctx.beginPath(); ctx.ellipse(f.x,GROUND_Y+15,24,6,0,0,6.29); ctx.fill();
     ctx.beginPath(); ctx.ellipse(f.x-face*46,GROUND_Y+15,22,6,0,0,6.29); ctx.fill();
-    // padre colono con azada
-    ctx.font="42px serif";
-    ctx.fillText("👨🏻‍🌾",f.x,GROUND_Y-40+bob);
-    ctx.save(); ctx.translate(f.x+face*20,GROUND_Y-52+bob);
-    const fa=f.swing>0?(-1.1+(0.32-f.swing)/0.32*1.9):-0.5;
-    ctx.rotate(fa*face);
-    ctx.strokeStyle="#7a5a33"; ctx.lineWidth=4;
-    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(30,18); ctx.stroke();
-    ctx.fillStyle="#9aa2ac"; ctx.fillRect(26,14,16,6);
-    ctx.restore();
-    // madre colona con horqueta
-    const mx2=f.x-face*46;
-    ctx.font="42px serif";
-    ctx.fillText("👩🏻‍🌾",mx2,GROUND_Y-40-bob);
-    ctx.save(); ctx.translate(mx2+face*18,GROUND_Y-50-bob);
-    ctx.rotate((f.swing>0?0.7:-0.35)*face);
-    ctx.strokeStyle="#7a5a33"; ctx.lineWidth=4;
-    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(32,-6); ctx.stroke();
-    ctx.strokeStyle="#c8d2dc"; ctx.lineWidth=2.4;
-    for(const dy of [-7,0,7]){ ctx.beginPath(); ctx.moveTo(32,-6+dy); ctx.lineTo(44,-8+dy); ctx.stroke(); }
-    ctx.restore();
-    ctx.font="bold 9px sans-serif"; ctx.fillStyle="rgba(255,233,168,.85)";
-    ctx.fillText("COLONOS",f.x-face*22,GROUND_Y-78);
+    drawColonistMan(f.x,GROUND_Y,face,f.swing,now);
+    drawColonistWoman(f.x-face*46,GROUND_Y,face,f.swing,now+420);
+    ctx.font="bold 9px sans-serif"; ctx.textAlign="center"; ctx.fillStyle="rgba(255,233,168,.9)";
+    ctx.fillText("COLONOS",f.x-face*22,GROUND_Y-104);
   }
-  if (G.ally){
+  if (G.ally&&G.allyArrived){
     const a=G.ally, face=G.player.face;
-    const bob=Math.sin(now/200)*2;
     ctx.fillStyle="rgba(0,0,0,.4)";
     ctx.beginPath(); ctx.ellipse(a.x,GROUND_Y+15,24,6,0,0,6.29); ctx.fill();
-    ctx.font="44px serif";
-    ctx.fillText("🧔🏽",a.x,GROUND_Y-42+bob);
-    // hacha de Pichi Juan
-    ctx.save(); ctx.translate(a.x+face*20,GROUND_Y-54+bob);
-    const aa=a.swing>0?(-1.2+(0.3-a.swing)/0.3*2.1):-0.45;
-    ctx.rotate(aa*face);
-    ctx.strokeStyle="#6b4e2e"; ctx.lineWidth=5;
-    ctx.beginPath(); ctx.moveTo(0,10); ctx.lineTo(0,-26); ctx.stroke();
-    ctx.fillStyle="#c8d2dc";
-    ctx.beginPath(); ctx.arc(6,-24,12,-1.1,1.1); ctx.closePath(); ctx.fill();
-    ctx.restore();
-    // su perro
-    const dogX=a.x+face*40+Math.sin(now/260)*10;
-    const dogBob=Math.abs(Math.sin(now/130))*5;
+    drawPichiJuan(a.x,GROUND_Y,face,a.swing,now);
+    // su perro negro con pañuelo rojo: trota y se lanza al morder
+    const lungeP=(a.dogLunge||0)>0?Math.sin((1-a.dogLunge/0.38)*Math.PI):0;
+    const baseDogX=a.x+face*42+Math.sin(now/260)*8;
+    const dogX=(a.dogLunge||0)>0?baseDogX+((a.dogTargetX||baseDogX)-baseDogX)*0.72*lungeP:baseDogX;
     ctx.fillStyle="rgba(0,0,0,.35)";
-    ctx.beginPath(); ctx.ellipse(dogX,GROUND_Y+12,17,5,0,0,6.29); ctx.fill();
-    ctx.font="32px serif";
-    ctx.fillText("🐕",dogX,GROUND_Y-20-dogBob);
-    ctx.font="bold 9px sans-serif"; ctx.fillStyle="rgba(255,233,168,.9)";
-    ctx.fillText("PICHI JUAN",a.x,GROUND_Y-82);
+    ctx.beginPath(); ctx.ellipse(dogX,GROUND_Y+12,19,5,0,0,6.29); ctx.fill();
+    drawDog(dogX,GROUND_Y,face,lungeP);
+    ctx.font="bold 9px sans-serif"; ctx.textAlign="center"; ctx.fillStyle="rgba(255,233,168,.9)";
+    ctx.fillText("PICHI JUAN",a.x,GROUND_Y-104);
   }
   for (const ga of G.ghostAllies){
     ctx.fillStyle="rgba(0,0,0,.3)";
@@ -1026,6 +1211,112 @@ function drawAllies(){
     ctx.font="bold 8px sans-serif"; ctx.fillStyle="rgba(191,232,255,.9)";
     ctx.fillText("ALIADO",ga.x,ga.y-30);
   }
+  ctx.restore();
+}
+function drawHumanoidLocal(z){
+  const face=z.x>G.player.x?-1:1;
+  const isMib=z.type==="mib", isDemon=z.type==="demon", isPoss=z.type==="possessed";
+  const skin=isDemon?"#b0533a":isMib?"#e8b98a":"#9db38a";
+  const shirt=isMib?"#141519":isDemon?"#6e2418":isPoss?"#6a5578":z.type==="runner"?"#8a6a4a":z.type==="brute"?"#5c5548":"#6a7a5c";
+  const pants=isMib?"#141519":isDemon?"#3a1710":"#3d4438";
+  const ph=z.wobble*(z.type==="runner"?2.0:isDemon||z.type==="brute"?0.8:1.15);
+  ctx.save(); ctx.scale(face*z.scale*0.62,z.scale*0.62);
+  // piernas: una arrastra en zombis comunes y endemoniados
+  for(const side of [0,1]){
+    const dragAmp=(side===1&&(z.type==="walker"||isPoss))?0.35:1;
+    const thigh=Math.sin(ph+side*Math.PI)*0.52*dragAmp;
+    const knee=Math.max(0,Math.sin(ph+side*Math.PI+0.7))*0.55*dragAmp;
+    ctx.save(); ctx.translate(side?6:-6,14); ctx.rotate(thigh);
+    limbLine(0,0,0,19,7,pants);
+    ctx.translate(0,19); ctx.rotate(knee);
+    limbLine(0,0,0,17,6,pants);
+    ctx.fillStyle="#14100c";
+    ctx.beginPath(); ctx.ellipse(3,18,6.5,3.2,0,0,6.29); ctx.fill();
+    ctx.restore();
+  }
+  // torso inclinado según el tipo
+  const hunch=isMib?0.03:z.type==="runner"?0.30:isDemon?0.20:0.17;
+  ctx.save(); ctx.translate(0,14); ctx.rotate(hunch);
+  ctx.fillStyle=shirt;
+  ctx.beginPath(); ctx.moveTo(-13,-34); ctx.lineTo(13,-34); ctx.lineTo(10,4); ctx.lineTo(-10,4); ctx.closePath(); ctx.fill();
+  if (isMib){
+    ctx.fillStyle="#e9e2d0";
+    ctx.beginPath(); ctx.moveTo(-6,-34); ctx.lineTo(6,-34); ctx.lineTo(1,-14); ctx.closePath(); ctx.fill();
+    ctx.fillStyle="#141519"; ctx.fillRect(-1.6,-33,3.2,16);
+  } else if (isDemon){
+    ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(0,-22,9,0.15,Math.PI-0.15); ctx.stroke();
+  } else {
+    ctx.fillStyle="rgba(0,0,0,.22)";
+    ctx.fillRect(-9,-20,7,9); ctx.fillRect(3,-12,6,7);
+  }
+  // brazos: alcance zombi, bombeo de corredor o paso de agente
+  for(const side of [0,1]){
+    const near=side===1;
+    const shX=near?10:-10;
+    let ang, bend;
+    if (isMib){ ang=Math.sin(ph+side*Math.PI)*0.5; bend=0.35+Math.sin(ph+side*Math.PI+0.6)*0.2; }
+    else if (z.type==="runner"){ ang=0.55+Math.sin(ph+side*Math.PI)*0.8; bend=-1.05; }
+    else { ang=1.08+Math.sin(ph*0.9+side*1.7)*0.20; bend=0.28+Math.sin(ph*1.3+side)*0.16; }
+    ctx.save(); ctx.translate(shX,-28); ctx.rotate(ang);
+    limbLine(0,0,0,20,6.5,shirt);
+    ctx.translate(0,20); ctx.rotate(bend);
+    limbLine(0,0,0,18,5.5,skin);
+    ctx.fillStyle=skin;
+    ctx.beginPath(); ctx.arc(0,19,4,0,6.29); ctx.fill();
+    if (!isMib){
+      ctx.strokeStyle=skin; ctx.lineWidth=1.8;
+      for(const fx of [-3,0,3]){ ctx.beginPath(); ctx.moveTo(fx,20); ctx.lineTo(fx*1.5,27); ctx.stroke(); }
+    }
+    ctx.restore();
+  }
+  // cabeza con inclinación propia
+  const headTilt=isPoss?Math.sin(Date.now()/260)*0.55:z.type==="walker"?Math.sin(z.wobble*0.6)*0.2:isDemon?-0.08:0.02;
+  ctx.save(); ctx.translate(4,-40); ctx.rotate(headTilt);
+  ctx.fillStyle=skin;
+  ctx.beginPath(); ctx.arc(0,-6,11,0,6.29); ctx.fill();
+  if (isDemon){
+    ctx.fillStyle="#e8d9b0";
+    ctx.beginPath(); ctx.moveTo(-9,-13); ctx.lineTo(-13,-24); ctx.lineTo(-4,-15); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(9,-13); ctx.lineTo(13,-24); ctx.lineTo(4,-15); ctx.closePath(); ctx.fill();
+  }
+  if (isMib){
+    ctx.fillStyle="#0a0a0c"; ctx.fillRect(-2,-10,17,6);
+    ctx.fillStyle="#cfeaff";
+    ctx.fillRect(1,-9,5,2); ctx.fillRect(9,-9,5,2);
+  } else {
+    ctx.fillStyle=isPoss?"#ff5a5a":"#e8e2d0";
+    ctx.beginPath(); ctx.arc(4,-8,2.1,0,6.29); ctx.arc(10,-8,1.6,0,6.29); ctx.fill();
+    ctx.fillStyle="#14100c";
+    ctx.beginPath(); ctx.arc(5,-8,1,0,6.29); ctx.fill();
+  }
+  ctx.fillStyle="rgba(20,8,8,.85)";
+  ctx.beginPath(); ctx.ellipse(6,1,4.5,isPoss||isDemon?3.2:2,0,0,6.29); ctx.fill();
+  ctx.restore();
+  ctx.restore();
+  if (z.hitFlash>0){
+    ctx.fillStyle="rgba(255,255,255,.35)";
+    ctx.beginPath(); ctx.ellipse(0,-14*z.scale,24*z.scale,30*z.scale,0,0,6.29); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawBatLocal(z){
+  const flap=Math.sin(Date.now()/55+z.wobble)*0.55;
+  ctx.save(); ctx.scale(z.scale,z.scale);
+  for(const sd of [-1,1]){
+    ctx.save(); ctx.translate(sd*4,-4); ctx.rotate(sd*flap);
+    ctx.fillStyle="#2b2135";
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(sd*26,-12); ctx.lineTo(sd*30,2); ctx.lineTo(sd*16,4); ctx.lineTo(sd*20,12); ctx.lineTo(0,7); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  ctx.fillStyle="#3a2c4a";
+  ctx.beginPath(); ctx.ellipse(0,0,10,8,0,0,6.29); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-6,-6); ctx.lineTo(-8,-14); ctx.lineTo(-2,-9); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(6,-6); ctx.lineTo(8,-14); ctx.lineTo(2,-9); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#ff5a5a";
+  ctx.beginPath(); ctx.arc(-3.4,-1,1.7,0,6.29); ctx.arc(3.6,-1,1.7,0,6.29); ctx.fill();
+  ctx.fillStyle="#fff";
+  ctx.beginPath(); ctx.moveTo(-2,3); ctx.lineTo(0,7); ctx.lineTo(2,3); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
 function drawEntities(){
@@ -1100,7 +1391,9 @@ function drawEntities(){
       ctx.beginPath(); ctx.arc(6*z.scale,-4*z.scale,3.4*z.scale,0,6.29); ctx.fill();
     }
     ctx.font=`${44*z.scale}px serif`; ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.fillText(z.emoji,0,0);
+    if (["walker","runner","brute","possessed","mib","demon"].includes(z.type)) drawHumanoidLocal(z);
+    else if (z.type==="bat") drawBatLocal(z);
+    else ctx.fillText(z.emoji,0,0);
     if (z.type==="jinete"){
       ctx.font=`${26*z.scale}px serif`;
       ctx.fillText("👻",-2*z.scale,-34*z.scale);
@@ -1158,17 +1451,14 @@ function drawEntities(){
   ctx.save(); ctx.translate(p.x+recoil,p.y); ctx.scale(p.face,1);
   if (G.flash>0){ ctx.fillStyle="rgba(217,79,61,.35)"; ctx.beginPath(); ctx.arc(0,-46,42,0,6.29); ctx.fill(); }
   const wk=Math.sin((p.walk||0)*2)*6;
-  // piernas con zapatos
-  ctx.fillStyle="#23252c";
-  ctx.fillRect(-10,-26+Math.max(0,wk),8,26-Math.max(0,wk));
-  ctx.fillRect(3,-26+Math.max(0,-wk),8,26-Math.max(0,-wk));
-  ctx.fillStyle="#0d0d10";
-  ctx.beginPath(); ctx.ellipse(-6,-2+Math.max(0,wk),7,3.4,0,0,6.29); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(8,-2+Math.max(0,-wk),7,3.4,0,0,6.29); ctx.fill();
-  // gamulán negro largo abierto
+  const coatSway=Math.sin(p.walk||0)*2.2;
+  ctx.translate(0,-Math.abs(Math.sin(p.walk||0))*2);
+  // piernas articuladas con rodilla
+  drawLegs(-34,p.walk||0,"#23252c","#0d0d10");
+  // gamulán negro largo abierto, con faldón al viento según el paso
   ctx.fillStyle="#141519";
   ctx.beginPath();
-  ctx.moveTo(-13,-64); ctx.lineTo(13,-64); ctx.lineTo(19,-4); ctx.lineTo(7,-4); ctx.lineTo(2,-24); ctx.lineTo(-3,-4); ctx.lineTo(-19,-4);
+  ctx.moveTo(-13,-64); ctx.lineTo(13,-64); ctx.lineTo(19+coatSway,-4); ctx.lineTo(7+coatSway,-4); ctx.lineTo(2,-24); ctx.lineTo(-3,-4); ctx.lineTo(-19+coatSway,-4);
   ctx.closePath(); ctx.fill();
   ctx.strokeStyle="rgba(255,233,168,.35)"; ctx.lineWidth=1.6;
   ctx.beginPath(); ctx.moveTo(-13,-64); ctx.lineTo(-19,-4); ctx.stroke();
@@ -1179,9 +1469,12 @@ function drawEntities(){
   ctx.fillStyle="#2b2d33"; ctx.fillRect(-15,-38,30,6);
   ctx.fillStyle="#e8b64c";
   for(const by of [-52,-44,-30]){ ctx.beginPath(); ctx.arc(4,by,2,0,6.29); ctx.fill(); }
-  // brazo trasero
+  // brazo trasero en contrapeso con la pierna contraria
+  const backSwing=Math.sin((p.walk||0)+Math.PI)*8;
   ctx.strokeStyle="#141519"; ctx.lineWidth=7; ctx.lineCap="round";
-  ctx.beginPath(); ctx.moveTo(-11,-56); ctx.lineTo(-17,-34); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-11,-56); ctx.lineTo(-16,-42); ctx.lineTo(-18+backSwing*0.4,-30+Math.abs(backSwing)*0.4); ctx.stroke();
+  ctx.fillStyle="#e8b98a";
+  ctx.beginPath(); ctx.arc(-18+backSwing*0.4,-29+Math.abs(backSwing)*0.4,3.8,0,6.29); ctx.fill();
   // cabeza, fedora y gafas
   ctx.fillStyle="#e8b98a";
   ctx.beginPath(); ctx.arc(2,-72,11,0,6.29); ctx.fill();
@@ -1334,7 +1627,7 @@ function renderStatus(){
     `❤️ ${Math.max(0,Math.ceil(G.hp))}/${G.maxHp} · 🕵️ ${G.lives} vidas · 🛡️ ${Math.ceil(G.armor)} · 💲 $${G.cash}<br>`+
     `🔫 ${weaponDef().name} ${G.player.mag}/${weaponDef().mag}${G.player.reload>0?" · recargando…":""} · 🥔 ${G.milcaos} milcaos · 💀 ${G.kills} bajas<br>`+
     `${bar} · ${G.spikes.length} pinchos · ${G.mines.length} minas${G.turret?" · torreta activa":""}<br>`+
-    `🪓 ${G.ally?"Pichi Juan + 🐕":"sin aliado guía"} · 🌾 ${G.family?"familia colona":"sin colonos"}${G.ghostAllies.length?" · 👻 fantasmas aliados":""}${G.dimension==="upside"?" · 👾 UPSIDE DOWN":G.dimension?" · 🦣 DIMENSIÓN":""}`;
+    `🪓 ${G.ally?(G.allyArrived?"Pichi Juan + 🐕 en combate":"Pichi Juan en reserva"):"sin aliado guía"} · 🌾 ${G.family?(G.familyArrived?"familia colona en combate":"colonos en reserva"):"sin colonos"}${G.ghostAllies.length?" · 👻 fantasmas aliados":""}${G.dimension==="upside"?" · 👾 UPSIDE DOWN":G.dimension?" · 🦣 DIMENSIÓN":""}`;
 }
 function renderObjectives(){
   const objs=[
@@ -1375,7 +1668,7 @@ function guideInfo(){
   if (G.zombies.some(z=>z.type==="mib"&&Math.abs(z.x-G.player.x)<130)) return {title:"🕶️ ¡Hombre de Negro pegado a ti!", text:"No daña, pero si te agarra unos instantes te abduce al Upside Down. Aléjate, usa el machete o lánzale un milcao.", label:"🔪 Machete", act:()=>doKick()};
   if (G.player.mag<=0&&G.player.reload<=0) return {title:"↻ ¡Recarga ahora!", text:"Te quedaste sin balas. Aléjate de los zombis y pulsa RECARGAR (o R).", label:"↻ Recargar", act:()=>startReload()};
   if (G.hp<=35) return {title:"❤️ Vida baja", text:"Retrocede, usa el machete para abrirte paso (Espacio), recoge pescado o curanto y compra un Botiquín en la tienda.", label:"🔪 Machete", act:()=>doKick()};
-  if (left>0) return {title:"🧟 Etapa "+(G.stage+1)+": "+st.name, text:"Quedan "+left+" zombi(s). Dispara al más cercano, machete de cerca y recarga en los huecos."+(G.milcaos>0?" Lanza un milcao (F) a la multitud.":"")+" "+st.intro, label:G.milcaos>0?"🥔 Lanzar milcao":null, act:G.milcaos>0?()=>throwMilcao():null};
+  if (left>0) return {title:"🧟 Etapa "+(G.stage+1)+": "+st.name, text:"Quedan "+left+" zombi(s). Dispara al más cercano, machete de cerca y recarga en los huecos."+(G.milcaos>0?" Lanza un milcao (F) a la multitud.":"")+((G.ally&&!G.allyArrived)?" Pichi Juan, su perro negro y los colonos llegarán corriendo cuando más los necesites.":"")+" "+st.intro, label:G.milcaos>0?"🥔 Lanzar milcao":null, act:G.milcaos>0?()=>throwMilcao():null};
   return {title:"🌙 Etapa "+(G.stage+1)+": "+st.name, text:st.intro, label:null, act:null};
 }
 function renderGuide(){
