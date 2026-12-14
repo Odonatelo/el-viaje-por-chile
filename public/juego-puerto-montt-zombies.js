@@ -104,28 +104,38 @@ const ZTYPES={
   brute:{name:"Bruto", emoji:"🧟", hp:120, speed:15, dmg:15, reward:36, scale:1.28},
   ghost:{name:"Fantasma", emoji:"👻", hp:28, speed:36, dmg:7, reward:24, scale:1, alpha:.8},
   possessed:{name:"Endemoniado", emoji:"🧟", hp:52, speed:42, dmg:9, reward:30, scale:1.05},
+  chancho:{name:"Chancho gigante", emoji:"🐗", hp:270, speed:30, dmg:18, reward:70, scale:1.75},
+  salmon:{name:"Salmón mutante demogorgon", emoji:"🐟", hp:95, speed:46, dmg:12, reward:55, scale:1.4},
+  jinete:{name:"Asesino a caballo", emoji:"🐎", hp:75, speed:88, dmg:13, reward:48, scale:1.45},
+  mib:{name:"Hombre de Negro", emoji:"🕴️", hp:78, speed:126, dmg:0, reward:65, scale:1.05},
+  demon:{name:"Demonio", emoji:"👹", hp:145, speed:48, dmg:16, reward:70, scale:1.35},
+  bat:{name:"Murciélago", emoji:"🦇", hp:32, speed:98, dmg:6, reward:30, scale:1.1},
+  mammoth:{name:"Mamut", emoji:"🦣", hp:340, speed:20, dmg:20, reward:80, scale:1.9},
+  dino:{name:"Dinosaurio", emoji:"🦕", hp:190, speed:27, dmg:14, reward:60, scale:1.65},
+  raptor:{name:"Rapaz prehistórico", emoji:"🦖", hp:85, speed:72, dmg:12, reward:50, scale:1.3},
   boss:{name:"Ánima en pena", emoji:"🧌", hp:680, speed:17, dmg:24, reward:320, scale:1.72}
 };
 const STAGES=[
   {name:"Astillero de Melipulli", intro:"1853: la bahía fundacional. Zombis con ropa de obreros llegan por la playa.", sky:["#2c4a63","#7fb0c9"], far:"#3d5a6b", ground:"#4a463c", accent:"#c9a86a", prop:"⛵", sea:true, mix:{walker:8}},
-  {name:"Monumento a la Colonización", intro:"El bronce despierta: leñadores veloces recuerdan a Pichi Juan y su hacha.", sky:["#3a3f52","#b08d57"], far:"#4c4438", ground:"#55504a", accent:"#d8b36a", prop:"🪓", sea:false, mix:{walker:9,runner:4}},
+  {name:"Monumento a la Colonización", intro:"El bronce despierta: leñadores veloces recuerdan a Pichi Juan y su hacha… y un chancho gigante revienta la cerca.", sky:["#3a3f52","#b08d57"], far:"#4c4438", ground:"#55504a", accent:"#d8b36a", prop:"🪓", sea:false, mix:{walker:9,runner:4,chancho:1}},
   {name:"Gobernación y sombras", intro:"Siluetas entre los aleros: algunos fantasmas se escurren entre los disparos.", sky:["#232733","#4b5563"], far:"#2e3542", ground:"#3f4448", accent:"#9db1c9", prop:"🏛️", sea:false, mix:{walker:10,runner:4,ghost:2}},
   {name:"Plaza aeterna transitus", intro:"Una plaza que siempre cambia: la horda entra remodelando desde ambos lados.", sky:["#35445e","#8aa3b8"], far:"#43536b", ground:"#46524a", accent:"#c9d6c0", prop:"⛲", sea:false, mix:{walker:11,runner:5,brute:1}},
-  {name:"La Catedral y los exorcismos", intro:"¡Endemoniados! Si te muerden, tu puntería se nubla unos segundos.", sky:["#1e2438","#5b4a68"], far:"#33283f", ground:"#3d3a44", accent:"#e8d9a0", prop:"⛪", sea:false, mix:{walker:10,possessed:3,runner:4}},
+  {name:"La Catedral y los exorcismos", intro:"¡Endemoniados! Si te muerden, tu puntería se nubla unos segundos.", sky:["#1e2438","#5b4a68"], far:"#33283f", ground:"#3d3a44", accent:"#e8d9a0", prop:"⛪", sea:false, mix:{walker:9,possessed:4,runner:4}},
   {name:"Los fantasmas de Casa Pauly", intro:"La novia fantasma cruza el salón al piano: fantasmas rápidos y escurridizos.", sky:["#241f2e","#6b5468"], far:"#3a2c3f", ground:"#3a3340", accent:"#d9b8d0", prop:"🎹", sea:false, mix:{walker:9,ghost:5,runner:4}},
-  {name:"El muelle que mira al Sur", intro:"Desde el Seno de Reloncaví suben ahogados lentos y duros, como bosques sumergidos.", sky:["#274b63","#79a8c8"], far:"#3c647e", ground:"#4c4a3e", accent:"#9fd0e8", prop:"🌊", sea:true, mix:{walker:10,brute:3,runner:2}},
+  {name:"El muelle que mira al Sur", intro:"Desde el Seno de Reloncaví saltan salmones mutantes demogorgon, como bosques sumergidos que muerden.", sky:["#274b63","#79a8c8"], far:"#3c647e", ground:"#4c4a3e", accent:"#9fd0e8", prop:"🌊", sea:true, mix:{walker:9,salmon:4,brute:2,runner:1}},
   {name:"Sentados frente al mar", intro:"Los pololos kitsch cobran vida: vienen en parejas pegajosas y correosas.", sky:["#3a5a74","#d9a05b"], far:"#5d4c3c", ground:"#55483a", accent:"#ffd9a0", prop:"🪑", sea:true, mix:{walker:13,runner:6}},
   {name:"Edificios fantasma", intro:"Entre ruinas de la antigua estación, topógrafos fantasma aparecen sin avisar.", sky:["#2e2a3a","#77617e"], far:"#453a52", ground:"#413c48", accent:"#c9b8e8", prop:"🎭", sea:false, mix:{walker:10,ghost:6,runner:5}},
-  {name:"El nombre secreto: Cayenel", intro:"Calles que cambian de nombre: la horda sale por ambos lados de Antonio Varas.", sky:["#1f2733","#55606e"], far:"#2e3947", ground:"#39414b", accent:"#a8c0d8", prop:"🚏", sea:false, mix:{walker:12,runner:8,ghost:3}},
-  {name:"La Intendencia y la morgue", intro:"Siluetas del exhospital: de noche, los brutos avanzan sin prisa y sin miedo. Una pausa de respeto: aquí se recuerda a los muertos de la ciudad.", sky:["#20242c","#4a5058"], far:"#2c313a", ground:"#3a3f47", accent:"#cfd8e0", prop:"🕯️", sea:false, mix:{walker:11,brute:4,possessed:3,ghost:3}},
-  {name:"Pelluco: la luz violácea", intro:"31 de julio de 1965: la luz palpitante acelera a los zombis abducidos.", sky:["#171126","#4b2a63"], far:"#2c1c40", ground:"#332a38", accent:"#c99df0", prop:"🛸", sea:true, mix:{walker:12,runner:8,possessed:4,ghost:4}},
-  {name:"La animita de Bellavista", intro:"Fructuoso Soto y las velas de las ánimas: la noche final, con el Ánima en pena.", sky:["#2a2118","#7a5a34"], far:"#453322", ground:"#4a3a26", accent:"#ffd97a", prop:"🕯️", sea:false, mix:{walker:14,runner:8,brute:4,ghost:4,possessed:4}, boss:true}
+  {name:"El nombre secreto: Cayenel", intro:"Calles que cambian de nombre: la horda sale por ambos lados de Antonio Varas.", sky:["#1f2733","#55606e"], far:"#2e3947", ground:"#39414b", accent:"#a8c0d8", prop:"🚏", sea:false, mix:{walker:11,runner:8,ghost:3,mib:2}},
+  {name:"La Intendencia y la morgue", intro:"Siluetas del exhospital: de noche, los brutos avanzan sin prisa y sin miedo. Una pausa de respeto: aquí se recuerda a los muertos de la ciudad.", sky:["#20242c","#4a5058"], far:"#2c313a", ground:"#3a3f47", accent:"#cfd8e0", prop:"🕯️", sea:false, mix:{walker:9,brute:3,chancho:1,possessed:4,ghost:3,mib:2}},
+  {name:"Pelluco: la luz violácea", intro:"31 de julio de 1965: la luz palpitante acelera a los zombis abducidos.", sky:["#171126","#4b2a63"], far:"#2c1c40", ground:"#332a38", accent:"#c99df0", prop:"🛸", sea:true, mix:{walker:9,salmon:3,runner:7,possessed:4,ghost:4,mib:3}},
+  {name:"La animita de Bellavista", intro:"Fructuoso Soto y las velas de las ánimas: pasa junto a la animita para ganar +1 vida… pero galopan los jinetes asesinos. La noche final, con el Ánima en pena.", sky:["#2a2118","#7a5a34"], far:"#453322", ground:"#4a3a26", accent:"#ffd97a", prop:"🕯️", sea:false, mix:{walker:10,runner:7,brute:3,chancho:1,salmon:3,jinete:4,ghost:4,possessed:5,mib:2}, boss:true}
 ];
 const WEAPONS={
   pistola:{name:"Pistola", emoji:"🔫", dmg:17, rate:3.2, mag:8, reload:0.9, spread:0.02, pellets:1, speed:620, price:0, desc:"Tu arma inicial. Equilibrada."},
   escopeta:{name:"Escopeta", emoji:"💥", dmg:12, rate:1.15, mag:5, reload:1.4, spread:0.17, pellets:5, speed:560, price:450, desc:"Cinco perdigones: devastadora de cerca."},
   rifle:{name:"Rifle automático", emoji:"🎯", dmg:11, rate:7, mag:24, reload:1.3, spread:0.05, pellets:1, speed:760, price:850, desc:"Ráfaga constante para las multitudes."},
-  franco:{name:"Francotirador", emoji:"🔭", dmg:90, rate:0.9, mag:4, reload:1.8, spread:0.004, pellets:1, speed:1100, price:1300, desc:"Un tiro, una baja. Perfora hasta 2 zombis."}
+  franco:{name:"Francotirador", emoji:"🔭", dmg:90, rate:0.9, mag:4, reload:1.8, spread:0.004, pellets:1, speed:1100, price:1300, desc:"Un tiro, una baja. Perfora hasta 2 zombis."},
+  baston:{name:"Bastón de coligue", emoji:"🎋", dmg:13, rate:1.7, mag:10, reload:1.1, spread:0.01, pellets:1, speed:700, price:350, stun:1.1, desc:"Descarga verde que aturde 1 segundo. El clásico del detective."}
 };
 
 // ---------- Estado ----------
@@ -137,9 +147,13 @@ const G={
   hp:100, maxHp:100, armor:0, maxArmor:0,
   cash:250, score:0, kills:0, heard:new Set(),
   currentStop:0, sound:true,
-  player:{x:190,y:GROUND_Y,vx:0,face:1,cool:0,reload:0,mag:8,meleeCd:0,fireFlash:0},
+  player:{x:190,y:GROUND_Y,vx:0,face:1,cool:0,reload:0,mag:8,meleeCd:0,fireFlash:0,meleeAnim:0,walk:0},
+  milcaos:3, milcaoShots:[],
+  dimension:false, dimTimer:0, dimKills:0, dimensionDone:false, upsideDone:false, abducted:false, beamT:0, pendingDimension:false, pendingKind:"prehistoric", savedQueue:[], stageKills:0,
+  ally:null, family:null, ghostAllies:[], pickups:[],
+  lives:3, sanctumDone:false, animitaDone:false, caletaMarks:[],
   weapon:"pistola", ownedWeapons:new Set(["pistola"]),
-  zombies:[], bullets:[], particles:[], queue:[], spawnT:0,
+  zombies:[], bullets:[], enemyBullets:[], particles:[], queue:[], spawnT:0, mibSeen:false, mibKills:0,
   barricade:null, spikes:[], mines:[], turret:null,
   mouse:{x:700,y:GROUND_Y-60,down:false}, joy:{x:0,y:0}, firingTouch:false,
   stun:0, flash:0, shake:0
@@ -186,12 +200,24 @@ function startStage(idx){
   const st=STAGES[idx];
   G.stage=idx; G.phase="wave";
   G.queue=buildQueue(idx);
-  G.zombies=[]; G.bullets=[]; G.particles=[];
+  G.zombies=[]; G.bullets=[]; G.enemyBullets=[]; G.particles=[]; G.milcaoShots=[]; G.pickups=[];
+  G.sanctumDone=false; G.animitaDone=false; G.caletaMarks=[];
+  G.ghostAllies=(idx===5||idx===8)?[{x:G.player.x-60,y:GROUND_Y-120,cd:1.2,ph:0},{x:G.player.x+80,y:GROUND_Y-150,cd:2.0,ph:2}]:[];
+  G.dimension=false; G.dimTimer=0; G.dimKills=0; G.beamT=0; G.pendingDimension=false; G.stageKills=0;
+  if (idx===11) G.abducted=false;
   G.spawnT=0.8;
   G.player.x=190; G.player.y=GROUND_Y; G.player.face=1; G.player.reload=0;
   G.player.mag=WEAPONS[G.weapon].mag;
   if (G.maxArmor>0) G.armor=G.maxArmor;
   G.stun=0;
+  if (idx>=1&&!G.ally){
+    G.ally={x:Math.max(50,G.player.x-78),y:GROUND_Y,cd:0.6,dogCd:1.0,swing:0};
+    G.family={x:Math.max(50,G.player.x-150),y:GROUND_Y,cd:1.0,hits:0,swing:0};
+    setTimeout(()=>toast("🪓🐕🌾 <b>Pichi Juan, su perro y una familia de colonos alemanes</b> se suman a tu defensa: hacha, azada y horqueta contra la horda."),600);
+    postMsg("ally-joined",{ally:"Pichi Juan",dog:true,family:"colonos alemanes"});
+  }
+  if (G.ally){ G.ally.x=Math.max(50,Math.min(W-50,G.player.x-G.player.face*78)); G.ally.y=GROUND_Y; }
+  if (G.family){ G.family.x=Math.max(46,Math.min(W-46,G.player.x-G.player.face*152)); G.family.y=GROUND_Y; }
   document.getElementById("ovStart").hidden=true;
   document.getElementById("ovClear").hidden=true;
   document.getElementById("ovOver").hidden=true;
@@ -206,13 +232,19 @@ function spawnZombie(type){
   const scaleHp=1+G.stage*0.07+(G.endless*0.15);
   const fromLeft = type==="ghost" ? Math.random()<0.5 : (G.stage>=3 && Math.random()<0.18);
   const z={
-    type, x: fromLeft? -30 : W+30, y:GROUND_Y,
+    type, x: fromLeft? -30 : W+30, y: type==="bat"? GROUND_Y-96 : GROUND_Y, baseY: type==="bat"? GROUND_Y-96 : GROUND_Y,
     hp:def.hp*scaleHp, maxHp:def.hp*scaleHp,
     speed:def.speed*(0.9+Math.random()*0.25),
     dmg:def.dmg, reward:def.reward, scale:def.scale, emoji:def.emoji,
-    atkCd:0, hitFlash:0, wobble:Math.random()*6.28, side:fromLeft?-1:1
+    atkCd:0, hitFlash:0, wobble:Math.random()*6.28, side:fromLeft?-1:1,
+    stunT:0, chargeT:1.8+Math.random()*1.6, leapT:0, leapCd:1.4+Math.random()*1.6, shootCd:1.1+Math.random()*1.1
   };
   G.zombies.push(z);
+  if (type==="mib"&&!G.mibSeen){
+    G.mibSeen=true;
+    toast("🕶️ <b>¡Un Hombre de Negro!</b> No daña, pero si se te pega unos instantes te agarra y te abduce. Mantén la distancia o derríbalo con machete o milcao.");
+    postMsg("man-in-black-sighted",{stage:G.stage+1});
+  }
 }
 function stageCleared(){
   const bonus=150+G.stage*30;
@@ -276,7 +308,7 @@ function tryShoot(){
   const baseAng=Math.atan2(ay-sy,ax-sx);
   for(let i=0;i<w.pellets;i++){
     const ang=baseAng+(Math.random()-0.5)*2*w.spread;
-    G.bullets.push({x:sx,y:sy,vx:Math.cos(ang)*w.speed,vy:Math.sin(ang)*w.speed,dmg:w.dmg,pierce:w.id==="franco"?2:0,life:1.4});
+    G.bullets.push({x:sx,y:sy,vx:Math.cos(ang)*w.speed,vy:Math.sin(ang)*w.speed,dmg:w.dmg,pierce:w.id==="franco"?2:0,life:1.4,stun:w.stun||0,color:w.id==="baston"?"#9fe870":"#ffd97a"});
   }
   p.fireFlash=0.07;
   blip(G.weapon==="escopeta"?180:G.weapon==="franco"?320:520,0.06,"square",0.03);
@@ -292,14 +324,46 @@ function startReload(){
 function doKick(){
   const p=G.player;
   if (p.meleeCd>0||G.paused) return;
-  p.meleeCd=0.9;
-  blip(240,0.09,"triangle",0.05);
+  p.meleeCd=0.55; p.meleeAnim=0.28;
+  blip(660,0.07,"sawtooth",0.045);
+  setTimeout(()=>blip(220,0.08,"triangle",0.04),40);
   for (const z of G.zombies){
+    if (z.dead) continue;
     const dx=z.x-p.x;
-    if (Math.sign(dx)===p.face&&Math.abs(dx)<86&&Math.abs(z.y-p.y)<50){
-      damageZombie(z,14,dx>0?1:-1);
+    if (Math.sign(dx)===p.face&&Math.abs(dx)<112&&Math.abs(z.y-p.y)<64){
+      damageZombie(z,36,dx>0?1:-1);
+      burst(z.x,z.y-40*z.scale,"#d8e2ea",6);
     }
   }
+}
+function doMachete(){ doKick(); }
+function throwMilcao(){
+  const p=G.player;
+  if (G.phase!=="wave"&&G.phase!=="endless") return;
+  if (G.paused||G.beamT>0) return;
+  if (G.milcaos<=0){ toast("🥔 ¡Sin milcaos! Compra más en la tienda entre oleadas."); blip(200,0.1,"square",0.04); return; }
+  if (G.milcaoShots.length>=1) return;
+  G.milcaos--;
+  let tx;
+  if (G.mouse.down) tx=G.mouse.x;
+  else {
+    const z=nearestZombieToAim();
+    tx=z?z.x:p.x+p.face*270;
+  }
+  tx=Math.max(60,Math.min(W-60,tx));
+  G.milcaoShots.push({x0:p.x+p.face*20,y0:p.y-58,x1:tx,y1:GROUND_Y-6,t:0,dur:0.65,rot:0});
+  blip(520,0.08,"triangle",0.045);
+  document.getElementById("btnMilcao").textContent="🥔 MILCAO ×"+G.milcaos;
+  refreshHUD();
+}
+function explodeMilcaoAt(x,y){
+  G.shake=Math.max(G.shake,0.28);
+  burst(x,y,"#e8c88a",16); burst(x,y,"#8fae5d",8);
+  blip(150,0.2,"sawtooth",0.07);
+  for (const z of G.zombies){
+    if (!z.dead&&Math.hypot(z.x-x,z.y-y)<105) damageZombie(z,95,Math.sign(z.x-x)||1);
+  }
+  toast("🥔💥 ¡Milcao detonado en la multitud!");
 }
 function damageZombie(z,dmg,knockDir=0){
   z.hp-=dmg; z.hitFlash=0.12;
@@ -307,9 +371,15 @@ function damageZombie(z,dmg,knockDir=0){
   burst(z.x,z.y-40*z.scale,"#7da05a",4);
   if (z.hp<=0&&!z.dead){
     z.dead=true;
-    G.kills++; addCash(z.reward); addScore(z.type==="boss"?200:10);
+    G.kills++; G.stageKills++; if (G.dimension) G.dimKills++;
+    if (z.type==="mib") G.mibKills++;
+    addCash(z.reward); addScore(z.type==="boss"?200:10);
     burst(z.x,z.y-40*z.scale,"#a8d08a",10);
     if (z.type==="boss") G.shake=0.45;
+    const dropChance=z.type==="boss"?1:z.type==="salmon"?0.5:0.14;
+    if (Math.random()<dropChance){
+      G.pickups.push({x:Math.max(30,Math.min(W-30,z.x)),y:GROUND_Y,type:(Math.random()<0.55?"fish":"curanto"),t:13,ph:Math.random()*6});
+    }
     blip(z.type==="boss"?90:150,0.14,"sawtooth",0.05);
     postMsg("kill",{type:z.type,reward:z.reward});
   }
@@ -323,12 +393,76 @@ function zombieHitPlayer(z){
   G.hp-=dmg; G.flash=0.18;
   if (z.type==="possessed"){ G.stun=Math.max(G.stun,1.2); toast("😵 ¡El endemoniado te nubla la puntería!"); }
   blip(110,0.12,"sawtooth",0.06);
-  if (G.hp<=0){ G.hp=0; gameOver(); }
+  if (G.hp<=0){
+    if (G.lives>1){
+      G.lives--; G.hp=G.maxHp; G.armor=G.maxArmor; G.shake=0.4;
+      for (const z2 of G.zombies) if(!z2.dead&&Math.abs(z2.x-G.player.x)<170) damageZombie(z2,30,Math.sign(z2.x-G.player.x)||1);
+      toast(`🕵️💥 ¡El detective se levanta! Quedan ${G.lives} vida(s). La Catedral puede darte otra.`);
+      blip(523,0.2,"triangle",0.06);
+      refreshHUD(); renderGuide();
+      return;
+    }
+    G.hp=0; gameOver();
+  }
   refreshHUD();
+}
+function mibAbduct(z){
+  if (G.pendingDimension||G.dimension||G.beamT>0) return;
+  z.dead=true;
+  G.pendingDimension=true; G.pendingKind="upside"; G.beamT=1.5;
+  toast("🕶️🛸 <b>¡El Hombre de Negro te agarra y te abduce!</b> El rayo violeta te lleva al Upside Down de Puerto Montt…");
+  postMsg("mib-abduction",{stage:G.stage+1});
+  blip(440,0.4,"sine",0.05); setTimeout(()=>blip(990,0.4,"sine",0.05),160);
+  refreshHUD(); renderGuide();
+}
+function beginAbduction(){
+  if (G.abducted||G.dimension||G.pendingDimension) return;
+  G.abducted=true; G.pendingDimension=true; G.pendingKind="prehistoric"; G.beamT=1.5;
+  toast("🛸 <b>¡La luz violácea de Pelluco te abduce!</b> Un rayo extraterrestre te levanta del balneario…");
+  postMsg("alien-abduction-start",{stage:G.stage+1,year:1965});
+  blip(880,0.4,"sine",0.05); setTimeout(()=>blip(1320,0.4,"sine",0.05),180);
+  refreshHUD(); renderGuide();
+}
+function activateDimension(){
+  G.pendingDimension=false;
+  const kind=G.pendingKind||"prehistoric";
+  G.dimension=kind; G.dimTimer=30; G.dimKills=0;
+  G.savedQueue=G.queue.slice();
+  G.queue=kind==="upside"
+    ? ["bat","demon","salmon","possessed","bat","demon","jinete","bat","salmon","demon"]
+    : ["mammoth","dino","raptor","mammoth","dino","raptor","mammoth","dino","raptor","mammoth"];
+  G.zombies=[]; G.bullets=[]; G.enemyBullets=[]; G.milcaoShots=[];
+  G.player.x=W/2; G.player.face=1; G.shake=0.4;
+  if (kind==="upside"){
+    toast("👾 <b>Upside Down:</b> Puerto Montt invertido, lleno de demonios y murciélagos. Caza 10 criaturas o sobrevive 30 segundos para volver.");
+    postMsg("upside-enter",{creatures:10,seconds:30});
+  } else {
+    toast("🦣 <b>Dimensión prehistórica:</b> mamuts y dinosaurios. Sobrevive y caza 10 criaturas para abrir el portal de regreso.");
+    postMsg("dimension-enter",{creatures:10,seconds:30});
+  }
+  refreshHUD(); renderGuide();
+}
+function endAbduction(){
+  if (!G.dimension) return;
+  const wasUpside=G.dimension==="upside";
+  if (wasUpside) G.upsideDone=true;
+  G.dimension=false; G.dimensionDone=true;
+  G.zombies=[]; G.bullets=[];
+  G.queue=G.savedQueue.length?G.savedQueue:G.queue;
+  G.savedQueue=[];
+  G.player.x=190; G.player.face=1; G.shake=0.35;
+  toast(wasUpside?"👾🌙 De vuelta de la Upside Down: la noche sigue donde quedó.":"🛸🌙 De vuelta en Pelluco: la noche zombie sigue donde quedó.");
+  postMsg("dimension-exit",{kills:G.dimKills});
+  refreshHUD(); renderGuide();
 }
 function update(dt){
   if (!G.started||G.paused) return;
   if (G.phase!=="wave"&&G.phase!=="endless") { updateParticles(dt); return; }
+  if (G.beamT>0){
+    G.beamT-=dt; updateParticles(dt);
+    if (G.beamT<=0) activateDimension();
+    return;
+  }
   const p=G.player,w=weaponDef();
   // movimiento
   let mx=0;
@@ -341,11 +475,50 @@ function update(dt){
   p.x+=mx*speed*dt;
   p.x=Math.max(36,Math.min(W-36,p.x));
   if (mx!==0&&!G.mouse.down) p.face=mx>0?1:-1;
+  p.walk=(p.walk||0)+Math.abs(Math.max(-1,Math.min(1,mx)))*dt*9;
   if (p.cool>0)p.cool-=dt;
   if (p.meleeCd>0)p.meleeCd-=dt;
   if (p.fireFlash>0)p.fireFlash-=dt;
+  if (p.meleeAnim>0)p.meleeAnim-=dt;
   if (G.shake>0)G.shake-=dt;
   if (p.reload>0){ p.reload-=dt; if(p.reload<=0){ p.mag=w.mag; refreshHUD(); } }
+  // mojones: la Catedral da una vida; la caleta del Muelle, milcaos
+  if (G.stage===4&&!G.sanctumDone&&p.x>=600){
+    G.sanctumDone=true; G.lives=Math.min(5,G.lives+1); G.hp=Math.min(G.maxHp,G.hp+25);
+    toast("⛪🕵️ Pasaste por la Catedral: <b>¡+1 vida</b> y +25 de energía!");
+    blip(880,0.18,"triangle",0.06);
+    postMsg("cathedral-life",{lives:G.lives});
+    refreshHUD();
+  }
+  if (G.stage===6){
+    for (const mark of [330,620]){
+      if (p.x>=mark&&!G.caletaMarks.includes(mark)){
+        G.caletaMarks.push(mark); G.milcaos+=2;
+        toast("⚓🎣 Pasaste por la caleta: <b>+2 milcaos</b> de los pescadores.");
+        blip(700,0.12,"triangle",0.05);
+        refreshHUD();
+      }
+    }
+  }
+  if (G.stage===12&&!G.animitaDone&&p.x>=620){
+    G.animitaDone=true; G.lives=Math.min(6,G.lives+1); G.hp=Math.min(G.maxHp,G.hp+20);
+    toast("🕯️🕵️ Pasaste por la <b>animita de Fructuoso Soto</b>: ¡+1 vida! Las velas te protegen… pero vienen los jinetes asesinos.");
+    blip(660,0.18,"triangle",0.06);
+    postMsg("animita-life",{lives:G.lives});
+    refreshHUD();
+  }
+  // comida de energía: pescado y curanto
+  for (const pk of G.pickups){
+    pk.t-=dt;
+    if (pk.t>0&&Math.abs(pk.x-p.x)<34){
+      pk.t=0;
+      if (pk.type==="fish"){ G.hp=Math.min(G.maxHp,G.hp+18); toast("🐟 Pescado fresco: +18 de energía."); }
+      else { G.hp=Math.min(G.maxHp,G.hp+35); G.milcaos++; p.reload=0; p.mag=w.mag; p.meleeCd=0; toast("🥘 ¡Curanto! +35 energía, arma cargada y +1 milcao."); }
+      blip(740,0.12,"triangle",0.05);
+      refreshHUD();
+    }
+  }
+  G.pickups=G.pickups.filter(pk=>pk.t>0);
   // disparo sostenido
   if ((G.mouse.down||G.firingTouch)&&p.cool<=0) tryShoot();
   // spawn
@@ -365,12 +538,24 @@ function update(dt){
       const zy=z.y-42*z.scale;
       if (Math.hypot(b.x-z.x,b.y-zy)<30*z.scale){
         damageZombie(z,b.dmg,Math.sign(b.vx)||1);
+        if (b.stun&&!z.dead) z.stunT=Math.max(z.stunT||0,b.stun);
         if (b.pierce>0){ b.pierce--; } else { b.life=0; }
         break;
       }
     }
   }
   G.bullets=G.bullets.filter(b=>b.life>0&&b.x>-40&&b.x<W+40&&b.y>-40&&b.y<H+40);
+  // milcaos lanzados (trayectoria parabólica)
+  for (const s of G.milcaoShots){
+    s.t+=dt/s.dur; s.rot=(s.rot||0)+dt*11;
+    const t=Math.min(1,s.t), u=1-t;
+    const cx=(s.x0+s.x1)/2, cy=Math.min(s.y0,s.y1)-190;
+    s.x=u*u*s.x0+2*u*t*cx+t*t*s.x1;
+    s.y=u*u*s.y0+2*u*t*cy+t*t*s.y1;
+  }
+  const exploded=G.milcaoShots.filter(s=>s.t>=1);
+  G.milcaoShots=G.milcaoShots.filter(s=>s.t<1);
+  for(const s of exploded) explodeMilcaoAt(s.x1,s.y1);
   // pinchos y minas
   for (const z of G.zombies){
     if (z.dead) continue;
@@ -398,14 +583,30 @@ function update(dt){
       blip(700,0.04,"square",0.018);
     }
   }
+  updateAllies(dt,p);
   // zombis
   const bar=G.barricade;
   for (const z of G.zombies){
     if (z.dead) continue;
     z.wobble+=dt*4; z.hitFlash=Math.max(0,(z.hitFlash||0)-dt);
+    if (z.stunT>0){ z.stunT-=dt; if (z.type!=="mib") continue; }
+    let spd=z.speed;
+    if (z.type==="chancho"){ z.chargeT-=dt; if(z.chargeT<-1.1) z.chargeT=2.4+Math.random()*1.2; if(z.chargeT<0) spd*=2.05; }
+    if (z.type==="salmon"||z.type==="raptor"||z.type==="jinete"||z.type==="demon"){ z.leapCd-=dt; if(z.leapCd<=0&&z.leapT<=0){ z.leapT=0.45; z.leapCd=2.2+Math.random()*1.4; } if(z.leapT>0) z.leapT-=dt; }
+    if (z.type==="bat") z.y=(z.baseY||GROUND_Y-96)+Math.sin(z.wobble*2.2)*11;
     const targetX=p.x;
     const toPlayer=targetX-z.x;
-    const blockedByBar=bar&&bar.hp>0&&Math.sign(bar.x-z.x)===Math.sign(toPlayer)&&Math.abs(bar.x-z.x)<38;
+    if (z.type==="mib"){
+      if (Math.abs(toPlayer)<62){
+        z.grabT=(z.grabT||0)+dt;
+        if (z.grabT>=0.75) mibAbduct(z);
+      } else {
+        z.grabT=0;
+        z.x+=Math.sign(toPlayer)*spd*dt;
+      }
+      continue;
+    }
+    const blockedByBar=z.type!=="jinete"&&z.type!=="bat"&&bar&&bar.hp>0&&Math.sign(bar.x-z.x)===Math.sign(toPlayer)&&Math.abs(bar.x-z.x)<38;
     if (blockedByBar){
       bar.hp-=z.dmg*dt*1.6;
       if (bar.hp<=0){ bar.hp=0; G.barricade=null; toast("🪵 ¡La barricada cayó! Los zombis avanzan."); blip(120,0.25,"sawtooth",0.06); }
@@ -413,16 +614,82 @@ function update(dt){
       z.atkCd-=dt;
       if (z.atkCd<=0){ zombieHitPlayer(z); z.atkCd=0.9; if(G.phase==="over") return; }
     } else {
-      z.x+=Math.sign(toPlayer)*z.speed*dt;
+      z.x+=Math.sign(toPlayer)*spd*dt*(z.leapT>0?1.9:1);
     }
   }
   G.zombies=G.zombies.filter(z=>!z.dead);
   updateParticles(dt);
   if (G.flash>0)G.flash-=dt;
+  if (G.dimension){
+    G.dimTimer-=dt;
+    if (G.dimTimer<=0||G.dimKills>=10) endAbduction();
+  } else if (G.stage===11&&!G.abducted&&G.stageKills>=8&&(G.queue.length+G.zombies.length)>4){
+    beginAbduction();
+  }
   // fin de oleada
   if (!G.queue.length&&!G.zombies.length&&G.phase==="wave") stageCleared();
   else if (!G.queue.length&&!G.zombies.length&&G.phase==="endless"){ G.queue=buildQueue(STAGES.length-1); G.wave++; toast(`🌙 Oleada infinita ${G.wave}`); }
   refreshHUD();
+}
+function nearestZombieNear(x,maxD){
+  let best=null,bd=maxD;
+  for(const z of G.zombies){
+    if(z.dead) continue;
+    const d=Math.abs(z.x-x);
+    if(d<bd){bd=d;best=z;}
+  }
+  return best;
+}
+function updateAllies(dt,p){
+  if (G.ally){
+    const a=G.ally;
+    const tx=Math.max(46,Math.min(W-46,p.x-p.face*78));
+    a.x+=(tx-a.x)*Math.min(1,dt*4); a.y=GROUND_Y;
+    a.swing=Math.max(0,(a.swing||0)-dt);
+    a.cd-=dt;
+    if (a.cd<=0){
+      const z=nearestZombieNear(a.x,185);
+      if (z){ damageZombie(z,22,Math.sign(z.x-a.x)||1); a.swing=0.3; burst(z.x,z.y-40,"#d8e2ea",5); a.cd=1.05; }
+      else a.cd=0.25;
+    }
+    a.dogCd-=dt;
+    if (a.dogCd<=0){
+      const z=nearestZombieNear(a.x+p.face*30,155);
+      if (z){ damageZombie(z,9,Math.sign(z.x-a.x)||1); if(!z.dead) z.stunT=Math.max(z.stunT||0,0.6); a.dogCd=1.5; burst(z.x,z.y-24,"#ffd97a",4); }
+      else a.dogCd=0.4;
+    }
+  }
+  if (G.family){
+    const f=G.family;
+    const tx=Math.max(52,Math.min(W-52,p.x-p.face*152));
+    f.x+=(tx-f.x)*Math.min(1,dt*3.2); f.y=GROUND_Y;
+    f.swing=Math.max(0,(f.swing||0)-dt);
+    f.cd-=dt;
+    if (f.cd<=0){
+      const z=nearestZombieNear(f.x,195);
+      if (z){
+        damageZombie(z,17,Math.sign(z.x-f.x)||1);
+        f.hits++; f.swing=0.32;
+        if (f.hits%3===0&&!z.dead) z.stunT=Math.max(z.stunT||0,0.7);
+        burst(z.x,z.y-40,"#d8e2ea",5);
+        f.cd=1.3;
+      } else f.cd=0.3;
+    }
+  }
+  for (const ga of G.ghostAllies){
+    const tx=p.x+(ga.ph<1?-70:86), ty=GROUND_Y-118+Math.sin(Date.now()/420+ga.ph*3)*10;
+    ga.x+=(tx-ga.x)*Math.min(1,dt*2.4); ga.y+=(ty-ga.y)*Math.min(1,dt*2.4);
+    ga.cd-=dt;
+    if (ga.cd<=0){
+      const z=nearestZombieNear(ga.x,330);
+      if (z){
+        damageZombie(z,17,Math.sign(z.x-ga.x)||1);
+        if (!z.dead) z.stunT=Math.max(z.stunT||0,0.5);
+        burst(z.x,z.y-44,"#bfe8ff",7);
+        ga.cd=2.0;
+      } else ga.cd=0.5;
+    }
+  }
 }
 function updateParticles(dt){
   for(const pt of G.particles){ pt.x+=pt.vx*dt; pt.y+=pt.vy*dt; pt.vy+=260*dt; pt.life-=dt; }
@@ -524,7 +791,12 @@ function drawLandmarks(st){
   ctx.restore();
 }
 function drawBackground(){
-  const st=STAGES[Math.min(G.stage,STAGES.length-1)];
+  const baseSt=STAGES[Math.min(G.stage,STAGES.length-1)];
+  const st=G.dimension==="upside"
+    ? {sky:["#160812","#57162b"],far:"#2a0f1c",ground:"#241016",accent:"#ff7a59",prop:"👾",sea:false,name:"Upside Down"}
+    : G.dimension
+      ? {sky:["#39543c","#a8c686"],far:"#2e4a34",ground:"#4a5a35",accent:"#ffe9a8",prop:"🦣",sea:false,name:"Dimensión prehistórica"}
+      : baseSt;
   const grad=ctx.createLinearGradient(0,0,0,GROUND_Y);
   grad.addColorStop(0,st.sky[0]); grad.addColorStop(1,st.sky[1]);
   ctx.fillStyle=grad; ctx.fillRect(0,0,W,GROUND_Y);
@@ -591,6 +863,39 @@ function drawBackground(){
     ctx.fillStyle="rgba(255,244,200,.20)";
     for(let i=0;i<4;i++) ctx.fillRect(660+((now/30+i*61)%220),GROUND_Y-88+i*19,26,3);
   }
+  if (G.dimension==="upside"){
+    // skyline invertido colgando del cielo + esporas
+    const urng=seededRand(4242);
+    ctx.fillStyle="rgba(24,8,18,.95)";
+    let ux=-10;
+    while(ux<W){
+      const uw=44+urng()*70, uh=54+urng()*140;
+      ctx.fillRect(ux,0,uw,uh);
+      ctx.fillRect(ux+uw*0.3,uh,uw*0.4,14);
+      ux+=uw+4+urng()*18;
+    }
+    ctx.fillStyle="rgba(255,110,70,.8)";
+    const wrng2=seededRand(777);
+    for(let i=0;i<70;i++){ const sx=wrng2()*W, sy=wrng2()*180; ctx.globalAlpha=0.3+wrng2()*0.6; ctx.fillRect(sx,sy,3,3); }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle="rgba(255,122,89,.5)"; ctx.lineWidth=2;
+    ctx.beginPath();
+    for(let gx=30;gx<W;gx+=150){ ctx.moveTo(gx,GROUND_Y+22); ctx.lineTo(gx+36,GROUND_Y+34); ctx.lineTo(gx+58,GROUND_Y+28); }
+    ctx.stroke();
+  } else if (G.dimension){
+    ctx.fillStyle="rgba(30,48,36,.85)";
+    ctx.beginPath(); ctx.moveTo(60,GROUND_Y-40); ctx.lineTo(140,GROUND_Y-150); ctx.lineTo(220,GROUND_Y-40); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(700,GROUND_Y-40); ctx.lineTo(790,GROUND_Y-170); ctx.lineTo(880,GROUND_Y-40); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle="rgba(24,44,28,.9)"; ctx.lineWidth=5; ctx.lineCap="round";
+    for(let fx=36;fx<W;fx+=112){
+      const fh=86+((fx*7)%66);
+      ctx.beginPath(); ctx.moveTo(fx,GROUND_Y); ctx.quadraticCurveTo(fx+16,GROUND_Y-fh*0.62,fx+44,GROUND_Y-fh); ctx.stroke();
+      for(let l=0;l<5;l++){
+        const ly=GROUND_Y-fh*(0.34+l*0.15);
+        ctx.beginPath(); ctx.moveTo(fx+10+l*7,ly); ctx.quadraticCurveTo(fx+34,GROUND_Y-fh*0.5-l*8,fx+58,GROUND_Y-fh*0.62-l*6); ctx.stroke();
+      }
+    }
+  } else {
   // skyline de Puerto Montt con ventanas encendidas
   const rng=seededRand(100+G.stage*17);
   let bx=-10;
@@ -606,6 +911,7 @@ function drawBackground(){
     bx+=bw+4+rng()*18;
   }
   drawLandmarks(st);
+  }
   // lluvia sureña con salpicaduras
   ctx.strokeStyle="rgba(190,215,245,.30)"; ctx.lineWidth=1.4;
   ctx.beginPath();
@@ -649,6 +955,79 @@ function drawBackground(){
     ctx.fillStyle=fg; ctx.fillRect(0,GROUND_Y-170,W,170);
   }
 }
+function drawAllies(){
+  const now=Date.now();
+  ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
+  if (G.family){
+    const f=G.family, face=G.player.face;
+    const bob=Math.sin(now/170)*2;
+    ctx.fillStyle="rgba(0,0,0,.4)";
+    ctx.beginPath(); ctx.ellipse(f.x,GROUND_Y+15,24,6,0,0,6.29); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(f.x-face*46,GROUND_Y+15,22,6,0,0,6.29); ctx.fill();
+    // padre colono con azada
+    ctx.font="42px serif";
+    ctx.fillText("👨🏻‍🌾",f.x,GROUND_Y-40+bob);
+    ctx.save(); ctx.translate(f.x+face*20,GROUND_Y-52+bob);
+    const fa=f.swing>0?(-1.1+(0.32-f.swing)/0.32*1.9):-0.5;
+    ctx.rotate(fa*face);
+    ctx.strokeStyle="#7a5a33"; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(30,18); ctx.stroke();
+    ctx.fillStyle="#9aa2ac"; ctx.fillRect(26,14,16,6);
+    ctx.restore();
+    // madre colona con horqueta
+    const mx2=f.x-face*46;
+    ctx.font="42px serif";
+    ctx.fillText("👩🏻‍🌾",mx2,GROUND_Y-40-bob);
+    ctx.save(); ctx.translate(mx2+face*18,GROUND_Y-50-bob);
+    ctx.rotate((f.swing>0?0.7:-0.35)*face);
+    ctx.strokeStyle="#7a5a33"; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(32,-6); ctx.stroke();
+    ctx.strokeStyle="#c8d2dc"; ctx.lineWidth=2.4;
+    for(const dy of [-7,0,7]){ ctx.beginPath(); ctx.moveTo(32,-6+dy); ctx.lineTo(44,-8+dy); ctx.stroke(); }
+    ctx.restore();
+    ctx.font="bold 9px sans-serif"; ctx.fillStyle="rgba(255,233,168,.85)";
+    ctx.fillText("COLONOS",f.x-face*22,GROUND_Y-78);
+  }
+  if (G.ally){
+    const a=G.ally, face=G.player.face;
+    const bob=Math.sin(now/200)*2;
+    ctx.fillStyle="rgba(0,0,0,.4)";
+    ctx.beginPath(); ctx.ellipse(a.x,GROUND_Y+15,24,6,0,0,6.29); ctx.fill();
+    ctx.font="44px serif";
+    ctx.fillText("🧔🏽",a.x,GROUND_Y-42+bob);
+    // hacha de Pichi Juan
+    ctx.save(); ctx.translate(a.x+face*20,GROUND_Y-54+bob);
+    const aa=a.swing>0?(-1.2+(0.3-a.swing)/0.3*2.1):-0.45;
+    ctx.rotate(aa*face);
+    ctx.strokeStyle="#6b4e2e"; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.moveTo(0,10); ctx.lineTo(0,-26); ctx.stroke();
+    ctx.fillStyle="#c8d2dc";
+    ctx.beginPath(); ctx.arc(6,-24,12,-1.1,1.1); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    // su perro
+    const dogX=a.x+face*40+Math.sin(now/260)*10;
+    const dogBob=Math.abs(Math.sin(now/130))*5;
+    ctx.fillStyle="rgba(0,0,0,.35)";
+    ctx.beginPath(); ctx.ellipse(dogX,GROUND_Y+12,17,5,0,0,6.29); ctx.fill();
+    ctx.font="32px serif";
+    ctx.fillText("🐕",dogX,GROUND_Y-20-dogBob);
+    ctx.font="bold 9px sans-serif"; ctx.fillStyle="rgba(255,233,168,.9)";
+    ctx.fillText("PICHI JUAN",a.x,GROUND_Y-82);
+  }
+  for (const ga of G.ghostAllies){
+    ctx.fillStyle="rgba(0,0,0,.3)";
+    ctx.beginPath(); ctx.ellipse(ga.x,GROUND_Y+14,20,5,0,0,6.29); ctx.fill();
+    ctx.fillStyle="rgba(150,220,255,.20)";
+    ctx.beginPath(); ctx.arc(ga.x,ga.y,30+5*Math.sin(now/300+ga.ph*3),0,6.29); ctx.fill();
+    ctx.globalAlpha=0.88;
+    ctx.font="36px serif";
+    ctx.fillText("👻",ga.x,ga.y);
+    ctx.globalAlpha=1;
+    ctx.font="bold 8px sans-serif"; ctx.fillStyle="rgba(191,232,255,.9)";
+    ctx.fillText("ALIADO",ga.x,ga.y-30);
+  }
+  ctx.restore();
+}
 function drawEntities(){
   const st=STAGES[Math.min(G.stage,STAGES.length-1)];
   // pinchos
@@ -691,24 +1070,57 @@ function drawEntities(){
     ctx.font="bold 11px sans-serif"; ctx.fillStyle="#ffe9a8"; ctx.fillText("TORRETA",0,-82);
     ctx.restore();
   }
+  drawAllies();
   // zombis
   for(const z of G.zombies){
     if (z.dead) continue;
     const bobY=Math.sin(z.wobble)*3;
+    const hop=(z.leapT>0)?Math.sin((0.45-Math.max(0,z.leapT))/0.45*Math.PI)*38:0;
     const tilt=Math.sin(z.wobble*0.7)*0.07;
     // sombra y aura según tipo
     ctx.fillStyle="rgba(0,0,0,.42)";
-    ctx.beginPath(); ctx.ellipse(z.x,z.y+16,24*z.scale,7*z.scale,0,0,6.29); ctx.fill();
-    if (z.type==="ghost"||z.type==="possessed"||z.type==="boss"){
+    ctx.beginPath(); ctx.ellipse(z.x,GROUND_Y+16,24*z.scale,7*z.scale,0,0,6.29); ctx.fill();
+    if (z.type==="ghost"||z.type==="possessed"||z.type==="boss"||z.type==="demon"||z.type==="mib"){
       const pulse=1+0.12*Math.sin(Date.now()/180+z.wobble);
-      ctx.fillStyle=z.type==="ghost"?"rgba(150,220,255,.16)":z.type==="possessed"?"rgba(190,90,255,.18)":"rgba(255,90,40,.22)";
+      ctx.fillStyle=z.type==="ghost"?"rgba(150,220,255,.16)":z.type==="possessed"?"rgba(190,90,255,.18)":z.type==="demon"?"rgba(255,60,60,.22)":z.type==="mib"?"rgba(120,90,200,.20)":"rgba(255,90,40,.22)";
       ctx.beginPath(); ctx.arc(z.x,z.y-42*z.scale+bobY,44*z.scale*pulse,0,6.29); ctx.fill();
     }
-    ctx.save(); ctx.translate(z.x,z.y-33*z.scale+bobY); ctx.rotate(tilt*(z.x>G.player.x?-1:1));
+    ctx.save(); ctx.translate(z.x,z.y-33*z.scale+bobY-hop); ctx.rotate(tilt*(z.x>G.player.x?-1:1));
     if (z.type==="ghost") ctx.globalAlpha=0.78;
     if (z.hitFlash>0) ctx.filter="brightness(1.9) sepia(1) hue-rotate(-30deg)";
+    if (z.type==="salmon"){
+      ctx.fillStyle="rgba(190,90,255,.88)";
+      for(let k=0;k<7;k++){
+        const ang=k/7*Math.PI*2+Math.sin(Date.now()/300)*0.12;
+        ctx.save(); ctx.translate(Math.cos(ang)*24*z.scale,Math.sin(ang)*24*z.scale-6*z.scale); ctx.rotate(ang);
+        ctx.beginPath(); ctx.ellipse(0,0,13*z.scale,6*z.scale,0,0,6.29); ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle="#ff4d4d";
+      ctx.beginPath(); ctx.arc(6*z.scale,-4*z.scale,3.4*z.scale,0,6.29); ctx.fill();
+    }
     ctx.font=`${44*z.scale}px serif`; ctx.textAlign="center"; ctx.textBaseline="middle";
     ctx.fillText(z.emoji,0,0);
+    if (z.type==="jinete"){
+      ctx.font=`${26*z.scale}px serif`;
+      ctx.fillText("👻",-2*z.scale,-34*z.scale);
+      ctx.fillStyle="rgba(220,225,235,.55)";
+      for(let dI=0;dI<3;dI++){ ctx.beginPath(); ctx.arc((-26-dI*13)*z.scale,18*z.scale,3.4*z.scale,0,6.29); ctx.fill(); }
+    }
+    if (z.type==="possessed"){
+      ctx.font=`${20*z.scale}px serif`;
+      ctx.fillText("😈",0,-32*z.scale);
+    }
+    if (z.stunT>0){
+      ctx.font=`${18*z.scale}px serif`;
+      ctx.fillText("💫",10*z.scale,-34*z.scale);
+    }
+    if (z.type==="mib"&&(z.grabT||0)>0){
+      ctx.strokeStyle="rgba(255,77,77,.9)"; ctx.lineWidth=2.4;
+      ctx.beginPath(); ctx.arc(0,0,30*z.scale+4*Math.sin(Date.now()/90),0,6.29); ctx.stroke();
+      ctx.font=`bold ${17*z.scale}px sans-serif`; ctx.fillStyle="#ff6b6b";
+      ctx.fillText("¡!",0,-40*z.scale);
+    }
     if (z.type==="boss"){
       ctx.font=`${26*z.scale}px serif`;
       ctx.fillText("👑",0,-46*z.scale);
@@ -743,24 +1155,88 @@ function drawEntities(){
     }
   }
   const recoil=p.fireFlash>0?-p.face*4:0;
-  ctx.save(); ctx.translate(p.x+recoil,p.y);
+  ctx.save(); ctx.translate(p.x+recoil,p.y); ctx.scale(p.face,1);
   if (G.flash>0){ ctx.fillStyle="rgba(217,79,61,.35)"; ctx.beginPath(); ctx.arc(0,-46,42,0,6.29); ctx.fill(); }
-  ctx.font="46px serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.fillText(p.face>0?"🧍‍♂️":"🧍",0,-38);
-  ctx.strokeStyle="#ffe9a8"; ctx.lineWidth=3;
-  ctx.beginPath(); ctx.moveTo(p.face*10,-46); ctx.lineTo(p.face*40,-46); ctx.stroke();
-  if (p.fireFlash>0){
-    ctx.fillStyle="#ffd97a";
-    ctx.save(); ctx.translate(p.face*44,-46); ctx.rotate(Math.random()*0.6);
-    ctx.beginPath();
-    for(let i=0;i<8;i++){ const a=i*Math.PI/4, r=i%2?6:15; ctx.lineTo(Math.cos(a)*r*(p.face>0?1:-1),Math.sin(a)*r); }
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle="#fff3c4";
-    ctx.beginPath(); ctx.arc(p.face*6,0,6,0,6.29); ctx.fill();
+  const wk=Math.sin((p.walk||0)*2)*6;
+  // piernas con zapatos
+  ctx.fillStyle="#23252c";
+  ctx.fillRect(-10,-26+Math.max(0,wk),8,26-Math.max(0,wk));
+  ctx.fillRect(3,-26+Math.max(0,-wk),8,26-Math.max(0,-wk));
+  ctx.fillStyle="#0d0d10";
+  ctx.beginPath(); ctx.ellipse(-6,-2+Math.max(0,wk),7,3.4,0,0,6.29); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(8,-2+Math.max(0,-wk),7,3.4,0,0,6.29); ctx.fill();
+  // gamulán negro largo abierto
+  ctx.fillStyle="#141519";
+  ctx.beginPath();
+  ctx.moveTo(-13,-64); ctx.lineTo(13,-64); ctx.lineTo(19,-4); ctx.lineTo(7,-4); ctx.lineTo(2,-24); ctx.lineTo(-3,-4); ctx.lineTo(-19,-4);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="rgba(255,233,168,.35)"; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(-13,-64); ctx.lineTo(-19,-4); ctx.stroke();
+  ctx.fillStyle="#e9e2cf";
+  ctx.beginPath(); ctx.moveTo(-6,-64); ctx.lineTo(6,-64); ctx.lineTo(1,-46); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#a52a22";
+  ctx.beginPath(); ctx.moveTo(-2.4,-62); ctx.lineTo(2.4,-62); ctx.lineTo(1.4,-46); ctx.lineTo(-1.4,-46); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#2b2d33"; ctx.fillRect(-15,-38,30,6);
+  ctx.fillStyle="#e8b64c";
+  for(const by of [-52,-44,-30]){ ctx.beginPath(); ctx.arc(4,by,2,0,6.29); ctx.fill(); }
+  // brazo trasero
+  ctx.strokeStyle="#141519"; ctx.lineWidth=7; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(-11,-56); ctx.lineTo(-17,-34); ctx.stroke();
+  // cabeza, fedora y gafas
+  ctx.fillStyle="#e8b98a";
+  ctx.beginPath(); ctx.arc(2,-72,11,0,6.29); ctx.fill();
+  ctx.fillStyle="#17181d";
+  ctx.beginPath(); ctx.ellipse(2,-80,20,5,0,0,6.29); ctx.fill();
+  ctx.fillRect(-9,-96,22,17);
+  ctx.fillStyle="#6b4e2e"; ctx.fillRect(-9,-84,22,5);
+  ctx.strokeStyle="#cfeaff"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(4,-72,4.6,0,6.29); ctx.stroke();
+  ctx.beginPath(); ctx.arc(13,-72,4.6,0,6.29); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(8.6,-72); ctx.lineTo(8.4,-72); ctx.stroke();
+  ctx.fillStyle="#141519";
+  ctx.beginPath(); ctx.arc(5,-72,1.4,0,6.29); ctx.arc(14,-72,1.4,0,6.29); ctx.fill();
+  // brazo delantero y arma en mano
+  ctx.strokeStyle="#141519"; ctx.lineWidth=7;
+  ctx.beginPath(); ctx.moveTo(10,-56); ctx.lineTo(25,-46); ctx.stroke();
+  ctx.fillStyle="#e8b98a";
+  ctx.beginPath(); ctx.arc(26,-46,4.4,0,6.29); ctx.fill();
+  if (G.weapon==="baston"){
+    ctx.strokeStyle="#7a5a33"; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.moveTo(24,-44); ctx.lineTo(52,-60); ctx.stroke();
+    ctx.fillStyle="#9fe870";
+    ctx.beginPath(); ctx.arc(52,-60,5,0,6.29); ctx.fill();
+    if (p.fireFlash>0){
+      ctx.fillStyle="rgba(159,232,112,.5)";
+      ctx.beginPath(); ctx.arc(52,-60,13,0,6.29); ctx.fill();
+    }
+  } else {
+    ctx.fillStyle="#22242a";
+    ctx.fillRect(24,-50,24,7);
+    ctx.fillRect(46,-49,9,4);
+    if (p.fireFlash>0){
+      ctx.fillStyle="#ffd97a";
+      ctx.save(); ctx.translate(58,-46); ctx.rotate(Math.random()*0.6);
+      ctx.beginPath();
+      for(let i=0;i<8;i++){ const a=i*Math.PI/4, r=i%2?6:15; ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r); }
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle="#fff3c4";
+      ctx.beginPath(); ctx.arc(5,0,6,0,6.29); ctx.fill();
+      ctx.restore();
+    }
+  }
+  // machete: arco de tajo al atacar
+  if (p.meleeAnim>0){
+    const prog=1-p.meleeAnim/0.28;
+    const ang=-1.05+prog*1.95;
+    ctx.strokeStyle=`rgba(220,232,242,${0.55*(1-prog)})`; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.arc(16,-52,52,-0.9,ang); ctx.stroke();
+    ctx.save(); ctx.translate(20,-52); ctx.rotate(ang);
+    ctx.fillStyle="#cfd8e0";
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(34,-5); ctx.lineTo(39,1); ctx.lineTo(4,6); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle="#7a8794"; ctx.lineWidth=1.4; ctx.stroke();
+    ctx.fillStyle="#4a3419"; ctx.fillRect(-8,-3,9,6);
     ctx.restore();
   }
-  ctx.fillStyle="#ffe9a8"; ctx.font="bold 12px sans-serif";
-  ctx.fillText(WEAPONS[G.weapon].emoji,0,-92);
   ctx.restore();
   // balas trazadoras
   ctx.lineCap="round";
@@ -769,6 +1245,26 @@ function drawEntities(){
     ctx.beginPath(); ctx.moveTo(b.x-b.vx*0.028,b.y-b.vy*0.028); ctx.lineTo(b.x,b.y); ctx.stroke();
     ctx.fillStyle="#ffe9a8";
     ctx.beginPath(); ctx.arc(b.x,b.y,3.2,0,6.29); ctx.fill();
+  }
+  // milcaos en vuelo
+  for(const s of G.milcaoShots){
+    ctx.fillStyle="rgba(0,0,0,.35)";
+    ctx.beginPath(); ctx.ellipse(s.x,GROUND_Y+16,13,4.5,0,0,6.29); ctx.fill();
+    ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(s.rot||0);
+    ctx.font="30px serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText("🥔",0,0);
+    ctx.restore();
+  }
+  // comida de energía en el suelo
+  for(const pk of G.pickups){
+    const bobY=Math.sin(Date.now()/240+(pk.ph||0))*4;
+    const glow=pk.type==="fish"?"rgba(150,220,255,.30)":"rgba(255,190,80,.34)";
+    ctx.fillStyle=glow;
+    ctx.beginPath(); ctx.arc(pk.x,GROUND_Y-16+bobY,24,0,6.29); ctx.fill();
+    ctx.fillStyle="rgba(0,0,0,.35)";
+    ctx.beginPath(); ctx.ellipse(pk.x,GROUND_Y+14,18,5,0,0,6.29); ctx.fill();
+    ctx.font="30px serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText(pk.type==="fish"?"🐟":"🥘",pk.x,GROUND_Y-16+bobY);
   }
   // partículas
   for(const pt of G.particles){ ctx.globalAlpha=Math.max(0,pt.life*2); ctx.fillStyle=pt.color; ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.r,0,6.29); ctx.fill(); }
@@ -785,6 +1281,15 @@ function render(){
   }
   drawBackground();
   drawEntities();
+  if (G.beamT>0){
+    const px=G.player.x, pulse=0.30+0.12*Math.sin(Date.now()/90);
+    const bg=ctx.createLinearGradient(0,0,0,GROUND_Y);
+    bg.addColorStop(0,`rgba(201,157,240,${pulse+0.25})`); bg.addColorStop(1,`rgba(201,157,240,${pulse})`);
+    ctx.fillStyle=bg;
+    ctx.beginPath(); ctx.moveTo(px-86,0); ctx.lineTo(px+86,0); ctx.lineTo(px+36,GROUND_Y); ctx.lineTo(px-36,GROUND_Y); ctx.closePath(); ctx.fill();
+    ctx.font="52px serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText("🛸",px,36);
+  }
   ctx.restore();
   // viñeta cinematográfica + pulso de peligro con poca vida
   const vg=ctx.createRadialGradient(W/2,H/2,H*0.42,W/2,H/2,H*0.95);
@@ -812,6 +1317,8 @@ function refreshHUD(){
   document.getElementById("hudCash").textContent=G.cash;
   document.getElementById("hudHp").textContent=Math.max(0,Math.ceil(G.hp));
   document.getElementById("hudArmor").textContent=Math.ceil(G.armor);
+  document.getElementById("hudLives").textContent=G.lives;
+  document.getElementById("btnMilcao").textContent="🥔 MILCAO ×"+G.milcaos;
   const w=weaponDef();
   document.getElementById("hudWeapon").textContent=`${w.name} ${G.player.reload>0?"…":G.player.mag+"/"+w.mag}`;
   document.getElementById("hudScore").textContent=G.score;
@@ -824,9 +1331,10 @@ function renderStatus(){
   const bar=G.barricade?`🪵 Barricada en x=${Math.round(G.barricade.x)} · ${Math.ceil(G.barricade.hp)} HP`:"sin barricada";
   el.innerHTML=
     `🌙 <b>Etapa ${G.stage+1}: ${st.name}</b><br>`+
-    `❤️ ${Math.max(0,Math.ceil(G.hp))}/${G.maxHp} · 🛡️ ${Math.ceil(G.armor)} · 💲 $${G.cash}<br>`+
-    `🔫 ${weaponDef().name} ${G.player.mag}/${weaponDef().mag}${G.player.reload>0?" · recargando…":""} · 💀 ${G.kills} bajas<br>`+
-    `${bar} · ${G.spikes.length} pinchos · ${G.mines.length} minas${G.turret?" · torreta activa":""}`;
+    `❤️ ${Math.max(0,Math.ceil(G.hp))}/${G.maxHp} · 🕵️ ${G.lives} vidas · 🛡️ ${Math.ceil(G.armor)} · 💲 $${G.cash}<br>`+
+    `🔫 ${weaponDef().name} ${G.player.mag}/${weaponDef().mag}${G.player.reload>0?" · recargando…":""} · 🥔 ${G.milcaos} milcaos · 💀 ${G.kills} bajas<br>`+
+    `${bar} · ${G.spikes.length} pinchos · ${G.mines.length} minas${G.turret?" · torreta activa":""}<br>`+
+    `🪓 ${G.ally?"Pichi Juan + 🐕":"sin aliado guía"} · 🌾 ${G.family?"familia colona":"sin colonos"}${G.ghostAllies.length?" · 👻 fantasmas aliados":""}${G.dimension==="upside"?" · 👾 UPSIDE DOWN":G.dimension?" · 🦣 DIMENSIÓN":""}`;
 }
 function renderObjectives(){
   const objs=[
@@ -834,7 +1342,14 @@ function renderObjectives(){
     {done:G.stage>=1||G.phase==="shop", txt:"🌙 Supera el Astillero de Melipulli"},
     {done:G.ownedWeapons.size>=2, txt:"🔫 Compra otra arma en la tienda"},
     {done:!!G.barricade||G.stage>=3, txt:"🪵 Levanta una barricada"},
+    {done:!!G.ally, txt:"🪓 Pichi Juan y su perro pelean contigo"},
+    {done:!!G.family, txt:"🌾 La familia de colonos alemanes te ayuda"},
+    {done:G.sanctumDone, txt:"⛪ Pasa por la Catedral: +1 vida"},
     {done:G.stage>=6, txt:"🎧 Llega a la Casa Pauly (etapa 6)"},
+    {done:G.dimensionDone, txt:"🛸 Sobrevive a la dimensión de mamuts y dinosaurios"},
+    {done:G.upsideDone, txt:"👾 Escapa del Upside Down de demonios y murciélagos"},
+    {done:G.mibKills>=1, txt:"🕶️ Derriba un Hombre de Negro antes de que te abduzca"},
+    {done:G.animitaDone, txt:"🕯️ Pasa por la animita de Fructuoso: +1 vida"},
     {done:G.stage>=12||G.phase==="win", txt:"🏆 Resiste hasta la animita de Bellavista"},
     {done:G.heard.size>=13, txt:"🎧 Escucha las 13 paradas ("+G.heard.size+"/13)"}
   ];
@@ -854,9 +1369,13 @@ function guideInfo(){
   if (G.phase==="over") return {title:"↺ Reintenta la etapa", text:"No pierdes tu dinero ni tus armas. Pulsa Reintentar y esta vez deja una barricada entre tú y la horda.", label:"Reintentar", act:()=>document.getElementById("btnRetry").click()};
   if (G.phase==="shop") return {title:"🛒 Tienda abierta · Etapa "+(G.stage+1)+" superada", text:"Gasta en armas Y defensa: una barricada compra segundos de fuego. Luego pulsa Siguiente etapa.", label:"Siguiente etapa ➜", act:()=>nextStage()};
   if (G.phase==="win") return {title:"🏆 ¡Puerto Montt amanece!", text:"Pasaste las 13 historias bizarras. Sigue en modo infinito o escucha las paradas que faltan.", label:"🎧 Escuchar parada", act:()=>speakStop(STOPS[G.currentStop])};
+  if (G.beamT>0) return {title:"🛸 ¡Abducción en curso!", text:"El rayo violeta te levanta… aguanta, detective.", label:null, act:null};
+  if (G.dimension==="upside") return {title:"👾 Upside Down · "+Math.ceil(G.dimTimer)+"s · "+G.dimKills+"/10", text:"Demonios y murciélagos te atacan: acaba con 10 criaturas o sobrevive hasta que el portal se abra. Los murciélagos vuelan sobre la barricada.", label:"🥔 Lanzar milcao", act:()=>throwMilcao()};
+  if (G.dimension) return {title:"🦣 Dimensión prehistórica · "+Math.ceil(G.dimTimer)+"s · "+G.dimKills+"/10", text:"Mamuts y dinosaurios: caza 10 criaturas o sobrevive hasta que el portal se abra.", label:"🔪 Machete", act:()=>doKick()};
+  if (G.zombies.some(z=>z.type==="mib"&&Math.abs(z.x-G.player.x)<130)) return {title:"🕶️ ¡Hombre de Negro pegado a ti!", text:"No daña, pero si te agarra unos instantes te abduce al Upside Down. Aléjate, usa el machete o lánzale un milcao.", label:"🔪 Machete", act:()=>doKick()};
   if (G.player.mag<=0&&G.player.reload<=0) return {title:"↻ ¡Recarga ahora!", text:"Te quedaste sin balas. Aléjate de los zombis y pulsa RECARGAR (o R).", label:"↻ Recargar", act:()=>startReload()};
-  if (G.hp<=35) return {title:"❤️ Vida baja", text:"Retrocede, patea para alejar a los zombis (Espacio) y compra un Botiquín en la tienda cuando amanezca.", label:"🦵 Patear", act:()=>doKick()};
-  if (left>0) return {title:"🧟 Etapa "+(G.stage+1)+": "+st.name, text:"Quedan "+left+" zombi(s). Dispara al más cercano, no dejes que te rodeen y recarga en los huecos. "+st.intro, label:null, act:null};
+  if (G.hp<=35) return {title:"❤️ Vida baja", text:"Retrocede, usa el machete para abrirte paso (Espacio), recoge pescado o curanto y compra un Botiquín en la tienda.", label:"🔪 Machete", act:()=>doKick()};
+  if (left>0) return {title:"🧟 Etapa "+(G.stage+1)+": "+st.name, text:"Quedan "+left+" zombi(s). Dispara al más cercano, machete de cerca y recarga en los huecos."+(G.milcaos>0?" Lanza un milcao (F) a la multitud.":"")+" "+st.intro, label:G.milcaos>0?"🥔 Lanzar milcao":null, act:G.milcaos>0?()=>throwMilcao():null};
   return {title:"🌙 Etapa "+(G.stage+1)+": "+st.name, text:st.intro, label:null, act:null};
 }
 function renderGuide(){
@@ -870,7 +1389,9 @@ const SHOP=[
   {id:"escopeta", kind:"weapon", name:"💥 Escopeta", price:450, desc:"5 perdigones. Ideal de cerca."},
   {id:"rifle", kind:"weapon", name:"🎯 Rifle automático", price:850, desc:"Ráfaga para multitudes."},
   {id:"franco", kind:"weapon", name:"🔭 Francotirador", price:1300, desc:"90 de daño. Perfora 2 zombis."},
+  {id:"baston", kind:"weapon", name:"🎋 Bastón de coligue", price:350, desc:"Descarga verde que aturde 1 segundo al zombi."},
   {id:"botiquin", kind:"heal", name:"🩹 Botiquín (+60 ❤️)", price:120, desc:"Cura ahora mismo."},
+  {id:"milcaos", kind:"milcao", name:"🥔 Pack de milcaos ×3", price:60, desc:"Munición explosiva de papa para la multitud."},
   {id:"chaleco", kind:"armor", name:"🦺 Chaleco reforzado", price:300, desc:"50 de armadura cada noche."},
   {id:"barricada", kind:"barricade", name:"🪵 Colocar barricada", price:250, desc:"Se planta frente a ti y detiene zombis."},
   {id:"reparar", kind:"repair", name:"🔨 Reparar barricada", price:80, desc:"Deja la barricada como nueva."},
@@ -887,6 +1408,7 @@ function buyItem(item){
   const p=G.player;
   if (item.kind==="weapon"){ G.ownedWeapons.add(item.id); G.weapon=item.id; p.mag=WEAPONS[item.id].mag; toast(`🛒 ¡${WEAPONS[item.id].name} comprada! Pulsa 🔁 ARMA para cambiar.`); }
   else if (item.kind==="heal"){ G.hp=Math.min(G.maxHp,G.hp+60); toast("🩹 +60 de vida."); }
+  else if (item.kind==="milcao"){ G.milcaos+=3; toast("🥔 ¡+3 milcaos! Lánzalos con el botón MILCAO o la tecla F."); }
   else if (item.kind==="armor"){ G.maxArmor=50; G.armor+=50; toast("🦺 Chaleco equipado: 50 de armadura cada noche."); }
   else if (item.kind==="barricade"){ G.barricade={x:Math.max(60,Math.min(W-60,p.x+p.face*95)),hp:260}; toast("🪵 ¡Barricada plantada! Los zombis se detendrán a romperla."); }
   else if (item.kind==="repair"){ G.barricade.hp=260; toast("🔨 Barricada nueva."); }
@@ -1083,6 +1605,7 @@ window.addEventListener("keydown",e=>{
   if(["arrowleft","arrowright","arrowup","arrowdown"," "].includes(k)&&!onButton) e.preventDefault();
   keys.add(k);
   if(k==="r") startReload();
+  if(k==="f") throwMilcao();
   if(k===" "&&!onButton){ if(ttsPlaying) pauseSpeech(); else if(G.started) doKick(); }
   if(k==="p"||k==="escape") togglePause();
 });
@@ -1118,6 +1641,7 @@ function holdButton(id,down,up){
 }
 holdButton("btnFire",()=>{ G.firingTouch=true; tryShoot(); },()=>{ G.firingTouch=false; });
 document.getElementById("btnMelee").addEventListener("click",()=>doKick());
+document.getElementById("btnMilcao").addEventListener("click",()=>throwMilcao());
 document.getElementById("btnReload").addEventListener("click",()=>startReload());
 document.getElementById("btnWeapon").addEventListener("click",swapWeapon);
 function swapWeapon(){

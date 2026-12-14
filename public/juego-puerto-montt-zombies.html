@@ -114,6 +114,7 @@
       <span>💲 <b id="hudCash">250</b></span><span class="sep">|</span>
       <span>❤️ <b id="hudHp">100</b></span><span class="sep">|</span>
       <span>🛡️ <b id="hudArmor">0</b></span><span class="sep">|</span>
+      <span>🕵️ Vidas <b id="hudLives">3</b></span><span class="sep">|</span>
       <span>🔫 <b id="hudWeapon">Pistola 8</b></span><span class="sep">|</span>
       <span>⭐ <b id="hudScore">0</b></span>
       <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
@@ -135,9 +136,9 @@
       <div class="overlay" id="ovStart">
         <div style="font-size:36px">🧟🌧️🏔️</div>
         <h2>Puerto Montt Bizarro: ¡Están llegando!</h2>
-        <p>🌙 Sobrevive <b>13 noches</b>, una por parada de la audioguía<br>🔫 Dispara, patea y recarga sin que te rodeen<br>💲 Gana dinero por baja y compra armas y barricadas<br>🏆 Termina en la animita de Bellavista… si puedes</p>
+        <p>🌙 Sobrevive <b>13 noches</b>, una por parada de la audioguía<br>🕵️ Eres el detective del gamulán negro: machete, bastón de coligue y milcaos<br>🔫 Dispara y recarga sin que te rodeen; lanza milcaos a la multitud<br>🐗 Enfrenta chancho gigante, salmón demogorgon y endemoniados<br>🏆 Termina en la animita de Bellavista… si puedes</p>
         <button class="bigbtn playbig" id="btnStart">▶ JUGAR</button>
-        <p style="font-size:11.5px;color:#b9c4d4">Joystick para moverte · botón DISPARAR para tirar (apunta solo al zombi más cercano) · en PC: flechas/WASD, mouse para apuntar, clic para disparar, R recarga, Espacio patea</p>
+        <p style="font-size:11.5px;color:#b9c4d4">Joystick para moverte · DISPARAR tira al más cercano · MACHETE de cerca · MILCAO explota en la multitud · en PC: flechas/WASD, mouse, R recarga, Espacio machete, F milcao</p>
       </div>
       <div class="overlay" id="ovClear" hidden>
         <div style="font-size:42px">🌅🧟🏆</div>
@@ -174,9 +175,10 @@
     <div class="touchctl" aria-label="Controles táctiles">
       <div id="joyPad" aria-label="Joystick para moverte"><div id="joyKnob"></div></div>
       <div class="ctlbtns">
-        <button class="tbtn" id="btnMelee">🦵 PATEAR</button>
+        <button class="tbtn" id="btnMelee">🔪 MACHETE</button>
         <button class="tbtn" id="btnReload">↻ RECARGAR</button>
         <button class="tbtn" id="btnWeapon">🔁 ARMA</button>
+        <button class="tbtn" id="btnMilcao">🥔 MILCAO ×3</button>
         <button class="tbtn fire" id="btnFire">🔫 DISPARAR</button>
       </div>
     </div>
@@ -227,5 +229,5 @@
   Juego fan-made con fines educativos, inspirado en el género de defensa zombie de They Are Coming (OnHitDev, 2023), sin usar sus assets. Historias y datos: audioguía «Puerto Montt bizarro» del Equipo El Viaje Por Chile — <a href="https://www.interpretaciondelpatrimonio.cl/tour/tour-puerto-montt-bizarro" target="_blank" rel="noopener">interpretaciondelpatrimonio.cl</a> (audios y fotos originales de la ruta).
 </p>
 
-<script src="juego-puerto-montt-zombies.js?v=2"></script>
+<script src="juego-puerto-montt-zombies.js?v=3"></script>
 </html>
