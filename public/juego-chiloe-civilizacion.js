@@ -74,36 +74,49 @@ const COLS=26, ROWS=36, TILE=28;
 const cv=document.getElementById("game"), ctx=cv.getContext("2d");
 function rngSeed(seed){ let a=seed; return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 function tileHash(x,y){ const s=Math.sin(x*127.1+y*311.7)*43758.5453; return s-Math.floor(s); }
-// intervalos de tierra por fila (Isla Grande) + islas satélite
-const ROW_SPAN = [
-  [], [11,15],[9,18],[8,20],[7,21],[6,22],[6,23],[5,23],[5,24],[5,19],[5,19],[4,19],[4,19],[5,19],
-  [5,23],[5,23],[5,22],[6,22],[6,21],[6,21],[7,20],[7,20],[7,19],[8,19],[8,18],[8,18],[9,17],[9,17],
-  [9,16],[10,16],[10,15],[11,14],[11,14],[11,13],[12,13],[12,12]
+// Mapa del archipiélago real (lat/lng → grilla). Polígonos costeros simplificados:
+// Isla Grande alargada N–S, Quinchao y Caguach al oriente, Lemuy al suroriente.
+const MAP_LAT_TOP=-41.60, MAP_LAT_BOT=-43.50, MAP_LNG_LEFT=-74.35, MAP_LNG_RIGHT=-73.00;
+function tileLatLng(r,c){
+  return { lat:MAP_LAT_TOP-(r/(ROWS-1))*(MAP_LAT_TOP-MAP_LAT_BOT), lng:MAP_LNG_LEFT+(c/(COLS-1))*(MAP_LNG_RIGHT-MAP_LNG_LEFT) };
+}
+const ISLA_GRANDE=[
+  [-73.96,-41.82],[-73.82,-41.76],[-73.68,-41.80],[-73.56,-41.90],[-73.47,-42.02],[-73.38,-42.16],[-73.34,-42.30],[-73.45,-42.38],[-73.54,-42.42],[-73.62,-42.47],[-73.72,-42.49],[-73.82,-42.52],[-73.70,-42.56],[-73.63,-42.63],[-73.60,-42.72],[-73.58,-42.85],[-73.62,-42.98],[-73.66,-43.08],[-73.74,-43.16],[-73.85,-43.14],[-73.94,-43.02],[-73.98,-42.82],[-74.03,-42.62],[-73.99,-42.42],[-74.05,-42.22],[-74.03,-42.02],[-74.02,-41.92]
 ];
-const ISLANDS = [
-  {cx:22, cy:11, rx:3, ry:2.6},   // Quinchao
-  {cx:20, cy:30, rx:3, ry:2.2},   // Lemuy
-  {cx:4,  cy:18, rx:1.2, ry:1.2}, // islote oeste
-  {cx:23, cy:21, rx:1.4, ry:1.2}, // islote canal
-  {cx:9,  cy:34, rx:1.3, ry:1.2}, // islote sur
+const QUINCHAO_IS=[[-73.56,-42.40],[-73.42,-42.38],[-73.32,-42.45],[-73.34,-42.55],[-73.46,-42.59],[-73.57,-42.54],[-73.58,-42.46]];
+const CAGUACH_IS=[[-73.62,-42.58],[-73.55,-42.55],[-73.48,-42.58],[-73.49,-42.64],[-73.56,-42.66],[-73.63,-42.63]];
+const LEMUY_IS=[[-73.73,-42.58],[-73.63,-42.56],[-73.55,-42.60],[-73.54,-42.68],[-73.60,-42.74],[-73.70,-42.73],[-73.75,-42.65]];
+const LAND_POLYS=[ISLA_GRANDE,QUINCHAO_IS,CAGUACH_IS,LEMUY_IS];
+const LAND_ELLIPSES=[
+  {lng:-73.35,lat:-42.27,dlng:0.08,dlat:0.05}, // Mechuque
+  {lng:-73.48,lat:-42.22,dlng:0.07,dlat:0.04}, // Chauques
+  {lng:-73.85,lat:-43.35,dlng:0.12,dlat:0.10}, // Guaitecas (sur)
 ];
+function pointInPoly(lat,lng,poly){
+  let inside=false;
+  for (let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const xi=poly[i][0], yi=poly[i][1], xj=poly[j][0], yj=poly[j][1];
+    if (((yi>lat)!==(yj>lat)) && (lng < (xj-xi)*(lat-yi)/(yj-yi)+xi)) inside=!inside;
+  }
+  return inside;
+}
 function isLand(r,c){
   if (r<0||r>=ROWS||c<0||c>=COLS) return false;
-  const sp=ROW_SPAN[r];
-  if (sp.length && c>=sp[0] && c<=sp[1]) return true;
-  for (const isl of ISLANDS){
-    const dx=(c-isl.cx)/isl.rx, dy=(r-isl.cy)/isl.ry;
+  const ll=tileLatLng(r,c);
+  for (const poly of LAND_POLYS) if (pointInPoly(ll.lat,ll.lng,poly)) return true;
+  for (const e of LAND_ELLIPSES){
+    const dx=(ll.lng-e.lng)/e.dlng, dy=(ll.lat-e.lat)/e.dlat;
     if (dx*dx+dy*dy<=1) return true;
   }
+  for (const s of UNESCO_SITES) if (s.r===r&&s.c===c) return true;
   return false;
 }
-function centerCol(r){ const sp=ROW_SPAN[r]; return sp.length? (sp[0]+sp[1])/2 : 13; }
 function terrainAt(r,c){
   if (!isLand(r,c)) return "water";
+  const ll=tileLatLng(r,c);
   const adjWater = !isLand(r-1,c)||!isLand(r+1,c)||!isLand(r,c-1)||!isLand(r,c+1);
-  if (adjWater && tileHash(c,r)<0.85) return "beach";
-  const dc=Math.abs(c-centerCol(r));
-  if (dc<=1.2 && r>=6 && r<=30) return "hills";
+  if (adjWater && tileHash(c,r)<0.9) return "beach";
+  if (ll.lng>=-73.97 && ll.lng<=-73.80 && ll.lat<=-42.58 && ll.lat>=-43.08) return "hills"; // cordillera Pirulil
   const h=tileHash(c*3+7,r*5+2);
   if (h>0.62) return "forest";
   return "grass";
@@ -112,28 +125,25 @@ const YIELDS={
   water:{food:0,prod:0,sci:0}, beach:{food:2,prod:0,sci:0},
   grass:{food:2,prod:1,sci:1}, forest:{food:1,prod:2,sci:1}, hills:{food:1,prod:3,sci:1}
 };
-function tileLatLng(r,c){
-  return { lat:-41.75 - (r/(ROWS-1))*2.25, lng:-74.25 + (c/(COLS-1))*1.15 };
-}
 // ---------- Las 16 iglesias UNESCO de Chiloé (nombres oficiales) ----------
 // Coordenadas en la grilla estilizada del mapa (r=fila norte→sur, c=columna oeste→este).
 const UNESCO_SITES=[
-  {place:"Colo",      church:"Iglesia San Antonio de Colo", r:3,  c:10},
-  {place:"Tenaún",    church:"Iglesia de Nuestra Señora del Patrocinio de Tenaún", r:9,  c:19},
-  {place:"San Juan",  church:"Iglesia San Juan Bautista de San Juan", r:10, c:9},
-  {place:"Dalcahue",  church:"Iglesia Nuestra Señora de los Dolores de Dalcahue", r:10, c:13},
-  {place:"Castro",    church:"Iglesia San Francisco de Castro", r:11, c:11},
-  {place:"Rilán",     church:"Iglesia Santa María de Rilán", r:11, c:14},
-  {place:"Achao",     church:"Iglesia Santa María de Loreto de Achao", r:11, c:17},
-  {place:"Quinchao",  church:"Iglesia Nuestra Señora de Gracia de Villa Quinchao", r:11, c:21},
-  {place:"Nercón",    church:"Iglesia Nuestra Señora de Gracia de Nercón", r:12, c:9},
-  {place:"Chelín",    church:"Iglesia de Nuestra Señora del Rosario de Chelín", r:12, c:15},
-  {place:"Caguach",   church:"Iglesia Jesús Nazareno de Caguach", r:13, c:21},
-  {place:"Chonchi",   church:"Iglesia de Nuestra Señora del Rosario de Chonchi", r:14, c:11},
-  {place:"Vilupulli", church:"Iglesia de San Antonio de Vilupulli", r:16, c:9},
-  {place:"Ichuac",    church:"Iglesia Natividad de María de Ichuac", r:29, c:20},
-  {place:"Aldachildo",church:"Iglesia Jesús Nazareno de Aldachildo", r:30, c:18},
-  {place:"Detif",     church:"Iglesia Santiago Apóstol de Detif", r:31, c:22},
+  {place:"Colo",      church:"Iglesia San Antonio de Colo", r:6,  c:10},
+  {place:"Tenaún",    church:"Iglesia de Nuestra Señora del Patrocinio de Tenaún", r:13, c:18},
+  {place:"San Juan",  church:"Iglesia San Juan Bautista de San Juan", r:14, c:10},
+  {place:"Dalcahue",  church:"Iglesia Nuestra Señora de los Dolores de Dalcahue", r:14, c:13},
+  {place:"Chelín",    church:"Iglesia de Nuestra Señora del Rosario de Chelín", r:15, c:14},
+  {place:"Castro",    church:"Iglesia San Francisco de Castro", r:16, c:11},
+  {place:"Rilán",     church:"Iglesia Santa María de Rilán", r:16, c:14},
+  {place:"Achao",     church:"Iglesia Santa María de Loreto de Achao", r:16, c:16},
+  {place:"Quinchao",  church:"Iglesia Nuestra Señora de Gracia de Villa Quinchao", r:16, c:17},
+  {place:"Nercón",    church:"Iglesia Nuestra Señora de Gracia de Nercón", r:17, c:11},
+  {place:"Caguach",   church:"Iglesia Jesús Nazareno de Caguach", r:18, c:15},
+  {place:"Chonchi",   church:"Iglesia de Nuestra Señora del Rosario de Chonchi", r:19, c:11},
+  {place:"Ichuac",    church:"Iglesia Natividad de María de Ichuac", r:19, c:13},
+  {place:"Aldachildo",church:"Iglesia Jesús Nazareno de Aldachildo", r:20, c:12},
+  {place:"Detif",     church:"Iglesia Santiago Apóstol de Detif", r:20, c:14},
+  {place:"Vilupulli", church:"Iglesia de San Antonio de Vilupulli", r:21, c:10},
 ];
 function siteAt(r,c){ return UNESCO_SITES.find(s=>s.r===r&&s.c===c)||null; }
 function unescoBuiltCount(){ return G.villages.filter(v=>v.site&&v.iglesia).length; }
@@ -174,7 +184,7 @@ const HUTS=[];
 { const rng=rngSeed(1612); let placed=0, guard=0;
   while (placed<6 && guard++<600){
     const r=2+Math.floor(rng()*(ROWS-4)), c=Math.floor(rng()*COLS);
-    if (isLand(r,c) && terrainAt(r,c)!=="water" && !siteAt(r,c) && !(Math.abs(r-6)<=2&&Math.abs(c-19)<=2)){ HUTS.push({r,c,loto:false}); placed++; }
+    if (isLand(r,c) && terrainAt(r,c)!=="water" && !siteAt(r,c) && !(Math.abs(r-16)<=2&&Math.abs(c-11)<=2)){ HUTS.push({r,c,loto:false}); placed++; }
   }
 }
 
@@ -201,12 +211,14 @@ const G={
   explored:new Set(), visible:new Set(),
   unescoSeen:new Set(), gastro:new Set(),
   currentStop:0, heard:new Set(), sound:true, missionVisited:false,
+  corsairs:[], corsairsRepelled:0,
   eventsDone:new Set(), startCol:0, startRow:0
 };
 const UNIT_DEFS={
   poblador:{name:"Poblador", emoji:"🧑‍🌾", mp:1, sight:2, water:false},
   dalca:{name:"Dalca", emoji:"🛶", mp:3, sight:3, water:true},
-  misionero:{name:"Misionero jesuita", emoji:"⛪", mp:2, sight:2, water:true, both:true}
+  misionero:{name:"Misionero jesuita", emoji:"⛪", mp:2, sight:2, water:true, both:true},
+  corsario:{name:"Corsario", emoji:"🏴‍☠️", mp:4, sight:3, water:true}
 };
 // Nombres genéricos para aldeas fuera de los sitios UNESCO (esas localidades se reconocen en UNESCO_SITES).
 const PLACE_NAMES=["Ancud","Puqueldón","Queilén","Calen","Lincay","Mechuque","Apiao","Chequián","Quemchi","Manao","Huillinco","Cucao","Chadmo","Yaldad","Compu","Linlín"];
@@ -296,7 +308,7 @@ function passable(u, r, c){
   const def=UNIT_DEFS[u.type];
   if (def.water && def.both) return true;
   if (def.water) return terr==="water";
-  return terr!=="water";
+  return true; // el poblador cruza brazos de mar en canoa; solo funda en tierra firme
 }
 function moveCost(u, r, c){
   const terr=terrainAt(r,c);
@@ -358,7 +370,7 @@ const PRODUCTION=[
   {id:"fogon", name:"🍲 Fogón y curanto comunitario", cost:35, desc:"+🌽 en minga · requiere Pesca y marisqueo", reqTech:"pesca"},
   {id:"iglesia", name:"⛪ Iglesia de madera en minga", cost:60, desc:"La comunidad la levanta; su fiscal guía la oración entre visitas · requiere Misión circular jesuita", reqTech:"mision"},
   {id:"muelle", name:"⚓ Muelle", cost:50, desc:"+$ por turno · requiere Astillero", reqTech:"astillero"},
-  {id:"fortaleza", name:"🛡️ Fortaleza", cost:70, desc:"Protege de corsarios · requiere Defensa costera", reqTech:"defensa"},
+  {id:"fortaleza", name:"🛡️ Fortaleza costera", cost:70, desc:"Ahuyenta corsarios que amenacen esta aldea · requiere Defensa costera", reqTech:"defensa"},
   {id:"granIglesia", name:"🏆 GRAN IGLESIA (Maravilla)", cost:400, desc:"Tu obra cumbre en madera · requiere Construcción en madera + una iglesia", reqTech:"madera", wonder:true},
 ];
 function prodAvailable(p, v){
@@ -445,25 +457,80 @@ function villageYields(v){
 const EVENTS=[
   {year:1540, msg:"🌍 1540: Alonso de Camargo avista el archipiélago. Europa ya sabe que existe Chiloé.", fx(){ G.sciPool+=10; }},
   {year:1567, msg:"🏰 1567: Martín Ruiz de Gamboa funda Santiago de Castro. Con el chancho y la manteca llega también el reitimiento: chicharrones, prietas, milcaos y yoco compartido.", fx(){ addScore(20); knownGastro("reitimiento", false); }},
-  {year:1600, msg:"🏴‍☠️ 1600: El corsario Baltasar de Cordes ronda las costas. Sin fortalezas, las aldeas costeras sufren.", fx(){ corsairDamage(); }},
+  {year:1600, msg:"🏴‍☠️ 1600: El corsario Baltasar de Cordes ronda las costas. Un barco amenaza tu costa: defiéndela con una dalca cercana o una fortaleza.", fx(){ spawnCorsair("corsario de Baltasar de Cordes"); }},
   {year:1608, msg:"⛪ 1608: Llegan los jesuitas a Chiloé. Pronto navegarán en dalca, de isla en isla, aprendiendo la lengua y el mar.", fx(){ G.sciPool+=10; }},
   {year:1617, msg:"🛶 1617: Desde la Residencia de Castro parte la misión circular permanente: dos misioneros recorren cada año decenas de capillas en dalca. La comunidad levanta su iglesia y elige a su fiscal.", fx(){ if (hasTech("mision")) G.sciPool+=20; }},
   {year:1621, msg:"🧭 1621: Las autoridades reconocen a los fiscales, laicos que bautizan en peligro, ayudan a bien morir, enseñan la doctrina y cuidan la capilla todo el año.", fx(){ G.sciPool+=G.villages.filter(v=>v.fiscal).length*5; }},
-  {year:1643, msg:"🏴‍☠️ 1643: Enrique Brouwer vuelve a rondar el archipiélago. ¡Cuiden las costas!", fx(){ corsairDamage(); }},
+  {year:1643, msg:"🏴‍☠️ 1643: La expedición de Enrique Brouwer ronda el archipiélago. Un barco amenaza tu costa: defiéndela con dalcas y fortalezas.", fx(){ spawnCorsair("expedición de Brouwer"); }},
   {year:1712, msg:"🔥 1712: Rebelión huilliche contra los abusos de la encomienda. Las aldeas sin iglesia ni comunidad organizada sufren; el fiscal ayuda a resistir.", fx(){ G.villages.forEach(v=>{ if(!v.iglesia && v.pop>1){ v.pop--; } }); }},
   {year:1767, msg:"🕊️ 1767: Tras la expulsión de los jesuitas, los franciscanos de Ocopa continúan la misión circular. La red de capillas y fiscales sigue viva.", fx(){ G.sciPool+=15; }},
   {year:1780, msg:"📜 1780: Se abolen las encomiendas chilotas (pervive el tributo). Tiempos de alivio para las comunidades.", fx(){ G.money+=80; }},
 ];
-function corsairDamage(){
-  const coastal=G.villages.filter(v=>villageTiles(v).length>=4 && terrainAt(v.r,v.c)!=="hills");
-  let hit=0;
-  for (const v of coastal){ if (!v.fortaleza && v.pop>1){ v.pop--; hit++; } }
-  if (hit>0) toast(`🏴‍☠️ El corsario dañó ${hit} aldea(s) sin fortaleza. Construye defensas costeras.`);
+function corsairAt(r,c){ return G.corsairs.find(x=>x.r===r&&x.c===c)||null; }
+function isCoastalVillage(v){
+  for (let r=v.r-2;r<=v.r+2;r++) for (let c=v.c-2;c<=v.c+2;c++) if (terrainAt(r,c)==="water") return true;
+  return false;
+}
+function spawnCorsair(label){
+  const targets=[...G.villages].filter(isCoastalVillage).sort((a,b)=>(a.fortaleza-b.fortaleza)||(b.pop-a.pop));
+  const target=targets[0]||G.villages[0];
+  if (!target) return;
+  let spot=null;
+  for (let rad=1;rad<=5&&!spot;rad++){
+    for (let r=target.r-rad;r<=target.r+rad&&!spot;r++) for (let c=target.c-rad;c<=target.c+rad;c++){
+      if (Math.max(Math.abs(r-target.r),Math.abs(c-target.c))!==rad) continue;
+      if (terrainAt(r,c)==="water" && !unitAt(r,c) && !corsairAt(r,c)){ spot={r,c}; break; }
+    }
+  }
+  if (!spot){ toast(`🌊 ${label} no encuentra fondeadero frente a ${target.name}.`); return; }
+  const co={r:spot.r,c:spot.c,target:target.name,turnsLeft:4,label:label||"corsario"};
+  G.corsairs.push(co);
+  toast(`🏴‍☠️ <b>¡${co.label} a la vista!</b> Amenaza <b>${target.name}</b>: saqueará en ${co.turnsLeft} turnos si no lo detienes. Lleva una dalca 🛶 a 2 casillas del corsario o termina una 🛡️ Fortaleza costera allí.`);
+  postMsg("corsair-sighted",{target:target.name,label:co.label,year:G.year});
+  renderGuide();
+}
+function processCorsairs(){
+  if (!G.corsairs.length) return;
+  for (const co of [...G.corsairs]){
+    let target=G.villages.find(v=>v.name===co.target);
+    if (!target) target=[...G.villages].filter(isCoastalVillage).sort((a,b)=>(a.fortaleza-b.fortaleza)||(b.pop-a.pop))[0]||G.villages[0];
+    if (!target){ G.corsairs=G.corsairs.filter(x=>x!==co); continue; }
+    co.target=target.name;
+    const fleetNear=G.units.some(u=>(u.type==="dalca"||u.type==="misionero") && Math.abs(u.r-co.r)+Math.abs(u.c-co.c)<=2);
+    if (target.fortaleza || fleetNear){
+      G.corsairs=G.corsairs.filter(x=>x!==co);
+      G.corsairsRepelled++; addScore(35);
+      toast(target.fortaleza?`🛡️ La fortaleza costera de ${target.name} ahuyenta al ${co.label} · +35 pts`:`🛶 ¡Tu flota ahuyenta al ${co.label} frente a ${target.name}! · +35 pts`);
+      postMsg("corsair-repelled",{target:target.name,label:co.label,year:G.year,score:G.score});
+      continue;
+    }
+    const reach=reachable({type:"dalca",r:co.r,c:co.c,mpLeft:4});
+    let best=null, bestD=1e9;
+    for (const k of reach.keys()){
+      const [r,c]=k.split(",").map(Number);
+      const d=Math.abs(r-target.r)+Math.abs(c-target.c);
+      if (d<bestD){ bestD=d; best={r,c}; }
+    }
+    if (best){ co.r=best.r; co.c=best.c; }
+    co.turnsLeft--;
+    if (co.turnsLeft<=0){
+      G.money=Math.max(0,G.money-40);
+      target.food=Math.max(0,target.food-5);
+      if (target.pop>1) target.pop--;
+      G.corsairs=G.corsairs.filter(x=>x!==co);
+      toast(`🏴‍☠️ El ${co.label} saquea ${target.name}: pierdes $40, comida y población. Levanta 🛡️ Fortalezas costeras y mantén una dalca de guardia para la próxima.`);
+      postMsg("corsair-plundered",{target:target.name,label:co.label,year:G.year});
+    } else {
+      toast(`🏴‍☠️ El ${co.label} está frente a ${target.name} (${co.turnsLeft} turno(s) para el saqueo). Trae una dalca 🛶 a 2 casillas del barco.`);
+    }
+  }
+  refreshHUD();
 }
 function endTurn(){
   if (!G.started || G.paused || G.wonOverlay) return;
   G.turn++; G.year+=10;
   for (const u of G.units) u.mpLeft=unitMp(u);
+  processCorsairs();
   // aldeas: comida, crecimiento, producción, comercio
   for (const v of G.villages){
     const y=villageYields(v);
@@ -508,12 +575,13 @@ function endTurn(){
       ev.fx();
     }
   }
+  if (G.year>=1660 && (G.year-1660)%40===0 && !G.corsairs.length && G.villages.length) spawnCorsair("corsario");
   // fin de la historia (1826) si no se ganó
   if (G.year>=1826 && !G.ended && !G.won){
     G.ended=true;
     document.getElementById("endStats").innerHTML=
       `⭐ <b style="color:#ffe9a8">${G.score} pts</b> · 💲 $${G.money}<br>`+
-      `🛖 ${G.villages.length} aldeas · 👥 ${totalPop()} pobladores · ⛪ ${G.villages.filter(v=>v.iglesia).length} iglesias · 🏛️ UNESCO ${unescoBuiltCount()}/16 · 🍲 ${G.gastro.size}/4 sabores · 🎧 ${G.heard.size}/9 paradas`;
+      `🛖 ${G.villages.length} aldeas · 👥 ${totalPop()} pobladores · ⛪ ${G.villages.filter(v=>v.iglesia).length} iglesias · 🏛️ UNESCO ${unescoBuiltCount()}/16 · 🍲 ${G.gastro.size}/4 sabores · 🏴‍☠️ ${G.corsairsRepelled} corsarios rechazados · 🎧 ${G.heard.size}/9 paradas`;
     document.getElementById("ovEnd").hidden=false;
     G.wonOverlay=true;
     postMsg("history-ended",{year:G.year, score:G.score});
@@ -535,7 +603,7 @@ function winGame(){
   const unescoNames=G.villages.filter(v=>v.site&&v.iglesia).map(v=>v.churchName||v.unescoChurch);
   document.getElementById("winStats").innerHTML =
     `⭐ <b style="color:#ffe9a8">${G.score} pts</b> · 💲 $${G.money} · 📅 año ${G.year}<br>`+
-    `🛖 ${G.villages.length} aldeas · 👥 ${totalPop()} pobladores · ⛪ ${G.villages.filter(v=>v.iglesia).length} iglesias · 🏛️ UNESCO ${unescoBuiltCount()}/16 · 🍲 ${G.gastro.size}/4 sabores · 🎧 ${G.heard.size}/9 paradas`+
+    `🛖 ${G.villages.length} aldeas · 👥 ${totalPop()} pobladores · ⛪ ${G.villages.filter(v=>v.iglesia).length} iglesias · 🏛️ UNESCO ${unescoBuiltCount()}/16 · 🍲 ${G.gastro.size}/4 sabores · 🏴‍☠️ ${G.corsairsRepelled} corsarios rechazados · 🎧 ${G.heard.size}/9 paradas`+
     (unescoNames.length?`<br><span style="color:#ffe9a8">${unescoNames.join(" · ")}</span>`:"");
   document.getElementById("ovWin").hidden=false;
   postMsg("win",{score:G.score, year:G.year, villages:G.villages.length, population:totalPop(), churches:G.villages.filter(v=>v.iglesia).length, unesco:unescoBuiltCount(), unescoChurches:unescoNames, gastro:[...G.gastro], stopsHeard:G.heard.size});
@@ -591,6 +659,7 @@ function renderObjectives(){
     {done:G.villages.some(v=>v.iglesia), txt:"⛪ Construye una iglesia de madera en minga"},
     {done:G.villages.some(v=>v.fiscal), txt:"🧭 Dale un fiscal a tu iglesia"},
     {done:unescoBuiltCount()>=1, txt:"🏛️ Levanta una iglesia UNESCO por su nombre ("+unescoBuiltCount()+"/16)"},
+    {done:G.corsairsRepelled>=1, txt:"🏴‍☠️ Rechaza una incursión corsaria con dalcas o una fortaleza"},
     {done:G.villages.some(v=>v.granIglesia), txt:"🏆 Levanta la Gran Iglesia"},
   ];
   const wrap=document.getElementById("objectives"); wrap.innerHTML="";
@@ -618,6 +687,10 @@ function guideInfo(){
   const maxPop=G.villages.reduce((a,v)=>Math.max(a,v.pop),0);
   if (!G.started) return {title:"▶ Pulsa JUGAR", text:"Al empezar te mostraré, paso a paso, qué tocar primero.", label:"▶ Jugar ahora", act:()=>document.getElementById("btnStart").click()};
   if (!G.villages.length) return {title:"1 · Funda tu primera aldea", text:pob?"Tu poblador 🧑‍🌾 ya viene seleccionado: pulsa «🛖 Fundar aldea aquí». Si puedes, hazlo junto a un marcador ⛪ UNESCO o cerca de la costa.":"No queda ningún poblador libre: termina el turno y produce uno en tu aldea.", label:pob?"Centrar al poblador":null, act:pob?()=>{ selectUnit(pob,false); focusTile(pob.r,pob.c); }:null};
+  if (G.corsairs.length){
+    const co=G.corsairs[0]; const tgt=G.villages.find(v=>v.name===co.target)||G.villages[0];
+    return {title:"⚠️ ¡Corsario frente a "+co.target+"!", text:"Saqueará en "+co.turnsLeft+" turno(s): lleva una dalca 🛶 a 2 casillas del barco 🏴‍☠️ o termina una 🛡️ Fortaleza costera en "+co.target+".", label:tgt?"Ir a la aldea amenazada":null, act:tgt?()=>{ selectVillage(tgt); focusTile(tgt.r,tgt.c); }:null};
+  }
   if (G.techsDone.size===0) return {title:"2 · Termina turnos e investiga 🔬", text:"Pulsa ⏭ Fin del turno: cada aldea suma ciencia y producción. La primera meta es Cerámica huilliche; con el Enfoque 🔬 Ciencia avanzas más rápido.", label:"Ir a mi aldea", act:()=>{ selectVillage(v0); focusTile(v0.r,v0.c); }};
   if (!hasTech("pesca")) return {title:"3 · Rumbo a la Pesca y el curanto 🍲", text:"Sigue terminando turnos hasta completar Pesca y marisqueo. La dalca 🛶 ya explora el mar: selecciónala y muévela por casillas doradas de agua para descubrir sitios.", label:dal?"Ver la dalca":"Ir a mi aldea", act:dal?()=>{ selectUnit(dal,false); focusTile(dal.r,dal.c); }:()=>{ selectVillage(v0); focusTile(v0.r,v0.c); }};
   if (!anyFogon) return {title:"4 · Enciende el fogón comunitario 🍲", text:"Toca tu aldea y elige «🍲 Fogón y curanto comunitario»: suma comida y deja el curanto en tu ruta de sabores. Después sigue investigando la papa.", label:"Ir a producir", act:()=>{ selectVillage(v0); focusTile(v0.r,v0.c); }};
@@ -655,7 +728,7 @@ function selectUnit(u, announce=true){
   document.getElementById("selInfo").innerHTML=
     `Movimiento: <b>${u.mpLeft}/${unitMp(u)}</b> · Terreno: ${terr==="water"?"mar":terr}<br>`+
     (siteHere?`🏛️ <b>${siteHere.church}</b><br>`:"")+
-    `<span style="color:#8fb89d">${u.type==="poblador"?"Puede fundar una aldea en tierra firme (ideal en un sitio UNESCO).":u.type==="dalca"?"Navega el mar interior, une islas y descubre sitios como los bogadores chonos.":"Viaja en dalca entre islas: visita capillas, suma ciencia y conoce a los fiscales."}</span>`;
+    `<span style="color:#8fb89d">${u.type==="poblador"?"Puede caminar y cruzar brazos de mar en canoa; funda solo en tierra firme (ideal en un sitio UNESCO).":u.type==="dalca"?"Navega el mar interior, une islas y descubre sitios como los bogadores chonos.":"Viaja en dalca entre islas: visita capillas, suma ciencia y conoce a los fiscales."}</span>`;
   const act=document.getElementById("selActions"); act.innerHTML="";
   if (u.type==="poblador"){
     const b=document.createElement("button");
@@ -714,6 +787,22 @@ function renderReachable(){
   reachMap=reachable(G.selected);
 }
 
+function showCorsairInfo(co){
+  G.selected=co; G.selKind="corsair"; reachMap=null;
+  document.getElementById("selTitle").textContent="🏴‍☠️ Corsario";
+  document.getElementById("selInfo").innerHTML=
+    `<b>${co.label}</b> frente a <b>${co.target}</b> · saqueo en <b>${co.turnsLeft}</b> turno(s)<br>`+
+    `<span style="color:#8fb89d">Defensa: una dalca 🛶 o el misionero a 2 casillas de este barco ahuyenta al corsario; una 🛡️ Fortaleza costera en ${co.target} también lo repele al terminar el turno.</span>`;
+  const act=document.getElementById("selActions"); act.innerHTML="";
+  const dal=G.units.find(u=>u.type==="dalca");
+  if (dal){
+    const b=document.createElement("button");
+    b.className="abtn primary"; b.textContent="🛶 Ver mi dalca";
+    b.onclick=()=>{ selectUnit(dal,false); focusTile(dal.r,dal.c); };
+    act.appendChild(b);
+  }
+  blip(180,0.12,"square",0.05);
+}
 function showSiteInfo(site){
   G.selected=site; G.selKind="site"; reachMap=null;
   document.getElementById("selTitle").textContent=`🏛️ ${site.place}`;
@@ -980,6 +1069,24 @@ function drawMap(){
     ctx.textBaseline="alphabetic";
     ctx.restore();
   }
+  // barcos corsarios (amenaza activa)
+  for (const co of G.corsairs){
+    const px=co.c*TILE+TILE/2, py=co.r*TILE+TILE/2;
+    ctx.save(); ctx.translate(px,py);
+    const sel=G.selKind==="corsair"&&G.selected===co;
+    ctx.strokeStyle=sel?"#ffe9a8":"#e05252"; ctx.lineWidth=sel?2.4:1.8;
+    ctx.beginPath(); ctx.arc(0,0,14+1.6*Math.sin(Date.now()/220),0,6.29); ctx.stroke();
+    ctx.fillStyle="rgba(12,8,8,.94)";
+    ctx.beginPath(); ctx.arc(0,0,12,0,6.29); ctx.fill();
+    ctx.font="13px serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText("🏴‍☠️",0,1);
+    ctx.textBaseline="alphabetic";
+    ctx.fillStyle="#e05252";
+    ctx.beginPath(); ctx.arc(11,-11,7,0,6.29); ctx.fill();
+    ctx.fillStyle="#fff"; ctx.font="bold 9px sans-serif";
+    ctx.fillText(String(co.turnsLeft),11,-8);
+    ctx.restore();
+  }
 }
 function render(){
   ctx.clearRect(0,0,cv.width,cv.height);
@@ -1101,7 +1208,10 @@ function handleTap(r,c){
   }
   if (v){ selectVillage(v); blip(700,0.08,"sine",0.04); return; }
   if (u){ selectUnit(u,true); return; }
+  const co=corsairAt(r,c);
+  if (co && !(G.selKind==="unit" && G.selected && (G.selected.type==="dalca"||G.selected.type==="misionero"))){ showCorsairInfo(co); return; }
   if (tryMoveSelected(r,c)) return;
+  if (co){ showCorsairInfo(co); return; }
   if (site && G.explored.has(r+","+c)){ showSiteInfo(site); return; }
   if (G.selKind==="unit" && G.selected){
     toast("Esa casilla está fuera del alcance de esta unidad este turno. Las resaltadas brillan en dorado.");
@@ -1196,8 +1306,8 @@ function nearestWater(r,c){
   return {r,c};
 }
 {
-  const sPos=nearestLand(6,19);
-  const wPos={r:6,c:25}; // mar abierto al oriente: no una caleta cerrada
+  const sPos=nearestLand(16,11); // Castro, en el fiordo: tu primera aldea puede ser UNESCO
+  const wPos={r:16,c:24}; // Golfo de Ancud al oriente: mar abierto para la dalca inicial
   const settler={type:"poblador", r:sPos.r, c:sPos.c, mpLeft:unitMp({type:"poblador"})};
   const dalca={type:"dalca", r:wPos.r, c:wPos.c, mpLeft:unitMp({type:"dalca"})};
   G.units=[settler, dalca];
