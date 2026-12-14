@@ -150,7 +150,7 @@ const G={
   player:{x:190,y:GROUND_Y,vx:0,face:1,cool:0,reload:0,mag:8,meleeCd:0,fireFlash:0,meleeAnim:0,walk:0},
   milcaos:3, milcaoShots:[],
   dimension:false, dimTimer:0, dimKills:0, dimensionDone:false, upsideDone:false, abducted:false, beamT:0, pendingDimension:false, pendingKind:"prehistoric", savedQueue:[], stageKills:0,
-  ally:null, family:null, allyArrived:false, familyArrived:false, ghostAllies:[], pickups:[],
+  ally:null, family:null, allyArrived:false, familyArrived:false, rapidCd:0, rapidUsed:0, ghostAllies:[], pickups:[],
   lives:3, sanctumDone:false, animitaDone:false, caletaMarks:[],
   weapon:"pistola", ownedWeapons:new Set(["pistola"]),
   zombies:[], bullets:[], enemyBullets:[], particles:[], queue:[], spawnT:0, mibSeen:false, mibKills:0,
@@ -211,8 +211,8 @@ function startStage(idx){
   if (G.maxArmor>0) G.armor=G.maxArmor;
   G.stun=0;
   if (idx>=1&&!G.ally){
-    G.ally={x:Math.max(50,G.player.x-78),y:GROUND_Y,cd:0.6,dogCd:1.0,swing:0,dogLunge:0,dogTargetX:0};
-    G.family={x:Math.max(50,G.player.x-150),y:GROUND_Y,cd:1.0,hits:0,swing:0};
+    G.ally={x:Math.max(50,G.player.x-78),y:GROUND_Y,cd:0.6,dogCd:1.0,swing:0,dogLunge:0,dogTargetX:0,energy:100};
+    G.family={x:Math.max(50,G.player.x-150),y:GROUND_Y,cd:1.0,hits:0,swing:0,energy:100};
     setTimeout(()=>toast("🪓🐕🌾 <b>Pichi Juan, su perro y una familia de colonos alemanes</b> están cerca: llegarán corriendo a rescatarte cuando la horda te apriete."),600);
     postMsg("ally-joined",{ally:"Pichi Juan",dog:true,family:"colonos alemanes"});
   }
@@ -250,6 +250,8 @@ function spawnZombie(type){
 function stageCleared(){
   const bonus=150+G.stage*30;
   addCash(bonus);
+  if (G.ally) G.ally.energy=Math.min(100,(G.ally.energy??100)+30);
+  if (G.family) G.family.energy=Math.min(100,(G.family.energy??100)+30);
   G.hp=Math.min(G.maxHp,G.hp+20);
   if (G.maxArmor>0) G.armor=G.maxArmor;
   const st=STAGES[G.stage];
@@ -458,6 +460,8 @@ function endAbduction(){
 }
 function update(dt){
   if (!G.started||G.paused) return;
+  if (G.ally) G.ally.energy=Math.min(100,(G.ally.energy??100)+dt*(G.allyArrived?0.8:4));
+  if (G.family) G.family.energy=Math.min(100,(G.family.energy??100)+dt*(G.familyArrived?0.8:4));
   if (G.phase!=="wave"&&G.phase!=="endless") { updateParticles(dt); return; }
   if (G.beamT>0){
     G.beamT-=dt; updateParticles(dt);
@@ -480,6 +484,7 @@ function update(dt){
   if (p.cool>0)p.cool-=dt;
   if (p.meleeCd>0)p.meleeCd-=dt;
   if (p.fireFlash>0)p.fireFlash-=dt;
+  if (G.rapidCd>0)G.rapidCd-=dt;
   if (p.meleeAnim>0)p.meleeAnim-=dt;
   if (G.shake>0)G.shake-=dt;
   if (p.reload>0){ p.reload-=dt; if(p.reload<=0){ p.mag=w.mag; refreshHUD(); } }
@@ -607,15 +612,23 @@ function update(dt){
       }
       continue;
     }
-    const blockedByBar=z.type!=="jinete"&&z.type!=="bat"&&bar&&bar.hp>0&&Math.sign(bar.x-z.x)===Math.sign(toPlayer)&&Math.abs(bar.x-z.x)<38;
+    let tgtX=p.x, tgtKind=null;
+    if (G.ally&&G.allyArrived&&G.ally.energy>0&&Math.abs(z.x-G.ally.x)<Math.abs(z.x-p.x)){ tgtX=G.ally.x; tgtKind="pichi"; }
+    if (G.family&&G.familyArrived&&G.family.energy>0&&Math.abs(z.x-G.family.x)<Math.abs(z.x-tgtX)){ tgtX=G.family.x; tgtKind="family"; }
+    const toTgt=tgtX-z.x;
+    const blockedByBar=z.type!=="jinete"&&z.type!=="bat"&&bar&&bar.hp>0&&Math.sign(bar.x-z.x)===Math.sign(toTgt)&&Math.abs(bar.x-z.x)<38;
     if (blockedByBar){
       bar.hp-=z.dmg*dt*1.6;
       if (bar.hp<=0){ bar.hp=0; G.barricade=null; toast("🪵 ¡La barricada cayó! Los zombis avanzan."); blip(120,0.25,"sawtooth",0.06); }
-    } else if (Math.abs(toPlayer)<36*z.scale){
+    } else if (Math.abs(toTgt)<36*z.scale){
       z.atkCd-=dt;
-      if (z.atkCd<=0){ zombieHitPlayer(z); z.atkCd=0.9; if(G.phase==="over") return; }
+      if (z.atkCd<=0){
+        if (tgtKind){ drainAllyEnergy(tgtKind,z.dmg*0.5); }
+        else zombieHitPlayer(z);
+        z.atkCd=0.9; if(G.phase==="over") return;
+      }
     } else {
-      z.x+=Math.sign(toPlayer)*spd*dt*(z.leapT>0?1.9:1);
+      z.x+=Math.sign(toTgt)*spd*dt*(z.leapT>0?1.9:1);
     }
   }
   G.zombies=G.zombies.filter(z=>!z.dead);
@@ -641,17 +654,69 @@ function nearestZombieNear(x,maxD){
   }
   return best;
 }
+function drainAllyEnergy(kind,amount){
+  const a=kind==="pichi"?G.ally:G.family;
+  if (!a) return;
+  a.energy=Math.max(0,Math.min(100,(a.energy??100)-amount));
+  burst(a.x,GROUND_Y-52,kind==="pichi"?"#ffd97a":"#ffb84d",4);
+  if (a.energy<=0){
+    if (kind==="pichi"&&G.allyArrived){
+      G.allyArrived=false;
+      toast("🪓🐕💤 <b>Pichi Juan y su perro se retiran</b> a recuperar energías. Volverán cuando se repongan.");
+      postMsg("ally-exhausted",{ally:"pichi"});
+    } else if (kind==="family"&&G.familyArrived){
+      G.familyArrived=false;
+      toast("🌾💤 <b>La familia de colonos se retira</b> a recuperar energías. Volverá cuando se reponga.");
+      postMsg("ally-exhausted",{ally:"family"});
+    }
+    blip(160,0.2,"sawtooth",0.05);
+  }
+  refreshHUD();
+}
+function allyRapidAttack(){
+  if (G.rapidCd>0||G.paused) return;
+  if (G.phase!=="wave"&&G.phase!=="endless") return;
+  const usable=[];
+  if (G.ally&&G.allyArrived&&G.ally.energy>0) usable.push("pichi");
+  if (G.family&&G.familyArrived&&G.family.energy>0) usable.push("family");
+  if (!usable.length){ toast("⚡ Tus aliados aún no llegan o están sin energía: aguanta y se recuperarán."); return; }
+  G.rapidCd=6; G.rapidUsed++;
+  G.shake=Math.max(G.shake,0.45); G.flash=0.22;
+  let totalKills=0;
+  for (const kind of usable){
+    const isPichi=kind==="pichi";
+    const center=isPichi?G.ally.x:G.family.x;
+    const range=isPichi?380:300;
+    const dmg=isPichi?130:85;
+    if (isPichi){ G.ally.swing=0.35; G.ally.dogLunge=0.38; }
+    else G.family.swing=0.35;
+    for (const z of [...G.zombies]){
+      if (!z.dead&&Math.abs(z.x-center)<=range){
+        const before=z.dead;
+        damageZombie(z,dmg,Math.sign(z.x-center)||1);
+        if (!before&&z.dead) totalKills++;
+        if (!z.dead&&!isPichi) z.stunT=Math.max(z.stunT||0,0.6);
+      }
+    }
+    burst(center,GROUND_Y-52,isPichi?"#ffe9a8":"#ffd97a",18);
+    drainAllyEnergy(kind,isPichi?40:35);
+  }
+  blip(880,0.16,"sawtooth",0.06); setTimeout(()=>blip(1320,0.18,"triangle",0.06),90);
+  toast(`⚡ <b>¡Ataque rápido aliado!</b> ${totalKills} baja(s) en la barrida. La energía de tus aliados bajó: déjalos recuperarse.`);
+  postMsg("ally-rapid-attack",{kills:totalKills,allies:usable});
+  refreshHUD(); renderGuide();
+}
 function updateAllies(dt,p){
   const nearCount=(maxD)=>G.zombies.filter(z=>!z.dead&&Math.abs(z.x-p.x)<=maxD).length;
   const heavyNear=G.zombies.some(z=>!z.dead&&["brute","chancho","boss","salmon","jinete","demon","mib"].includes(z.type)&&Math.abs(z.x-p.x)<320);
-  if (G.ally&&!G.allyArrived&&(p.hp<=45||nearCount(240)>=3||heavyNear)){
+  if (G.ally&&!G.allyArrived&&G.ally.energy>=35&&(p.hp<=45||nearCount(240)>=3||heavyNear)){
     G.allyArrived=true;
     G.ally.x=Math.max(40,Math.min(W-40,p.x-p.face*320));
     toast("🪓🐕 <b>¡Pichi Juan y su perro llegan a rescatarte!</b>");
     blip(520,0.14,"triangle",0.06);
     postMsg("ally-arrived",{ally:"Pichi Juan"});
   }
-  if (G.family&&!G.familyArrived&&(p.hp<=32||nearCount(220)>=4||G.zombies.some(z=>!z.dead&&(z.type==="boss"||z.type==="chancho")&&Math.abs(z.x-p.x)<280))){
+  if (G.family&&!G.familyArrived&&G.family.energy>=35&&(p.hp<=32||nearCount(220)>=4||G.zombies.some(z=>!z.dead&&(z.type==="boss"||z.type==="chancho")&&Math.abs(z.x-p.x)<280))){
     G.familyArrived=true;
     G.family.x=Math.max(40,Math.min(W-40,p.x-p.face*380));
     toast("🌾 <b>¡La familia de colonos corre a ayudarte!</b> Azada y horqueta en mano.");
@@ -1183,6 +1248,9 @@ function drawAllies(){
     drawColonistWoman(f.x-face*46,GROUND_Y,face,f.swing,now+420);
     ctx.font="bold 9px sans-serif"; ctx.textAlign="center"; ctx.fillStyle="rgba(255,233,168,.9)";
     ctx.fillText("COLONOS",f.x-face*22,GROUND_Y-104);
+    ctx.fillStyle="rgba(0,0,0,.6)"; ctx.fillRect(f.x-face*22-28,GROUND_Y-118,56,7);
+    ctx.fillStyle=(f.energy??100)>45?"#8fae5d":(f.energy??100)>20?"#e8b64c":"#d94f3d";
+    ctx.fillRect(f.x-face*22-28,GROUND_Y-118,56*Math.max(0,Math.min(1,(f.energy??100)/100)),7);
   }
   if (G.ally&&G.allyArrived){
     const a=G.ally, face=G.player.face;
@@ -1198,6 +1266,9 @@ function drawAllies(){
     drawDog(dogX,GROUND_Y,face,lungeP);
     ctx.font="bold 9px sans-serif"; ctx.textAlign="center"; ctx.fillStyle="rgba(255,233,168,.9)";
     ctx.fillText("PICHI JUAN",a.x,GROUND_Y-104);
+    ctx.fillStyle="rgba(0,0,0,.6)"; ctx.fillRect(a.x-28,GROUND_Y-118,56,7);
+    ctx.fillStyle=(a.energy??100)>45?"#8fae5d":(a.energy??100)>20?"#e8b64c":"#d94f3d";
+    ctx.fillRect(a.x-28,GROUND_Y-118,56*Math.max(0,Math.min(1,(a.energy??100)/100)),7);
   }
   for (const ga of G.ghostAllies){
     ctx.fillStyle="rgba(0,0,0,.3)";
@@ -1612,6 +1683,12 @@ function refreshHUD(){
   document.getElementById("hudArmor").textContent=Math.ceil(G.armor);
   document.getElementById("hudLives").textContent=G.lives;
   document.getElementById("btnMilcao").textContent="🥔 MILCAO ×"+G.milcaos;
+  const rb=document.getElementById("btnRapid");
+  if(rb){
+    const canRapid=G.rapidCd<=0&&((G.ally&&G.allyArrived&&G.ally.energy>0)||(G.family&&G.familyArrived&&G.family.energy>0));
+    rb.disabled=!canRapid;
+    rb.textContent=G.rapidCd>0?("⚡ EN "+Math.ceil(G.rapidCd)+"s"):"⚡ ATAQUE RÁPIDO";
+  }
   const w=weaponDef();
   document.getElementById("hudWeapon").textContent=`${w.name} ${G.player.reload>0?"…":G.player.mag+"/"+w.mag}`;
   document.getElementById("hudScore").textContent=G.score;
@@ -1627,7 +1704,7 @@ function renderStatus(){
     `❤️ ${Math.max(0,Math.ceil(G.hp))}/${G.maxHp} · 🕵️ ${G.lives} vidas · 🛡️ ${Math.ceil(G.armor)} · 💲 $${G.cash}<br>`+
     `🔫 ${weaponDef().name} ${G.player.mag}/${weaponDef().mag}${G.player.reload>0?" · recargando…":""} · 🥔 ${G.milcaos} milcaos · 💀 ${G.kills} bajas<br>`+
     `${bar} · ${G.spikes.length} pinchos · ${G.mines.length} minas${G.turret?" · torreta activa":""}<br>`+
-    `🪓 ${G.ally?(G.allyArrived?"Pichi Juan + 🐕 en combate":"Pichi Juan en reserva"):"sin aliado guía"} · 🌾 ${G.family?(G.familyArrived?"familia colona en combate":"colonos en reserva"):"sin colonos"}${G.ghostAllies.length?" · 👻 fantasmas aliados":""}${G.dimension==="upside"?" · 👾 UPSIDE DOWN":G.dimension?" · 🦣 DIMENSIÓN":""}`;
+    `🪓 ${G.ally?((G.allyArrived?"Pichi Juan + 🐕 en combate":"Pichi Juan en reserva")+" ⚡"+Math.ceil(G.ally.energy??100)):"sin aliado guía"} · 🌾 ${G.family?((G.familyArrived?"familia colona en combate":"colonos en reserva")+" ⚡"+Math.ceil(G.family.energy??100)):"sin colonos"}${G.ghostAllies.length?" · 👻 fantasmas aliados":""}${G.dimension==="upside"?" · 👾 UPSIDE DOWN":G.dimension?" · 🦣 DIMENSIÓN":""}`;
 }
 function renderObjectives(){
   const objs=[
@@ -1639,6 +1716,7 @@ function renderObjectives(){
     {done:!!G.family, txt:"🌾 La familia de colonos alemanes te ayuda"},
     {done:G.sanctumDone, txt:"⛪ Pasa por la Catedral: +1 vida"},
     {done:G.stage>=6, txt:"🎧 Llega a la Casa Pauly (etapa 6)"},
+    {done:G.rapidUsed>=1, txt:"⚡ Usa un ataque rápido aliado (gasta energía)"},
     {done:G.dimensionDone, txt:"🛸 Sobrevive a la dimensión de mamuts y dinosaurios"},
     {done:G.upsideDone, txt:"👾 Escapa del Upside Down de demonios y murciélagos"},
     {done:G.mibKills>=1, txt:"🕶️ Derriba un Hombre de Negro antes de que te abduzca"},
@@ -1666,6 +1744,7 @@ function guideInfo(){
   if (G.dimension==="upside") return {title:"👾 Upside Down · "+Math.ceil(G.dimTimer)+"s · "+G.dimKills+"/10", text:"Demonios y murciélagos te atacan: acaba con 10 criaturas o sobrevive hasta que el portal se abra. Los murciélagos vuelan sobre la barricada.", label:"🥔 Lanzar milcao", act:()=>throwMilcao()};
   if (G.dimension) return {title:"🦣 Dimensión prehistórica · "+Math.ceil(G.dimTimer)+"s · "+G.dimKills+"/10", text:"Mamuts y dinosaurios: caza 10 criaturas o sobrevive hasta que el portal se abra.", label:"🔪 Machete", act:()=>doKick()};
   if (G.zombies.some(z=>z.type==="mib"&&Math.abs(z.x-G.player.x)<130)) return {title:"🕶️ ¡Hombre de Negro pegado a ti!", text:"No daña, pero si te agarra unos instantes te abduce al Upside Down. Aléjate, usa el machete o lánzale un milcao.", label:"🔪 Machete", act:()=>doKick()};
+  if (G.rapidCd<=0&&((G.ally&&G.allyArrived&&G.ally.energy>0)||(G.family&&G.familyArrived&&G.family.energy>0))&&G.zombies.filter(z=>!z.dead&&Math.abs(z.x-G.player.x)<330).length>=4) return {title:"⚡ ¡Ataque rápido disponible!", text:"La multitud está junta: el ataque rápido aliado barre zombis al instante, pero gasta energía de tus aliados (se agota y se retiran a recuperarse).", label:"⚡ Ataque rápido", act:()=>allyRapidAttack()};
   if (G.player.mag<=0&&G.player.reload<=0) return {title:"↻ ¡Recarga ahora!", text:"Te quedaste sin balas. Aléjate de los zombis y pulsa RECARGAR (o R).", label:"↻ Recargar", act:()=>startReload()};
   if (G.hp<=35) return {title:"❤️ Vida baja", text:"Retrocede, usa el machete para abrirte paso (Espacio), recoge pescado o curanto y compra un Botiquín en la tienda.", label:"🔪 Machete", act:()=>doKick()};
   if (left>0) return {title:"🧟 Etapa "+(G.stage+1)+": "+st.name, text:"Quedan "+left+" zombi(s). Dispara al más cercano, machete de cerca y recarga en los huecos."+(G.milcaos>0?" Lanza un milcao (F) a la multitud.":"")+((G.ally&&!G.allyArrived)?" Pichi Juan, su perro negro y los colonos llegarán corriendo cuando más los necesites.":"")+" "+st.intro, label:G.milcaos>0?"🥔 Lanzar milcao":null, act:G.milcaos>0?()=>throwMilcao():null};
@@ -1899,6 +1978,7 @@ window.addEventListener("keydown",e=>{
   keys.add(k);
   if(k==="r") startReload();
   if(k==="f") throwMilcao();
+  if(k==="q") allyRapidAttack();
   if(k===" "&&!onButton){ if(ttsPlaying) pauseSpeech(); else if(G.started) doKick(); }
   if(k==="p"||k==="escape") togglePause();
 });
@@ -1935,6 +2015,7 @@ function holdButton(id,down,up){
 holdButton("btnFire",()=>{ G.firingTouch=true; tryShoot(); },()=>{ G.firingTouch=false; });
 document.getElementById("btnMelee").addEventListener("click",()=>doKick());
 document.getElementById("btnMilcao").addEventListener("click",()=>throwMilcao());
+document.getElementById("btnRapid").addEventListener("click",()=>allyRapidAttack());
 document.getElementById("btnReload").addEventListener("click",()=>startReload());
 document.getElementById("btnWeapon").addEventListener("click",swapWeapon);
 function swapWeapon(){
