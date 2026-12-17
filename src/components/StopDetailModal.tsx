@@ -506,7 +506,7 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-8 h-8 rounded-lg bg-[#B04E2A]/10 text-[#B04E2A] flex items-center justify-center font-bold text-xs flex-shrink-0">
-                        PDF
+                        {doc.url.toLowerCase().includes('.pdf') ? 'PDF' : 'WEB'}
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs font-bold text-slate-900 truncate group-hover:text-[#B04E2A]">

@@ -1882,7 +1882,8 @@ const tours: Tour[] = [
         narrativeText: "En Ancud, en 1880, el gobernador Martiniano Rodríguez enjuició a la sociedad de brujos conocida como La Mayoría, una organización que imitaba la del Estado chileno y actuaba como tribunal de la raza indígena. El proceso por asociación ilícita desarticuló esa red, y el imaginario popular tejió después las historias del macuñ, el chaleco que la tradición dice que permitía volar.",
         audio: {
           type: "ai_generated",
-          durationSeconds: 85,
+          url: "/audio/narraciones/stop-chiloe-leyenda-brujos.mp3",
+          durationSeconds: 69,
           voiceName: "Catalina y Lorenzo (voces neuronales es-CL)",
           transcript: "Estás en Ancud, la ciudad del norte de la Isla Grande. Aquí, en 1880, el gobernador Martiniano Rodríguez decidió enjuiciar a la sociedad de brujos conocida como «La Mayoría»: no una pandilla, sino una organización que imitaba la del Estado chileno, con sus propios funcionarios y un tribunal que recibía demandas de sanaciones y denuncias de brujería.\n\n—Eso no era un mito. La gente iba a pedir justicia ahí, porque el tribunal de acá quedaba lejos.\n\nEl proceso, bajo el cargo de asociación ilícita, desarticuló a esa organización. Y el imaginario popular hizo el resto: tejió las historias de brujos que vuelan, se transforman y usan el macuñ, el chaleco que la tradición —registrada en la lámina de Memoria Chilena— dice que permitía volar.\n\nFíjate bien en lo que sí es evidencia: el expediente judicial de 1880 existe y se puede leer. El vuelo es leyenda. Escuchar ambas cosas, sin mezclarlas, es la mejor manera de entrar a la mitología chilota."
         },
@@ -1905,8 +1906,23 @@ const tours: Tour[] = [
         socialLinks: {
           instagram: 'https://www.instagram.com/archivoaustral/'
         },
-        documents: [],
-        tips: "Lee antes el «Proceso a los brujos de Chiloé» en Memoria Chilena. Trata el tema con respeto: detrás del juicio hubo personas acusadas. Evidencia: A — Hecho histórico documentado (juicio de 1880) + leyenda (vuelo/macuñ) Fuentes: Memoria Chilena — Juicio a los brujos de Chiloé: https://www.memoriachilena.gob.cl/602/w3-article-95073.html; Memoria Chilena — Proceso a los brujos de Chiloé (PDF MC0008651).",
+                documents: [
+          {
+            id: "doc-leyenda-brujos-juicio",
+            name: "Memoria Chilena — Juicio a los brujos de Chiloé",
+            type: "guide",
+            url: "https://www.memoriachilena.gob.cl/602/w3-article-95073.html",
+            description: "Hecho histórico documentado: el juicio de 1880 a «La Mayoría» y la lámina del macuñ."
+          },
+          {
+            id: "doc-leyenda-brujos-proceso",
+            name: "Proceso a los brujos de Chiloé (PDF)",
+            type: "pdf",
+            url: "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0008651.pdf",
+            description: "Expediente del proceso judicial iniciado en Ancud en 1880."
+          },
+        ],
+        tips: "Camina el casco urbano de Ancud con el juicio en mente y escucha la parada en la plaza. Si quieres profundizar, abre el documento adjunto con el «Proceso a los brujos de Chiloé» (Memoria Chilena). Trata el tema con respeto: detrás del juicio hubo personas acusadas.",
         trivia: "¿Sabías que «La Mayoría» imitaba la organización del Estado chileno y funcionaba como tribunal para demandas de sanaciones y brujería? Por eso el juicio de 1880 fue contra una asociación completa, no contra una persona.",
         estimatedStayMinutes: 25,
         routeId: "leyendas"
@@ -1926,7 +1942,8 @@ const tours: Tour[] = [
         narrativeText: "El Caleuche es el buque fantasma de los mares de Chiloé: una nave resplandeciente, con música de fiesta en las noches de niebla, tripulada por espíritus de ahogados y por brujos que comercian con él. La tradición recomienda no mirarlo de frente y rezar para protegerse.",
         audio: {
           type: "ai_generated",
-          durationSeconds: 80,
+          url: "/audio/narraciones/stop-chiloe-leyenda-caleuche.mp3",
+          durationSeconds: 57,
           voiceName: "Catalina y Lorenzo (voces neuronales es-CL)",
           transcript: "Ponte frente al canal de Chacao. Este paso de agua une la Isla Grande con el continente, y en las noches de niebla cambia por completo: el ferry avanza a tientas y la costa desaparece.\n\n—Ahí va el Caleuche —dicen los viejos—, con la música sonando como si fuera fiesta.\n\nLa tradición marinera chilota cuenta que el Caleuche es un buque resplandeciente, tripulado por los espíritus de los ahogados y por brujos que comercian con él. Quien lo ve de cerca corre peligro: la recomendación tradicional es no mirarlo de frente, rezar y clavar un cuchillo en la arena para inmovilizarlo.\n\nMás allá del barco fantasma, la leyenda cumple una función muy real: explicar desapariciones en el mar, sospechar de las riquezas que aparecen de la noche a la mañana y recordar que el mismo mar que alimenta también cobra. Por eso el Caleuche sigue navegando en cada cruce con niebla."
         },
@@ -1941,8 +1958,23 @@ const tours: Tour[] = [
         socialLinks: {
           instagram: 'https://www.instagram.com/archivoaustral/'
         },
-        documents: [],
-        tips: "El punto es el estrecho completo: escucha la parada en la ribera o durante el cruce en ferry, con niebla si la hay. No afirmar avistamientos puntuales. Evidencia: B — Tradición oral documentada; anclaje de paisaje (canal) Fuentes: Memoria Chilena — Mitología chilota: https://www.memoriachilena.gob.cl/602/w3-article-96135.html; Memoria Chilena — El Caleuche (buque fantasma de los mares de Chiloé); Iglesias de Chiloé — El Caleuche (tripulación y protecciones): https://www.iglesiasdechiloe.cl/leyendas/caleuche/; Cárdenas (1998), El libro de la mitología (tradición oral), vía Memoria Chilena.",
+                documents: [
+          {
+            id: "doc-leyenda-caleuche-mito",
+            name: "Memoria Chilena — Mitología chilota",
+            type: "guide",
+            url: "https://www.memoriachilena.gob.cl/602/w3-article-96135.html",
+            description: "El Caleuche en los mares de Chiloé: tradición oral chilota."
+          },
+          {
+            id: "doc-leyenda-caleuche-iglesias",
+            name: "Iglesias de Chiloé — El Caleuche",
+            type: "guide",
+            url: "https://www.iglesiasdechiloe.cl/leyendas/caleuche/",
+            description: "Tripulación, apariciones y protecciones tradicionales."
+          },
+        ],
+        tips: "Escucha la parada en la ribera o durante el cruce en ferry; si hay niebla, quédate quieto un momento y escucha el canal. Disfruta el relato sin acercarte a la orilla en la oscuridad.",
         trivia: "¿Sabías que la tradición asocia al Caleuche con riquezas inexplicables? El barco transportaría mercancías para comerciantes que se enriquecieron «de la noche a la mañana», lo que alimentaba la sospecha social frente al contrabando.",
         estimatedStayMinutes: 15,
         routeId: "leyendas"
@@ -1962,7 +1994,8 @@ const tours: Tour[] = [
         narrativeText: "En la versión chilota de la leyenda de la Viuda, ella baja al pueblo cuando ya no quedan jinetes en el camino y busca una ventana con luz. Otra versión la muestra subiéndose al anca del caballo de quien vuelve tarde y abrazándolo por la espalda, sin que nadie le haya visto la cara.",
         audio: {
           type: "ai_generated",
-          durationSeconds: 80,
+          url: "/audio/narraciones/stop-chiloe-leyenda-viuda.mp3",
+          durationSeconds: 57,
           voiceName: "Catalina y Lorenzo (voces neuronales es-CL)",
           transcript: "Quédate un minuto más en los palafitos, pero ahora con otra luz: la de las ventanas encendidas sobre el agua. En la versión chilota de la leyenda de la Viuda, ella baja al pueblo cuando ya no quedan jinetes en el camino y busca justo eso: una ventana con luz.\n\n—Una mujer de negro se detiene junto a tu ventana. ¿Apagas la luz o sales a ver?\n\nHay otra versión, la del camino: la Viuda se sube al anca del caballo de quien vuelve tarde y lo abraza por la espalda, sin que nadie le haya visto la cara. Son dos escenas del mismo miedo antiguo: volver solo, de noche, por un sendero sin alumbrado.\n\nNo hay un documento que «pruebe» a la Viuda: hay una advertencia social vestida de leyenda. Escúchala aquí, frente a las casas sobre pilotes, y mírala como lo que es: una forma de cuidar a los que andan fuera de noche."
         },
@@ -1992,7 +2025,7 @@ const tours: Tour[] = [
           instagram: 'https://www.instagram.com/archivoaustral/'
         },
         documents: [],
-        tips: "Ideal al anochecer, junto a la parada 1 (Palafitos de Gamboa). En producción, diferenciar el radio de activación respecto de stop-chiloe-1. Evidencia: B débil — Versión chilota difundida por Archivo Austral; sin fuente académica específica localizada en esta revisión Fuentes: Reels @archivoaustral DhD8m8zBxvb y DffwPXqBsVH (captions citados en video.caption).",
+        tips: "Escúchala al anochecer, sin moverte de la pasarela de los palafitos (parada 1). Mira las ventanas encendidas sobre el agua y, al volver, elige el camino iluminado y acompañado.",
         trivia: "¿Sabías que la leyenda de la Viuda tiene dos escenas clásicas en Chiloé? La ventana con luz en el pueblo y el abrazo por la espalda al jinete solitario en el camino.",
         estimatedStayMinutes: 10,
         routeId: "leyendas"
@@ -2012,7 +2045,8 @@ const tours: Tour[] = [
         narrativeText: "La Pincoya es la mujer de los mares chilotas, hija del Millalobo y hermana del Pincoy. Al amanecer danza en las playas: si baila mirando al mar anuncia abundancia de peces y mariscos; si mira a la tierra, escasez. Es la protectora de los pescadores y guardiana de la fertilidad del mar.",
         audio: {
           type: "ai_generated",
-          durationSeconds: 90,
+          url: "/audio/narraciones/stop-chiloe-leyenda-pincoya.mp3",
+          durationSeconds: 65,
           voiceName: "Catalina y Lorenzo (voces neuronales es-CL)",
           transcript: "Estás en la costa occidental de la Isla Grande, frente al Pacífico abierto. La tradición dice que aquí, al amanecer, una figura femenina de cabello dorado emerge del mar y danza en la arena: es la Pincoya, hija del Millalobo, rey de los mares chilotas, y hermana del Pincoy.\n\n—Si baila mirando al mar, habrá abundancia. Si baila mirando a la tierra, prepárate para la escasez.\n\nEl reel de Archivo Austral cuenta su origen como un caso de familia: una bebé a la que no se podía mirar, y unos abuelos que la miraron. En la versión tradicional, ese origen se ata a la Huenchula, su madre, y a la obligación de no mirar a los seres del mar.\n\nLa Pincoya no es una sirena europea con cola de pez: es mujer completa, camina la playa y nada el mar. Su danza es un pronóstico para pescadores que vivían del marisco diario. Respetarla era también una manera de respetar el recurso: no sacar de más, para que el mar siga dando."
         },
@@ -2035,8 +2069,23 @@ const tours: Tour[] = [
         socialLinks: {
           instagram: 'https://www.instagram.com/archivoaustral/'
         },
-        documents: [],
-        tips: "Escuchar al amanecer en la playa. Confirmar con guías locales de Cucao la asociación tradicional antes de afirmar un sitio puntual de aparición. Evidencia: B — Tradición oral documentada; anclaje de paisaje (playa occidental). Asociación específica con Cucao: divulgación local, confirmar con guías de Cucao. Fuentes: Iglesias de Chiloé — La Pincoya: https://www.iglesiasdechiloe.cl/leyendas/pincoya/; Cárdenas (1998), El libro de la mitología (tradición oral), vía Memoria Chilena.",
+                documents: [
+          {
+            id: "doc-leyenda-pincoya-iglesias",
+            name: "Iglesias de Chiloé — La Pincoya",
+            type: "guide",
+            url: "https://www.iglesiasdechiloe.cl/leyendas/pincoya/",
+            description: "La danza que anuncia abundancia o escasez y su familia mitológica."
+          },
+          {
+            id: "doc-leyenda-pincoya-libro",
+            name: "El libro de la mitología, de Cárdenas (PDF)",
+            type: "pdf",
+            url: "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0008652.pdf",
+            description: "Historias y creencias de tradición oral chilota."
+          },
+        ],
+        tips: "Ven al amanecer, cuando la playa está vacía, y escucha la parada mirando el Pacífico. Quédate en la arena seca, cuida tus pasos entre algas y piedras, y deja el mar tal como lo encontraste.",
         trivia: "¿Sabías que la Pincoya no tiene cola de pez? Es representada como una mujer de extraordinaria belleza que camina la tierra y nada el mar, a diferencia de las sirenas europeas.",
         estimatedStayMinutes: 20,
         routeId: "leyendas"
@@ -2056,7 +2105,8 @@ const tours: Tour[] = [
         narrativeText: "El Trauco es un hombre pequeño y deforme, de unos 80 centímetros, que habita los bosques densos de Chiloé, especialmente troncos huecos. Viste quilineja y sombrero cónico, porta el hacha de piedra pahueldún y posee una mirada hipnótica. Su esposa es la Fiura.",
         audio: {
           type: "ai_generated",
-          durationSeconds: 90,
+          url: "/audio/narraciones/stop-chiloe-leyenda-trauco.mp3",
+          durationSeconds: 66,
           voiceName: "Catalina y Lorenzo (voces neuronales es-CL)",
           transcript: "Camina despacio: esto es bosque siempreverde, con troncos huecos y sombra cerrada incluso al mediodía. La tradición chilota ubica aquí al Trauco, un hombre pequeño y deforme, de unos ochenta centímetros, vestido con ropas de quilineja, sombrero cónico y un hacha de piedra llamada pahueldún.\n\n—Nunca actúa frente a testigos —dice el relato—. Esa noche hubo uno.\n\nEl Trauco posee, según la leyenda, una mirada que hipnotiza y seduce, y su esposa es la Fiura, que se baña en cascadas y puede maldecir a quien la espía. Hoy leemos esta historia también desde su función social: servía para explicar embarazos fuera del matrimonio sin culpar a la mujer, en una sociedad muy conservadora.\n\nLa tradición recomienda protegerse esparciendo arena o ceniza en el umbral, rezando antes de entrar al bosque y no adentrarse solo. Tradúcelo a hoy: entra por senderos habilitados, acompañado y en silencio. El bosque se respeta; la leyenda también."
         },
@@ -2079,8 +2129,23 @@ const tours: Tour[] = [
         socialLinks: {
           instagram: 'https://www.instagram.com/archivoaustral/'
         },
-        documents: [],
-        tips: "Verificar accesos y senderos habilitados en CONAF antes de publicar. Permanecer en sendero, acompañado; no adentrarse solo en el bosque. Evidencia: B — Tradición oral documentada; anclaje de hábitat (bosque siempreverde) Fuentes: Iglesias de Chiloé — El Trauco: https://www.iglesiasdechiloe.cl/leyendas/trauco/; Cárdenas (1998), El libro de la mitología (tradición oral), vía Memoria Chilena; CONAF — Parque Nacional Chiloé (accesos/senderos): https://www.conaf.cl/parque_nacionales/parque-nacional-chiloe/.",
+                documents: [
+          {
+            id: "doc-leyenda-trauco-iglesias",
+            name: "Iglesias de Chiloé — El Trauco",
+            type: "guide",
+            url: "https://www.iglesiasdechiloe.cl/leyendas/trauco/",
+            description: "El pahueldún, la Fiura y las protecciones tradicionales del bosque."
+          },
+          {
+            id: "doc-leyenda-trauco-conaf",
+            name: "CONAF — Parque Nacional Chiloé",
+            type: "guide",
+            url: "https://www.conaf.cl/parque_nacionales/parque-nacional-chiloe/",
+            description: "Accesos y senderos habilitados del parque."
+          },
+        ],
+        tips: "Entra solo por senderos habilitados del Parque Nacional Chiloé, acompañado y en silencio; confirma el acceso abierto del día en la entrada del parque antes de caminar. Permanece en el sendero: no te apartes entre troncos ni vegetación.",
         trivia: "¿Sabías que la protección tradicional contra el Trauco incluye esparcir arena o ceniza en el umbral de la puerta y rezar antes de entrar al bosque? La leyenda también enseñaba cómo habitar el bosque con cuidado.",
         estimatedStayMinutes: 30,
         routeId: "leyendas"
@@ -2100,7 +2165,8 @@ const tours: Tour[] = [
         narrativeText: "El Camahueto es un ternero de un solo cuerno que, según la tradición chilota, nace en lagunas y terrenos pantanosos de agua dulce y corre hacia el mar. Donde vive el Camahueto, nunca falta el agua; su ausencia se anuncia con un pozo seco.",
         audio: {
           type: "ai_generated",
-          durationSeconds: 85,
+          url: "/audio/narraciones/stop-chiloe-leyenda-camahueto.mp3",
+          durationSeconds: 61,
           voiceName: "Catalina y Lorenzo (voces neuronales es-CL)",
           transcript: "Mira el lago con calma y escucha el agua: vertientes, un estero que baja del cerro, el rumor constante. La tradición chilota dice que en estos parajes nace el Camahueto, un ternero de un solo cuerno que se genera en lagunas y terrenos pantanosos y que, al crecer, corre hacia el mar.\n\n—Donde vive un Camahueto, nunca falta el agua —dice el relato—. Esa mañana, el pozo amaneció seco.\n\nEsa frase no es un dato de caudal: es una manera de decir que este animal anuncia el agua o la anuncia perdida. En un territorio de lluvia permanente, la sequía de un pozo era un problema serio, y la leyenda le ponía nombre y forma.\n\nHoy el Camahueto se escucha mejor como símbolo de tránsito: del cerro al mar, del agua dulce a la salada, de lo que se siembra a lo que se pierde. Si el lago está quieto, imagina esa carrera cuesta abajo… y después vuelve a mirar el agua tal como está."
         },
@@ -2123,8 +2189,16 @@ const tours: Tour[] = [
         socialLinks: {
           instagram: 'https://www.instagram.com/archivoaustral/'
         },
-        documents: [],
-        tips: "Escuchar en la ribera del Lago Huillinco, junto al estero/vertiente. No afirmar un sitio puntual de generación del ternero. Evidencia: B — Tradición oral documentada; anclaje interpretativo de hábitat (laguna/vertiente), sin «pozo del caso» documentado Fuentes: Compilaciones de mitología chilota (generación en lagunas/terrenos pantanosos; búsqueda del mar) y corpus de Cárdenas (1998) vía Memoria Chilena.",
+                documents: [
+          {
+            id: "doc-leyenda-camahueto-libro",
+            name: "El libro de la mitología, de Cárdenas (PDF)",
+            type: "pdf",
+            url: "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0008652.pdf",
+            description: "Tradición oral chilota: el Camahueto que nace en el agua dulce y corre al mar."
+          },
+        ],
+        tips: "Escucha la parada en la ribera del Lago Huillinco, junto al estero o vertiente que baja del cerro. Camina con cuidado en la orilla: el suelo pantanoso resbala y el agua es fría todo el año.",
         trivia: "¿Sabías que la seña del Camahueto es un único cuerno en la frente? Es un ternero mitológico que transita del agua dulce al mar, a diferencia del Cuero, que habita la laguna quieta.",
         estimatedStayMinutes: 15,
         routeId: "leyendas"
@@ -2144,7 +2218,8 @@ const tours: Tour[] = [
         narrativeText: "El Cuero es una criatura acuática de la mitología del sur: una forma como cuero de vacuno extendido sobre el agua, con tentáculos y ojos, que, antes de atacar, hace burbujear la superficie y agarra a los animales que se acercan a beber en lagunas y ríos.",
         audio: {
           type: "ai_generated",
-          durationSeconds: 85,
+          url: "/audio/narraciones/stop-chiloe-leyenda-cuero.mp3",
+          durationSeconds: 58,
           voiceName: "Catalina y Lorenzo (voces neuronales es-CL)",
           transcript: "Esta laguna parece tranquila, y por eso mismo hay que aprender a mirarla. La leyenda del Cuero cuenta que en las aguas quietas flota una forma oscura, como un cuero de vacuno extendido, con tentáculos y ojos en los extremos.\n\n—Antes de llevarse algo, el agua empieza a burbujear —dice el relato—. Tu laguna está burbujeando y tus animales están bebiendo. ¿Los llamas o te quedas quieto?\n\nSegún la tradición, el Cuero agarra a las presas que se acercan a beber, sobre todo animales. Es el reverso oscuro del Camahueto: allá el agua que corre y anuncia; aquí, el agua detenida que esconde.\n\nEscucha la leyenda como se escuchaba en el campo: una advertencia para cuidar a los animales al abrevadero y no confiarse de la orilla. Y si ves burbujas, mejor aleja a los animales y observa desde lejos: la precaución es la parte más real de la historia."
         },
@@ -2167,8 +2242,16 @@ const tours: Tour[] = [
         socialLinks: {
           instagram: 'https://www.instagram.com/archivoaustral/'
         },
-        documents: [],
-        tips: "Observar desde la ribera, manteniendo distancia de los animales. No afirmar un caso histórico en el Lago Natri. Evidencia: B — Tradición documentada en general; anclaje interpretativo al Lago Natri por hábitat (laguna quieta), sin caso documentado en este lago Fuentes: Compilaciones de leyendas del sur / mitología chilota (habita ríos y lagunas; ataca animales que beben); ítem «Cuero (leyenda)» como corroboración general de adscripción chilota.",
+                documents: [
+          {
+            id: "doc-leyenda-cuero-libro",
+            name: "El libro de la mitología, de Cárdenas (PDF)",
+            type: "pdf",
+            url: "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0008652.pdf",
+            description: "Tradición oral del sur: criaturas de lagunas y ríos, como el Cuero."
+          },
+        ],
+        tips: "Observa la laguna desde la ribera, manteniendo distancia de los animales que beben. Si ves burbujas o movimiento en la superficie, aléjate de la orilla y disfruta la historia desde un lugar seguro.",
         trivia: "¿Sabías que el Cuero anuncia su ataque con burbujas en la superficie? En el relato, esa es la señal para alejar a los animales del abrevadero.",
         estimatedStayMinutes: 15,
         routeId: "leyendas"
