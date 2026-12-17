@@ -127,10 +127,12 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [gameOpen, setGameOpen] = useState(false);
   const [gameDone, setGameDone] = useState(false);
+  const [igReelCode, setIgReelCode] = useState<string | null>(null);
   useEffect(() => {
     setSelectedImageIndex(0);
     setGameOpen(false);
     setGameDone(false);
+    setIgReelCode(null);
   }, [stop.id]);
 
   const tripadvisorReviews = tour.id === CHILOE_FOGONES_ID ? chiloeTripadvisorReviews[stop.id] : undefined;
@@ -391,6 +393,66 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
                   allowFullScreen
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 />
+              </div>
+            </div>
+          )}
+
+          {/* Instagram: reels embebidos solo con embed oficial de Instagram, con crédito visible */}
+          {stop.instagramReels && stop.instagramReels.length > 0 && (
+            <div className="space-y-3">
+              <h3 className="text-sm font-bold text-[#14281C] uppercase tracking-wider flex items-center gap-2 font-['Cormorant_Garamond',Georgia,serif]">
+                <Instagram className="w-4 h-4 text-[#C13584]" />
+                Video en Instagram · Leyendas de Chiloé
+              </h3>
+              <div className="bg-[#FFF8EB] p-4 rounded-2xl border border-[#E4D8BF] text-xs sm:text-sm text-slate-700 space-y-2">
+                <p>
+                  <strong>Créditos:</strong> videos de{' '}
+                  <a href="https://www.instagram.com/archivoaustral/" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#C13584]">
+                    @archivoaustral
+                  </a>{' '}
+                  en Instagram, incrustados con el embed oficial (sin descargar ni re-subir).
+                  Son dramatizaciones de ficción basadas en folclore (contenido IA), no evidencia: la tradición oral documentada se cita en el guion de la parada.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {stop.instagramReels.map((reel) => (
+                    <span key={reel.code} className="inline-flex items-center gap-1.5">
+                      <button
+                        onClick={() => setIgReelCode(reel.code)}
+                        className="inline-flex items-center gap-1.5 bg-[#14281C] text-white font-bold text-xs px-3 py-2 rounded-xl hover:bg-[#2F5238] transition-colors"
+                      >
+                        <Instagram className="w-3.5 h-3.5" />
+                        {reel.label || 'Ver reel'}
+                      </button>
+                      <a
+                        href={`https://www.instagram.com/archivoaustral/reel/${reel.code}/`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 bg-white border border-[#E4D8BF] text-[#14281C] font-semibold text-xs px-3 py-2 rounded-xl hover:underline"
+                      >
+                        Ver en Instagram <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </span>
+                  ))}
+                </div>
+                {stop.instagramReels.map((reel) => reel.caption ? (
+                  <p key={`cap-${reel.code}`} className="italic text-slate-600">
+                    @{reel.creditAccount || 'archivoaustral'}: «{reel.caption}»
+                  </p>
+                ) : null)}
+                {igReelCode && (
+                  <div className="relative w-full rounded-2xl overflow-hidden border border-[#E4D8BF] shadow-md bg-black" style={{ minHeight: '520px' }}>
+                    <iframe
+                      key={igReelCode}
+                      src={`https://www.instagram.com/reel/${igReelCode}/embed`}
+                      title={`Reel de Instagram de @archivoaustral — ${stop.title}`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                      className="w-full border-0"
+                      style={{ minHeight: '520px' }}
+                    />
+                  </div>
+                )}
               </div>
             </div>
           )}

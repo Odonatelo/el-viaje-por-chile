@@ -78,8 +78,21 @@ export interface StopGame {
   subtitle?: string;
 }
 
+export interface StopInstagramReel {
+  /** Código del reel en Instagram (ej. 'Dg3FK9VJbxP'). Se incrusta solo con el embed oficial. */
+  code: string;
+  /** Título visible del video en la audioguía */
+  label?: string;
+  /** Caption breve del reel, para mostrar el crédito junto al embed */
+  caption?: string;
+  /** Cuenta autora (crédito visible). Por defecto: @archivoaustral */
+  creditAccount?: string;
+}
+
 export interface TourStop {
   biodiversityWidget?: StopBiodiversityOptions;
+  /** Reels de Instagram embebidos con embed oficial (sin descarga ni re-subida). Mostrar crédito siempre. */
+  instagramReels?: StopInstagramReel[];
   id: string;
   order: number;
   title: string;
