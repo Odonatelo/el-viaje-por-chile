@@ -520,7 +520,37 @@ box.innerHTML=`<h3>Planifica tu visita</h3><p>Organiza tus paradas por día. Con
 <label>Días <select id="days"><option>1</option><option selected>2</option><option>3</option></select></label>
 <label>Visitas por día <select id="pace"><option>1</option><option selected>2</option><option>3</option></select></label>
 <label>Estilo <select id="style"><option>Todos</option></select></label>
-<div id="it"></div><a class="ghostbtn" id="mail">Enviar por correo</a>`;
+<div id="it"></div>
+<button type="button" class="bigbtn" id="mail" aria-controls="mailOptions" aria-expanded="false">Enviar por correo</button>
+<section id="mailOptions" hidden>
+  <h3>Comparte tu itinerario</h3>
+  <p>Elige dónde abrir el borrador. Agrega el destinatario y pulsa Enviar en tu correo.</p>
+  <div class="actions">
+    <a class="ghostbtn" id="gmail" target="_blank" rel="noopener noreferrer">Gmail</a>
+    <a class="ghostbtn" id="outlook" target="_blank" rel="noopener noreferrer">Outlook</a>
+    <a class="ghostbtn" id="deviceMail" target="_blank" rel="noopener noreferrer">Aplicación de correo</a>
+  </div>
+  <p>Si no se abre tu correo, copia el itinerario y pégalo en un mensaje.</p>
+  <textarea id="routeText" aria-label="Itinerario para copiar" rows="6" readonly style="width:100%;padding:12px;border-radius:10px;font:inherit"></textarea>
+  <button type="button" class="ghostbtn" id="copyRoute">Copiar itinerario</button>
+  <p id="copyStatus" role="status"></p>
+</section>`;
+const panel=$('#mailOptions'), draft=$('#routeText');
+$('#mail').onclick=()=>{
+  panel.hidden=!panel.hidden;
+  $('#mail').setAttribute('aria-expanded',String(!panel.hidden));
+  if(!panel.hidden) panel.scrollIntoView({block:'nearest'});
+};
+$('#copyRoute').onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText(draft.value);
+    $('#copyStatus').textContent='Itinerario copiado.';
+  } catch {
+    draft.focus();
+    draft.select();
+    $('#copyStatus').textContent='Selecciona Copiar en el menú del dispositivo o pulsa Ctrl+C.';
+  }
+};
 for(let [id,k] of [['zone',1],['style',2]])for(let t of new Set(all.map(x=>x[k])))$('#'+id).add(new Option(t,t));
 function update(){
 let z=$('#zone').value,n=+$('#pace').value,d=+$('#days').value,s=$('#style').value;
@@ -529,7 +559,13 @@ $('#style').disabled=!$('#zone').selectedIndex;
 $('#it').innerHTML='';
 for(let i=0;i<d&&a.length;i++){
 let p=document.createElement('p');p.textContent='Día '+(i+1)+' · '+a.splice(0,Math.min(n,Math.ceil(a.length/(d-i)))).join(' → ');$('#it').append(p)}
-$('#mail').href='mailto:?subject=Valle%20del%20Maipo&body='+encodeURIComponent($('#it').innerText)
+const subject=encodeURIComponent('Mi itinerario por el Valle del Maipo');
+draft.value=['Mi itinerario por el Valle del Maipo','',...Array.from($('#it').children,p=>p.textContent),'','Audioguía: https://www.interpretaciondelpatrimonio.cl/tour/tour-valle-del-maipo'].join('\n');
+const body=encodeURIComponent(draft.value.replace(/\n/g,'\r\n'));
+$('#gmail').href='https://mail.google.com/mail/?view=cm&fs=1&su='+subject+'&body='+body;
+$('#outlook').href='https://outlook.live.com/mail/0/deeplink/compose?subject='+subject+'&body='+body;
+$('#deviceMail').href='mailto:?subject='+subject+'&body='+body;
+$('#copyStatus').textContent='';
 }
 box.onchange=update;update();
 document.querySelectorAll('.reco a').forEach((a,i)=>{a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(reco[i][0].replace(/ *[(].*/,'')+', Chile');a.target='_blank';a.rel='noopener'})
