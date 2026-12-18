@@ -65,6 +65,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
 }) => {
   const featuredAudio = tour.id === 'tour-los-muermos-paraiso-perdido';
   const isChiloeFogones = tour.id === 'tour-chiloe-fogones-y-mareas';
+  const isValleMaipo = tour.id === 'tour-valle-del-maipo';
   const isMaullin = tour.id === 'tour-maullin-agua-memoria-sabor';
   const offersFeedback = isMaullin || featuredAudio;
   const attractions = (nearbyAttractions as Record<string, NearbyAttraction[]>)[tour.id];
@@ -518,6 +519,18 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
             </div>
 
             {/* Mobile: compact trigger that opens the map in a closable full-screen popup */}
+            {isValleMaipo ? (
+              <button
+                type="button"
+                onClick={() => setShowMapModal(true)}
+                className="md:hidden block w-full rounded-2xl overflow-hidden border border-[#E4D8BF] bg-[#153B32] text-white"
+              >
+                <img src="/mapa-valle-maipo.png" alt="Paradas del Valle del Maipo en OpenStreetMap" width="700" height="406" className="block w-full h-auto" />
+                <span className="flex items-center justify-center gap-2 py-3 text-sm font-bold">
+                  <MapPin className="w-5 h-5" /> Ver Mapa Interactivo
+                </span>
+              </button>
+            ) : (
             <button
               onClick={() => setShowMapModal(true)}
               className="md:hidden w-full h-40 rounded-2xl overflow-hidden border-2 border-dashed border-[#B04E2A]/40 bg-[#EEE6D3] flex flex-col items-center justify-center gap-2 text-[#B04E2A] hover:bg-[#E4D8BF] transition-colors cursor-pointer"
@@ -526,6 +539,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
               <span className="text-sm font-bold">Ver Mapa Interactivo</span>
               <span className="text-[11px] text-slate-600 font-medium">Pantalla completa · píntalo con tus dedos · tócalo para cerrar</span>
             </button>
+            )}
 
             {tour.wikilocRoutes && tour.wikilocRoutes.length > 0 && (
               <div className="flex flex-col gap-2">

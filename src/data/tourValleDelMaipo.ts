@@ -1,5 +1,6 @@
 import { Tour, TourRoute, TourStop } from '../types';
 import { MAIPO_IMG } from './maipoMedia';
+import maipoDurations from './maipoDurations.json';
 import { tourMaipoAltoAndino } from './tourMaipoAltoAndino';
 import { tourMaipoMedioHistorico } from './tourMaipoMedioHistorico';
 import { tourMaipoCosta } from './tourMaipoCosta';
@@ -371,6 +372,13 @@ const stops: TourStop[] = sequence.flatMap(({ routeId, stops: routeStops }) =>
     ...stop,
     routeId,
     order: ++orderCounter,
+    audio: {
+      ...stop.audio,
+      type: 'ai_generated' as const,
+      voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+      url: `/audio/maipo/${stop.id}.mp3`,
+      durationSeconds: (maipoDurations as Record<string, number>)[stop.id],
+    },
     ...(biodiversityRadii[stop.id] ? {
       biodiversityWidget: { enabledByDefault: true, radiusKm: biodiversityRadii[stop.id] },
     } : {}),
