@@ -40,6 +40,8 @@ import confetti from 'canvas-confetti';
 import { Tour, TourStop } from '../types';
 import L from 'leaflet';
 import { TourMap } from './TourMap';
+import { GamePopup } from './GamePopup';
+import { Grape } from 'lucide-react';
 import { chiloePartners } from '../data/chiloePartners';
 import { StopDetailModal } from './StopDetailModal';
 import { AudioGuidePlayer } from './AudioGuidePlayer';
@@ -113,6 +115,8 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
   const featuredAudio = tour.id === 'tour-los-muermos-paraiso-perdido';
   const isChiloeFogones = tour.id === 'tour-chiloe-fogones-y-mareas';
   const isValleMaipo = tour.id === 'tour-valle-del-maipo';
+  const vineyard = isValleMaipo ? tour.stops.find(s => s.id === 'stop-maipo-mesa-vendimia')?.game : undefined;
+  const [vineyardOpen, setVineyardOpen] = useState(false);
   const isMaullin = tour.id === 'tour-maullin-agua-memoria-sabor';
   const offersFeedback = isMaullin || featuredAudio;
   const attractions = (nearbyAttractions as Record<string, NearbyAttraction[]>)[tour.id];
@@ -539,6 +543,23 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
         {/* LEFT COLUMN: INTERACTIVE MAP & AUDIO PREVIEW (7 cols) */}
         <div className="flex flex-col gap-6 lg:col-span-7">
           
+          {vineyard && (
+            <>
+              <section className="rounded-3xl bg-[#14281C] p-5 sm:p-7 text-white shadow-sm">
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FFD47A]">
+                  <Grape className="h-5 w-5" aria-hidden="true" /> Juego interactivo · 2–3 minutos
+                </p>
+                <h2 className="mt-3 font-serif text-3xl leading-tight">{vineyard.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#F6F1E5]">Elige tu cepa, decide cuándo vendimiar y descubre qué vino creaste y qué viñas visitar.</p>
+                <button type="button" aria-haspopup="dialog" onClick={() => setVineyardOpen(true)}
+                  className="mt-4 flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#FFD47A] px-6 py-3 font-bold text-[#14281C] hover:bg-[#FFE3A8]">
+                  <Play className="h-4 w-4 fill-current" aria-hidden="true" /> Jugar ahora
+                </button>
+              </section>
+              <GamePopup src={vineyard.src} title={vineyard.title} subtitle={vineyard.subtitle}
+                isOpen={vineyardOpen} onClose={() => setVineyardOpen(false)} />
+            </>
+          )}
           <div id="mapa-recorrido" className="scroll-mt-28 bg-white rounded-3xl p-4 shadow-sm border border-[#E4D8BF] space-y-3">
             <div className="flex items-center justify-between px-2">
               <span className="text-xs font-bold text-[#14281C] uppercase tracking-wider flex items-center gap-1.5 font-['Cormorant_Garamond',Georgia,serif]">
