@@ -183,6 +183,13 @@ const bienvenidaStops: TourStop[] = [
   },
   {
     id: 'stop-maipo-mesa-vendimia',
+    game: {
+      src: '/juegos/maipo/juego-vinedo-del-maipo.html',
+      title: 'Crea tu viña del Maipo',
+      subtitle: 'Del río a la copa · 2–3 minutos',
+      description: 'Elige dónde plantar tu viña, decide cuándo vendimiar y descubre el perfil de tu vino. Al final podrás armar una ruta de visitas por el valle.',
+      ctaLabel: 'Crear mi viña del Maipo',
+    },
     order: 4,
     title: 'La Mesa y la Vendimia: el Cierre del Viaje',
     subtitle: 'Gastronomía, fiestas de la vendimia y el valle sostenible',

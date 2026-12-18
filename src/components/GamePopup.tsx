@@ -49,6 +49,11 @@ export const GamePopup: React.FC<GamePopupProps> = ({
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin) return;
       const data = e.data as { type?: string; event?: string } | null;
+      if (src === '/juegos/maipo/juego-vinedo-del-maipo.html' && data?.type === 'maipo-vinedo-game') {
+        if (data.event === 'win') onWin?.();
+        if (data.event === 'close') onClose();
+        return;
+      }
       if ((data?.type === 'felinos-chile-game' || data?.type === 'mago-botica-uach-game' || data?.type === 'ramal-conecta-game' || data?.type === 'lento-fauna-game' || data?.type === 'chiloe-civ-game' || data?.type === 'puerto-montt-zombies-game') && data.event === 'win') onWin?.();
     };
     document.addEventListener('keydown', onKey);
@@ -61,7 +66,7 @@ export const GamePopup: React.FC<GamePopupProps> = ({
       window.removeEventListener('message', onMessage);
       document.body.style.overflow = prevOverflow;
     };
-  }, [isOpen, onClose, onWin]);
+  }, [isOpen, onClose, onWin, src]);
 
   if (!isOpen) return null;
 
