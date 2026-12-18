@@ -38,6 +38,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Tour, TourStop } from '../types';
+import L from 'leaflet';
 import { TourMap } from './TourMap';
 import { chiloePartners } from '../data/chiloePartners';
 import { StopDetailModal } from './StopDetailModal';
@@ -45,6 +46,52 @@ import { AudioGuidePlayer } from './AudioGuidePlayer';
 import { TourExportModal } from './TourExportModal';
 import { QRCodeModal } from './QRCodeModal';
 import { RelatedShopStrip } from './ShopSection';
+
+function MobileMapPreview({ stops }: { stops: TourStop[] }) {
+  const container = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = container.current;
+    if (!el) return;
+    const points: L.LatLngTuple[] = stops
+      .filter(({ location }) => Number.isFinite(location?.lat) && Number.isFinite(location?.lng))
+      .map(({ location }) => [location.lat, location.lng]);
+    if (!points.length) return;
+
+    const bounds = L.latLngBounds(points);
+    let map: L.Map | undefined;
+    const observer = new ResizeObserver(() => {
+      if (!el.clientWidth || !el.clientHeight) return;
+      if (!map) {
+        map = L.map(el, {
+          zoomControl: false, attributionControl: false, keyboard: false,
+          dragging: false, scrollWheelZoom: false, touchZoom: false,
+          doubleClickZoom: false, boxZoom: false, zoomSnap: 0.1,
+        });
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+        for (const point of points) {
+          L.circleMarker(point, {
+            radius: 4, color: '#fff', weight: 1.5, fillColor: '#842442',
+            fillOpacity: 1, interactive: false,
+          }).addTo(map);
+        }
+      }
+      map.invalidateSize({ pan: false });
+      map.fitBounds(bounds, {
+        paddingTopLeft: [14, 14], paddingBottomRight: [14, 29], maxZoom: 18, animate: false,
+      });
+    });
+    observer.observe(el);
+    return () => { observer.disconnect(); map?.remove(); };
+  }, [stops]);
+
+  return (
+    <span aria-hidden="true" className="relative isolate block w-full aspect-[700/406] pointer-events-none">
+      <span ref={container} className="absolute inset-0 block z-0" />
+      <span className="absolute bottom-0 right-0 bg-white/90 px-1 text-[10px] text-slate-800">© OpenStreetMap contributors</span>
+    </span>
+  );
+}
 
 interface TourDetailViewProps {
   tour: Tour;
@@ -519,27 +566,20 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
             </div>
 
             {/* Mobile: compact trigger that opens the map in a closable full-screen popup */}
-            {isValleMaipo ? (
-              <button
-                type="button"
-                onClick={() => setShowMapModal(true)}
-                className="md:hidden block w-full rounded-2xl overflow-hidden border border-[#E4D8BF] bg-[#153B32] text-white"
-              >
-                <img src="/mapa-valle-maipo.png" alt="Paradas del Valle del Maipo en OpenStreetMap" width="700" height="406" className="block w-full h-auto" />
-                <span className="flex items-center justify-center gap-2 py-3 text-sm font-bold">
-                  <MapPin className="w-5 h-5" /> Ver Mapa Interactivo
-                </span>
-              </button>
-            ) : (
             <button
+              type="button"
               onClick={() => setShowMapModal(true)}
-              className="md:hidden w-full h-40 rounded-2xl overflow-hidden border-2 border-dashed border-[#B04E2A]/40 bg-[#EEE6D3] flex flex-col items-center justify-center gap-2 text-[#B04E2A] hover:bg-[#E4D8BF] transition-colors cursor-pointer"
+              className="md:hidden block w-full rounded-2xl overflow-hidden border border-[#E4D8BF] bg-[#153B32] text-white"
             >
-              <MapPin className="w-7 h-7" />
-              <span className="text-sm font-bold">Ver Mapa Interactivo</span>
-              <span className="text-[11px] text-slate-600 font-medium">Pantalla completa · píntalo con tus dedos · tócalo para cerrar</span>
+              {isValleMaipo ? (
+                <img src="/mapa-valle-maipo.png" alt="Paradas del Valle del Maipo en OpenStreetMap" width="700" height="406" className="block w-full h-auto" />
+              ) : (
+                <MobileMapPreview stops={tour.stops} />
+              )}
+              <span className="flex items-center justify-center gap-2 py-3 text-sm font-bold">
+                <MapPin className="w-5 h-5" /> Ver Mapa Interactivo
+              </span>
             </button>
-            )}
 
             {tour.wikilocRoutes && tour.wikilocRoutes.length > 0 && (
               <div className="flex flex-col gap-2">
