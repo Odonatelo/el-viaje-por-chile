@@ -90,8 +90,9 @@ export const tourIglesiasDeChiloe: Tour = {
       narrativeText: "Bienvenido a la Ruta de las Iglesias de Chiloé. Este museo, instalado en una casona de 1875 que durante décadas albergó a las religiosas de la Congregación de las Hijas de la Inmaculada Concepción, es el centro de interpretación del Sitio Patrimonio Mundial. Aquí se comprenden las piezas antes de visitar las iglesias: maquetas de los 16 templos, ensambles de madera extraídos de las restauraciones, imaginería religiosa y la historia de la Escuela Chilota de Arquitectura Religiosa en Madera. El museo pertenece a la Fundación de las Iglesias Patrimoniales de Chiloé, heredera de la Fundación Cultural y Educacional «Amigos de las Iglesias de Chiloé», creada el 16 de julio de 1993 por el entonces obispo de Ancud, monseñor Juan Luis Ysern de Arce, con académicos de la Universidad de Chile. La Fundación administra el sitio junto al Obispado de Ancud, propietario legal de los templos, y aquí puedes adquirir el Pasaporte de la Ruta de las Iglesias, el documento que los anfitriones de cada comunidad sellan a lo largo del recorrido. Es la puerta de entrada perfecta al tema de esta audioguía: las misiones circulares de los jesuitas y los primeros siglos de evangelización del archipiélago.",
       audio: {
         type: 'ai_generated',
-        durationSeconds: 180,
-        voiceName: 'Puck',
+        durationSeconds: 41.63,
+        voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+        url: '/audio/iglesias-chiloe/stop-iglesias-ancud-1.mp3',
         transcript: 'Estás en el Museo de las Iglesias de Chiloé, en Ancud. En esta casona de 1875, hoy centro de interpretación del Sitio Patrimonio Mundial, se entienden las 16 iglesias antes de visitarlas: maquetas, ensambles de madera e imaginería. Es el corazón de la Fundación que nació en 1993 con el nombre de Amigos de las Iglesias de Chiloé, creada por monseñor Juan Luis Ysern de Arce junto a académicos de la Universidad de Chile. Aquí comienza la Ruta: con el Pasaporte que sellan las comunidades, y con la historia de los jesuitas que, desde 1608, recorrieron este archipiélago en misiones circulares.'
       },
       images: [
@@ -140,8 +141,9 @@ export const tourIglesiasDeChiloe: Tour = {
       narrativeText: 'Delante de ti, la iglesia de San Francisco de Castro, la más grande de las iglesias de madera inscritas en la Lista del Patrimonio Mundial. Es del siglo XX: fue proyectada por el arquitecto italiano Eduardo Provasoli, combinando el gótico europeo con la carpintería chilota de caja y espiga y su famosísimo torreón de tejuelas pintado de fucsia. Pero su historia se hunde en la misión jesuita. Castro fue la capital civil y religiosa de Chiloé: aquí tuvieron los jesuitas su residencia y el Colegio desde donde salían los misioneros hacia el sur y el norte del archipiélago. Desde esta ciudad, desde el siglo XVII en adelante, los padres de la Compañía de Jesús organizaron las célebres misiones circulares: viajes anuales de hasta ocho meses en los que un misionero recorría cerca de cuatro mil kilómetros en dalca y a pie para visitar más de ochenta capillas dispersas entre más de cuarenta islas. En cada capilla permanecía solo unos días: catequesis, bautizos, confesiones y misa, y luego seguía. Durante el resto del año, la vida religiosa de cada comunidad quedaba en manos del fiscal, el catequista laico. Esa red de capillas, construida por los jesuitas y heredada por franciscanos y clero secular, es el origen de las iglesias que hoy visitarás.',
       audio: {
         type: 'ai_generated',
-        durationSeconds: 190,
-        voiceName: 'Charon',
+        durationSeconds: 40.4,
+        voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+        url: '/audio/iglesias-chiloe/stop-iglesias-castro-2.mp3',
         transcript: 'Esta es la iglesia de San Francisco de Castro, la más grande del Sitio Patrimonio Mundial, con su torreón de tejuelas fucsia proyectado por el italiano Eduardo Provasoli. Pero mira más allá de la torre moderna: Castro fue la residencia de los jesuitas, el punto desde donde partían las misiones circulares. Ocho meses al año, un misionero recorría cerca de cuatro mil kilómetros en dalca y a pie para visitar más de ochenta capillas. En cada una se quedaba unos días y el resto del año la comunidad quedaba a cargo del fiscal, el catequista laico. Ese sistema explica por qué hoy hay más de ciento cincuenta iglesias en el archipiélago.'
       },
       images: [
@@ -181,8 +183,9 @@ export const tourIglesiasDeChiloe: Tour = {
       narrativeText: "Chonchi, la «ciudad de los tres pisos», se asoma al mar en terrazas y en su punto más alto se levanta la iglesia de Nuestra Señora del Rosario, blanca con molduras celestes, construida a mediados del siglo XIX sobre una capilla más antigua. En la época jesuita, Chonchi fue una de las cabeceras de la misión: uno de los puntos donde se instalaron residencias fijas y desde donde partían las misiones hacia las islas del sur, junto a Achao, Nahuel Huapi, Guar y Cailín. La arquitectura que ves es un perfecto ejemplo de la Escuela Chilota: maderas nativas unidas a caja y espiga, tejuelas y un pórtico de acceso, todo ensamblado sin clavos, con la misma lógica con que los astilleros construían barcos. Los misioneros europeos, sobre todo desde el siglo XVIII, aportaron los diseños inspirados en las iglesias de sus regiones; la carpintería chilota aportó la técnica, la madera y la mano de obra. Esa fusión es exactamente lo que la Unesco reconoció como valor universal excepcional.",
       audio: {
         type: 'ai_generated',
-        durationSeconds: 175,
-        voiceName: 'Fenrir',
+        durationSeconds: 35.34,
+        voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+        url: '/audio/iglesias-chiloe/stop-iglesias-chonchi-3.mp3',
         transcript: 'Desde esta plaza mira la fachada celeste y blanca de Nuestra Señora del Rosario de Chonchi. Es de mediados del siglo XIX, levantada sobre una capilla anterior. En la época de los jesuitas, Chonchi fue cabecera de misión, residencia fija desde donde partían las visitas a las islas del sur. Observa que todo es madera unida a caja y espiga, sin clavos: la técnica de los astilleros aplicada a un templo. Los misioneros centroeuropeos daban el diseño; los carpinteros chilotes, la madera, la técnica y el trabajo.'
       },
       images: [
@@ -214,8 +217,9 @@ export const tourIglesiasDeChiloe: Tour = {
       narrativeText: 'En Rilán, la fe de una comunidad campesina tomó forma de iglesia. El primer templo de madera se levantó aquí alrededor de 1720, en pleno apogeo de las misiones circulares, y la construcción actual, con su torre y su pórtico blanco, fue erigida por los propios vecinos en jornadas de trabajo comunitario que en Chiloé se llaman minga. Esta es la clave para entender todas las iglesias del archipiélago: no son obra de un arquitecto ni de una empresa, sino de la comunidad entera, que cortó el alerce y el ciprés de las Guaitecas, labró las piezas y las ensambló en jornadas de ayuda mutua. Los misioneros de la Compañía de Jesús necesitaban lugares dignos para celebrar cuando llegaban a cada villa en su misión circular, y fueron los propios isleños, herederos de la carpintería de ribera, quienes dieron forma a esas capillas. Aún hoy, cuando una iglesia necesita reparaciones, las comunidades vuelven a convocar mingas, como la campaña de restauración colaborativa que la Fundación de las Iglesias Patrimoniales de Chiloé impulsó por la iglesia de Ichuac. ¿Miras la torre? Cada pieza cuenta esa historia.',
       audio: {
         type: 'ai_generated',
-        durationSeconds: 175,
-        voiceName: 'Kore',
+        durationSeconds: 34.21,
+        voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+        url: '/audio/iglesias-chiloe/stop-iglesias-rilan-4.mp3',
         transcript: 'La iglesia de Santa María de Rilán fue levantada por su propia comunidad en jornadas de trabajo llamadas minga. Un primer templo se erigió aquí hacia 1720, en tiempos de las misiones circulares, y el actual fue construido por los vecinos con alerce y ciprés ensamblados a caja y espiga. Las iglesias de Chiloé no son obra de un arquitecto: son obra de la comunidad entera. Los misioneros necesitaban capillas para detenerse en su recorrido, y los carpinteros chilotes las hicieron con la sabiduría de los astilleros.'
       },
       images: [
@@ -244,12 +248,13 @@ export const tourIglesiasDeChiloe: Tour = {
         address: 'Plaza de Dalcahue, Región de Los Lagos'
       },
       triggerRadiusMeters: 35,
-      narrativeText: 'Frente a ti, la parroquia de Nuestra Señora de los Dolores, de fachada blanca y arcadas, levantada a mediados del siglo XIX en la plaza de Dalcahue. Detrás de ella corre el canal que separa la Isla Grande de la isla Quinchao, y ese canal es el verdadero protagonista de esta historia: antes de los carreteros y los transbordadores, quienes lo cruzaban eran los misioneros en sus dalcas, canoas hechas de un solo tronco de alerce o de ciprés, las mismas embarcaciones que los chonos manejaban por los laberintos australes. Las misiones circulares dependían del mar: el misionero y sus bogadores navegaban de capilla en capilla, sorteando mareas de hasta seis metros y vientos del oeste. Del otro lado del canal, en Quinchao, te espera la isla que concentra el mayor número de iglesias patrimoniales por metro cuadrado del mundo. Antes de cruzar, conversa en la feria del canal: sus lancheros, tejedoras y vendedores de curanto mantienen viva la economía campesina e insular que sostuvo a estas comunidades desde los tiempos de la misión.',
+      narrativeText: 'Frente a ti, la parroquia de Nuestra Señora de los Dolores, de fachada blanca y arcadas, levantada a mediados del siglo XIX en la plaza de Dalcahue. Detrás de ella corre el canal que separa la Isla Grande de la isla Quinchao, y ese canal es el verdadero protagonista de esta historia: antes de los carreteros y los transbordadores, quienes lo cruzaban eran los misioneros en sus dalcas, embarcaciones de tablas cosidas, las mismas embarcaciones que los chonos manejaban por los laberintos australes. Las misiones circulares dependían del mar: el misionero y sus bogadores navegaban de capilla en capilla, sorteando mareas de hasta seis metros y vientos del oeste. Del otro lado del canal, en Quinchao, te espera una isla con varias iglesias patrimoniales. Antes de cruzar, conversa en la feria del canal: sus lancheros, tejedoras y vendedores de curanto mantienen viva la economía campesina e insular que sostuvo a estas comunidades desde los tiempos de la misión.',
       audio: {
         type: 'ai_generated',
-        durationSeconds: 180,
-        voiceName: 'Zephyr',
-        transcript: 'Esta es la iglesia de Nuestra Señora de los Dolores de Dalcahue, de mediados del siglo XIX. Mira el canal: ahí está la otra mitad de la historia. Los misioneros cruzaban estos pasos en dalcas, canoas de un solo tronco, visitando capillas entre las islas. Las misiones circulares dependían del mar y de la marea. Del otro lado está Quinchao, la isla con más iglesias patrimoniales del mundo. Antes de cruzar, pasea por la feria: lancheros, tejedoras y curanto, la economía que dio vida a estas comunidades desde la época de la misión.'
+        durationSeconds: 37.52,
+        voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+        url: '/audio/iglesias-chiloe/stop-iglesias-dalcahue-5.mp3',
+        transcript: 'Esta es la iglesia de Nuestra Señora de los Dolores de Dalcahue, de mediados del siglo XIX. Mira el canal: ahí está la otra mitad de la historia. Los misioneros cruzaban estos pasos en dalcas, embarcaciones de tablas cosidas, visitando capillas entre las islas. Las misiones circulares dependían del mar y de la marea. Del otro lado está Quinchao, una isla con varias iglesias patrimoniales. Antes de cruzar, pasea por la feria: lancheros, tejedoras y curanto, la economía que dio vida a estas comunidades desde la época de la misión.'
       },
       images: [
         {
@@ -280,8 +285,9 @@ export const tourIglesiasDeChiloe: Tour = {
       narrativeText: "En la Plaza de Achao se encuentra la más antigua de las dieciséis iglesias patrimoniales y una de las edificaciones de madera más notables de Sudamérica: Santa María de Loreto, cuyos primeros templos se remontan al siglo XVIII bajo la tutela de la Compañía de Jesús. La devoción a la Virgen de Loreto llegó con misioneros de origen centroeuropeo —bávaros, húngaros, transilvanos— que mantenían viva la tradición de la Santa Casa de Nazaret. Achao fue la cabecera del antiguo curato o doctrina de Quinchao, el territorio que concentró la mayor actividad de la misión circular: desde aquí los jesuitas partían en dalca hacia Caguach, Llingua, San Agustín y decenas de villorrios. Fíjate en la estructura: los pilares de alerce, los ensambles de caja y espiga, las tejuelas perfiladas que recuerdan a los astilleros. Este templo fue el primero de Chiloé declarado Monumento Histórico, mucho antes de que la Unesco reconociera al conjunto entero, y su campanario, con la madera lavada por más de dos siglos de lluvia y sal, sigue llamando a la comunidad como llamaba a los fieles en tiempos de los padres jesuitas.",
       audio: {
         type: 'ai_generated',
-        durationSeconds: 190,
-        voiceName: 'Puck',
+        durationSeconds: 39.63,
+        voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+        url: '/audio/iglesias-chiloe/stop-iglesias-achao-6.mp3',
         transcript: "Bienvenido a Achao, a la iglesia más antigua del Sitio Patrimonio Mundial: Santa María de Loreto, levantada en el siglo XVIII bajo la tutela de la Compañía de Jesús. La devoción a la Virgen de Loreto llegó con misioneros centroeuropeos. Achao fue cabecera de la doctrina de Quinchao, el corazón de la misión circular: desde aquí se partía en dalca hacia Caguach y decenas de villorrios. Mira los pilares de alerce, los ensambles de caja y espiga, las tejuelas de astillero. Este fue el primer templo de Chiloé declarado Monumento Histórico, mucho antes que la Unesco reconociera al conjunto completo."
       },
       images: [
@@ -313,8 +319,9 @@ export const tourIglesiasDeChiloe: Tour = {
       narrativeText: "La villa de Quinchao, capital de la comuna que ocupa la mitad oriental de la isla, posee una de las iglesias más imponentes de todo el conjunto: Nuestra Señora de Gracia, con su campanario que se considera la torre de madera más alta del archipiélago, visible desde largas distancias entre los potreros y el mar. Antes de la llegada de los misioneros, esta zona era territorio huilliche; los jesuitas reconocieron esos asentamientos, fundaron en ellos sus capillas y crearon la misión circular, estructurando el territorio en distritos o «partidos» con cabeceras como Achao y Quinchao, que a comienzos del siglo XVIII dependían, junto a Chonchi y Cailín, de los curatos de Castro y de Chacao. De la visita del obispo a comienzos de esa centuria se desprenden cifras asombrosas: capillas que bordeaban la ochentena repartidas por más de cuarenta islas. Esa red explica por qué el movimiento de la misión circular, ese barrido continuo por mar y tierra, produjo más de ciento cincuenta iglesias a lo largo de los siglos en el archipiélago.",
       audio: {
         type: 'ai_generated',
-        durationSeconds: 180,
-        voiceName: 'Fenrir',
+        durationSeconds: 32.65,
+        voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+        url: '/audio/iglesias-chiloe/stop-iglesias-quinchao-7.mp3',
         transcript: 'En Quinchao, la iglesia de Nuestra Señora de Gracia exhibe una de las torres de madera más altas de Chiloé. Aquí había asentamientos huilliche cuando llegaron los jesuitas, que fundaron capillas y organizaron el territorio en partidos con cabeceras como Achao y Quinchao. A comienzos del siglo XVIII, las capillas bordeaban la ochentena a lo largo de más de cuarenta islas. Ese es el verdadero legado de la misión circular: más de ciento cincuenta iglesias que hoy dan forma al paisaje del archipiélago.'
       },
       images: [
@@ -346,8 +353,9 @@ export const tourIglesiasDeChiloe: Tour = {
       narrativeText: 'Navegando hacia el noreste llegas a la isla de Caguach, tierra de una de las devociones más antiguas y queridas de Chiloé: el Jesús Nazareno, una imagen que reúne cada año a miles de peregrinos que cruzan el mar desde todas las islas en lanchas engalanadas. Aquí, la misión circular de los jesuitas encontró su expresión más profunda y duradera: una fe católica firmemente incrustada en la cultura mapuche-huilliche y chilota, con sus procesiones marítimas, sus novenarios de agosto, su música y su gastronomía compartida. La iglesia actual, blanca, de madera y con su pórtico de arcos, es el templo de una peregrinación que se remonta al siglo XVIII, cuando los misioneros de la cercana Achao atendían la isla en sus visitas anuales transportando la imagen del Nazareno. En Caguach el sincretismo es tangible: la celebración religiosa convive con la minga, el curanto y los rezos en castellano antiguo que las comunidades conservan como un tesoro. Esta es la prueba más viva de que las iglesias de Chiloé no son monumentos muertos, sino núcleos de una fe comunitaria que sigue en movimiento.',
       audio: {
         type: 'ai_generated',
-        durationSeconds: 185,
-        voiceName: 'Charon',
+        durationSeconds: 34.4,
+        voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+        url: '/audio/iglesias-chiloe/stop-iglesias-caguach-8.mp3',
         transcript: 'En la isla de Caguach se venera al Jesús Nazareno, una devoción que reúne cada año a miles de peregrinos que cruzan el mar en lanchas. Los jesuitas de la cercana Achao atendían la isla en sus visitas anuales de la misión circular. La iglesia blanca de madera es el templo de una peregrinación del siglo XVIII, donde la fe católica se funde con la cultura chilota: procesiones marítimas, novenarios, mingas y curanto. Las iglesias de Chiloé no son monumentos muertos: son el corazón vivo de comunidades que siguen celebrando.'
       },
       images: [
@@ -379,8 +387,9 @@ export const tourIglesiasDeChiloe: Tour = {
       narrativeText: "Regresando a la Isla Grande, bordeando la costa oriental, encuentras Tenaún, donde la iglesia de Nuestra Señora del Patrocinio levanta su fachada de madera con influencia del barroco andino y mestizo, policromada con vivos colores que contrastan con el verde de las praderas y el gris del mar. Tenaún fue parte importante de la red misional del distrito de Dalcahue: su capilla, desde tiempos de las visitas circulares, atendía un sector de bosques y canales donde los misioneros desembarcaban en caletas hoy perdidas. La iglesia conserva la estructura tripartita, las torres de tejuelas y el retablo dorado que caracterizan a la Escuela Chilota en su versión más «barroca», aquella que quiso impresionar con color y forma precisamente porque el templo era el único edificio público de la aldea: la casa de la comunidad, del culto y de las fiestas patronales. Mírala de frente: es la misma silueta que vieron los fiscal y los fieles durante generaciones, el faro visual que anunciaba que la comunidad estaba viva en el extremo del mundo.",
       audio: {
         type: 'ai_generated',
-        durationSeconds: 175,
-        voiceName: 'Kore',
+        durationSeconds: 30.63,
+        voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+        url: '/audio/iglesias-chiloe/stop-iglesias-teraun-9.mp3',
         transcript: 'En Tenaún, la iglesia de Nuestra Señora del Patrocinio muestra una fachada de influencia barroca andina, policromada, muy distinta a las blancas del resto del archipiélago. La capilla atendía este sector de bosques y canales en las visitas de la misión circular. La iglesia era más que un templo: era la casa de la comunidad, del culto y de las fiestas. Por eso la arquitectura quiso ser hermosa e impresionante: era el edificio más importante de la aldea.'
       },
       images: [
@@ -412,8 +421,9 @@ export const tourIglesiasDeChiloe: Tour = {
       narrativeText: 'Última parada: la iglesia de San Juan Bautista, en la aldea de San Juan. Su fachada, toda de madera, está organizada como un gran retablo y muchos viajeros la describen como la proa de una nave; no es casualidad. Los primeros templos del archipiélago fueron obra de los misioneros y de las comunidades, pero los grandes carpinteros que le dieron forma eran hombres de los astilleros: constructores de barcos que trasladaron a la arquitectura religiosa las técnicas del ensamblado naval, los espejados y las piezas encajadas sin clavos. San Juan Bautista concentra esa genialidad: cada pieza de su fachada encaja como las maderas de un casco, y la torre, teñida por la sal del canal, remata la silueta de un templo que mira a la vez a la plaza y a la mar. Aquí termina el recorrido que comenzó con la llegada de los jesuitas en 1608, siguió con la misión circular que atravesó el archipiélago en dalcas, y culmina en esta red de más de ciento cincuenta iglesias donde la fe europea y la carpintería chilota se encontraron para crear un patrimonio que el mundo entero reconoce.',
       audio: {
         type: 'ai_generated',
-        durationSeconds: 185,
-        voiceName: 'Zephyr',
+        durationSeconds: 32.89,
+        voiceName: 'Catalina y Lorenzo (voces neuronales es-CL)',
+        url: '/audio/iglesias-chiloe/stop-iglesias-san-juan-10.mp3',
         transcript: 'Última parada: la iglesia de San Juan Bautista, cuya fachada parece la proa de un barco. No es casualidad: los grandes carpinteros chilotes venían de los astilleros y trasladaron la técnica naval a la arquitectura, piezas encajadas sin clavos. Así cerramos la ruta que comenzó en 1608 con la llegada de los jesuitas, siguió con las misiones circulares en dalca y culminó en más de ciento cincuenta iglesias: el encuentro entre la fe europea y la carpintería chilota convertido en Patrimonio Mundial.'
       },
       images: [
