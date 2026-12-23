@@ -439,7 +439,27 @@ export const HomeLanding: React.FC<HomeLandingProps> = ({
             </button>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <a
+            href="/audioguias/villa-ohiggins/"
+            className="group mt-10 grid md:grid-cols-2 overflow-hidden rounded-3xl border border-white/15 bg-white/[0.04] hover:border-white/30 hover:bg-white/[0.07] transition-colors focus-visible:ring-2 focus-visible:ring-amber-300"
+          >
+            <div className="relative h-48 md:h-full md:min-h-64 overflow-hidden">
+              <img
+                src="/audioguias/villa-ohiggins/paisaje-16.jpg"
+                alt="Villa O’Higgins al anochecer, al pie de las montañas"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="absolute bottom-0 right-0 rounded-tl-lg bg-black/70 px-2 py-1 text-[10px] text-white">betoscopio · Wikimedia Commons · CC BY-SA 2.0</span>
+            </div>
+            <div className="flex flex-col items-start justify-center gap-3 p-6 sm:p-8">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#FCD69A]">Aysén · Carretera Austral</span>
+              <h3 className="font-['Cormorant_Garamond',Georgia,serif] text-3xl sm:text-4xl font-semibold">Villa O’Higgins</h3>
+              <p className="text-sm leading-relaxed text-white/80">Descubre la historia de la frontera y los bosques del sur en 10 paradas sonoras. Encuentra en el mapa a 26 emprendimientos locales.</p>
+              <span className="mt-1 inline-flex items-center gap-2 text-sm font-bold text-[#FCD69A]">Abrir audioguía y mapa <ArrowRight className="w-4 h-4" /></span>
+            </div>
+          </a>
+
+          <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5">
             {featured.map((tour) => (
               <button
                 key={tour.id}
