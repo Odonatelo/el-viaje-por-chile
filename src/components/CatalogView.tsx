@@ -353,7 +353,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {showVilla && (
               <a href="/audioguias/villa-ohiggins/" className="group flex flex-col rounded-3xl overflow-hidden bg-[#123B3C] text-white shadow-sm hover:shadow-xl focus-visible:ring-4 focus-visible:ring-amber-500">
-                <div className="h-44 overflow-hidden [&>svg]:w-full [&>svg]:h-full"><svg viewBox="0 0 600 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="476" cy="88" r="53" fill="#efbb78"/><path fill="#63948b" d="M0 232L104 167 151 184 226 90 269 137 293 115 322 153 405 49 461 114 494 99 581 169 600 140V260H0Z"/><path fill="#eaf1de" d="M358 108L405 49 461 114 424 95 416 107 398 79Z"/><path fill="#205856" d="M0 259L161 184 240 216 326 158 390 197 520 116 600 154V260Z"/><path fill="#9dbeb4" d="M213 260L395 196 600 187 490 204 415 206 491 220 370 229 342 260Z"/><path fill="#0c2b31" d="M322 260L473 225 600 152V260Z"/></svg></div>
+                <div className="relative h-44 overflow-hidden">
+                  <img src="/audioguias/villa-ohiggins/paisaje-16.jpg" alt="Villa O’Higgins al anochecer, con las luces del pueblo al pie de las montañas" className="w-full h-full object-cover" />
+                  <span className="absolute bottom-0 right-0 bg-black/70 text-white text-[10px] px-2 py-1 rounded-tl-lg">betoscopio · Wikimedia Commons · CC BY-SA 2.0</span>
+                </div>
                 <div className="flex flex-col flex-1 p-6">
                   <span className="text-xs uppercase tracking-widest font-bold text-[#FCD69A]">Aysén · Carretera Austral</span>
                   <h3 className="text-3xl font-serif my-3">Villa O’Higgins</h3>
