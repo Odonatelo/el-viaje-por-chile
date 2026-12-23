@@ -45,17 +45,46 @@ function scriptLine(el,text){
  }
  el.append(text.slice(start));
 }
+const baseURL='https://www.interpretaciondelpatrimonio.cl/audioguias/villa-ohiggins/';
+function qr(kind,num,title){
+ const path='qr/'+(kind==='guia'?'guia':kind+'-'+num)+'.png';
+ const url=baseURL+(kind==='guia'?'':'?'+kind+'='+num);
+ $('qrTitle').textContent=title;$('qrImage').src=path;$('qrLink').href=url;$('qrLink').textContent=url;$('saveQR').href=path;$('dialog').showModal()
+}
+$('general').onclick=()=>qr('guia',0,'Villa O’Higgins');
+$('currentQR').onclick=()=>qr('parada',idx+1,S[idx].title);
+$('playNow').onclick=()=>{$('listen').scrollIntoView();a.play().catch(()=>a.focus())};
+$('goMap').onclick=()=>$('carto').scrollIntoView();
+$('goRoute').onclick=()=>$('route').scrollIntoView();
 function choose(i){idx=i;const t=S[i];a.pause();a.src=M[i];$('title').textContent=t.title;$('stage').textContent='Escucha '+(i+1)+' / 10　 ·　 '+fmt(t.duration);$('loc').textContent=t.loc;$('hint').textContent=hints[i];$('back').hidden=true;returnLink=null;
 $('photo').src=t.img;$('photo').alt=t.caption;
 $('caption').innerHTML=t.caption+'<br>'+t.credit;
 $('chapter').textContent=['La carretera y la pausa','Huellas de frontera','El bosque y el cuidado'][[0,0,1,0,1,1,2,2,1,1][i]];
 scriptLine($('one'),t.v1);scriptLine($('two'),t.v2);$('links').replaceChildren();$('prev').disabled=!i;$('next').textContent=i===9?'Volver al inicio':'Siguiente →';
  for(let id of t.ids){const b=document.createElement('button');b.textContent=P[id-1].name;b.onclick=()=>focusPoint(id-1);$('links').append(b)}
- Array.from($('tracks').children).forEach((b,k)=>b.classList.toggle('active',i===k))}
-S.forEach((t,i)=>{const b=document.createElement('button');b.className='track';b.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b><span>'+t.title+'</span><b>'+fmt(t.duration)+'</b>';b.onclick=()=>{choose(i);$('stage').scrollIntoView()};$('tracks').append(b)});
+ Array.from(document.querySelectorAll('.track')).forEach((b,k)=>b.classList.toggle('active',i===k))}
+S.forEach((t,i)=>{
+ if([0,2,6,8].includes(i)){
+  const h=document.createElement('div');h.className='group';
+  h.innerHTML='<small>'+({0:'01 · Acceso norte',2:'02 · Casco urbano',6:'03 · Parque Glaciar Mosco',8:'04 · Fuera del pueblo'})[i]+'</small><h3>'+({0:'Llegar por la Austral',2:'Memorias de frontera',6:'El bosque y sus oficios',8:'Valle Las Lengas y el lago'})[i]+'</h3>';
+  $('tracks').append(h)
+ }
+ const line=document.createElement('div');line.className='item';
+ const b=document.createElement('button');b.className='track';
+ b.innerHTML='<img src="'+t.img+'" alt=""><span>'+String(i+1).padStart(2,'0')+' · '+t.title+'</span><b>'+fmt(t.duration)+'</b>';
+ b.onclick=()=>{choose(i);$('listen').scrollIntoView()};
+ const q=document.createElement('button');q.className='qr';q.title='QR de '+t.title;q.setAttribute('aria-label',q.title);
+ q.innerHTML='<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M1 1h8v8H1zM3 3v4h4V3zM11 1h8v8h-8zM13 3v4h4V3zM1 11h8v8H1zM3 13v4h4v-4zM11 11h3v3h-3zM16 11h3v5h-3zM11 16h5v3h-5zM17 17h2v2h-2z"/></svg>';
+ q.onclick=()=>qr('parada',i+1,t.title);line.append(b,q);$('tracks').append(line)
+});
 $('prev').onclick=()=>choose(Math.max(0,idx-1));$('next').onclick=()=>choose((idx+1)%10);$('see').onclick=()=>focusPoint(idx,true);
 const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function directory(){let list=$('list');list.replaceChildren();P.forEach((p,i)=>{if(!norm([p.name,p.service,p.owner,p.addr].join(' ')).includes(norm($('q').value)))return;
  const art=document.createElement('article');art.innerHTML=card(p);const d=document.createElement('div');d.className='row';
- for(let [name,fn] of [['Ver en mapa',()=>focusPoint(i)],['Escucha '+(p.stop+1),()=>{choose(p.stop);$('stage').scrollIntoView()}]]){let b=document.createElement('button');b.textContent=name;b.onclick=fn;d.append(b)}art.append(d);list.append(art)});if(!list.children.length)list.textContent='Sin coincidencias. Prueba con otra palabra.'}
-$('q').oninput=directory;directory();draw();area(false);choose(0);
+ for(let [name,fn] of [['Ver en mapa',()=>focusPoint(i)],['Escucha '+(p.stop+1),()=>{choose(p.stop);$('stage').scrollIntoView()}]]){let b=document.createElement('button');b.textContent=name;b.onclick=fn;d.append(b)}const code=document.createElement('button');code.textContent='QR';code.onclick=()=>qr('socio',p.id,p.name);d.append(code);art.append(d);list.append(art)});if(!list.children.length)list.textContent='Sin coincidencias. Prueba con otra palabra.'}
+$('q').oninput=directory;directory();draw();area(false);
+const params=new URLSearchParams(location.search),partner=P.find(x=>x.id===Number(params.get('socio'))),stop=Number(params.get('parada'));
+if(partner){choose(partner.stop);focusPoint(partner.id-1)}
+else if(Number.isInteger(stop)&&stop>=1&&stop<=S.length){choose(stop-1);$('listen').scrollIntoView()}
+else choose(0);
+
