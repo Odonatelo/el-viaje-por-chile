@@ -83,6 +83,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   // Extract unique cities
   const uniqueCities = Array.from(new Set(tours.map(t => t.city))).filter(Boolean);
 
+  const villaCity = 'Villa O’Higgins, Aysén';
+  const includeVilla = staticMode && !tours.some(t => t.id === 'tour-villa-ohiggins');
+  if (includeVilla && !uniqueCities.includes(villaCity)) uniqueCities.push(villaCity);
+  const villaQuery = searchQuery.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+  const showVilla = includeVilla && (selectedCity === 'all' || selectedCity === villaCity)
+    && ['all', 'nature', 'history'].includes(selectedCategory)
+    && 'villaohigginsaysenpatagoniacarreteraaustralbosquememoriafronteraglaciarmoscoemprendimientos'.includes(villaQuery);
+
   // Filter tours
   const filteredTours = tours.filter(tour => {
     const matchesSearch = 
@@ -228,7 +236,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 onChange={(e) => setSelectedCity(e.target.value)}
                 className="min-h-11 w-full min-w-0 rounded-xl border border-[#E4D8BF] bg-[#EEE6D3] px-3 py-2 text-base font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#B04E2A] sm:w-auto sm:max-w-full"
               >
-                <option value="all">Todo Chile ({tours.length} rutas)</option>
+                <option value="all">Todo Chile ({tours.length + Number(includeVilla)} rutas)</option>
                 {uniqueCities.map((city) => (
                   <option key={city} value={city}>
                     {city}
@@ -305,7 +313,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               Rutas y Audioguías de Chile
             </h2>
             <span className="bg-[#B04E2A]/10 text-[#B04E2A] border border-[#B04E2A]/20 text-xs font-extrabold px-3 py-0.5 rounded-full">
-              {filteredTours.length} rutas en www.interpretaciondelpatrimonio.cl
+              {filteredTours.length + Number(showVilla)} rutas en www.interpretaciondelpatrimonio.cl
             </span>
           </div>
 
@@ -322,7 +330,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
 
         {/* Empty state */}
-        {filteredTours.length === 0 ? (
+        {filteredTours.length === 0 && !showVilla ? (
           <div className="bg-white rounded-3xl p-12 text-center border border-[#E4D8BF] space-y-4 max-w-lg mx-auto shadow-sm">
             <Compass className="w-12 h-12 text-slate-400 mx-auto" />
             <h3 className="text-lg font-bold text-slate-800">No se encontraron rutas</h3>
@@ -343,6 +351,18 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         ) : (
           /* Cards Grid */
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {showVilla && (
+              <a href="/audioguias/villa-ohiggins/" className="group flex flex-col rounded-3xl overflow-hidden bg-[#123B3C] text-white shadow-sm hover:shadow-xl focus-visible:ring-4 focus-visible:ring-amber-500">
+                <div className="h-44 overflow-hidden [&>svg]:w-full [&>svg]:h-full"><svg viewBox="0 0 600 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="476" cy="88" r="53" fill="#efbb78"/><path fill="#63948b" d="M0 232L104 167 151 184 226 90 269 137 293 115 322 153 405 49 461 114 494 99 581 169 600 140V260H0Z"/><path fill="#eaf1de" d="M358 108L405 49 461 114 424 95 416 107 398 79Z"/><path fill="#205856" d="M0 259L161 184 240 216 326 158 390 197 520 116 600 154V260Z"/><path fill="#9dbeb4" d="M213 260L395 196 600 187 490 204 415 206 491 220 370 229 342 260Z"/><path fill="#0c2b31" d="M322 260L473 225 600 152V260Z"/></svg></div>
+                <div className="flex flex-col flex-1 p-6">
+                  <span className="text-xs uppercase tracking-widest font-bold text-[#FCD69A]">Aysén · Carretera Austral</span>
+                  <h3 className="text-3xl font-serif my-3">Villa O’Higgins</h3>
+                  <p className="text-sm leading-relaxed">Escucha la historia de la frontera, el bosque y los oficios que dan vida al final de la carretera.</p>
+                  <p className="text-xs mt-4 mb-6">10 escuchas · 9 min de audio · 26 emprendimientos</p>
+                  <span className="mt-auto text-center bg-[#FCD69A] text-[#123B3C] rounded-xl py-3 font-bold group-hover:bg-white">Abrir audioguía y mapa →</span>
+                </div>
+              </a>
+            )}
             {filteredTours.map((tour) => {
               const promotion = showFeaturedGuides ? featuredGuides.find((guide) => guide.id === tour.id) : undefined;
               return (
