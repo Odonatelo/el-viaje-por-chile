@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { X, Gamepad2 } from 'lucide-react';
+import { X, Gamepad2, Maximize, Minimize } from 'lucide-react';
 
 interface GamePopupProps {
   /** URL del juego a embeber (iframe) */
@@ -37,6 +37,35 @@ export const GamePopup: React.FC<GamePopupProps> = ({
 }) => {
   const [loaded, setLoaded] = useState(false);
 
+  const fungi = src.startsWith('/juegos/mim/');
+  const panel = React.useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    if (!fungi || !isOpen) {
+      setExpanded(false);
+      return;
+    }
+    const sync = () => setExpanded(!!panel.current && document.fullscreenElement === panel.current);
+    document.addEventListener('fullscreenchange', sync);
+    return () => document.removeEventListener('fullscreenchange', sync);
+  }, [fungi, isOpen]);
+
+  const toggleScreen = async () => {
+    if (expanded) {
+      setExpanded(false);
+      if (document.fullscreenElement === panel.current && panel.current) {
+        await document.exitFullscreen().catch(() => {});
+      }
+      return;
+    }
+    setExpanded(true);
+    // Keep the edge-to-edge layout when native fullscreen is unavailable.
+    if (panel.current?.requestFullscreen && document.fullscreenEnabled) {
+      try { await panel.current.requestFullscreen(); } catch { /* viewport fallback */ }
+    }
+  };
+
   useEffect(() => {
     if (isOpen) setLoaded(true);
   }, [isOpen]);
@@ -44,7 +73,10 @@ export const GamePopup: React.FC<GamePopupProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (expanded) setExpanded(false);
+        else onClose();
+      }
     };
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin) return;
@@ -66,13 +98,15 @@ export const GamePopup: React.FC<GamePopupProps> = ({
       window.removeEventListener('message', onMessage);
       document.body.style.overflow = prevOverflow;
     };
-  }, [isOpen, onClose, onWin, src]);
+  }, [isOpen, onClose, onWin, src, expanded]);
 
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center p-2 sm:p-4"
+      ref={panel}
+      className={expanded ? 'fixed inset-0 z-[100] flex bg-[#14281C]' : 'fixed inset-0 z-[80] flex items-center justify-center p-2 sm:p-4'}
+      style={expanded ? { height: '100dvh', padding: 'env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)' } : undefined}
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -85,9 +119,9 @@ export const GamePopup: React.FC<GamePopupProps> = ({
       />
 
       {/* Contenedor */}
-      <div className="relative w-full max-w-5xl h-[94vh] bg-[#050510] rounded-3xl border border-[#2A4533] shadow-2xl overflow-hidden flex flex-col animate-[fadeIn_0.25s_ease-out]">
+      <div className={expanded ? 'relative w-full h-full flex flex-col overflow-hidden' : 'relative w-full max-w-5xl h-[94vh] bg-[#050510] rounded-3xl border border-[#2A4533] shadow-2xl overflow-hidden flex flex-col animate-[fadeIn_0.25s_ease-out]'}>
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#2A4533] bg-[#14281C] shrink-0">
+        <div className={expanded ? 'flex items-center justify-between gap-2 px-2 bg-[#14281C] shrink-0' : 'flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#2A4533] bg-[#14281C] shrink-0'}>
           <div className="flex items-start gap-3 min-w-0">
             <span className="shrink-0 w-9 h-9 rounded-xl bg-[#B04E2A] text-white grid place-items-center">
               <Gamepad2 className="w-5 h-5" />
@@ -96,11 +130,19 @@ export const GamePopup: React.FC<GamePopupProps> = ({
               <h3 className="text-white font-extrabold text-sm sm:text-lg leading-tight truncate">
                 {title}
               </h3>
-              {subtitle && (
+              {subtitle && !expanded && (
                 <p className="text-[#E8A58B] text-xs font-semibold mt-0.5">{subtitle}</p>
               )}
             </div>
           </div>
+          {fungi && (
+            <button type="button" onClick={toggleScreen}
+              aria-label={expanded ? 'Salir de pantalla completa' : 'Pantalla completa'}
+              title={expanded ? 'Salir de pantalla completa' : 'Pantalla completa'}
+              className="ml-auto grid place-items-center shrink-0 w-11 h-11 rounded-xl bg-white/10 text-white">
+              {expanded ? <Minimize size={21} /> : <Maximize size={21} />}
+            </button>
+          )}
           <button
             onClick={onClose}
             aria-label="Cerrar juego"
