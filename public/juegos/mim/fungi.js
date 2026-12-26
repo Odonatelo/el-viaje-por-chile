@@ -957,7 +957,7 @@
     ovTitle.textContent = '¡Completaste tu Guía Fungi!';
     ovText.innerHTML = 'Descubriste las <b>' + SPECIES.length + ' especies</b> y aprendiste cómo vive el Reino Fungi: descomponedores, micorrizas, parásitos, líquenes y levaduras. Recuerda: no es flora ni fauna, ¡es <b>funga</b>!';
     startBtn.textContent = 'Seguir explorando';
-    overlay.classList.add('show');
+    overlay.classList.add('show','won');
     emit('win', { discovered:discoveredCount(), total:SPECIES.length, knowledge:Math.floor(state.totalKnowledge) });
   }
   startBtn.addEventListener('click', () => {
