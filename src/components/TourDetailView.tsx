@@ -115,8 +115,13 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
   const featuredAudio = tour.id === 'tour-los-muermos-paraiso-perdido';
   const isChiloeFogones = tour.id === 'tour-chiloe-fogones-y-mareas';
   const isValleMaipo = tour.id === 'tour-valle-del-maipo';
-  const vineyard = isValleMaipo ? tour.stops.find(s => s.id === 'stop-maipo-mesa-vendimia')?.game : undefined;
-  const [vineyardOpen, setVineyardOpen] = useState(false);
+  const isMim = tour.id === 'tour-museo-interactivo-mirador';
+  const featuredGame = isMim ? {
+    title: 'Fungi Explorador',
+    subtitle: 'Sala Fungi · Museo Interactivo Mirador',
+    src: '/juegos/mim/juego-hongos-fungi.html?embed=1',
+  } : isValleMaipo ? tour.stops.find(s => s.id === 'stop-maipo-mesa-vendimia')?.game : undefined;
+  const [featuredGameOpen, setFeaturedGameOpen] = useState(false);
   const isMaullin = tour.id === 'tour-maullin-agua-memoria-sabor';
   const offersFeedback = isMaullin || featuredAudio;
   const attractions = (nearbyAttractions as Record<string, NearbyAttraction[]>)[tour.id];
@@ -543,21 +548,21 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
         {/* LEFT COLUMN: INTERACTIVE MAP & AUDIO PREVIEW (7 cols) */}
         <div className="flex flex-col gap-6 lg:col-span-7">
           
-          {vineyard && (
+          {featuredGame && (
             <>
               <section className="rounded-3xl bg-[#14281C] p-5 sm:p-7 text-white shadow-sm">
                 <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FFD47A]">
-                  <Grape className="h-5 w-5" aria-hidden="true" /> Juego interactivo · 2–3 minutos
+                  {isMim ? 'Juego interactivo · Sala Fungi' : (<><Grape className="h-5 w-5" aria-hidden="true" /> Juego interactivo · 2–3 minutos</>)}
                 </p>
-                <h2 className="mt-3 font-serif text-3xl leading-tight">{vineyard.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#F6F1E5]">Elige tu cepa, decide cuándo vendimiar y descubre qué vino creaste y qué viñas visitar.</p>
-                <button type="button" aria-haspopup="dialog" onClick={() => setVineyardOpen(true)}
+                <h2 className="mt-3 font-serif text-3xl leading-tight">{featuredGame.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#F6F1E5]">{isMim ? 'Toca para cosechar hongos, mejora tu cultivo y descubre ocho especies del bosque.' : 'Elige tu cepa, decide cuándo vendimiar y descubre qué vino creaste y qué viñas visitar.'}</p>
+                <button type="button" aria-haspopup="dialog" onClick={() => setFeaturedGameOpen(true)}
                   className="mt-4 flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#FFD47A] px-6 py-3 font-bold text-[#14281C] hover:bg-[#FFE3A8]">
                   <Play className="h-4 w-4 fill-current" aria-hidden="true" /> Jugar ahora
                 </button>
               </section>
-              <GamePopup src={vineyard.src} title={vineyard.title} subtitle={vineyard.subtitle}
-                isOpen={vineyardOpen} onClose={() => setVineyardOpen(false)} />
+              <GamePopup src={featuredGame.src} title={featuredGame.title} subtitle={featuredGame.subtitle}
+                isOpen={featuredGameOpen} onClose={() => setFeaturedGameOpen(false)} />
             </>
           )}
           <div id="mapa-recorrido" className="scroll-mt-28 bg-white rounded-3xl p-4 shadow-sm border border-[#E4D8BF] space-y-3">

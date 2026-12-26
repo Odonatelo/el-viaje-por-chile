@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Fungi Explorador — Sala Fungi MIM</title>
+<!--
+  FUNGI EXPLORADOR — juego educativo estilo idle/clicker inspirado en "Magic Mushrooms"
+  Parada de audioguía para el tour Museo Interactivo Mirador en
+  interpretaciondelpatrimonio.cl, inspirada en la Sala Fungi del MIM
+  (https://site2.mim.cl/salas/fungi/).
+
+  Ilustraciones vectoriales originales en SVG (sin recursos externos, funciona offline).
+  Uso: abrir directo, o embeber con:
+    <iframe src="juego-hongos-fungi.html?embed=1" title="Fungi Explorador - Sala Fungi"></iframe>
+  postMessage: {type:'fungi-game', event:'start'|'discover'|'win', ...}
+-->
+<style>
+  :root{
+    --bg:#13261b; --paper:#fffcf5; --ink:#203024; --muted:#5b6b5c;
+    --moss:#3e844d; --moss2:#2c663b; --gold:#f4c24d; --amber:#e68b27;
+    --cream:#f7f2e4; --line:#e2d6bc; --leaf:#79b95a;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background:
+      radial-gradient(900px 480px at 12% 0%, rgba(95,180,120,.30), transparent 65%),
+      radial-gradient(800px 420px at 88% 0%, rgba(244,194,77,.16), transparent 60%),
+      linear-gradient(180deg,#1d3d2a 0%, #13261b 55%, #0e1c14 100%);
+    color:var(--cream); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    min-height:100vh; overflow-x:hidden;
+  }
+  body.embed .topbar .sub{display:none}
+  body.embed .wrap{padding-top:8px}
+  .topbar{padding:16px 16px 10px; text-align:center; position:relative}
+  .topbar .tag{
+    display:inline-flex; align-items:center; gap:7px; font-size:10px; letter-spacing:1.7px; font-weight:800;
+    color:#e7f5da; background:linear-gradient(135deg,rgba(84,160,92,.55),rgba(45,100,60,.55));
+    border:1px solid rgba(190,235,170,.35); padding:5px 13px; border-radius:99px; text-transform:uppercase;
+    box-shadow:0 3px 14px rgba(0,0,0,.2);
+  }
+  .topbar h1{
+    margin:10px 0 3px; font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(28px,6.2vw,44px); line-height:1.05; color:#fff8df;
+    text-shadow:0 3px 14px rgba(0,0,0,.4), 0 0 30px rgba(244,194,77,.25);
+  }
+  .topbar h1 .hl{color:var(--gold)}
+  .topbar .sub{margin:4px auto 0; max-width:720px; font-size:13.5px; color:#d4e7d2; line-height:1.5}
+  .topbar .sub b{color:#ffe8a3}
+  .audio-bar{display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap}
+  .aud-btn{
+    display:inline-flex; align-items:center; gap:7px; font-family:inherit;
+    background:linear-gradient(135deg,rgba(40,90,55,.8),rgba(28,65,42,.85));
+    color:#eaf7e2; border:1px solid rgba(180,230,160,.35); border-radius:99px;
+    padding:6px 14px; font-size:12px; font-weight:800; cursor:pointer;
+    box-shadow:0 3px 10px rgba(0,0,0,.2); transition:transform .1s,filter .15s;
+  }
+  .aud-btn:hover{filter:brightness(1.12); transform:translateY(-1px)}
+  .aud-btn[aria-pressed="false"]{opacity:.55; filter:grayscale(.5)}
+  .aud-btn .dot{width:7px; height:7px; border-radius:50%; background:#8ce06b; box-shadow:0 0 8px #8ce06b}
+  .aud-btn[aria-pressed="false"] .dot{background:#b9b9a8; box-shadow:none}
+  .wrap{max-width:1060px; margin:0 auto; padding:10px 12px 28px; display:grid; grid-template-columns: 1.05fr .95fr; gap:14px; align-items:start}
+  @media (max-width:900px){ .wrap{grid-template-columns:1fr; } }
+
+  .panel{
+    background:var(--paper); color:var(--ink); border-radius:22px;
+    border:1px solid rgba(255,255,255,.7); box-shadow:0 14px 36px rgba(0,0,0,.28);
+    overflow:hidden; position:relative;
+  }
+  .panel::before{
+    content:""; display:block; height:4px;
+    background:linear-gradient(90deg,#4f9a5b,#a5cc58,#f4c24d,#e68b27);
+  }
+  .panel-h{
+    padding:13px 16px; border-bottom:1px solid var(--line);
+    display:flex; align-items:center; gap:10px;
+    background:linear-gradient(180deg,#fffdf7,#f8f2e4);
+  }
+  .panel-h h2{margin:0; font-size:16.5px; font-family:Georgia,serif; color:#26402b}
+  .panel-h .pill{
+    margin-left:auto; font-size:11px; font-weight:800; background:linear-gradient(135deg,#e9f6df,#d8edcc);
+    color:#2b6539; padding:5px 11px; border-radius:99px; border:1px solid #c7e1b9; white-space:nowrap;
+  }
+  .panel-b{padding:14px 16px}
+
+  /* HUD */
+  .hud{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:12px 14px;
+    background:linear-gradient(180deg,#f2ead7,#eee4cd); border-bottom:1px solid var(--line)}
+  .stat{border-radius:14px; padding:10px 8px; text-align:center; border:1px solid rgba(0,0,0,.06);
+    box-shadow:0 3px 10px rgba(40,60,30,.06), inset 0 1px 0 rgba(255,255,255,.8)}
+  .stat:nth-child(1){background:linear-gradient(160deg,#fff8e2,#fce9b8)}
+  .stat:nth-child(2){background:linear-gradient(160deg,#eaf8ec,#d4efd9)}
+  .stat:nth-child(3){background:linear-gradient(160deg,#eaf4fb,#d5e8f7)}
+  .stat .k{font-size:9.5px; letter-spacing:.9px; text-transform:uppercase; color:#6b6c58; font-weight:800}
+  .stat .v{font-size:23px; font-weight:900; color:#2c663b; margin-top:2px; font-variant-numeric:tabular-nums;
+    text-shadow:0 1px 0 rgba(255,255,255,.9)}
+  .stat:nth-child(1) .v{color:#c47216}
+  .stat:nth-child(3) .v{color:#2b6c96}
+  .stat .v small{font-size:12px; font-weight:800; color:#6a7a66}
+  @media (max-width:420px){ .stat .v{font-size:19px} .hud{gap:6px;padding:10px} }
+
+  /* Cultivation / forest scene */
+  .cultivo{padding:14px 16px 16px; text-align:center}
+  .forest{
+    position:relative; margin:0 auto; width:min(100%,440px); aspect-ratio:1/1;
+    border-radius:22px; overflow:hidden; border:3px solid #cbe0bf;
+    box-shadow:0 12px 26px rgba(20,45,25,.28), inset 0 0 0 2px rgba(255,255,255,.55);
+    cursor:pointer; user-select:none; touch-action:manipulation;
+    background:#8ec3a8;
+  }
+  .forest:active{transform:scale(.992)}
+  .forest > svg.scene{position:absolute; inset:0; width:100%; height:100%; display:block}
+  .hero-layer{
+    position:absolute; left:50%; bottom:8%; width:64%; transform:translateX(-50%);
+    pointer-events:none; filter:drop-shadow(0 8px 10px rgba(20,35,15,.3));
+    transition:transform .12s;
+  }
+  .hero-layer.pop{animation:pop .38s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes pop{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.07) translateY(-5px)}100%{transform:translateX(-50%) scale(1)}}
+  .sprout{position:absolute; transform:translate(-50%,-50%); pointer-events:none;
+    filter:drop-shadow(0 4px 5px rgba(20,35,15,.28)); animation:sproutIn .45s cubic-bezier(.2,1.4,.4,1) forwards}
+  @keyframes sproutIn{from{opacity:0; transform:translate(-50%,-50%) scale(.2)}to{opacity:1; transform:translate(-50%,-50%) scale(1)}}
+  .tap-hint{
+    position:absolute; top:12px; left:50%; transform:translateX(-50%);
+    font-size:12px; font-weight:800; color:#214e34; background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(242,250,235,.9));
+    padding:7px 14px; border-radius:99px; border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 4px 12px rgba(20,50,30,.2); animation:bob 1.8s ease-in-out infinite; pointer-events:none;
+  }
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+  .ground-label{
+    position:absolute; left:50%; bottom:9px; transform:translateX(-50%);
+    font-size:10px; font-weight:800; color:#fff4dc; background:rgba(35,24,12,.48);
+    padding:5px 12px; border-radius:99px; letter-spacing:.4px; white-space:nowrap;
+    backdrop-filter:blur(3px);
+  }
+  .spore{
+    position:absolute; width:7px; height:7px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fffbe0,#f6cb62 60%,rgba(246,203,98,0));
+    box-shadow:0 0 9px 2px rgba(255,231,150,.7); pointer-events:none;
+    animation:drift var(--d,4s) linear infinite;
+  }
+  @keyframes drift{0%{opacity:0; transform:translateY(10px) scale(.6)}20%{opacity:.9}80%{opacity:.7}100%{opacity:0; transform:translateY(-110px) scale(1.3)}}
+  .float{
+    position:absolute; font-weight:900; font-size:21px; color:#fffbe8;
+    text-shadow:0 2px 6px rgba(20,50,20,.7), 0 0 12px rgba(244,194,77,.7);
+    pointer-events:none; animation:rise .95s ease forwards;
+  }
+  @keyframes rise{0%{opacity:1; transform:translate(-50%,0) scale(.9)}25%{transform:translate(-50%,-18px) scale(1.15)}100%{opacity:0; transform:translate(-50%,-68px) scale(1)}}
+
+  .elixir-row{display:flex; align-items:center; gap:10px; margin-top:14px}
+  .elixir-row .lab{font-size:12px; font-weight:800; color:#4c614c; white-space:nowrap}
+  .bar{flex:1; height:17px; background:#e9ddc2; border-radius:99px; overflow:hidden; border:1px solid #d4c39f;
+    box-shadow:inset 0 2px 4px rgba(60,40,10,.15)}
+  .bar > i{display:block; height:100%; width:0%; border-radius:99px;
+    background:linear-gradient(90deg,#66b95b,#b7d64c,#f4c24d,#ee8b3c);
+    box-shadow:0 0 10px rgba(244,194,77,.6); transition:width .2s}
+  .bar-txt{font-size:11px; font-weight:900; color:#7b6a42; min-width:40px; text-align:right}
+  .elixir-note{
+    margin-top:9px; font-size:12.5px; color:#3c4d3c; line-height:1.55; text-align:left;
+    background:linear-gradient(135deg,#f2f8ec,#fdf7e6); border:1px solid #dce7cf;
+    padding:11px 13px; border-radius:13px; box-shadow:inset 3px 0 0 #79b95a;
+  }
+  .elixir-note b{color:#2c663b}
+
+  /* Upgrades */
+  .upgrades{display:grid; gap:10px}
+  .upg{
+    display:flex; gap:12px; align-items:center; width:100%; text-align:left;
+    background:linear-gradient(135deg,#fffdf8,#faf4e6); border:2px solid #e6dac1; border-radius:15px;
+    padding:10px 12px; cursor:pointer; font-family:inherit; color:var(--ink);
+    box-shadow:0 3px 8px rgba(60,50,20,.05); transition:transform .08s,border-color .15s;
+  }
+  .upg:hover:not(:disabled){border-color:#8dc47c; transform:translateY(-1px); box-shadow:0 6px 14px rgba(50,100,50,.12)}
+  .upg:disabled{opacity:.58; cursor:not-allowed; filter:saturate(.45)}
+  .upg .ico{
+    width:48px; height:48px; border-radius:13px; flex:none; overflow:hidden;
+    background:linear-gradient(145deg,#e8f5e4,#d5ebd0); border:1px solid #c8dfbf;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .upg .ico svg{width:44px; height:44px; display:block}
+  .upg .nm{font-weight:800; font-size:14px; color:#2a422c}
+  .upg .desc{font-size:11px; color:#616c5e; line-height:1.35; margin-top:2px}
+  .upg .meta{margin-left:auto; text-align:right; flex:none}
+  .upg .cost{font-weight:900; color:#c47216; font-size:14px; white-space:nowrap}
+  .upg .lvl{font-size:10px; color:#7a7a66; font-weight:700; margin-top:2px}
+  .upg .cost small{font-size:10px; font-weight:700; color:#8a7a58}
+
+  /* Guide */
+  .guide{display:grid; grid-template-columns:repeat(2,1fr); gap:11px}
+  @media (max-width:540px){ .guide{grid-template-columns:1fr} }
+  .card{
+    background:linear-gradient(160deg,#fffdf8,#f8f2e3); border:2px solid #e6dac1; border-radius:16px;
+    padding:10px; cursor:pointer; font-family:inherit; text-align:left; color:var(--ink); width:100%;
+    min-height:124px; position:relative; transition:transform .09s,border-color .15s,box-shadow .15s;
+    box-shadow:0 3px 10px rgba(50,40,20,.05);
+  }
+  .card:hover{border-color:#8dc47c; transform:translateY(-2px); box-shadow:0 8px 18px rgba(40,80,40,.14)}
+  .card.locked{background:linear-gradient(160deg,#f3eee3,#ece5d5); border-style:dashed}
+  .card.found{border-color:#7fb46a; background:linear-gradient(160deg,#f7fcf3,#edf7e7)}
+  .card .top{display:flex; align-items:center; gap:11px}
+  .card .art{
+    width:66px; height:62px; border-radius:12px; flex:none; overflow:hidden;
+    background:var(--tint,linear-gradient(145deg,#e8f2e0,#f8eed6));
+    border:1px solid rgba(0,0,0,.07); display:flex; align-items:center; justify-content:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .card .art svg{width:100%; height:100%; display:block}
+  .card.locked .art svg{filter:grayscale(.85) brightness(.82) contrast(.8); opacity:.6}
+  .card .nm{font-weight:800; font-size:14px; line-height:1.2; color:#263e29}
+  .card .sci{font-size:11px; font-style:italic; color:#657a63; margin-top:3px; line-height:1.25}
+  .card .role{
+    display:inline-block; margin-top:8px; font-size:9px; font-weight:800; letter-spacing:.45px;
+    padding:4px 9px; border-radius:99px; text-transform:uppercase;
+    background:linear-gradient(135deg,#e7f4df,#d8ebd0); color:#2e6a3e; border:1px solid #cbe0c0;
+  }
+  .card.locked .role{background:#ebe4d4; color:#7a7464; border-color:#ddd3bd}
+  .card .status{margin-top:8px; font-size:11px; font-weight:800; color:#b06a1f}
+  .card.found .status{color:#3b7a48}
+  .card .tick{
+    position:absolute; top:9px; right:9px; width:23px; height:23px; border-radius:50%;
+    background:linear-gradient(145deg,#62b263,#3d8a4c); color:#fff; display:none; align-items:center; justify-content:center;
+    font-size:13px; font-weight:900; box-shadow:0 2px 6px rgba(30,90,40,.3);
+  }
+  .card.found .tick{display:flex}
+
+  /* Modal */
+  .modal{
+    position:fixed; inset:0; background:rgba(12,25,15,.65); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; padding:16px; z-index:50;
+  }
+  .modal.show{display:flex}
+  .modal-card{
+    background:#fffcf5; color:var(--ink); max-width:580px; width:100%; border-radius:24px;
+    border:1px solid #e6dcc6; box-shadow:0 24px 70px rgba(0,0,0,.45); overflow:hidden;
+    max-height:calc(100vh - 32px); overflow-y:auto;
+  }
+  .modal-hero{
+    padding:18px 20px; background:var(--tint,linear-gradient(145deg,#e9f5e2,#fbf3df));
+    border-bottom:1px solid #e4dcc8; display:flex; gap:16px; align-items:center;
+  }
+  .modal-hero .big{width:150px; height:128px; flex:none; border-radius:16px; overflow:hidden;
+    background:rgba(255,255,255,.45); border:1px solid rgba(255,255,255,.8);
+    box-shadow:0 6px 16px rgba(30,60,30,.14)}
+  .modal-hero .big svg{width:100%; height:100%; display:block}
+  .modal-hero .nm{font-family:Georgia,serif; font-size:27px; margin:0; line-height:1.1; color:#23402a}
+  .modal-hero .sci{font-style:italic; color:#527052; margin-top:5px; font-size:14px}
+  .modal-hero .role{
+    display:inline-block; margin-top:10px; font-size:10px; font-weight:800; letter-spacing:.6px;
+    padding:5px 11px; border-radius:99px; text-transform:uppercase;
+    background:rgba(255,255,255,.75); color:#2f6a3e; border:1px solid #cfe0c8;
+  }
+  .modal-body{padding:16px 20px 18px}
+  .fact{
+    background:linear-gradient(140deg,#f4f9ef,#fbf8ec); border:1px solid #dfe8d6; border-radius:14px;
+    padding:13px 15px; line-height:1.6; font-size:14px; color:#344333;
+  }
+  .fact b{color:#2c663b}
+  .fact + .fact{margin-top:10px}
+  .fact .ft{font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#6a7a60; display:block; margin-bottom:4px}
+  .modal-actions{display:flex; gap:10px; padding:0 20px 20px; flex-wrap:wrap; align-items:center}
+  .btn{appearance:none; border:none; border-radius:12px; padding:12px 19px; font-weight:800;
+    font-size:14px; cursor:pointer; font-family:inherit}
+  .btn-primary{background:linear-gradient(180deg,#4c9657,#337043); color:#fff; box-shadow:0 4px 12px rgba(45,105,55,.3)}
+  .btn-primary:hover:not(:disabled){filter:brightness(1.06)}
+  .btn-primary:disabled{opacity:.5; cursor:not-allowed}
+  .btn-ghost{background:#efe8d6; color:#4a4a3a}
+  .btn-ghost:hover{background:#e6dcc4}
+  .discover-cost{font-size:12px; color:#6a6a56; margin-left:auto}
+
+  /* Intro / Win overlay */
+  .overlay{
+    position:fixed; inset:0; background:rgba(12,28,17,.76); backdrop-filter:blur(4px);
+    display:none; align-items:center; justify-content:center; padding:16px; z-index:60;
+  }
+  .overlay.show{display:flex}
+  .overlay-card{
+    background:linear-gradient(180deg,#fffdf6,#f7f0df); color:var(--ink); max-width:650px; width:100%;
+    border-radius:26px; border:1px solid #e6dcc6; box-shadow:0 24px 70px rgba(0,0,0,.45);
+    padding:24px 22px; text-align:center; max-height:calc(100vh - 32px); overflow-y:auto;
+  }
+  .overlay-card .art-banner{width:min(100%,320px); height:170px; margin:0 auto; border-radius:18px; overflow:hidden;
+    box-shadow:0 10px 24px rgba(20,50,25,.25); border:2px solid #dce9cf}
+  .overlay-card .art-banner svg{width:100%; height:100%; display:block}
+  .overlay-card h2{font-family:Georgia,serif; font-size:30px; margin:14px 0 8px; color:#23402a}
+  .overlay-card p{margin:0 auto 12px; max-width:500px; line-height:1.6; color:#445244; font-size:15px}
+  .overlay-card .chips{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:14px 0 18px}
+  .chip{background:linear-gradient(135deg,#e9f5e1,#ddedcf); color:#2f5a36;
+    border:1px solid #cbe0c0; padding:6px 12px; border-radius:99px; font-size:12px; font-weight:700}
+  .start-btn{
+    background:linear-gradient(180deg,#54a061,#357544); color:#fff; border:none; border-radius:14px;
+    padding:14px 30px; font-size:17px; font-weight:900; cursor:pointer; font-family:inherit;
+    box-shadow:0 6px 18px rgba(45,105,55,.35);
+  }
+  .start-btn:hover{filter:brightness(1.06)}
+  .foot{
+    max-width:1060px; margin:0 auto; padding:0 16px 22px; text-align:center;
+    font-size:11.5px; color:#bdd4bd; line-height:1.65;
+  }
+  .foot b{color:#f2e6b8}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <span class="tag">🍄 Parada de audioguía · Sala Fungi · MIM</span>
+    <h1>Fungi <span class="hl">Explorador</span></h1>
+    <p class="sub">Cultiva hongos, cosecha conocimiento y completa tu Guía de Campo del Reino Fungi. Descubre por qué los hongos no son plantas ni animales: ¡son <b>funga</b>!</p>
+    <div class="audio-bar">
+      <button class="aud-btn" id="btnMusic" type="button" aria-pressed="true" title="Activar o silenciar la música"><span class="dot"></span> 🎵 Música</button>
+      <button class="aud-btn" id="btnSfx" type="button" aria-pressed="true" title="Activar o silenciar los efectos de sonido"><span class="dot"></span> 🔊 Efectos</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="panel" aria-label="Área de cultivo">
+      <div class="hud">
+        <div class="stat"><div class="k">Conocimiento</div><div class="v" id="kVal">0</div></div>
+        <div class="stat"><div class="k">Conoc. / seg</div><div class="v" id="spsVal">0</div></div>
+        <div class="stat"><div class="k">Guía de campo</div><div class="v" id="guideVal">0<small>/8</small></div></div>
+      </div>
+      <div class="cultivo">
+        <div class="forest" id="forest" role="button" tabindex="0" aria-label="Toca el bosque para cultivar hongos y obtener conocimiento">
+          <div class="tap-hint" id="tapHint">👆 Toca el bosque para cultivar</div>
+          <div id="sceneHost" style="position:absolute;inset:0"></div>
+          <div class="hero-layer" id="heroLayer"></div>
+          <div class="ground-label">Suelo vivo del bosque · micelio bajo tus pies</div>
+        </div>
+
+        <div class="elixir-row">
+          <span class="lab">🧪 Elixir del bosque</span>
+          <div class="bar" aria-label="Progreso de elixir"><i id="elixirBar"></i></div>
+          <span class="bar-txt" id="elixirTxt">0%</span>
+        </div>
+        <div class="elixir-note" id="elixirNote">
+          <b>¿Sabías que?</b> Los hongos forman su propio reino: el <b>Reino Fungi</b>. No son plantas (no hacen fotosíntesis) ni animales. ¡Por eso hoy hablamos de flora, fauna y <b>funga</b>!
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Mejoras">
+      <div class="panel-h">
+        <h2>🔬 Laboratorio del micólogo</h2>
+        <span class="pill" id="tapPowerPill">+1 por toque</span>
+      </div>
+      <div class="panel-b"><div class="upgrades" id="upgrades"></div></div>
+    </section>
+
+    <section class="panel" style="grid-column:1/-1" aria-label="Guía de campo">
+      <div class="panel-h">
+        <h2>📖 Guía de Campo: Reino Fungi</h2>
+        <span class="pill" id="guidePill">0 / 8 descubiertos</span>
+      </div>
+      <div class="panel-b">
+        <p style="margin:0 0 12px; font-size:13px; color:var(--muted); line-height:1.55">
+          Reúne <b>conocimiento</b> para descubrir especies reales. Cada ficha revela cómo vive el hongo, su rol en el ecosistema y su relación con las personas. Esta parada complementa la <b>Sala Fungi</b> del Museo Interactivo Mirador.
+        </p>
+        <div class="guide" id="guide"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot">
+    Inspirado en <b>Sala Fungi</b> del MIM (Museo Interactivo Mirador) · Parada educativa para la audioguía de
+    <b>interpretaciondelpatrimonio.cl</b><br>
+    Mecánica estilo idle/clicker inspirada en "Magic Mushrooms", con ilustraciones originales y enfoque científico-patrimonial.
+  </div>
+
+  <!-- Species modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <div class="modal-hero" id="modalHero">
+        <div class="big" id="modalArt"></div>
+        <div>
+          <h3 class="nm" id="modalName">Nombre</h3>
+          <div class="sci" id="modalSci">Nombre científico</div>
+          <span class="role" id="modalRole">Rol</span>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="fact"><span class="ft">¿Cómo vive?</span><div id="modalLife"></div></div>
+        <div class="fact"><span class="ft">Dato que sorprende</span><div id="modalFact"></div></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modalDiscover">Descubrir especie</button>
+        <button class="btn btn-ghost" id="modalClose">Cerrar</button>
+        <span class="discover-cost" id="modalCost"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intro / Win overlay -->
+  <div class="overlay show" id="overlay">
+    <div class="overlay-card">
+      <div class="art-banner" id="ovBanner"></div>
+      <h2 id="ovTitle">Conviértete en micólogo explorador</h2>
+      <p id="ovText">En el bosque de la <b>Sala Fungi</b> del MIM hay un mundo oculto. Los hongos descomponen, alimentan, conectan árboles y también son parte de la cultura. Tu misión: cultivar, aprender y completar la Guía de Campo.</p>
+      <div class="chips">
+        <span class="chip">👆 Toca para cosechar</span>
+        <span class="chip">⬆️ Compra mejoras</span>
+        <span class="chip">📖 Descubre 8 especies</span>
+      </div>
+      <button class="start-btn" id="startBtn">¡Entrar al bosque!</button>
+      <p style="margin-top:14px;font-size:12px;color:#6a7a66">Consejo: también ganas conocimiento automáticamente con tus mejoras.</p>
+    </div>
+  </div>
+
+<script src="/juegos/mim/fungi.js"></script>
+</body>
+</html>
