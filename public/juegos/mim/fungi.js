@@ -1106,6 +1106,25 @@
     btnSfx.innerHTML = `<span class="dot"></span> ${on ? '🔊' : '🔕'} Efectos`;
   });
 
+  const advice = {
+    field: '¿Prefieres desplegar una lámina para comparar o llevar un libro pequeño en el bolsillo?',
+    region: 'Elige según el lugar que vas a recorrer: zona central, sur de Chile o región austral.',
+    study: 'Explora la diversidad de hongos de Chile con los dos volúmenes de la guía de campo.',
+    all: 'Abre cada guía en Tienda El Viaje para consultar su precio y disponibilidad.'
+  };
+  function filterBooks(kind){
+    document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));
+    document.querySelectorAll('.books a').forEach(a=>a.hidden=kind!=='all' && a.dataset.kind!==kind);
+    $('advice').textContent=advice[kind];
+  }
+  document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>filterBooks(b.dataset.kind));
+  filterBooks('field');
+  $('chooseAfterWin').onclick=()=>{
+    overlay.classList.remove('show');
+    document.querySelector('#filters [aria-pressed=true]').focus({preventScroll:true});
+    document.querySelector('.shop').scrollIntoView();
+  };
+
   // ---------- Init ----------
   renderUpgrades();
   renderGuide();

@@ -328,6 +328,14 @@
   .books img{width:100%;height:130px;object-fit:contain;display:block;margin-bottom:7px}
   .books a:hover{text-decoration:underline}
   .catalog{display:inline-block;padding:12px;margin-top:12px;color:#215333;font-weight:bold}
+  #filters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  #filters button,.catalog{font:inherit;font-size:13px;font-weight:750;cursor:pointer;background:#fff;border:1px solid #aac4ab;border-radius:17px;color:#17452b;padding:9px 12px;min-height:44px}
+  #filters [aria-pressed=true]{background:#16482e;color:white}
+  #advice{font-size:14px;line-height:1.4;margin:12px auto;max-width:480px}
+  .books{grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));max-width:720px;margin:auto}
+  .books a:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:5px}
+  .books span{font-weight:500;color:#566754}
+  .books b{margin-top:auto;color:#15603d;text-decoration:underline;padding:6px}
   #overlay:not(.won) .catalog{display:none}
 </style>
 </head>
@@ -394,17 +402,25 @@
         <div class="guide" id="guide"></div>
       </div>
     </section>
-    <aside class="panel shop" aria-label="Publicidad de Tienda El Viaje">
-      <small>PUBLICIDAD · TIENDA EL VIAJE</small>
-      <h2>Guías de hongos para tu próxima salida</h2>
-      <div class="books"><a href="https://www.tiendaelviaje.cl/pantonera-hongos-de-chile" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/81812254/resize/480/480?1790777291" alt="">Pantonera Hongos de Chile</a>
-<a href="https://www.tiendaelviaje.cl/hongos-de-chile-guia-desplegable" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/81812260/resize/480/480?1790777291" alt="">Hongos de Chile – Guía desplegable</a>
-<a href="https://www.tiendaelviaje.cl/hongos-en-chile-pequena-guia-de-campo" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/63623020/resize/480/480?1747774243" alt="">Hongos en Chile – Pequeña guía de campo - Robert Muñoz</a>
-<a href="https://www.tiendaelviaje.cl/guia-de-campo-hongos-de-chile-vol-2-giuliana-furci" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/64273688/resize/480/480?1749157898" alt="">Guía de Campo: Hongos de Chile Vol. 2 – Giuliana Furci</a>
-<a href="https://www.tiendaelviaje.cl/funga-austral-guia-de-reconocimiento-de-hongos-de-argentina-y-chile" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/63628301/resize/480/480?1747786470" alt="">Funga Austral -  Guía de Reconocimiento de Hongos de Argentina Y Chile</a>
-<a href="https://www.tiendaelviaje.cl/funga-del-sur-de-brandon-acevedo" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/63617341/resize/480/480?1749750710" alt="">Funga del Sur - Guía de Reconocimiento de Hongos de Chile - Brandon Acevedo</a>
-<a href="https://www.tiendaelviaje.cl/hongos-de-chile-i-hongos-de-chile-i-guia-esencial-de-la-diversidad-micologica-chilena" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/63445286/resize/480/480?1747240522" alt="">Hongos de Chile I - Guía de Campo de la Diversidad Micológica Chilena de Fundación Fungi</a>
-<a href="https://www.tiendaelviaje.cl/funga-central-guia-desplegable" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/81812257/resize/480/480?1790777291" alt="">Funga Central – Guía desplegable</a></div><a class="catalog" href="https://www.tiendaelviaje.cl/search?q=hongos" target="_blank" rel="noopener noreferrer sponsored">Ver guías en Tienda El Viaje ↗</a></aside>
+    <aside class="panel shop" aria-labelledby="chooseGuide">
+      <small>TIENDA EL VIAJE</small>
+      <h2 id="chooseGuide">¿Qué guía llevarías al bosque?</h2>
+      <div id="filters" role="group" aria-label="Filtrar guías">
+        <button data-kind="field" aria-pressed="true">Para salir a terreno</button>
+        <button data-kind="region" aria-pressed="false">Por zona</button>
+        <button data-kind="study" aria-pressed="false">Para profundizar</button>
+        <button data-kind="all" aria-pressed="false">Todas (8)</button>
+      </div>
+      <p id="advice" role="status"></p>
+      <div class="books"><a data-kind="field" href="https://www.tiendaelviaje.cl/hongos-de-chile-guia-desplegable" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/81812260/resize/480/480?1790777291" alt="">Hongos de Chile<span>Guía desplegable</span><b>Ver precio ↗</b></a>
+<a data-kind="field" href="https://www.tiendaelviaje.cl/hongos-en-chile-pequena-guia-de-campo" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/63623020/resize/480/480?1747774243" alt="">Hongos en Chile<span>Guía de bolsillo · R. Muñoz</span><b>Ver precio ↗</b></a>
+<a data-kind="field" href="https://www.tiendaelviaje.cl/pantonera-hongos-de-chile" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/81812254/resize/480/480?1790777291" alt="">Pantonera Hongos de Chile<span>Para comparar en terreno</span><b>Ver precio ↗</b></a>
+<a data-kind="region" href="https://www.tiendaelviaje.cl/funga-central-guia-desplegable" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/81812257/resize/480/480?1790777291" alt="">Funga Central<span>Guía desplegable</span><b>Ver precio ↗</b></a>
+<a data-kind="region" href="https://www.tiendaelviaje.cl/funga-del-sur-de-brandon-acevedo" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/63617341/resize/480/480?1749750710" alt="">Funga del Sur<span>Guía de B. Acevedo</span><b>Ver precio ↗</b></a>
+<a data-kind="region" href="https://www.tiendaelviaje.cl/funga-austral-guia-de-reconocimiento-de-hongos-de-argentina-y-chile" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/63628301/resize/480/480?1747786470" alt="">Funga Austral<span>Argentina y Chile</span><b>Ver precio ↗</b></a>
+<a data-kind="study" href="https://www.tiendaelviaje.cl/hongos-de-chile-i-hongos-de-chile-i-guia-esencial-de-la-diversidad-micologica-chilena" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/63445286/resize/480/480?1747240522" alt="">Hongos de Chile I<span>Fundación Fungi</span><b>Ver precio ↗</b></a>
+<a data-kind="study" href="https://www.tiendaelviaje.cl/guia-de-campo-hongos-de-chile-vol-2-giuliana-furci" target="_blank" rel="noopener noreferrer sponsored"><img loading="lazy" src="https://cdnx.jumpseller.com/el-viaje/image/64273688/resize/480/480?1749157898" alt="">Hongos de Chile II<span>Guía de campo · G. Furci</span><b>Ver precio ↗</b></a>
+</div><a class="catalog" href="https://www.tiendaelviaje.cl/search?q=hongos" target="_blank" rel="noopener noreferrer sponsored">Explorar el catálogo de Tienda El Viaje ↗</a></aside>
   </div>
 
   <div class="foot">
@@ -447,7 +463,7 @@
         <span class="chip">⬆️ Resuelve pistas</span>
         <span class="chip">📖 Descubre 8 especies</span>
       </div>
-      <button class="start-btn" id="startBtn">¡Entrar al bosque!</button><div><a class="catalog" href="https://www.tiendaelviaje.cl/search?q=hongos" target="_blank" rel="noopener noreferrer sponsored">Ver guías en Tienda El Viaje ↗</a></div>
+      <button class="start-btn" id="startBtn">¡Entrar al bosque!</button><div><button class="catalog" id="chooseAfterWin">Elegir una guía para mi próxima salida</button></div>
       <p style="margin-top:14px;font-size:12px;color:#6a7a66">Consejo: también ganas conocimiento automáticamente con tus mejoras.</p>
     </div>
   </div>
