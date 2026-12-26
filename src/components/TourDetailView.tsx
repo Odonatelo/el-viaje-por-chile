@@ -628,6 +628,30 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
             )}
           </div>
 
+          {isValleMaipo && (
+            <aside aria-labelledby="guia-maipo" className="rounded-3xl border border-[#E4D8BF] bg-[#FFF9ED] p-5 shadow-sm">
+              <a href="https://www.tiendaelviaje.cl/guia-desplegable-valle-del-maipo-terroir-de-chile"
+                target="_blank" rel="noopener noreferrer sponsored"
+                className="group flex flex-col items-center gap-4 rounded-xl sm:flex-row sm:gap-6 focus-visible:outline-2 focus-visible:outline-offset-4">
+                <img src="https://cdnx.jumpseller.com/el-viaje/image/86676890/thumb/960/960?1798316377"
+                  alt="Guía desplegable Valle del Maipo — Terroir de Chile" loading="lazy"
+                  width="320" height="320" className="w-44 sm:w-2/5 shrink-0 aspect-square rounded-2xl object-contain" />
+                <div>
+                  <p className="text-xs font-bold tracking-wider uppercase text-[#84344B]">Tienda El Viaje · Guía desplegable</p>
+                  <h2 id="guia-maipo" className="mt-2 font-serif text-3xl leading-tight text-[#14281C]">¿Qué viña visitarás primero?</h2>
+                  <p className="mt-3 text-sm leading-relaxed text-[#364739]">
+                    Elige entre <strong>25 viñas abiertas al público</strong> y sus experiencias enológicas.
+                    Con el mapa de <em>Valle del Maipo — Terroir de Chile</em>, arma tu ruta por Maipo Costa, Medio y Alto.
+                    Compara cepas y descubre qué platos acompañan mejor a cada vino.
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#732940] px-4 py-3 text-sm font-bold text-white group-hover:bg-[#542033]">
+                    Ver guía y precio <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </a>
+            </aside>
+          )}
+
           {/* Quick Active Stop Player Card */}
           {activeStop && (!featuredAudio || !selectedStopModal) && (
             <div
