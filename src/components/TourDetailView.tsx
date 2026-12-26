@@ -555,7 +555,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
                   {isMim ? 'Juego interactivo · Sala Fungi' : (<><Grape className="h-5 w-5" aria-hidden="true" /> Juego interactivo · 2–3 minutos</>)}
                 </p>
                 <h2 className="mt-3 font-serif text-3xl leading-tight">{featuredGame.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#F6F1E5]">{isMim ? 'Toca para cosechar hongos, mejora tu cultivo y descubre ocho especies del bosque.' : 'Elige tu cepa, decide cuándo vendimiar y descubre qué vino creaste y qué viñas visitar.'}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#F6F1E5]">{isMim ? 'Atrapa las esporas en el orden indicado y resuelve las pistas para completar tu guía de ocho hongos.' : 'Elige tu cepa, decide cuándo vendimiar y descubre qué vino creaste y qué viñas visitar.'}</p>
                 <button type="button" aria-haspopup="dialog" onClick={() => setFeaturedGameOpen(true)}
                   className="mt-4 flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#FFD47A] px-6 py-3 font-bold text-[#14281C] hover:bg-[#FFE3A8]">
                   <Play className="h-4 w-4 fill-current" aria-hidden="true" /> Jugar ahora
