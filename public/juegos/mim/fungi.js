@@ -673,10 +673,10 @@
   ];
 
   const UPGRADES = [
-    { id:'sustrato',  name:'Sustrato nutritivo', desc:'Mejoras el suelo: +1 conocimiento por toque.', base:25,  growth:1.45, type:'tap', value:1 },
+    { id:'sustrato',  name:'Sustrato nutritivo', desc:'Mejoras el suelo: +5 de conocimiento por acierto.', base:25,  growth:1.45, type:'tap', value:1 },
     { id:'humedad',   name:'Riego y humedad',    desc:'El micelio trabaja solo: +1 conocimiento por segundo.', base:50,  growth:1.5,  type:'sps', value:1 },
     { id:'micelio',   name:'Red de micelio',     desc:'Una red subterránea potente: +5 por segundo.', base:220, growth:1.55, type:'sps', value:5 },
-    { id:'laboratorio',name:'Laboratorio Fungi', desc:'Estudias mejor: +4 conocimiento por toque.', base:450, growth:1.6,  type:'tap', value:4 }
+    { id:'laboratorio',name:'Laboratorio Fungi', desc:'Estudias mejor: +20 de conocimiento por acierto.', base:450, growth:1.6,  type:'tap', value:4 }
   ];
 
   const TIPS = [
@@ -705,7 +705,7 @@
   const kVal=$('kVal'), spsVal=$('spsVal'), guideVal=$('guideVal'), guidePill=$('guidePill'),
         tapPowerPill=$('tapPowerPill'), elixirBar=$('elixirBar'), elixirTxt=$('elixirTxt'),
         elixirNote=$('elixirNote'), forest=$('forest'), heroLayer=$('heroLayer'),
-        tapHint=$('tapHint'), upgradesEl=$('upgrades'), guideEl=$('guide');
+        upgradesEl=$('upgrades'), guideEl=$('guide');
 
   // ---------- Scene setup ----------
   $('sceneHost').innerHTML = SCENE();
@@ -847,6 +847,11 @@
     const sp = SPECIES.find(s => s.id === modalSpeciesId);
     if (!sp || state.discovered[sp.id] || state.knowledge < sp.cost) { syncModal(); return; }
     state.knowledge -= sp.cost;
+    recordSpecies(sp);
+    newRound();
+  });
+
+  function recordSpecies(sp){
     state.discovered[sp.id] = true;
     syncHUD();
     renderGuide();
@@ -857,9 +862,10 @@
     burstCelebration();
     if (discoveredCount() >= SPECIES.length && !state.won){
       state.won = true;
-      setTimeout(showWin, 650);
+      closeModal();
+      showWin();
     }
-  });
+  }
 
   // ---------- Game actions ----------
   function addKnowledge(amount){
@@ -900,20 +906,6 @@
     forest.appendChild(el);
   }
 
-  function harvest(clientX, clientY){
-    if (!state.started) return;
-    const rect = forest.getBoundingClientRect();
-    const x = clientX != null ? clientX - rect.left : rect.width/2;
-    const y = clientY != null ? clientY - rect.top : rect.height/2;
-    addKnowledge(state.tapPower);
-    Audio.tap();
-    spawnFloat(x, y, '+' + fmt(state.tapPower));
-    if (Math.random() < .3) spawnSprout(18 + Math.random()*64, 58 + Math.random()*26);
-    pulseHero();
-    if (tapHint) tapHint.style.display = 'none';
-    maybeRotateTip();
-  }
-
   function burstCelebration(){
     const rect = forest.getBoundingClientRect();
     for (let i=0;i<9;i++){
@@ -934,7 +926,7 @@
     spsVal.textContent = fmt(state.sps);
     guideVal.innerHTML = discoveredCount() + '<small>/' + SPECIES.length + '</small>';
     guidePill.textContent = discoveredCount() + ' / ' + SPECIES.length + ' descubiertos';
-    tapPowerPill.textContent = '+' + fmt(state.tapPower) + ' por toque';
+    tapPowerPill.textContent = '+' + fmt(5*state.tapPower) + ' por acierto';
     const pct = Math.min(100, Math.floor(state.elixir));
     elixirBar.style.width = pct + '%';
     elixirTxt.textContent = pct + '%';
@@ -956,6 +948,7 @@
   function startGame(){
     overlay.classList.remove('show');
     Audio.unlock();
+    newRound();
     Audio.setActive(true);
     if (!state.started){ state.started = true; emit('start', {}); }
   }
@@ -972,11 +965,133 @@
     else startGame();
   });
 
-  // ---------- Input ----------
-  forest.addEventListener('pointerdown', e => { e.preventDefault(); harvest(e.clientX, e.clientY); });
-  forest.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); harvest(null, null); }
+  const clues = {
+    dihuene:'Soy una bolita anaranjada. Crezco en ramas de árboles nativos y mi recolección es una tradición mapuche.',
+    gargal:'Parezco un ramo de abanicos claros en la base de ñirres y lengas viejas.',
+    oreja:'Soy una repisa dura sobre un tronco. Al descomponer madera devuelvo nutrientes al suelo.',
+    changle:'Parezco un coral ramificado, pero vivo en el suelo e intercambio nutrientes con raíces.',
+    ostra:'Crezco en racimos sobre madera. Mi sombrero parece una concha y tengo láminas por debajo.',
+    amanita:'Tengo sombrero rojo con manchas blancas. Me asocio con raíces y soy tóxica.',
+    liquen:'Parezco una costra sobre roca. Soy una alianza entre un hongo y un organismo que hace fotosíntesis.',
+    levadura:'Soy microscópica. Al fermentar azúcares produzco el gas que hace subir la masa del pan.'
+  };
+  const targets=$('targets'), quiz=$('quiz'), steady=$('steady'), signal=$('signal');
+  let sequence=[], step=0, reverse=false, streak=0, roundSpecies;
+  function shuffle(items){
+    const list=items.slice();
+    for(let i=list.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [list[i],list[j]]=[list[j],list[i]];
+    }
+    return list;
+  }
+  function setStill(still){
+    forest.classList.toggle('still',still);
+    steady.textContent=still?'Mover esporas':'Fijar esporas';
+    steady.setAttribute('aria-pressed',String(still));
+  }
+  setStill(matchMedia('(prefers-reduced-motion: reduce)').matches);
+  steady.onclick=()=>setStill(!forest.classList.contains('still'));
+  function newRound(){
+    const n=discoveredCount();
+    step=0;
+    reverse=n%2===1;
+    roundSpecies=SPECIES.find(sp=>!state.discovered[sp.id]) || shuffle(SPECIES)[0];
+    sequence=shuffle([1,2,3]);
+    while(sequence.length<3+Math.min(2,Math.floor(n/3))){
+      sequence.push(shuffle([1,2,3].filter(x=>x!==sequence.at(-1)))[0]);
+    }
+    $('rule').textContent=reverse?'Lee al revés ←':'Sigue el orden →';
+    $('pattern').innerHTML=sequence.map(x=>'<span>'+x+'</span>').join('');
+    signal.textContent='Toca las esporas o usa las teclas 1, 2 y 3.';
+    quiz.hidden=true;
+    quiz.replaceChildren();
+    steady.hidden=false;
+    targets.hidden=false;
+    targets.replaceChildren();
+    shuffle([1,2,3]).forEach((value,i)=>{
+      const btn=document.createElement('button');
+      btn.className='orb';
+      btn.textContent=value;
+      btn.setAttribute('aria-label','Espora '+value);
+      btn.style.left=(8+32*i)+'%';
+      btn.style.setProperty('--rest',[30,56,23][i]+'%');
+      btn.style.setProperty('--speed',(2.6-Math.min(n,7)*.18)+'s');
+      btn.style.setProperty('--phase',(-i*1.37)+'s');
+      btn.onclick=()=>hit(value,btn);
+      targets.append(btn);
+    });
+    if(overlay.classList.contains('show')){ startBtn.focus(); return; }
+    targets.firstChild.focus({preventScroll:true});
+    const hud = kVal.closest('.hud');
+    const fits = forest.getBoundingClientRect().bottom - hud.getBoundingClientRect().top < innerHeight - 12;
+    (fits ? hud : $('rule')).scrollIntoView({block:'start'});
+  }
+  function hit(value,btn){
+    if(targets.hidden || !state.started || modal.classList.contains('show') || overlay.classList.contains('show')) return;
+    const index=reverse?sequence.length-1-step:step;
+    if(value!==sequence[index]){
+      streak=0;
+      signal.textContent='Prueba con el '+sequence[index]+'. Conservas tu avance.';
+      return;
+    }
+    step++;
+    streak++;
+    const gain=state.tapPower*5*Math.min(streak,4);
+    addKnowledge(gain);
+    Audio.tap();
+    pulseHero();
+    maybeRotateTip();
+    $('pattern').children[index].className='done';
+    const b=btn.getBoundingClientRect(), r=forest.getBoundingClientRect();
+    spawnFloat(b.left-r.left+b.width/2,b.top-r.top,'+'+gain);
+    signal.textContent='+'+gain+' de conocimiento · Racha de '+streak+' aciertos';
+    if(step===sequence.length) showClue();
+  }
+  forest.addEventListener('click',e=>{
+    if (!targets.hidden && !e.target.closest('.orb') && quiz.hidden){
+      streak=0;
+      signal.textContent='Apunta al centro de la espora. También puedes fijarlas.';
+    }
   });
+  document.addEventListener('keydown',e=>{
+    if(!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && /^[123]$/.test(e.key) && !targets.hidden){
+      [...targets.children].find(b=>b.textContent===e.key)?.click();
+    }
+  });
+  function showClue(){
+    quiz.scrollTop=0;
+    targets.hidden=true;
+    steady.hidden=true;
+    $('rule').textContent='¿Qué hongo soy?';
+    signal.textContent='Elige una ilustración. Puedes volver a intentarlo.';
+    const sp=roundSpecies;
+    quiz.hidden=false;
+    quiz.innerHTML='<b>Pista de campo</b><div>'+clues[sp.id]+'</div><div id="choices"></div><div id="answer" role="status"></div>';
+    const others=shuffle(SPECIES.filter(item=>item!==sp)).slice(0,2);
+    shuffle([...others,sp]).forEach(item=>{
+      const btn=document.createElement('button');
+      btn.innerHTML=ART[item.id]()+item.name;
+      btn.onclick=()=>{
+        if(item!==sp){
+          btn.disabled=true;
+          streak=0;
+          $('answer').textContent=item.name+': '+clues[item.id]+' Intenta otra vez.';
+          return;
+        }
+        if(!state.discovered[sp.id]) recordSpecies(sp);
+        else addKnowledge(50);
+        $('choices').replaceChildren();
+        $('answer').innerHTML='<b>¡Correcto! '+sp.name+'</b><div>'+sp.life+'</div><button id="nextRound">Seguir explorando →</button>';
+        $('nextRound').onclick=newRound;
+        signal.textContent=discoveredCount()+' de 8 hallazgos · Racha: '+streak;
+        if(!overlay.classList.contains('show')) $('nextRound').focus({preventScroll:true});
+        else startBtn.focus();
+      };
+      $('choices').append(btn);
+    });
+    $('choices').firstChild.focus({preventScroll:true});
+  }
 
   // ---------- Audio toggles ----------
   const btnMusic = $('btnMusic'), btnSfx = $('btnSfx');

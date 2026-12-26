@@ -298,6 +298,27 @@
     font-size:11.5px; color:#bdd4bd; line-height:1.65;
   }
   .foot b{color:#f2e6b8}
+
+  .mission{max-width:440px;margin:auto;padding:0 0 10px;font-size:14px}
+  .mission button,#quiz button,.orb{font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation}
+  #steady{float:right;background:#e4f2db;color:#153e2d;border:1px solid #95b298;border-radius:14px;padding:10px}
+  #pattern{display:flex;gap:5px;margin:7px 0;flex-wrap:wrap}
+  #pattern span{background:#213f31;color:white;border-radius:9px;padding:4px 8px;font-weight:bold}
+  #pattern .done{background:#bce4ae;color:#174027}
+  #signal{clear:both;font-size:13px;min-height:18px}
+  .forest{cursor:default}
+  .orb{position:absolute;z-index:12;width:clamp(50px,18%,72px);aspect-ratio:1;top:21%;border:3px solid #fff8cf;border-radius:50%;background:radial-gradient(circle at 36% 24%,#fffde3,#ffd95a 56%,#dc8023);color:#293921;box-shadow:0 0 0 4px #203722aa,0 0 20px #ffe792;font-size:24px;animation:drift var(--speed) ease-in-out infinite alternate;animation-delay:var(--phase)}
+  @keyframes drift{to{top:61%}}
+  .still .orb{animation:none;top:var(--rest)}
+  .orb:focus-visible,#quiz button:focus-visible{outline:4px solid #31eaff;outline-offset:3px}
+  #quiz{position:absolute;inset:0;z-index:15;background:#102d25f5;color:#fffdf0;padding:12px;overflow:auto;text-align:center;font-size:14px;line-height:1.35}
+  #quiz b{color:#ffdb7d}
+  #choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+  #quiz button{border:none;border-radius:14px;background:#fff8e5;color:#173329;padding:7px 3px;font-size:13px;overflow-wrap:anywhere}
+  #quiz svg{display:block;width:100%;max-height:95px}
+  #quiz button:disabled{opacity:.45}
+  #quiz #nextRound{padding:12px 18px;background:#ffdc79;margin-top:10px}
+  @media(max-width:480px){.wrap{padding-inline:4px}.cultivo{padding:8px}#quiz{font-size:13px;padding:9px}}
 </style>
 </head>
 <body>
@@ -319,8 +340,14 @@
         <div class="stat"><div class="k">Guía de campo</div><div class="v" id="guideVal">0<small>/8</small></div></div>
       </div>
       <div class="cultivo">
-        <div class="forest" id="forest" role="button" tabindex="0" aria-label="Toca el bosque para cultivar hongos y obtener conocimiento">
-          <div class="tap-hint" id="tapHint">👆 Toca el bosque para cultivar</div>
+        <div class="mission">
+          <button id="steady" type="button" aria-pressed="false">Fijar esporas</button>
+          <b id="rule"></b><div id="pattern"></div>
+          <div id="signal" role="status"></div>
+        </div>
+        <div class="forest" id="forest" role="group" aria-label="Esporas del bosque">
+          <div id="targets"></div>
+          <div id="quiz" hidden></div>
           <div id="sceneHost" style="position:absolute;inset:0"></div>
           <div class="hero-layer" id="heroLayer"></div>
           <div class="ground-label">Suelo vivo del bosque · micelio bajo tus pies</div>
@@ -393,10 +420,10 @@
     <div class="overlay-card">
       <div class="art-banner" id="ovBanner"></div>
       <h2 id="ovTitle">Conviértete en micólogo explorador</h2>
-      <p id="ovText">En el bosque de la <b>Sala Fungi</b> del MIM hay un mundo oculto. Los hongos descomponen, alimentan, conectan árboles y también son parte de la cultura. Tu misión: cultivar, aprender y completar la Guía de Campo.</p>
+      <p id="ovText">Toca las esporas en el orden indicado o usa las teclas <b>1, 2 y 3</b>. Después, usa las pistas para reconocer cada hongo. Puedes fijar las esporas y volver a intentarlo sin perder tus hallazgos.</p>
       <div class="chips">
-        <span class="chip">👆 Toca para cosechar</span>
-        <span class="chip">⬆️ Compra mejoras</span>
+        <span class="chip">👆 Sigue la secuencia</span>
+        <span class="chip">⬆️ Resuelve pistas</span>
         <span class="chip">📖 Descubre 8 especies</span>
       </div>
       <button class="start-btn" id="startBtn">¡Entrar al bosque!</button>
