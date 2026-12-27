@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Atacama: dos huellas del tiempo — Juego geológico y arqueológico</title>
+<!--
+  ATACAMA: DOS HUELLAS DEL TIEMPO
+  Juego educativo geológico y arqueológico para el tour "San Pedro de Atacama: el valle de la
+  Luna y la cordillera de la Sal" de interpretaciondelpatrimonio.cl.
+  Clasifica 12 evidencias de campo entre GEOLOGÍA (millones de años), ARQUEOLOGÍA (miles de
+  años) y AMBAS (paisaje compartido), y construye un perfil de estratos.
+
+  Archivo único, ilustraciones SVG y audio sintetizado con Web Audio API (funciona offline).
+  Uso: abrir directo, o embeber con:
+    <iframe src="juego-atacama-geologia-arqueologia.html?embed=1" title="Atacama: dos huellas del tiempo"></iframe>
+  postMessage: {type:'atacama-game', event:'start'|'answer'|'win', score, correct, total, streak}
+-->
+<style>
+  :root{
+    --sand:#f6ebd7; --sand2:#ecd9b8; --paper:#fffcf5; --ink:#2d251d; --muted:#6f6151;
+    --clay:#b4552e; --clay2:#8f3f21; --salt:#2f8a9c; --salt2:#1f6678;
+    --gold:#e8ad3c; --night:#1e2a3c; --line:#e2d2b6; --ok:#39804c; --bad:#b24136;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 420px at 15% 0%, rgba(232,173,60,.22), transparent 62%),
+      radial-gradient(700px 420px at 90% 0%, rgba(47,138,156,.20), transparent 60%),
+      linear-gradient(180deg,#283646 0%, #1c2530 55%, #141c24 100%);
+    color:var(--sand); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    min-height:100vh; overflow-x:hidden;
+  }
+  body.embed .topbar .sub{display:none}
+  body.embed .wrap{padding-top:8px}
+  .topbar{padding:14px 16px 8px; text-align:center}
+  .topbar .tag{
+    display:inline-flex; align-items:center; gap:7px; font-size:10px; letter-spacing:1.6px; font-weight:800;
+    color:#ffe9bd; background:linear-gradient(135deg,rgba(180,85,46,.6),rgba(120,50,25,.6));
+    border:1px solid rgba(255,220,160,.35); padding:5px 13px; border-radius:99px; text-transform:uppercase;
+  }
+  .topbar h1{margin:9px 0 2px; font-family:Georgia,serif; font-size:clamp(27px,6vw,44px); color:#fff6e2; line-height:1.05;
+    text-shadow:0 3px 14px rgba(0,0,0,.35)}
+  .topbar h1 .hl{color:var(--gold)}
+  .topbar .sub{margin:4px auto 0; max-width:720px; font-size:13.5px; color:#e4d9c6; line-height:1.5}
+  .topbar .sub b{color:#ffe2a6}
+  .audio-bar{display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap}
+  .aud-btn{display:inline-flex; align-items:center; gap:7px; font-family:inherit;
+    background:linear-gradient(135deg,rgba(70,90,105,.85),rgba(40,55,70,.9));
+    color:#f4ead8; border:1px solid rgba(230,205,160,.3); border-radius:99px;
+    padding:6px 14px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:0 3px 10px rgba(0,0,0,.2)}
+  .aud-btn:hover{filter:brightness(1.12)}
+  .aud-btn[aria-pressed="false"]{opacity:.55; filter:grayscale(.5)}
+  .aud-btn .dot{width:7px;height:7px;border-radius:50%;background:#f4c96a;box-shadow:0 0 8px #f4c96a}
+  .aud-btn[aria-pressed="false"] .dot{background:#aaa;box-shadow:none}
+
+  .banner{width:min(100%,1060px); margin:10px auto 0; padding:0 12px}
+  .banner-box{border-radius:20px; overflow:hidden; border:2px solid rgba(255,225,175,.3);
+    box-shadow:0 12px 28px rgba(0,0,0,.3)}
+  .banner-box svg{width:100%; height:clamp(130px,22vw,210px); display:block}
+
+  .wrap{max-width:1060px; margin:0 auto; padding:12px 12px 28px; display:grid;
+    grid-template-columns:1.25fr .75fr; gap:14px; align-items:start}
+  @media (max-width:880px){ .wrap{grid-template-columns:1fr} }
+  .panel{background:var(--paper); color:var(--ink); border-radius:22px; border:1px solid rgba(255,255,255,.7);
+    box-shadow:0 14px 36px rgba(0,0,0,.28); overflow:hidden}
+  .panel::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#2f8a9c,#e8ad3c,#b4552e)}
+  .panel-h{padding:13px 16px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px;
+    background:linear-gradient(180deg,#fffdf8,#f8f0e1)}
+  .panel-h h2{margin:0; font-size:16.5px; font-family:Georgia,serif; color:#463422}
+  .panel-h .pill{margin-left:auto; font-size:11px; font-weight:800; padding:5px 11px; border-radius:99px;
+    background:linear-gradient(135deg,#f8e9c6,#f0d6a5); color:#8b521a; border:1px solid #e4c492; white-space:nowrap}
+  .panel-b{padding:16px}
+
+  /* HUD */
+  .hud{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:12px 14px;
+    background:linear-gradient(180deg,#f2e6d0,#eee0c4); border-bottom:1px solid var(--line)}
+  .stat{border-radius:14px; padding:10px 8px; text-align:center; border:1px solid rgba(0,0,0,.05);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+  .stat:nth-child(1){background:linear-gradient(160deg,#fff7e2,#fce8b8)}
+  .stat:nth-child(2){background:linear-gradient(160deg,#e5f4f6,#cfe8ec)}
+  .stat:nth-child(3){background:linear-gradient(160deg,#faeae0,#f2d3c2)}
+  .stat .k{font-size:9.5px; letter-spacing:.8px; text-transform:uppercase; color:#6f6250; font-weight:800}
+  .stat .v{font-size:23px; font-weight:900; color:#b4552e; margin-top:2px; font-variant-numeric:tabular-nums}
+  .stat:nth-child(2) .v{color:#1f6678}
+  .stat:nth-child(3) .v{color:#8f3f21}
+
+  /* Progress */
+  .progress-row{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+  .progress-row .lbl{font-size:12px; font-weight:800; color:#6b5d4b; white-space:nowrap}
+  .pbar{flex:1; height:10px; background:#ece0c8; border-radius:99px; overflow:hidden; border:1px solid #dccaaa}
+  .pbar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#2f8a9c,#e8ad3c,#b4552e); transition:width .3s}
+  .progress-row .num{font-size:12px; font-weight:900; color:#8b521a}
+
+  /* Evidence card */
+  .evidence{
+    border:2px solid var(--line); border-radius:18px; overflow:hidden;
+    background:linear-gradient(160deg,#fffdf8,#f9f1e2); box-shadow:0 5px 16px rgba(60,40,15,.07)
+  }
+  .ev-art{height:190px; position:relative; background:var(--tint,linear-gradient(145deg,#efe6d2,#f8edd6)); border-bottom:1px solid var(--line)}
+  .ev-art svg{width:100%; height:100%; display:block}
+  .ev-art .stop-tag{
+    position:absolute; left:12px; top:12px; font-size:10px; font-weight:800; letter-spacing:.4px;
+    background:rgba(255,252,245,.9); color:#5a4632; border:1px solid rgba(0,0,0,.08);
+    padding:5px 10px; border-radius:99px; backdrop-filter:blur(3px)
+  }
+  .ev-body{padding:15px 16px 16px}
+  .ev-kicker{font-size:10px; letter-spacing:1.2px; text-transform:uppercase; font-weight:800; color:#b4552e}
+  .ev-title{font-family:Georgia,serif; font-size:clamp(20px,4vw,26px); margin:4px 0 6px; color:#33271d; line-height:1.15}
+  .ev-clue{font-size:14px; line-height:1.6; color:#4d4235; margin:0 0 12px}
+  .hint-box{display:none; background:linear-gradient(135deg,#e9f4f6,#f7f3e6); border:1px solid #cbe0e3;
+    border-radius:12px; padding:10px 13px; font-size:13px; line-height:1.5; color:#2f5560; margin-bottom:12px}
+  .hint-box.show{display:block}
+  .hint-box b{color:#1f6678}
+  .hint-btn{background:none; border:1px dashed #c9b592; color:#8b6a3c; border-radius:99px;
+    padding:5px 12px; font-size:11.5px; font-weight:800; cursor:pointer; font-family:inherit; margin-bottom:12px}
+  .hint-btn:hover{background:#faf1dc}
+  .hint-btn:disabled{opacity:.5; cursor:default}
+
+  .choices{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
+  @media (max-width:560px){ .choices{grid-template-columns:1fr} }
+  .choice{
+    display:flex; flex-direction:column; gap:3px; text-align:left; padding:12px 12px;
+    border-radius:14px; border:2px solid var(--line); background:#fffdf8; cursor:pointer;
+    font-family:inherit; color:var(--ink); box-shadow:0 3px 8px rgba(50,35,10,.05); transition:transform .08s,border-color .15s
+  }
+  .choice:hover:not(:disabled){transform:translateY(-2px)}
+  .choice .ic{font-size:22px; line-height:1}
+  .choice .nm{font-weight:900; font-size:14px}
+  .choice .det{font-size:10.5px; color:#726453; line-height:1.3}
+  .choice.geo{border-color:#b7dce3; background:linear-gradient(160deg,#f2fbfc,#e2f3f5)}
+  .choice.geo:hover:not(:disabled){border-color:#2f8a9c}
+  .choice.arq{border-color:#eac4ae; background:linear-gradient(160deg,#fff8f2,#f9e8dc)}
+  .choice.arq:hover:not(:disabled){border-color:#b4552e}
+  .choice.amb{border-color:#e5d2a0; background:linear-gradient(160deg,#fffcf0,#f8eccb)}
+  .choice.amb:hover:not(:disabled){border-color:#d29a2e}
+  .choice.correct{border-color:#39804c !important; background:linear-gradient(160deg,#ecf9ef,#d7f0dd) !important; box-shadow:0 0 0 3px rgba(57,128,76,.18)}
+  .choice.wrong{border-color:#b24136 !important; background:linear-gradient(160deg,#fdf0ee,#f9dcd8) !important}
+  .choice:disabled{cursor:default; opacity:.72}
+  .choice.selected{opacity:1 !important}
+
+  .feedback{display:none; margin-top:13px; border-radius:14px; padding:13px 15px; font-size:13.5px; line-height:1.55}
+  .feedback.show{display:block}
+  .feedback.ok{background:linear-gradient(135deg,#eaf7ec,#f6fbf2); border:1px solid #c3e1c8; color:#2c5e38}
+  .feedback.no{background:linear-gradient(135deg,#fdf0ec,#faf5ea); border:1px solid #eac9bd; color:#7d3a2c}
+  .feedback .ft{font-weight:900; display:block; margin-bottom:4px; font-size:14px}
+  .feedback .era{display:inline-block; margin-top:8px; font-size:10px; font-weight:800; text-transform:uppercase;
+    letter-spacing:.5px; padding:3px 9px; border-radius:99px; background:rgba(255,255,255,.75); border:1px solid rgba(0,0,0,.08)}
+  .next-btn{margin-top:12px; background:linear-gradient(180deg,#b85d34,#964521); color:#fff; border:none;
+    border-radius:12px; padding:12px 20px; font-size:14px; font-weight:900; cursor:pointer; font-family:inherit;
+    box-shadow:0 4px 12px rgba(140,60,25,.28)}
+  .next-btn:hover{filter:brightness(1.06)}
+
+  /* Stratigraphy panel */
+  .strat-intro{font-size:12.5px; color:var(--muted); line-height:1.55; margin:0 0 12px}
+  .strat-legend{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+  .leg{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; color:#4d4235}
+  .leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .strat-wrap{display:flex; gap:10px; align-items:stretch}
+  .strat-col{width:96px; flex:none; border-radius:14px; overflow:hidden; border:2px solid #dcc9a9;
+    background:linear-gradient(180deg,#f7f0e2,#e9dcc4); min-height:360px; position:relative;
+    display:flex; flex-direction:column-reverse; box-shadow:inset 0 3px 10px rgba(60,40,15,.12)}
+  .strat-layer{height:30px; border-bottom:1px solid rgba(0,0,0,.12); animation:layerIn .35s ease;
+    display:flex; align-items:center; padding-left:7px; font-size:9px; font-weight:900; color:rgba(255,255,255,.9);
+    text-shadow:0 1px 2px rgba(0,0,0,.35)}
+  @keyframes layerIn{from{opacity:0; transform:translateY(-10px)}to{opacity:1; transform:translateY(0)}}
+  .strat-layer.geo{background:linear-gradient(90deg,#d9e8e9,#a8cdd2,#d7e5e4)}
+  .strat-layer.geo.salt{background:linear-gradient(90deg,#f3f2e8,#e2dfd0,#f7f5ec)}
+  .strat-layer.geo.volc{background:linear-gradient(90deg,#b5846b,#9a6b56,#c29378)}
+  .strat-layer.arq{background:linear-gradient(90deg,#c1764b,#a85c37,#cf8a5e)}
+  .strat-layer.amb{background:linear-gradient(90deg,#e8ad3c,#d29329,#f3c562)}
+  .strat-labels{flex:1; display:flex; flex-direction:column-reverse; gap:0; min-height:360px}
+  .strat-lab{height:30px; display:flex; align-items:center; font-size:10.5px; color:#5b4d3d; border-bottom:1px dashed #e6d9c0}
+  .scale-note{margin-top:12px; background:#f4f8f2; border:1px solid #d9e7d4; border-radius:12px; padding:11px 12px;
+    font-size:12px; line-height:1.55; color:#3d5440}
+  .scale-note b{color:#2c663b}
+  .foot{max-width:1060px; margin:0 auto; padding:0 16px 22px; text-align:center; font-size:11.5px; color:#b9c6ce; line-height:1.6}
+  .foot b{color:#f3e2b8}
+
+  /* Overlay */
+  .overlay{position:fixed; inset:0; background:rgba(18,26,36,.78); backdrop-filter:blur(4px);
+    display:none; align-items:center; justify-content:center; padding:16px; z-index:60}
+  .overlay.show{display:flex}
+  .overlay-card{background:linear-gradient(180deg,#fffdf7,#f7eedc); color:var(--ink); max-width:680px; width:100%;
+    border-radius:26px; border:1px solid #e6dcc6; box-shadow:0 24px 70px rgba(0,0,0,.45);
+    padding:24px 22px; text-align:center; max-height:calc(100vh - 32px); overflow-y:auto}
+  .overlay-card .art-banner{width:min(100%,440px); height:165px; margin:0 auto; border-radius:18px; overflow:hidden;
+    box-shadow:0 10px 24px rgba(20,35,45,.28); border:2px solid #e7d8bd}
+  .overlay-card .art-banner svg{width:100%;height:100%;display:block}
+  .overlay-card h2{font-family:Georgia,serif; font-size:clamp(24px,5vw,32px); margin:14px 0 8px; color:#3a2d20}
+  .overlay-card p{margin:0 auto 12px; max-width:560px; line-height:1.6; color:#4d4235; font-size:14.5px}
+  .rule-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:14px 0 18px}
+  @media (max-width:520px){.rule-grid{grid-template-columns:1fr}}
+  .rule{border-radius:14px; padding:11px; text-align:left; font-size:12px; line-height:1.45}
+  .rule b{display:block; font-size:13px; margin-bottom:3px}
+  .rule.geo{background:#e7f4f6; border:1px solid #c2dfe4; color:#235966}
+  .rule.arq{background:#faece2; border:1px solid #eac9b4; color:#8a4224}
+  .rule.amb{background:#fdf4db; border:1px solid #e8d19a; color:#8a6218}
+  .start-btn{background:linear-gradient(180deg,#b85d34,#944321); color:#fff; border:none; border-radius:14px;
+    padding:14px 30px; font-size:17px; font-weight:900; cursor:pointer; font-family:inherit; box-shadow:0 6px 18px rgba(140,60,25,.32)}
+  .start-btn:hover{filter:brightness(1.06)}
+  .result-box{margin:14px auto; max-width:520px; background:#f3f8f1; border:1px solid #d3e4ce;
+    border-radius:14px; padding:12px 15px; font-size:13px; line-height:1.55; text-align:left; color:#38523d}
+  .result-box b{color:#2c663b}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <span class="tag">🏜️ Parada interactiva · San Pedro de Atacama</span>
+    <h1>Atacama: <span class="hl">dos huellas del tiempo</span></h1>
+    <p class="sub">¿Lo hizo la <b>naturaleza</b> o lo hicieron <b>personas</b>? Clasifica 12 evidencias de campo y descubre cómo conviven la <b>geología</b> y la <b>arqueología</b> en el desierto más árido del mundo.</p>
+    <div class="audio-bar">
+      <button class="aud-btn" id="btnMusic" type="button" aria-pressed="true"><span class="dot"></span> 🎵 Música</button>
+      <button class="aud-btn" id="btnSfx" type="button" aria-pressed="true"><span class="dot"></span> 🔊 Efectos</button>
+    </div>
+  </div>
+
+  <div class="banner"><div class="banner-box" id="bannerArt"></div></div>
+
+  <div class="wrap">
+    <section class="panel" aria-label="Evidencia de campo">
+      <div class="hud">
+        <div class="stat"><div class="k">Puntos</div><div class="v" id="scoreVal">0</div></div>
+        <div class="stat"><div class="k">Aciertos</div><div class="v" id="correctVal">0<small>/12</small></div></div>
+        <div class="stat"><div class="k">Racha</div><div class="v" id="streakVal">0</div></div>
+      </div>
+      <div class="panel-b">
+        <div class="progress-row">
+          <span class="lbl">Recorrido</span>
+          <div class="pbar"><i id="pbar"></i></div>
+          <span class="num" id="progressNum">1 / 12</span>
+        </div>
+        <div class="evidence" id="evidenceCard">
+          <div class="ev-art" id="evArt"><span class="stop-tag" id="evStop"></span></div>
+          <div class="ev-body">
+            <div class="ev-kicker" id="evKicker">EVIDENCIA 01 · OBSERVA Y DECIDE</div>
+            <h2 class="ev-title" id="evTitle"></h2>
+            <p class="ev-clue" id="evClue"></p>
+            <button class="hint-btn" id="hintBtn" type="button">🔍 Pedir pista de campo (−3 pts)</button>
+            <div class="hint-box" id="hintBox"></div>
+            <div class="choices" id="choices">
+              <button class="choice geo" data-ans="geo" type="button"><span class="ic">🌊</span><span class="nm">Geología</span><span class="det">Solo naturaleza · millones de años</span></button>
+              <button class="choice arq" data-ans="arq" type="button"><span class="ic">🧱</span><span class="nm">Arqueología</span><span class="det">Huella humana · miles de años</span></button>
+              <button class="choice amb" data-ans="amb" type="button"><span class="ic">🌅</span><span class="nm">Ambas</span><span class="det">Naturaleza + cultura en el paisaje</span></button>
+            </div>
+            <div class="feedback" id="feedback"></div>
+            <button class="next-btn" id="nextBtn" type="button" style="display:none">Siguiente evidencia →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Perfil de estratos">
+      <div class="panel-h"><h2>🧭 Perfil de estratos</h2><span class="pill" id="stratPill">0 capas</span></div>
+      <div class="panel-b">
+        <p class="strat-intro">Cada respuesta correcta agrega una capa a este corte del oasis: abajo, el tiempo profundo de la Tierra; arriba, las huellas recientes de las personas.</p>
+        <div class="strat-legend">
+          <span class="leg"><i style="background:#d9e8e9"></i> Sal / evaporitas</span>
+          <span class="leg"><i style="background:#b5846b"></i> Volcán / roca</span>
+          <span class="leg"><i style="background:#c1764b"></i> Cultura</span>
+          <span class="leg"><i style="background:#e8ad3c"></i> Ambas</span>
+        </div>
+        <div class="strat-wrap">
+          <div class="strat-col" id="stratCol"></div>
+          <div class="strat-labels" id="stratLabels"></div>
+        </div>
+        <div class="scale-note">
+          <b>La clave del desierto:</b> la geología habla en <b>millones de años</b> (sal, viento, volcanes, agua que se retira). La arqueología habla en <b>miles de años</b> (adobe, piedra tallada, petroglifos, caravanas). En San Pedro ambas escalas se leen juntas.
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="foot">
+    Juego educativo para <b>interpretaciondelpatrimonio.cl</b> · Tour <b>San Pedro de Atacama: el valle de la Luna y la cordillera de la Sal</b><br>
+    Ilustraciones y música originales sintetizadas · Sin anuncios ni compras · Funciona offline
+  </div>
+
+  <!-- Overlay intro / finish -->
+  <div class="overlay show" id="overlay">
+    <div class="overlay-card">
+      <div class="art-banner" id="ovBanner"></div>
+      <h2 id="ovTitle">Dos tiempos en un mismo paisaje</h2>
+      <p id="ovText">Antes de jugar, recuerda la regla de interpretación que separa —y conecta— la geología y la arqueología de San Pedro de Atacama:</p>
+      <div class="rule-grid" id="ovRules">
+        <div class="rule geo"><b>🌊 Geología</b>Formas creadas solo por agua, sal, viento y volcanes. Sin manos humanas.</div>
+        <div class="rule arq"><b>🧱 Arqueología</b>Objetos y construcciones hechos o modificados por sociedades humanas.</div>
+        <div class="rule amb"><b>🌅 Ambas</b>Un paisaje que solo se entiende al combinar proceso natural y uso cultural.</div>
+      </div>
+      <div class="result-box" id="ovResult" style="display:none"></div>
+      <button class="start-btn" id="startBtn">¡Comenzar expedición!</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+  const EMBED = new URLSearchParams(location.search).get('embed') === '1';
+  if (EMBED) document.body.classList.add('embed');
+  function emit(event, extra={}){
+    try { window.parent.postMessage({ type:'atacama-game', event, ...extra }, '*'); } catch(e) {}
+  }
+
+  let uid = 0;
+  const svg = (tpl) => tpl.replace(/__P__/g, 'a' + (++uid));
+
+  // ---------- Banner: oasis, Licancabur, salar, flamencos, adobe ----------
+  const BANNER = () => svg(`
+  <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="__P__sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#244969"/><stop offset=".42" stop-color="#6d9ab0"/>
+        <stop offset=".78" stop-color="#f2c484"/><stop offset="1" stop-color="#f6dfb0"/>
+      </linearGradient>
+      <linearGradient id="__P__volc" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5c4b4d"/><stop offset=".5" stop-color="#8a6a5c"/><stop offset="1" stop-color="#b68b6b"/>
+      </linearGradient>
+      <linearGradient id="__P__salar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e8f0e8"/><stop offset=".5" stop-color="#a5d2d4"/><stop offset="1" stop-color="#6ba6b0"/>
+      </linearGradient>
+      <radialGradient id="__P__sun" cx=".78" cy=".28" r=".35">
+        <stop offset="0" stop-color="#fff5cf" stop-opacity=".95"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="600" height="240" fill="url(#__P__sky)"/>
+    <rect width="600" height="240" fill="url(#__P__sun)"/>
+    <circle cx="468" cy="68" r="20" fill="#fff4c8" opacity=".9"/>
+    <!-- distant hills -->
+    <path d="M0 148 Q90 120 180 142 T380 136 T600 146 L600 240 L0 240Z" fill="#c39a78" opacity=".65"/>
+    <!-- Licancabur: symmetric stratovolcano -->
+    <path d="M150 162 L292 42 Q300 36 308 42 L450 162Z" fill="url(#__P__volc)"/>
+    <path d="M292 42 Q300 52 308 42 L320 56 Q300 62 280 56Z" fill="#f2ece4" opacity=".9"/>
+    <path d="M300 46 L266 162 M300 46 L338 162" stroke="#6e534a" stroke-width="1.5" opacity=".45"/>
+    <!-- Cordillera de la Sal ridges -->
+    <path d="M0 162 Q60 132 130 158 T280 160 L280 240 L0 240Z" fill="#d8bba0"/>
+    <path d="M0 168 Q70 148 140 166" stroke="#f2e7d4" stroke-width="4" fill="none" opacity=".7"/>
+    <path d="M340 164 Q430 138 520 160 T600 158 L600 240 L340 240Z" fill="#cfa889"/>
+    <!-- salar / lagoon -->
+    <path d="M0 178 Q150 168 300 178 T600 174 L600 240 L0 240Z" fill="url(#__P__salar)"/>
+    <path d="M0 198 Q160 188 320 200 T600 196" stroke="#eef6ef" stroke-width="3" fill="none" opacity=".6"/>
+    <!-- flamencos -->
+    <g stroke="#e88a7a" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M470 204 L470 186 Q476 176 484 184 L492 182"/><path d="M470 204 L464 212 M470 204 L476 212"/>
+      <path d="M506 210 L506 194 Q512 185 519 192 L526 190"/><path d="M506 210 L501 217 M506 210 L512 217"/>
+    </g>
+    <!-- adobe church silhouette + algarrobo -->
+    <g>
+      <rect x="48" y="166" width="64" height="40" fill="#f4ead4" stroke="#c9b38e" stroke-width="1.5"/>
+      <path d="M48 166 L80 148 L112 166Z" fill="#e3d1ad"/>
+      <rect x="72" y="152" width="16" height="18" fill="#f4ead4"/>
+      <path d="M72 152 L80 142 L88 152Z" fill="#d5bd94"/>
+      <rect x="75" y="188" width="10" height="18" rx="5" fill="#8b6542"/>
+      <path d="M128 206 L128 178" stroke="#6b4b2f" stroke-width="4"/>
+      <circle cx="128" cy="172" r="15" fill="#5a8a4a"/><circle cx="116" cy="180" r="10" fill="#6b9c55"/><circle cx="140" cy="180" r="10" fill="#4f7d43"/>
+    </g>
+    <!-- dunes foreground -->
+    <path d="M0 224 Q120 206 240 224 T480 220 T600 226 L600 240 L0 240Z" fill="#e2bd88" opacity=".9"/>
+  </svg>`);
+
+  // ---------- Evidence illustrations (viewBox 0 0 360 190) ----------
+  const ART = {
+    halita: () => svg(`<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="__P__s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f3e6"/><stop offset=".5" stop-color="#e2d9c4"/><stop offset="1" stop-color="#b9a88a"/></linearGradient>
+      <linearGradient id="__P__r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4683e"/><stop offset="1" stop-color="#9d4a2c"/></linearGradient></defs>
+      <rect width="360" height="190" fill="#dff0f2"/>
+      <circle cx="300" cy="38" r="28" fill="#fff5d6" opacity=".8"/>
+      <path d="M0 70 Q90 40 190 74 T360 60 L360 190 L0 190Z" fill="url(#__P__r)"/>
+      <path d="M0 95 Q110 70 210 100 T360 88 L360 190 L0 190Z" fill="url(#__P__s)"/>
+      <path d="M0 126 Q120 104 230 132 T360 118 L360 190 L0 190Z" fill="#e8e1cd"/>
+      <path d="M0 152 Q120 136 240 158 T360 146 L360 190 L0 190Z" fill="#f7f3e8"/>
+      <g stroke="#b5a382" stroke-width="1.2" opacity=".65"><path d="M20 112 Q120 96 220 118"/><path d="M40 142 Q160 128 300 148"/></g>
+      <path d="M148 156 Q160 120 178 116 Q196 118 202 156Z" fill="#c9beaa" stroke="#9e927c" stroke-width="1.5"/>
+      <g fill="#fff" opacity=".85"><rect x="60" y="140" width="7" height="7" transform="rotate(18 63 143)"/><rect x="258" y="136" width="8" height="8" transform="rotate(-12 262 140)"/><rect x="220" y="164" width="6" height="6" transform="rotate(30 223 167)"/></g>
+    </svg>`),
+
+    quitor: () => svg(`<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="360" height="190" fill="#e8dfc8"/>
+      <circle cx="292" cy="40" r="24" fill="#fff3cf" opacity=".8"/>
+      <path d="M0 150 Q110 112 220 132 T360 120 L360 190 L0 190Z" fill="#9d6f4c"/>
+      <path d="M40 160 L68 86 L295 82 L330 160Z" fill="#b28763"/>
+      <g fill="#d5b28c" stroke="#7d5a3d" stroke-width="1.2">
+        <path d="M58 148 L74 96 L104 96 L98 148Z"/><path d="M104 148 L108 86 L144 86 L142 148Z"/>
+        <path d="M148 148 L150 80 L188 80 L188 148Z"/><path d="M194 148 L194 82 L232 82 L234 148Z"/>
+        <path d="M240 148 L238 88 L274 88 L282 148Z"/><path d="M282 148 L280 96 L306 96 L316 148Z"/>
+      </g>
+      <path d="M74 96 Q180 74 295 82" stroke="#e2c29d" stroke-width="5" fill="none"/>
+      <path d="M62 126 L310 122" stroke="#8b6544" stroke-width="2" fill="none" opacity=".6"/>
+      <g fill="#6f8f54"><circle cx="36" cy="164" r="16"/><circle cx="332" cy="166" r="14"/></g>
+    </svg>`),
+
+    duna: () => svg(`<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="__P__d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d89d"/><stop offset=".55" stop-color="#dfa766"/><stop offset="1" stop-color="#b87a42"/></linearGradient></defs>
+      <rect width="360" height="190" fill="#cde1e8"/>
+      <circle cx="80" cy="42" r="22" fill="#fff6d8" opacity=".85"/>
+      <path d="M0 140 Q90 118 180 140 T360 130 L360 190 L0 190Z" fill="#c9a77f"/>
+      <path d="M20 190 Q120 46 250 190Z" fill="url(#__P__d)"/>
+      <path d="M20 190 Q120 46 145 190Z" fill="#f3d39b" opacity=".75"/>
+      <path d="M120 190 Q250 84 350 190Z" fill="#e7b87d"/>
+      <path d="M120 190 Q250 84 272 190Z" fill="#f6d9a4" opacity=".7"/>
+      <g stroke="#fff2d2" stroke-width="1.4" opacity=".7"><path d="M60 170 Q125 90 190 170"/><path d="M170 174 Q250 110 315 174"/></g>
+    </svg>`),
+
+    tuneque: () => svg(`<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="360" height="190" fill="#efe4cf"/>
+      <ellipse cx="180" cy="150" rx="118" ry="20" fill="#cbb591" opacity=".5"/>
+      <path d="M74 118 Q180 78 286 118 Q292 138 274 146 Q180 166 86 146 Q68 138 74 118Z" fill="#a88e6a" stroke="#755d40" stroke-width="2"/>
+      <path d="M90 122 Q180 96 270 122" stroke="#d6c09a" stroke-width="4" fill="none" opacity=".8"/>
+      <ellipse cx="180" cy="122" rx="56" ry="13" fill="#7d674b" opacity=".75"/>
+      <ellipse cx="180" cy="120" rx="36" ry="8" fill="#d9b982"/>
+      <path d="M212 94 Q238 44 252 36" stroke="#8c6e49" stroke-width="12" stroke-linecap="round"/>
+      <path d="M212 94 Q238 44 252 36" stroke="#c7ab82" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#c9a25a"><circle cx="164" cy="118" r="3"/><circle cx="186" cy="122" r="2.6"/><circle cx="198" cy="116" r="2.8"/></g>
+    </svg>`),
+
+    cuevas: () => svg(`<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="__P__w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e2"/><stop offset=".5" stop-color="#ded3bb"/><stop offset="1" stop-color="#ad9b7c"/></linearGradient></defs>
+      <rect width="360" height="190" fill="#e9dfcc"/>
+      <path d="M0 0 L360 0 L360 190 L0 190Z" fill="url(#__P__w)"/>
+      <path d="M0 40 Q100 22 200 46 T360 36 L360 190 L0 190Z" fill="#e2d6be"/>
+      <path d="M0 90 Q120 70 240 96 T360 86 L360 190 L0 190Z" fill="#cfc0a2"/>
+      <path d="M40 190 Q48 118 104 112 Q156 114 164 190Z" fill="#4b3d2f"/>
+      <path d="M42 190 Q52 122 104 116 Q150 118 160 190Z" fill="#6b5844" opacity=".55"/>
+      <path d="M198 190 Q206 138 246 134 Q288 136 294 190Z" fill="#4b3d2f"/>
+      <path d="M200 190 Q210 142 246 138 Q282 140 290 190Z" fill="#75614b" opacity=".5"/>
+      <g fill="#fffaf0" opacity=".8"><path d="M24 64 Q80 52 130 66"/><path d="M180 74 Q250 60 330 74"/></g>
+    </svg>`),
+
+    adobe: () => svg(`<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="360" height="190" fill="#e6efdf"/>
+      <circle cx="300" cy="40" r="22" fill="#fff3cf" opacity=".8"/>
+      <path d="M0 140 Q180 126 360 140 L360 190 L0 190Z" fill="#c9a67b"/>
+      <ellipse cx="180" cy="152" rx="120" ry="26" fill="#a8855c" opacity=".45"/>
+      <g fill="#d2a878" stroke="#9a7045" stroke-width="2">
+        <path d="M60 152 L60 112 Q110 82 160 112 L160 152Z"/>
+        <path d="M160 152 L160 106 Q214 72 268 106 L268 152Z"/>
+        <path d="M262 152 L262 118 Q300 96 332 118 L332 152Z"/>
+      </g>
+      <g stroke="#b58a5c" stroke-width="1.5" opacity=".7"><path d="M72 126 Q110 100 148 126"/><path d="M174 118 Q214 88 254 118"/></g>
+      <path d="M110 152 L110 126 Q130 116 148 126 L148 152Z" fill="#5d422c"/>
+      <path d="M200 152 L200 122 Q224 110 246 122 L246 152Z" fill="#5d422c"/>
+      <g stroke="#e6cf9c" stroke-width="2" opacity=".85"><path d="M70 120 L84 108"/><path d="M176 114 L192 100"/><path d="M276 128 L290 116"/></g>
+    </svg>`),
+
+    salar: () => svg(`<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="__P__lag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe5e6"/><stop offset="1" stop-color="#6baeb8"/></linearGradient></defs>
+      <rect width="360" height="190" fill="#d6ebf0"/>
+      <path d="M0 74 Q90 60 180 72 T360 68 L360 190 L0 190Z" fill="#f2efe2"/>
+      <path d="M0 108 Q180 92 360 108 L360 190 L0 190Z" fill="url(#__P__lag)"/>
+      <path d="M0 140 Q180 128 360 142 L360 190 L0 190Z" fill="#e8e4d4" opacity=".85"/>
+      <g stroke="#e9f5f5" stroke-width="2" opacity=".7"><path d="M20 120 Q120 112 220 122"/><path d="M140 134 Q240 128 340 136"/></g>
+      <g stroke="#e07d72" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M108 132 L108 110 Q116 98 126 108 L136 106"/><path d="M108 132 L101 142 M108 132 L115 142"/>
+        <path d="M166 138 L166 118 Q174 107 182 116 L192 114"/><path d="M166 138 L160 146 M166 138 L172 146"/>
+        <path d="M240 130 L240 110 Q248 99 256 108 L266 106"/><path d="M240 130 L234 139 M240 130 L246 139"/>
+      </g>
+      <g fill="#f3e5c6"><circle cx="50" cy="158" r="6"/><circle cx="300" cy="162" r="5"/></g>
+    </svg>`),
+
+    ignimbrita: () => svg(`<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="360" height="190" fill="#efe3d2"/>
+      <path d="M0 0 L360 0 L360 190 L0 190Z" fill="#d8a98b"/>
+      <path d="M0 28 Q120 14 240 32 T360 24 L360 62 Q240 50 120 66 T0 58Z" fill="#b66f5c"/>
+      <path d="M0 62 Q120 50 240 66 T360 58 L360 96 Q240 84 120 100 T0 92Z" fill="#e3b57e"/>
+      <path d="M0 96 Q120 84 240 100 T360 92 L360 130 Q240 118 120 134 T0 126Z" fill="#9d7a9a"/>
+      <path d="M0 130 Q120 118 240 134 T360 126 L360 190 L0 190Z" fill="#d9c6a6"/>
+      <g stroke="#7d5a4d" stroke-width="1.3" opacity=".35"><path d="M0 28 Q120 14 240 32 T360 24"/><path d="M0 96 Q120 84 240 100 T360 92"/></g>
+      <path d="M0 168 Q120 156 240 172 T360 164 L360 190 L0 190Z" fill="#b89b78"/>
+    </svg>`),
+
+    petroglifo: () => svg(`<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="360" height="190" fill="#c99d80"/>
+      <path d="M0 0 L360 0 L360 190 L0 190Z" fill="#b9876c"/>
+      <path d="M0 50 Q180 34 360 54" stroke="#d8b191" stroke-width="8" fill="none" opacity=".5"/>
+      <path d="M0 140 Q180 126 360 144" stroke="#9b6b53" stroke-width="6" fill="none" opacity=".5"/>
+      <g fill="none" stroke="#e8d4b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M120 112 Q132 78 162 76 Q182 76 190 92 L214 90 Q228 88 232 100 L220 104 L226 116 L208 114 L204 128 L214 138"/>
+        <path d="M132 110 L124 134 M152 112 L150 138 M180 112 L184 138"/>
+        <circle cx="222" cy="96" r="2" fill="#e8d4b8"/>
+        <path d="M260 64 L274 48 L288 64 L274 80Z"/>
+        <path d="M70 74 Q82 58 98 74 Q82 90 70 74Z"/>
+      </g>
+      <g stroke="#8c6049" stroke-width="1.5" opacity=".4"><path d="M30 30 L330 36 M20 166 L340 160"/></g>
+    </svg>`),
+
+    vigas: () => svg(`<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="360" height="190" fill="#e8eef0"/>
+      <path d="M0 156 L360 156 L360 190 L0 190Z" fill="#c8ab84"/>
+      <rect x="46" y="66" width="268" height="90" fill="#f5edd9" stroke="#cdb994" stroke-width="2"/>
+      <path d="M46 66 L180 28 L314 66Z" fill="#c79a68" stroke="#8f6640" stroke-width="2"/>
+      <g stroke="#7c5333" stroke-width="7" stroke-linecap="round"><path d="M62 66 L120 30"/><path d="M120 66 L180 28"/><path d="M180 66 L240 30"/><path d="M240 66 L300 34"/></g>
+      <g stroke="#6a4d34" stroke-width="2.5" opacity=".85"><path d="M60 66 Q180 74 300 66"/><path d="M80 48 Q180 56 280 48"/></g>
+      <rect x="156" y="108" width="48" height="48" rx="24" fill="#8c6140"/>
+      <rect x="56" y="82" width="24" height="40" fill="#d9c39d" stroke="#b7a07a"/>
+      <rect x="280" y="82" width="24" height="40" fill="#d9c39d" stroke="#b7a07a"/>
+    </svg>`),
+
+    salcaravana: () => svg(`<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="360" height="190" fill="#e4edf0"/>
+      <path d="M0 120 Q120 100 240 118 T360 112 L360 190 L0 190Z" fill="#f3f0e4"/>
+      <path d="M0 148 Q180 134 360 150 L360 190 L0 190Z" fill="#dcd7c4"/>
+      <g fill="#f9f7ee" stroke="#c9c3ad" stroke-width="1.5">
+        <path d="M34 140 L52 112 L70 140Z"/><path d="M68 142 L88 106 L108 142Z"/><path d="M106 144 L124 116 L142 144Z"/>
+      </g>
+      <g fill="#8a5d3a"><rect x="78" y="140" width="20" height="10"/><rect x="116" y="142" width="18" height="9"/></g>
+      <!-- llamas / caravaneros -->
+      <g fill="#9c6c48" stroke="#6b472d" stroke-width="1">
+        <path d="M190 156 L192 128 Q196 120 204 122 L214 116 L218 120 L212 128 L216 154Z"/>
+        <path d="M246 158 L248 130 Q252 122 260 124 L270 118 L274 122 L268 130 L272 156Z"/>
+      </g>
+      <g stroke="#6b472d" stroke-width="2"><path d="M194 154 L192 168 M210 152 L212 168 M250 156 L248 170 M266 154 L268 170"/></g>
+      <path d="M170 172 Q240 164 310 174" stroke="#c2a77e" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+    </svg>`),
+
+    calendario: () => svg(`<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="__P__sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a66"/><stop offset=".6" stop-color="#e6a35e"/><stop offset="1" stop-color="#f6d79e"/></linearGradient></defs>
+      <rect width="360" height="190" fill="url(#__P__sk)"/>
+      <circle cx="96" cy="86" r="22" fill="#fff0b8"/>
+      <path d="M150 152 L248 44 Q256 36 264 44 L362 152Z" fill="#6d5450"/>
+      <path d="M248 44 Q256 52 264 44" stroke="#f5ece0" stroke-width="4" fill="none"/>
+      <path d="M0 152 L360 152 L360 190 L0 190Z" fill="#c99e76"/>
+      <!-- sightline -->
+      <path d="M96 86 L256 44" stroke="#fff4c8" stroke-width="2" stroke-dasharray="6 6" opacity=".9"/>
+      <g fill="none" stroke="#f8e6b0" stroke-width="2" opacity=".8"><path d="M40 152 L40 140 M60 152 L60 140 M80 152 L80 140"/></g>
+      <path d="M24 166 L120 166" stroke="#8a5d3a" stroke-width="4"/>
+    </svg>`)
+  };
+
+  // ---------- Audio (original synthesized Andean-desert ambient + SFX) ----------
+  const Audio = (() => {
+    const SEMI = { C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,'A#':10,B:11 };
+    const hz = (n) => { const m=/^([A-G]#?)(-?\d)$/.exec(n); if(!m) return 440;
+      return 440*Math.pow(2,(((parseInt(m[2],10)+1)*12+SEMI[m[1]])-69)/12); };
+    // Pentatónica de La menor / Do mayor, aire altiplánico
+    const BARS = [
+      { pad:['A2','E3','A3','C4'], arp:['A4','C5','E5','G5','E5','C5'] },
+      { pad:['F2','C3','F3','A3'], arp:['A4','C5','F5','A5','F5','C5'] },
+      { pad:['G2','D3','G3','B3'], arp:['B4','D5','G5','A5','G5','D5'] },
+      { pad:['E2','B2','E3','G3'], arp:['G4','B4','E5','G5','E5','B4'] }
+    ];
+    const BEAT=60/68, BAR_LEN=BEAT*4;
+    let ctx=null, musicBus=null, sfxBus=null, verb=null, delayNode=null;
+    let musicOn=true, sfxOn=true, active=false, timer=null, barIndex=0;
+
+    function init(){
+      if(ctx) return;
+      const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      ctx=new AC();
+      const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-14; comp.ratio.value=3; comp.connect(ctx.destination);
+      const master=ctx.createGain(); master.gain.value=.85; master.connect(comp);
+      musicBus=ctx.createGain(); musicBus.gain.value=musicOn?.32:0; musicBus.connect(master);
+      sfxBus=ctx.createGain(); sfxBus.gain.value=sfxOn?.5:0; sfxBus.connect(master);
+      const len=Math.floor(ctx.sampleRate*2.4), buf=ctx.createBuffer(2,len,ctx.sampleRate);
+      for(let ch=0;ch<2;ch++){ const d=buf.getChannelData(ch); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8); }
+      verb=ctx.createConvolver(); verb.buffer=buf;
+      const vg=ctx.createGain(); vg.gain.value=.4; verb.connect(vg); vg.connect(master);
+      delayNode=ctx.createDelay(1); delayNode.delayTime.value=BEAT*.75;
+      const fb=ctx.createGain(); fb.gain.value=.26; const wet=ctx.createGain(); wet.gain.value=.24;
+      delayNode.connect(fb); fb.connect(delayNode); delayNode.connect(wet); wet.connect(master);
+    }
+    function env(node,t,a,d,peak,out){
+      const g=ctx.createGain(); g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(.0001,t+a+d);
+      node.connect(g); g.connect(out); return g;
+    }
+    function send(node,amt,dest){ const s=ctx.createGain(); s.gain.value=amt; node.connect(s); s.connect(dest); }
+    function tone(freq,t,dur,peak,type='sine',out=sfxBus,vb=.25,dl=0){
+      const o=ctx.createOscillator(); o.type=type; o.frequency.setValueAtTime(freq,t);
+      const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=Math.min(9000,freq*5);
+      o.connect(lp); env(lp,t,.008,dur,peak,out);
+      if(vb) send(lp,vb,verb); if(dl) send(lp,dl,delayNode);
+      o.start(t); o.stop(t+dur+.1);
+    }
+    function pad(notes,t,dur){
+      const lp=ctx.createBiquadFilter(); lp.type='lowpass';
+      lp.frequency.setValueAtTime(420,t); lp.frequency.linearRampToValueAtTime(980,t+dur*.5);
+      lp.frequency.linearRampToValueAtTime(480,t+dur);
+      const g=ctx.createGain(); g.gain.setValueAtTime(.0001,t);
+      g.gain.linearRampToValueAtTime(.05,t+1.1); g.gain.setValueAtTime(.05,t+dur-.9);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dur+.5);
+      lp.connect(g); g.connect(musicBus); send(g,.5,verb);
+      notes.forEach((n,i)=>[-5,5].forEach(det=>{
+        const o=ctx.createOscillator(); o.type=i%2?'sine':'triangle'; o.frequency.value=hz(n); o.detune.value=det;
+        const og=ctx.createGain(); og.gain.value=.35/notes.length; o.connect(og); og.connect(lp);
+        o.start(t); o.stop(t+dur+.6);
+      }));
+    }
+    function scheduleBar(){
+      if(!ctx||!active||!musicOn){ timer=null; return; }
+      const t=ctx.currentTime+.06, bar=BARS[barIndex++%BARS.length];
+      pad(bar.pad,t,BAR_LEN);
+      const off=[.4,1.05,1.7,2.35,3.0,3.55];
+      bar.arp.forEach((n,i)=>tone(hz(n),t+BEAT*off[i],.95,.045,'sine',musicBus,.4,.45));
+      tone(hz(bar.pad[0])*2,t,.3,.035,'triangle',musicBus,.3,.2);
+      timer=setTimeout(scheduleBar,(BAR_LEN-.12)*1000);
+    }
+    function unlock(){ init(); if(ctx&&ctx.state==='suspended') ctx.resume(); }
+    function setActive(v){ active=v; if(v){ unlock(); if(musicOn&&!timer) scheduleBar(); } else if(timer){clearTimeout(timer);timer=null;} }
+    function toggleMusic(){
+      musicOn=!musicOn; init();
+      if(ctx) musicBus.gain.setTargetAtTime(musicOn?.32:0,ctx.currentTime,.12);
+      if(musicOn&&active&&!timer) scheduleBar();
+      if(!musicOn&&timer){clearTimeout(timer);timer=null;}
+      return musicOn;
+    }
+    function toggleSfx(){ sfxOn=!sfxOn; init(); if(ctx) sfxBus.gain.setTargetAtTime(sfxOn?.5:0,ctx.currentTime,.06); return sfxOn; }
+    function correct(){ if(!sfxOn||!ctx)return; const t=ctx.currentTime;
+      ['A4','C5','E5','A5'].forEach((n,i)=>tone(hz(n),t+i*.07,.55,.11,'sine',sfxBus,.4,.25)); }
+    function wrong(){ if(!sfxOn||!ctx)return; const t=ctx.currentTime;
+      tone(hz('E4'),t,.28,.1,'triangle',sfxBus,.2,0); tone(hz('D4'),t+.12,.4,.09,'triangle',sfxBus,.25,0); }
+    function hint(){ if(!sfxOn||!ctx)return; tone(hz('G5'),ctx.currentTime,.35,.08,'sine',sfxBus,.35,.2); }
+    function win(){ if(!sfxOn||!ctx)return; const t=ctx.currentTime;
+      ['A4','C5','E5','G5','A5','C6','E6'].forEach((n,i)=>tone(hz(n),t+i*.08,1.7,.08,'sine',sfxBus,.55,.35)); }
+    document.addEventListener('visibilitychange',()=>{
+      if(!ctx||!active)return;
+      if(document.hidden){ if(timer){clearTimeout(timer);timer=null;} }
+      else if(musicOn&&!timer) scheduleBar();
+    });
+    return { unlock,setActive,toggleMusic,toggleSfx,correct,wrong,hint,win };
+  })();
+
+  // ---------- Evidence data (tied to the 10 tour stops) ----------
+  const ITEMS = [
+    { id:'halita', art:'halita', stop:'stop-spa-2 · Las Tres Marías / stop-spa-7 · Anfiteatro',
+      title:'Estratos blancos de halita y yeso', ans:'geo', era:'Millones de años', layer:'geo salt', layerLabel:'Halita y yeso · evaporitas',
+      tint:'linear-gradient(145deg,#e3f1f2,#f3ecd9)',
+      clue:'Capas de sal blanca y arcillas rojizas que se depositaron cuando el agua de cuencas cerradas se evaporó, y que luego la tectónica elevó.',
+      hint:'Pista: nadie apiló estas capas. Son minerales que dejó el agua al desaparecer, mucho antes de que existiera el oasis habitado.',
+      explain:'La halita (sal) y el yeso son <b>evaporitas</b>: minerales formados por evaporación de agua. Su elevación y plegamiento son procesos tectónicos de millones de años.' },
+
+    { id:'quitor', art:'quitor', stop:'stop-spa-4 · Pukará de Quitor',
+      title:'Murallas de piedra seca en la ladera', ans:'arq', era:'≈ siglo XII d.C.', layer:'arq', layerLabel:'Pukará de Quitor · piedra seca',
+      tint:'linear-gradient(145deg,#f3e6cd,#e8d2b0)',
+      clue:'Muros que siguen el relieve del cerro, apilados sin mortero, con terrazas y accesos que controlan la entrada al oasis.',
+      hint:'Pista: la ladera es natural, pero el trazado de los muros, los recintos y las puertas responden a un plan defensivo.',
+      explain:'La roca del cerro es geología, pero los muros de piedra seca y su trazado estratégico son <b>arquitectura atacameña</b> del siglo XII.' },
+
+    { id:'duna', art:'duna', stop:'stop-spa-3 · Duna Mayor',
+      title:'Duna de granos finísimos', ans:'geo', era:'Miles de años de viento', layer:'geo', layerLabel:'Duna Mayor · arena eólica',
+      tint:'linear-gradient(145deg,#f9e7c4,#eac392)',
+      clue:'Una cresta de arena que cambia de contorno cada temporada, modelada por el viento sobre la cuenca del Valle de la Luna.',
+      hint:'Pista: no hay piedras apiladas ni sahorianos artificiales; la forma la da el transporte eólico de sedimentos.',
+      explain:'Las dunas son <b>formas eólicas</b>: el viento selecciona, transporta y deposita granos de arena. Es un proceso natural continuo.' },
+
+    { id:'tuneque', art:'tuneque', stop:'stop-spa-5 · Museo Gustavo Le Paige',
+      title:'Tuneque de piedra con su mano de moler', ans:'arq', era:'Formativo → Tardío', layer:'arq', layerLabel:'Tuneque · molienda de granos',
+      tint:'linear-gradient(145deg,#f0e7d4,#e1cfb0)',
+      clue:'Una piedra alargada con una depresión central y una piedra manual, hallada en contextos domésticos del oasis.',
+      hint:'Pista: la depresión no la hizo el agua; fue desgastada al moler maíz y otros granos durante generaciones.',
+      explain:'El tuneque es una <b>herramienta de molienda</b> fabricada y usada por las sociedades atacameñas. La piedra es natural; el objeto, cultural.' },
+
+    { id:'cuevas', art:'cuevas', stop:'stop-spa-7 · Anfiteatro y cuevas de sal',
+      title:'Cavidades y nichos en la pared salina', ans:'geo', era:'Disolución + erosión actual', layer:'geo salt', layerLabel:'Cuevas de sal · disolución',
+      tint:'linear-gradient(145deg,#f2ede0,#ded2b8)',
+      clue:'Oquedades oscuras bajo un techo de sal, excavadas sin cincel por el goteo de humedad y el viento.',
+      hint:'Pista: la sal se disuelve con el agua. Busca pequeñas costras y gotas de sal alrededor de la boca de la cueva.',
+      explain:'Son <b>cuevas de disolución</b>: el agua de niebla o lluvia escasa disuelve la halita y el viento retira el material. Sin intervención humana.' },
+
+    { id:'adobe', art:'adobe', stop:'stop-spa-6 · Aldea de Tulor',
+      title:'Recintos circulares de adobe semisubterráneos', ans:'arq', era:'≈ 800 a.C. – 200 d.C.', layer:'arq', layerLabel:'Tulor · adobe y paja',
+      tint:'linear-gradient(145deg,#f4e7cf,#e4cba4)',
+      clue:'Muros bajos de barro mezclado con paja, con plantas circulares y parte de la construcción hundida en el suelo.',
+      hint:'Pista: la arcilla existe en la naturaleza, pero nadie le da forma circular ni la mezcla con paja por accidente.',
+      explain:'Tulor es <b>arquitectura del Formativo</b>: adobe con refuerzo de paja y semisubterraneidad para amortiguar el frío y el calor del desierto.' },
+
+    { id:'salar', art:'salar', stop:'stop-spa-8 · Laguna Chaxa',
+      title:'Salmuera turquesa con flamencos', ans:'geo', era:'Cuenca endorreica', layer:'geo salt', layerLabel:'Chaxa · salmuera y humedal',
+      tint:'linear-gradient(145deg,#dbf0f2,#f0ecdc)',
+      clue:'Agua somera y salada, sin desagüe al mar, que concentra cloruros, sulfatos y litio y alimenta colonias de flamencos.',
+      hint:'Pista: los flamencos eligieron este humedal, pero no crearon la cuenca ni la salmuera: ambos existen por el balance agua–evaporación.',
+      explain:'Es un <b>sistema natural endorreico</b>: el agua de la cordillera no sale al océano y se evapora, concentrando sales y sosteniendo el humedal.' },
+
+    { id:'ignimbrita', art:'ignimbrita', stop:'stop-spa-9 · Valle del Arcoíris',
+      title:'Franjas de colores en la pared de roca', ans:'geo', era:'≈ 25–30 millones de años', layer:'geo volc', layerLabel:'Ignimbrita · ceniza volcánica',
+      tint:'linear-gradient(145deg,#f0dfd0,#d9b7a6)',
+      clue:'Bandas de ocre, rojo, violeta y gris que corren horizontales a lo largo de un valle, sin ningún surco tallado.',
+      hint:'Pista: son cenizas volcánicas consolidadas (ignimbritas) cuyos minerales se alteraron con el tiempo. Nadie las pintó.',
+      explain:'Los colores son <b>óxidos y minerales alterados</b> en depósitos piroclásticos de erupciones antiguas. Geología pura.' },
+
+    { id:'petroglifo', art:'petroglifo', stop:'stop-spa-9 · Yerbas Buenas',
+      title:'Camélido grabado sobre la ignimbrita', ans:'arq', era:'Arte rupestre atacameño', layer:'arq', layerLabel:'Petroglifo · surco tallado',
+      tint:'linear-gradient(145deg,#efdccc,#d9b394)',
+      clue:'Un surco con forma de camélido tallado a mano en la superficie de una roca volcánica, junto a motivos geométricos.',
+      hint:'Pista: fíjate en el borde del grabado: es un surco intencional, no una veta natural de la roca.',
+      explain:'El <b>petroglifo</b> es una intervención humana sobre un soporte geológico. La roca es de origen volcánico; la imagen, cultural.' },
+
+    { id:'vigas', art:'vigas', stop:'stop-spa-1 · Iglesia de San Pedro',
+      title:'Vigas de cardón y amarras de cuero', ans:'arq', era:'Siglo XVII → actualidad', layer:'arq', layerLabel:'Cardón y cuero · techumbre',
+      tint:'linear-gradient(145deg,#eef1ea,#e4dac4)',
+      clue:'Techumbre de madera de cactus chañar amarrada con cuero de llama sobre muros de adobe encalado.',
+      hint:'Pista: el cardón crece en el desierto, pero cortarlo, aserrarlo y amarrarlo con cuero es una decisión constructiva.',
+      explain:'La iglesia combina materiales del entorno con <b>técnicas constructivas humanas</b>: adobe, madera de cardón y amarres de cuero.' },
+
+    { id:'salcaravana', art:'salcaravana', stop:'stop-spa-2 / stop-spa-8 · Sal del desierto',
+      title:'Sal extraída y llevada en caravanas', ans:'amb', era:'Siglos de intercambio', layer:'amb', layerLabel:'Sal + caravanas · paisaje compartido',
+      tint:'linear-gradient(145deg,#f8f0da,#e7d8b4)',
+      clue:'Sal de la cordillera recolectada en bloques y transportada en llamas hacia el altiplano para abastecer centros mineros.',
+      hint:'Pista: para explicar esta escena necesitas dos cosas: que la sal exista por evaporación y que alguien la extraiga y la comercie.',
+      explain:'<b>Ambas:</b> el recurso salino es geología, y su extracción, embalaje y circulación por caravanas son historia económica y cultural atacameña.' },
+
+    { id:'calendario', art:'calendario', stop:'stop-spa-10 · Licancabur',
+      title:'El sol alineado con el perfil del Licancabur', ans:'amb', era:'Milenios de observación', layer:'amb', layerLabel:'Licancabur · cerro calendario',
+      tint:'linear-gradient(145deg,#f5dfba,#d9b28c)',
+      clue:'En ciertas fechas del año, el sol sale o se pone junto al cono del volcán, y esa alineación marcaba momentos del calendario agrícola y ritual.',
+      hint:'Pista: el volcán se formó por sí solo, pero leer su silueta como reloj del año fue una decisión humana.',
+      explain:'<b>Ambas:</b> el estratovolcán es geología; su uso como hito de observación solar es <b>arqueoastronomía</b> atacameña.' }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const state = { idx:0, score:0, correct:0, streak:0, answered:false, hintUsed:false, started:false, won:false, results:[] };
+
+  const scoreVal=$('scoreVal'), correctVal=$('correctVal'), streakVal=$('streakVal'),
+        pbar=$('pbar'), progressNum=$('progressNum'), evArt=$('evArt'), evStop=$('evStop'),
+        evKicker=$('evKicker'), evTitle=$('evTitle'), evClue=$('evClue'), hintBtn=$('hintBtn'),
+        hintBox=$('hintBox'), choices=$('choices'), feedback=$('feedback'), nextBtn=$('nextBtn'),
+        stratCol=$('stratCol'), stratLabels=$('stratLabels'), stratPill=$('stratPill');
+
+  $('bannerArt').innerHTML = BANNER();
+  $('ovBanner').innerHTML = BANNER();
+
+  function syncHUD(){
+    scoreVal.textContent = state.score;
+    correctVal.innerHTML = state.correct + '<small>/' + ITEMS.length + '</small>';
+    streakVal.textContent = state.streak;
+    pbar.style.width = Math.round((state.idx / ITEMS.length)*100) + '%';
+    progressNum.textContent = Math.min(state.idx+1, ITEMS.length) + ' / ' + ITEMS.length;
+    stratPill.textContent = stratCol.children.length + ' capas';
+  }
+
+  function renderItem(){
+    const it = ITEMS[state.idx];
+    state.answered=false; state.hintUsed=false;
+    evArt.style.setProperty('--tint', it.tint);
+    evArt.innerHTML = ART[it.art]() + '<span class="stop-tag" id="evStop"></span>';
+    $('evStop').textContent = it.stop;
+    evKicker.textContent = 'EVIDENCIA ' + String(state.idx+1).padStart(2,'0') + ' · OBSERVA Y DECIDE';
+    evTitle.textContent = it.title;
+    evClue.textContent = it.clue;
+    hintBtn.disabled=false; hintBtn.textContent='🔍 Pedir pista de campo (−3 pts)';
+    hintBox.classList.remove('show'); hintBox.innerHTML='';
+    feedback.className='feedback'; feedback.innerHTML='';
+    nextBtn.style.display='none';
+    choices.querySelectorAll('.choice').forEach(b => { b.disabled=false; b.classList.remove('correct','wrong','selected'); });
+    syncHUD();
+  }
+
+  hintBtn.addEventListener('click', () => {
+    if (state.answered || state.hintUsed) return;
+    state.hintUsed=true; state.score=Math.max(0,state.score-3);
+    hintBtn.disabled=true; hintBtn.textContent='✓ Pista revelada';
+    hintBox.innerHTML = '<b>Pista de campo:</b> ' + ITEMS[state.idx].hint;
+    hintBox.classList.add('show');
+    Audio.hint();
+    syncHUD();
+  });
+
+  choices.addEventListener('click', (e) => {
+    const btn = e.target.closest('.choice');
+    if (!btn || state.answered) return;
+    const it = ITEMS[state.idx];
+    const ans = btn.dataset.ans;
+    state.answered=true;
+    choices.querySelectorAll('.choice').forEach(b => b.disabled=true);
+    btn.classList.add('selected');
+    const ok = ans === it.ans;
+    if (ok){
+      btn.classList.add('correct');
+      state.correct++; state.streak++;
+      state.score += 10 + (state.hintUsed ? 0 : 5) + Math.min(state.streak-1,5)*2;
+      Audio.correct();
+      addLayer(it);
+    } else {
+      btn.classList.add('wrong');
+      choices.querySelector('.choice[data-ans="'+it.ans+'"]').classList.add('correct');
+      state.streak=0;
+      Audio.wrong();
+    }
+    state.results.push({ id:it.id, ok, chosen:ans, correct:it.ans });
+    feedback.className = 'feedback show ' + (ok ? 'ok' : 'no');
+    feedback.innerHTML = '<span class="ft">' + (ok ? '✅ ¡Correcto! +' + (10+(state.hintUsed?0:5)+Math.min(state.streak-1,5)*2) : '❌ No exactamente: es ' + labelOf(it.ans)) + '</span>'
+      + it.explain + '<br><span class="era">Escala: ' + it.era + '</span>';
+    nextBtn.textContent = state.idx === ITEMS.length-1 ? 'Ver mi certificado →' : 'Siguiente evidencia →';
+    nextBtn.style.display='inline-block';
+    emit('answer', { id:it.id, correct:ok, chosen:ans, answer:it.ans, score:state.score });
+    syncHUD();
+  });
+
+  function labelOf(a){ return a==='geo'?'Geología':a==='arq'?'Arqueología':'Ambas'; }
+
+  function addLayer(it){
+    const layer=document.createElement('div');
+    layer.className='strat-layer ' + it.layer;
+    layer.textContent=it.layerLabel.split(' · ')[0];
+    layer.title=it.layerLabel;
+    stratCol.appendChild(layer);
+    const lab=document.createElement('div');
+    lab.className='strat-lab';
+    lab.textContent=it.layerLabel;
+    stratLabels.appendChild(lab);
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (state.idx < ITEMS.length-1){ state.idx++; renderItem(); return; }
+    showFinish();
+  });
+
+  // ---------- Overlay ----------
+  const overlay=$('overlay'), ovTitle=$('ovTitle'), ovText=$('ovText'),
+        ovRules=$('ovRules'), ovResult=$('ovResult'), startBtn=$('startBtn');
+
+  function showStart(){
+    ovTitle.textContent='Dos tiempos en un mismo paisaje';
+    ovText.innerHTML='Antes de jugar, recuerda la regla que separa —y conecta— la geología y la arqueología de San Pedro de Atacama:';
+    ovRules.style.display='grid'; ovResult.style.display='none';
+    startBtn.textContent='¡Comenzar expedición!';
+    overlay.classList.add('show');
+  }
+
+  function showFinish(){
+    state.won=true;
+    ovTitle.textContent='¡Certificado de Intérprete del Desierto!';
+    ovText.innerHTML='Completaste las <b>12 evidencias</b> entre las 10 paradas del tour. Ahora sabes leer las dos huellas de San Pedro de Atacama: el tiempo profundo de la Tierra y la memoria de la cultura atacameña.';
+    ovRules.style.display='none';
+    const pct=Math.round(state.correct/ITEMS.length*100);
+    ovResult.style.display='block';
+    ovResult.innerHTML='<b>Resultado:</b> ' + state.correct + ' de ' + ITEMS.length + ' aciertos (' + pct + '%) · <b>' + state.score + ' puntos</b><br>'
+      + (pct>=85 ? 'Excelente mirada de intérprete: distingues con precisión entre procesos naturales y huellas humanas, y reconoces cuando ambas se cruzan.'
+                 : 'Revisa las fichas de las paradas del tour para afinar la diferencia entre geología, arqueología y paisaje compartido.')
+      + '<br><br><b>Regla para recordar:</b> naturaleza = millones de años · personas = miles de años · paisaje = ambas huellas.';
+    startBtn.textContent='Jugar de nuevo';
+    overlay.classList.add('show');
+    Audio.win();
+    emit('win', { score:state.score, correct:state.correct, total:ITEMS.length });
+  }
+
+  startBtn.addEventListener('click', () => {
+    if (state.won){
+      state.idx=0; state.score=0; state.correct=0; state.streak=0; state.won=false; state.results=[];
+      stratCol.innerHTML=''; stratLabels.innerHTML='';
+      overlay.classList.remove('show'); renderItem(); return;
+    }
+    overlay.classList.remove('show');
+    Audio.unlock(); Audio.setActive(true);
+    if (!state.started){ state.started=true; emit('start', {}); }
+    renderItem();
+  });
+
+  // ---------- Audio toggles ----------
+  const btnMusic=$('btnMusic'), btnSfx=$('btnSfx');
+  btnMusic.addEventListener('click', () => {
+    const on=Audio.toggleMusic(); btnMusic.setAttribute('aria-pressed',String(on));
+    btnMusic.innerHTML='<span class="dot"></span> ' + (on?'🎵':'🔇') + ' Música';
+  });
+  btnSfx.addEventListener('click', () => {
+    const on=Audio.toggleSfx(); btnSfx.setAttribute('aria-pressed',String(on));
+    btnSfx.innerHTML='<span class="dot"></span> ' + (on?'🔊':'🔕') + ' Efectos';
+  });
+
+  // ---------- Init ----------
+  renderItem();
+  showStart();
+})();
+</script>
+</body>
+</html>

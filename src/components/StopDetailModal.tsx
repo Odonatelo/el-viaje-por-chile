@@ -233,7 +233,7 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
               {/* Category and Stay Time badges */}
               <div className="absolute top-3 left-3 flex flex-wrap gap-2">
                 <span className="bg-white/90 backdrop-blur-md text-[#14281C] text-xs font-bold px-3 py-1 rounded-full shadow capitalize">
-                  {stop.category || 'Atractivo'}
+                  {stop.heritageLabel || stop.category || 'Atractivo'}
                 </span>
                 <span className="bg-[#14281C]/80 backdrop-blur-md text-white text-xs font-medium px-3 py-1 rounded-full shadow flex items-center gap-1">
                   <Clock className="w-3 h-3 text-[#E8A58B]" />
@@ -256,6 +256,17 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
               </div>
             </div>
 
+            {stop.atacamaLocation && (
+              <section className="space-y-2 rounded-xl bg-amber-50 p-4 text-sm text-stone-800">
+                <h3 className="font-bold">Ubicación exacta</h3>
+                <p>{stop.location.lat}, {stop.location.lng} · A {stop.atacamaLocation.distanceFromPlazaKm} km de la plaza · Rumbo {stop.atacamaLocation.bearingFromPlazaDeg}° · Radio GPS {stop.triggerRadiusMeters} m</p>
+                <p><b>Cómo llegar</b> · {stop.atacamaLocation.howToGetThere}</p>
+                <p><b>Dónde situarte</b> · {stop.atacamaLocation.exactStandingPoint}</p>
+                <a className="underline" target="_blank" rel="noopener" href={`https://www.openstreetmap.org/?mlat=${stop.location.lat}&mlon=${stop.location.lng}#map=17/${stop.location.lat}/${stop.location.lng}`}>OpenStreetMap</a>
+                {' · '}
+                <a className="underline" target="_blank" rel="noopener" href={`https://www.google.com/maps/search/?api=1&query=${stop.location.lat},${stop.location.lng}`}>Google Maps</a>
+              </section>
+            )}
             {/* Thumbnail selector if multiple images */}
             {images.length > 1 && (
               <div className="flex gap-2 overflow-x-auto pb-1">

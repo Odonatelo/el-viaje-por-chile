@@ -286,7 +286,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
             <p className="text-xs text-slate-600 truncate mt-0.5">{stop.subtitle}</p>
           )}
           <div className="flex items-center gap-2 text-[11px] text-slate-500 mt-1">
-            <span className="capitalize font-semibold text-[#14281C]">{stop.category}</span>
+            <span className="capitalize font-semibold text-[#14281C]">{stop.heritageLabel ?? stop.category}</span>
             <span>• ⏱️ {stop.estimatedStayMinutes || 15}m</span>
             {stop.audio && <span className="text-[#B04E2A] font-semibold">🎧 Audioguía</span>}
           </div>
@@ -702,6 +702,11 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
                 </button>
               </div>
 
+              {tour.id === 'tour-san-pedro-atacama' && (
+                <a className="block rounded-xl bg-[#843d25] px-4 py-3 text-center font-bold text-white" href="/audioguia-atacama-10-atractivos.html" target="_blank" rel="noopener">
+                  Explorar las 10 paradas con GPS, retos y bitácora ↗
+                </a>
+              )}
               <AudioGuidePlayer
                 audio={activeStop.audio}
                 fallbackText={activeStop.narrativeText}

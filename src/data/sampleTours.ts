@@ -1,3 +1,4 @@
+import { atacamaStops } from './atacamaStops';
 import interpretiveThemes from './interpretiveThemes.json';
 import { Tour } from '../types';
 import { tourFelinosChile } from './tourFelinosChile';
@@ -546,16 +547,16 @@ const tours: Tour[] = [
   },
   {
     id: 'tour-san-pedro-atacama',
-    title: "San Pedro de Atacama: el valle de la Luna y la cordillera de la Sal",
-    tagline: 'Geología cósmica, dunas milenarias y arqueología en el desierto más árido del mundo',
-    description: "Adéntrate en el desierto de Atacama. Fíjate en los muros de adobe del pueblo de San Pedro y en las vigas de cardón de su iglesia. En el valle de la Luna, observa las formaciones salinas de Las Tres Marías y la duna Mayor. Al caer la tarde, mira cómo cambia la luz sobre la cordillera de los Andes y el volcán Licancabur.",
+    title: 'San Pedro de Atacama: 10 atractivos, dos huellas del tiempo',
+    tagline: 'Del adobe de Tulor a la sal de Chaxa y el volcán Licancabur',
+    description: 'Observa cómo el agua modeló el paisaje y cómo las comunidades del oasis aprendieron a habitarlo. Elige los tramos que quieras visitar en distintas jornadas. Los 310 minutos corresponden a las visitas y excluyen los traslados.',
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Anfiteatro%2C_Valle_de_la_Luna%2C_San_Pedro_de_Atacama%2C_Chile%2C_2016-02-01%2C_DD_149.JPG/1280px-Anfiteatro%2C_Valle_de_la_Luna%2C_San_Pedro_de_Atacama%2C_Chile%2C_2016-02-01%2C_DD_149.JPG',
     city: 'San Pedro de Atacama',
     country: 'Chile',
     category: 'nature',
     language: 'Español',
-    durationMinutes: 120,
-    distanceKm: 14.5,
+    durationMinutes: 310,
+    distanceKm: 0,
     difficulty: 'moderate',
     rating: 5.0,
     reviewsCount: 220,
@@ -584,110 +585,7 @@ const tours: Tour[] = [
         description: 'Explicación de minerales, evaporitas, estratigrafía y fauna del altiplano chileno.'
       }
     ],
-    stops: [
-      {
-        id: 'stop-spa-1',
-        order: 1,
-        title: 'Pueblo de San Pedro e Iglesia de San Pedro',
-        subtitle: 'Arquitectura de adobe, algarrobo y madera de cactus',
-        category: 'church',
-        location: {
-          lat: -22.91111,
-          lng: -68.20028,
-          address: 'Plaza de San Pedro de Atacama, Antofagasta'
-        },
-        triggerRadiusMeters: 30,
-        narrativeText: 'San Pedro de Atacama es el oasis más célebre del desierto chileno. En su plaza principal se encuentra la Iglesia de San Pedro, Monumento Histórico Nacional levantado en el siglo XVII. Observa sus muros de adobe encalado de más de un metro de espesor, su techumbre amarrada con cuero de llama y vigas de madera de cardón (cactus chañar) que han resistido siglos de sequedad extrema.',
-        audio: {
-          type: 'ai_generated',
-          durationSeconds: 140,
-          voiceName: 'Zephyr',
-          transcript: "Respira el aire seco del desierto de Atacama. Estás a 2400 metros de altitud sobre el nivel del mar…"
-        },
-        images: [
-          {
-            id: 'img-spa-iglesia',
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/20/Iglesia_de_San_Pedro_de_Atacama_01.JPG',
-            caption: 'Muros blancos de adobe y campanil de la Iglesia de San Pedro de Atacama',
-            isPrimary: true
-          }
-        ],
-        youtubeUrl: 'https://www.youtube.com/watch?v=0k2ZzkwbF8E',
-        socialLinks: {
-          website: 'https://www.sanpedrodeatacama.org'
-        },
-        documents: [],
-        tips: 'Mantente muy bien hidratado y utiliza sombrero y bloqueador solar en todo momento.',
-        trivia: '¿Sabías que este pueblo fue un punto clave para las caravanas? Por aquí pasaban los comerciantes que unían el altiplano boliviano con la costa del Pacífico. Era un lugar de paso, descanso e intercambio. Su ubicación lo convirtió en un enclave estratégico del desierto.',
-        estimatedStayMinutes: 20
-      },
-      {
-        id: 'stop-spa-2',
-        order: 2,
-        title: 'Las Tres Marías y la Cordillera de la Sal',
-        subtitle: 'Esculturas de halita forjadas por el viento',
-        category: 'nature',
-        location: {
-          lat: -22.90861,
-          lng: -68.21806,
-          address: 'Camino al Valle de la Luna, San Pedro de Atacama'
-        },
-        triggerRadiusMeters: 35,
-        narrativeText: 'Ante ti se alzan las Tres Marías, tres columnas de sal que el viento ha esculpido durante millones de años sobre la Cordillera de la Sal. Esta cordillera nació como un fondo marino evaporado que luego se elevó, deformó y fracturó en movimientos tectónicos, dejando estratos de sal blanca, yeso y sedimentos que brillan con la luz de la tarde. Los tonos rojos y ocres de los acantilados provienen de óxidos de hierro que tiñen las capas de mineral.',
-        audio: {
-          type: 'ai_generated',
-          durationSeconds: 145,
-          voiceName: 'Zephyr',
-          transcript: "Acércate a las formaciones y nota el crujido de la halita bajo tus pasos. El viento, que aquí sopla casi todos los días del año, sigue esculpiendo estas figuras…"
-        },
-        images: [
-          {
-            id: 'img-spa-tresmarias',
-            url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Valle%20de%20la%20Luna%2002.JPG?width=1280',
-            caption: 'Formaciones de sal de la Cordillera de la Sal en el sector de Las Tres Marías',
-            isPrimary: true
-          }
-        ],
-        socialLinks: {},
-        documents: [],
-        tips: 'Camina solo por los senderos demarcados: la sal es blanda y cualquier desvío degrada estas frágiles esculturas.',
-        trivia: '¿Sabías que la sal de esta cordillera se explota desde hace siglos? Los pueblos atacameños la trabajaron durante mucho tiempo y abastecieron incluso a los minerales de plata de Bolivia. Ese comercio unió tierras muy lejanas. La sal fue, en su tiempo, una riqueza tan valiosa como el metal.',
-        estimatedStayMinutes: 20
-      },
-      {
-        id: 'stop-spa-3',
-        order: 3,
-        title: 'Duna Mayor y Mirador del Valle de la Luna',
-        subtitle: 'El atardecer más famoso del desierto de Atacama',
-        category: 'viewpoint',
-        location: {
-          lat: -22.89750,
-          lng: -68.24444,
-          address: 'Sector Valle de la Luna, San Pedro de Atacama'
-        },
-        triggerRadiusMeters: 40,
-        narrativeText: 'Sube la Duna Mayor, un arenal de granos finísimos que se eleva sobre la cuenca del Valle de la Luna. Desde la cumbre, el mirador abre una vista de 360 grados: al poniente, el macizo del valle con sus cráteres y anfiteatros de sal; al oriente, los volcanes Licancabur y Láscar custodiando el altiplano. Al caer el sol, la luz tiñe de púrpura y naranja cada estrato y las sombras se estiran hasta fundir el desierto con la noche estrellada.',
-        audio: {
-          type: 'ai_generated',
-          durationSeconds: 160,
-          voiceName: 'Kore',
-          transcript: "Siente el silencio del altiplano y el calor que se disipa. Espera el ocaso: aquí el cielo pasa del celeste al cobre y del cobre al negro en veinte minutos…"
-        },
-        images: [
-          {
-            id: 'img-spa-duna',
-            url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Duna%20Mayor%2C%20Valle%20de%20la%20Luna%2C%20San%20Pedro%20de%20Atacama%2C%20Chile%2C%202016-02-01%2C%20DD%20173-175%20HDR.JPG?width=1280',
-            caption: 'Duna Mayor del Valle de la Luna al atardecer, con los volcanes al fondo',
-            isPrimary: true
-          }
-        ],
-        socialLinks: {},
-        documents: [],
-        tips: 'Llega dos horas antes del ocaso: el sendero se cierra al anochecer y debes portar agua y chaqueta para la caída de temperatura.',
-        trivia: '¿Sabías que el Valle de la Luna es Santuario de la Naturaleza? Para cuidarlo, su famoso sendero de atardecer admite un cupo diario limitado de visitantes. Esa restricción protege un paisaje frágil de millones de años. Reservar con antelación es la forma de cuidarlo.',
-        estimatedStayMinutes: 40
-      }
-    ],
+    stops: atacamaStops,
     wikilocRoutes: [
       {
         name: 'Ruta Valle de la Luna (ciclismo)',

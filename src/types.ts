@@ -90,6 +90,8 @@ export interface StopInstagramReel {
 }
 
 export interface TourStop {
+  heritageLabel?: string;
+  atacamaLocation?: (typeof import('./data/atacama-10-atractivos.json'))['stops'][number]['location'];
   biodiversityWidget?: StopBiodiversityOptions;
   /** Reels de Instagram embebidos con embed oficial (sin descarga ni re-subida). Mostrar crédito siempre. */
   instagramReels?: StopInstagramReel[];
