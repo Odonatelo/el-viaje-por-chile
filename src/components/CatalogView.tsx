@@ -146,7 +146,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           </h1>
 
           <p className="text-sm sm:text-lg text-slate-200 max-w-2xl mx-auto font-normal leading-relaxed">
-            Conocer para proteger. Junto con personas, comunidades y organizaciones, creamos audioguías y rutas para descubrir y cuidar el patrimonio natural y cultural de Chile. Usamos la inteligencia artificial con criterio para acercarte a cada lugar, con las voces, los saberes y la memoria de quienes lo habitan como punto de partida.
+            Conocer para proteger. Junto con personas, comunidades y organizaciones, creamos audioguías y rutas para descubrir y cuidar el patrimonio natural y cultural de Chile. Explora juegos, pistas y experiencias interactivas. Usamos la inteligencia artificial con criterio, guiados por las voces, los saberes y la memoria de quienes habitan cada lugar.
           </p>
 
           {/* Quick Actions Bar */}
