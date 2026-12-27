@@ -146,7 +146,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           </h1>
 
           <p className="text-sm sm:text-lg text-slate-200 max-w-2xl mx-auto font-normal leading-relaxed">
-            Plataforma de audioguías y rutas autoguiadas por los paisajes, cerros, parques y comunidades de Chile. Aprende a descifrar el espíritu del lugar con mapas interactivos, relatos sonoros con Inteligencia Artificial, videos y guías de campo de Tienda El Viaje.
+            Conocer para proteger. Junto con personas, comunidades y organizaciones, creamos audioguías y rutas para descubrir y cuidar el patrimonio natural y cultural de Chile. Usamos la inteligencia artificial con criterio para acercarte a cada lugar, con las voces, los saberes y la memoria de quienes lo habitan como punto de partida.
           </p>
 
           {/* Quick Actions Bar */}
