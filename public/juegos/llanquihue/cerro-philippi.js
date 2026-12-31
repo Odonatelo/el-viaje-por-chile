@@ -69,7 +69,7 @@ function backdrop(){
  for(let i=0;i<28;i++){let x=i*78-(cam*.18)%78;let y=260+Math.sin(i*2.3)*4;g.fillStyle='#729995';g.fillRect(x,y,25,8);poly([[x-3,y],[x+12,y-10],[x+29,y]],i%3===0?'#b58267':'#6e8b7e');}
  const dim=cam>3300?.4:1;
  g.save();g.globalAlpha=dim;
- for(let i=0;i<50;i++){const x=((i*49-cam*.30)%(W+120)+W+120)%(W+120)-60;const y=335+seed(i+558)*13;tree(x,y,.69+seed(i+928)*.55,'pine',i+99,true)}
+ const farStart=Math.floor(cam*.30/49)-2;for(let i=farStart;i<farStart+Math.ceil(W/49)+5;i++){const x=i*49-cam*.30,y=335+seed(i+558)*13;tree(x,y,.69+seed(i+928)*.55,'pine',i+99,true)}
  g.restore();
 }
 function tree(x,y,s,typ,i,distant=false){
@@ -244,7 +244,13 @@ function step(dt){
  if(toastUntil<performance.now())$('toast').hidden=true;
  updateHud();
 }
-function animate(now){const dt=Math.min(.033,(now-(last||now))/1000);last=now;step(dt);draw();requestAnimationFrame(animate)}
+function animate(now){
+ const elapsed=Math.min(.5,Math.max(0,(now-(last||now))/1000));last=now;
+ // Substeps keep the jump, collision and walk speed consistent when rendering is slow.
+ let remaining=elapsed;
+ while(remaining>0.0001){const dt=Math.min(1/60,remaining);step(dt);remaining-=dt;}
+ draw();requestAnimationFrame(animate);
+}
 function showPanel(html,cover=false){cancelAnimationFrame(navRaf);$('panel').className='panel'+(cover?' cover':'');$('panelContent').innerHTML=html;$('overlay').hidden=false;held={};jumpBuffer=0;document.querySelectorAll('.pressed').forEach(x=>x.classList.remove('pressed'));}
 function resume(){cancelAnimationFrame(navRaf);mode='running';$('overlay').hidden=true;$('pause').textContent='Ⅱ';$('pause').setAttribute('aria-label','Pausar juego');held={};jumpBuffer=0;c.focus({preventScroll:true})}
 function openQuiz(i){
