@@ -78,16 +78,19 @@ function resetResults() {
   render();
 }
 
-search.addEventListener('input', resetResults);
-category.addEventListener('change', resetResults);
-more.addEventListener('click', () => {
-  const firstNew = cards.children.length;
-  maximum = Infinity;
+// El buscador permanece compatible con las variantes del catálogo; la portada usa películas.
+if (search && category && cards && results && more) {
+  search.addEventListener('input', resetResults);
+  category.addEventListener('change', resetResults);
+  more.addEventListener('click', () => {
+    const firstNew = cards.children.length;
+    maximum = Infinity;
+    render();
+    cards.children[firstNew]?.querySelector('a').focus();
+  });
+  refreshCategories();
   render();
-  cards.children[firstNew]?.querySelector('a').focus();
-});
-refreshCategories();
-render();
+}
 
 
 const incoming = new URLSearchParams(location.search);

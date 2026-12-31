@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/landing/assets/estilos.css?v=ambiente">
+  <link rel="stylesheet" href="/estilos-viaje.css">
   <script defer src="/landing/assets/catalogo.js"></script>
   <script defer src="/landing/assets/landing.js"></script>
   <script defer src="/landing/assets/ambiente.js?v=una-vez"></script>
@@ -50,19 +51,65 @@
       </div>
     </section>
 
-    <section id="audioguias" class="catalog wrap" aria-labelledby="catalog-title">
-      <div class="section-head">
-        <div><p class="eyebrow">Catálogo de la comunidad</p><h2 id="catalog-title">Elige tu próxima ruta.</h2></div>
-        <a class="text-link" href="/explorar">Abrir catálogo oficial</a>
+    <section id="audioguias" class="film-section" aria-labelledby="travel-style-title">
+      <div class="wrap">
+        <div class="film-heading">
+          <div>
+            <p class="film-eyebrow">Encuentra tu próxima experiencia</p>
+            <h2 id="travel-style-title">¿Cuál es tu estilo de viaje?</h2>
+            <p>Elige la película cuya historia te atrae y descubre audioguías de Chile que conectan con tu forma de viajar.</p>
+          </div>
+          <a class="film-catalog" href="/explorar">Ver todas las audioguías <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="film-grid" aria-label="Cinco estilos de viaje inspirados en el cine">
+        <a class="film-card" href="/sistema_arquetipos_experiencias.html?arq=A1" aria-label="Elegir Donde cantan los cangrejos: Naturaleza y conexión">
+          <div class="film-art">
+            <img src="/poster_A1_donde-cantan-los-cangrejos.webp" alt="" width="720" height="1080" loading="lazy">
+            <span class="film-shade" aria-hidden="true"></span>
+            <span class="film-title">Donde cantan los cangrejos</span>
+            <span class="film-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="film-style">Naturaleza y conexión</span>
+        </a>
+        <a class="film-card" href="/sistema_arquetipos_experiencias.html?arq=A2" aria-label="Elegir El sabor de las cosas simples: Sabores y tradiciones">
+          <div class="film-art">
+            <img src="/poster_A2_el-sabor-de-las-cosas-simples.webp" alt="" width="720" height="1080" loading="lazy">
+            <span class="film-shade" aria-hidden="true"></span>
+            <span class="film-title">El sabor de las cosas simples</span>
+            <span class="film-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="film-style">Sabores y tradiciones</span>
+        </a>
+        <a class="film-card" href="/sistema_arquetipos_experiencias.html?arq=A3" aria-label="Elegir La sociedad de la nieve: Aventura y grandes paisajes">
+          <div class="film-art">
+            <img src="/poster_A3_la-sociedad-de-la-nieve.webp" alt="" width="720" height="1080" loading="lazy">
+            <span class="film-shade" aria-hidden="true"></span>
+            <span class="film-title">La sociedad de la nieve</span>
+            <span class="film-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="film-style">Aventura y grandes paisajes</span>
+        </a>
+        <a class="film-card" href="/sistema_arquetipos_experiencias.html?arq=A4" aria-label="Elegir Nomadland: Libertad y caminos">
+          <div class="film-art">
+            <img src="/poster_A4_nomadland.webp" alt="" width="720" height="1080" loading="lazy">
+            <span class="film-shade" aria-hidden="true"></span>
+            <span class="film-title">Nomadland</span>
+            <span class="film-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="film-style">Libertad y caminos</span>
+        </a>
+        <a class="film-card" href="/sistema_arquetipos_experiencias.html?arq=A5" aria-label="Elegir Perfect Days: Pausa y belleza cotidiana">
+          <div class="film-art">
+            <img src="/poster_A5_perfect-days.webp" alt="" width="720" height="1080" loading="lazy">
+            <span class="film-shade" aria-hidden="true"></span>
+            <span class="film-title">Perfect Days</span>
+            <span class="film-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="film-style">Pausa y belleza cotidiana</span>
+        </a>
+        </div>
+        <p class="film-note">Inspiración cinematográfica · Imágenes originales · Las recomendaciones son experiencias turísticas, no reproducciones de películas.</p>
       </div>
-      <div class="filters">
-        <label>Buscar audioguías<input id="search" type="search" placeholder="Lugar, ruta o autor"></label>
-        <label>Tema<select id="category"><option value="">Todos los temas</option></select></label>
-      </div>
-      <p class="count" id="results" role="status"></p>
-      <div id="cards" class="cards"></div>
-      <button class="btn more" id="more" type="button" hidden>Ver todas las audioguías</button>
-      <noscript><p>Consulta todas las rutas en el <a href="/explorar">catálogo oficial</a>.</p></noscript>
     </section>
 
     <section id="territorio" class="territory" aria-labelledby="territory-title">

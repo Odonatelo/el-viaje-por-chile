@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/estilos-viaje.css">
+  <title>Experiencias según tu estilo de viaje | Interpretación del Patrimonio</title>
+  <meta name="description" content="Descubre audioguías recomendadas según las motivaciones y el estilo de viaje que elegiste.">
+  <script defer src="/landing/assets/catalogo.js"></script>
+  <script defer src="/viaje-perfiles.js"></script>
+  <script defer src="/recomendaciones-viaje.js"></script>
+</head>
+<body class="journey-page">
+  <header class="journey-header">
+    <div class="journey-wrap journey-nav">
+      <a href="/" class="journey-brand">Interpretación del Patrimonio</a>
+      <nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/explorar">Audioguías</a><a href="/nosotros">Nosotros</a></nav>
+    </div>
+  </header>
+  <main class="journey-wrap recommendation-main">
+    <a class="back-link" href="/cual-es-tu-estilo-de-viaje.html">← Elegir otra película</a>
+    <section class="profile-hero" id="profile-hero" aria-labelledby="profile-title">
+      <div class="profile-copy">
+        <p class="film-eyebrow" id="profile-style">Tu estilo de viaje</p>
+        <h1 id="profile-title">Experiencias para tu forma de viajar</h1>
+        <h2 id="profile-name"></h2>
+        <p id="profile-description">Elige una película para descubrir recorridos inspirados en las motivaciones que te atraen.</p>
+        <a class="journey-button" href="#recomendadas" id="profile-action" hidden>Explorar mis recomendaciones ↓</a>
+      </div>
+      <div class="profile-poster" id="profile-poster" hidden><img id="profile-image" alt="" width="720" height="1080"></div>
+    </section>
+    <section id="recomendadas" class="recommended-section" aria-labelledby="recommend-title">
+      <div class="film-heading">
+        <div><h2 id="recommend-title">Audioguías recomendadas para ti</h2><p id="recommend-subtitle">Una selección temática de experiencias reales del catálogo.</p></div>
+        <a class="film-catalog" href="/explorar">Ver catálogo completo →</a>
+      </div>
+      <div id="recommend-cards" class="recommend-grid" aria-live="polite"></div>
+      <noscript><p>Para ver la selección activa JavaScript o visita el <a href="/explorar">catálogo completo</a>.</p></noscript>
+    </section>
+    <section class="other-styles" aria-labelledby="other-title">
+      <h2 id="other-title">¿Quieres explorar otra historia?</h2>
+      <div id="other-films" class="film-pills"></div>
+    </section>
+  </main>
+  <footer class="journey-footer journey-wrap"><a href="/">Interpretación del Patrimonio</a><a href="/explorar">Catálogo completo</a></footer>
+</body>
+</html>
