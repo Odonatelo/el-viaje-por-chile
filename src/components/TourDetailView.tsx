@@ -569,6 +569,17 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
                 </p>
                 <h2 className="mt-3 font-serif text-3xl leading-tight">{featuredGame.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#F6F1E5]">{isMim ? 'Atrapa las esporas en el orden indicado y resuelve las pistas para completar tu guía de ocho hongos.' : isLagoLlanquihue ? 'Ayuda al conejo de Pascua a recoger huevos, proteger el bosque y resolver las pistas de flora, fauna e historia que te entregarán los hermanos Philippi.' : 'Elige tu cepa, decide cuándo vendimiar y descubre qué vino creaste y qué viñas visitar.'}</p>
+                {isLagoLlanquihue && (
+                  <button type="button" aria-haspopup="dialog" aria-label="Abrir el juego del Cerro Philippi"
+                    onClick={() => { setPhilippiHistory(false); setFeaturedGameOpen(true); }}
+                    className="mt-4 block w-full overflow-hidden rounded-2xl border border-[#557653] bg-[#17392A] transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD47A]">
+                    <img src="/juegos/llanquihue/cerro-philippi-portada.jpg"
+                      width="1363" height="525"
+                      loading="lazy" decoding="async"
+                      alt="Escena del juego: el conejo de Pascua recoge huevos en el bosque del Cerro Philippi junto a Bernardo Philippi y un zorro"
+                      className="block h-auto w-full" />
+                  </button>
+                )}
                 <button type="button" aria-haspopup="dialog" onClick={() => { setPhilippiHistory(false); setFeaturedGameOpen(true); }}
                   className="mt-4 flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#FFD47A] px-6 py-3 font-bold text-[#14281C] hover:bg-[#FFE3A8]">
                   <Play className="h-4 w-4 fill-current" aria-hidden="true" /> Jugar ahora

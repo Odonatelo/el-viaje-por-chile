@@ -3831,8 +3831,9 @@ const tours: Tour[] = [
         narrativeText: "Estás frente al lago Llanquihue. Con casi 860 kilómetros cuadrados, es el segundo lago más grande de Chile, después del General Carrera, en la Patagonia. Su forma irregular recuerda huellas de un gigante: en realidad es el resultado de las grandes glaciaciones, cuando los hielos avanzaron y esculpieron esta cubeta que hoy reúne aguas frías y transparentes de origen glacial.\n\nDel otro lado del espejo de agua, como un centinela, se levanta el volcán Osorno. Su cono casi perfecto, coronado de nieves eternas a 2652 metros de altura, es uno de los íconos geográficos más fotografiados de Chile. Aunque parece dormido, es un estratovolcán activo: su última gran erupción ocurrió en 1835 según los reportes de Charles Darwin, que lo contempló desde la isla de Chiloé. Aún hoy se aprecian sus fumarolas, recordándonos que ladera abajo el paisaje entero está hecho de su lava.\n\nPara los mapuche-huilliche, el Osorno era un ser sagrado encadenado al lago. Cuentan que Tren Tren Vilú, la serpiente de la tierra, y Cai Cai Vilú, la del mar, disputaron la suerte del mundo en estas tierras, y que el volcán guarda el eco de aquella pelea. Mientras tanto, los colonos alemanes que llegaron en 1852 fundaron Puerto Varas a orillas de estas aguas, y hoy el lago les devuelve el reflejo de su herencia en cada ciudad que bordea.",
         audio: {
           type: 'ai_generated',
-          durationSeconds: 165,
-          voiceName: 'Zephyr',
+          url: '/audio/llanquihue/stop-llanquihue-1-catalina-lorenzo.mp3',
+          durationSeconds: 42,
+          voiceName: 'Catalina y Lorenzo (es-CL)',
           transcript: "Frente a ti, el lago Llanquihue: el segundo más grande de Chile, con casi 860 kilómetros cuadrados de agua glacial. Al otro lado se eleva el volcán Osorno, un cono perfecto de 2652 metros, activo aunque parece dormido. Darwin observó su erupción de 1835 desde Chiloé. Para los mapuche-huilliche, el Osorno es el guardián del lago, protagonista de la pelea eterna entre las serpientes Tren Tren Vilú y Cai Cai Vilú. En 1852, los colonos alemanes fundaron Puerto Varas junto a esta orilla. El volcán, dicen, vigila cada reflejo del lago."
         },
         images: [
@@ -3871,8 +3872,9 @@ const tours: Tour[] = [
         narrativeText: 'Esta es quizá la iglesia de madera más famosa de Chile. La Iglesia del Sagrado Corazón fue construida en 1918 con alerce y raulí, las maderas nobles del bosque valdiviano, siguiendo el estilo neogótico bávaro que los colonos alemanes trajeron consigo en sus memorias de la Selva Negra.\n\nLos pobladores cargaban cada pieza labrada del interior desde la costanera, a varias cuadras de aquí, porque no había caminos mecanizados. El resultado es una estructura que parece sacada de un cuento centroeuropeo, con su torre que se alza por sobre los tejados y su reloj que marca el pulso de la ciudad.\n\nPuerto Varas, la ciudad de las rosas, nació en 1854 como un asentamiento de colonos alemanes llegados por el lago. Los apellidos fundadores, los tejidos de lana, los kuchen y las casas de dos aguas con jardines floridos son el legado vivo de aquella colonización. La iglesia, declarada Monumento Nacional, es el corazón espiritual de esa comunidad y uno de los pocos templos del sur que sigue orientando su fachada directamente hacia el volcán Osorno, como si la fe y el paisaje se miraran de frente.',
         audio: {
           type: 'ai_generated',
-          durationSeconds: 150,
-          voiceName: 'Puck',
+          url: '/audio/llanquihue/stop-llanquihue-2-catalina-lorenzo.mp3',
+          durationSeconds: 35,
+          voiceName: 'Catalina y Lorenzo (es-CL)',
           transcript: 'Estás frente a una de las iglesias de madera más famosas de Chile. Construida en 1918 con alerce y raulí, su estilo neogótico bávaro recuerda la Selva Negra. Las piezas del interior llegaron cargadas a mano desde la costanera, sin caminos, por los propios colonos alemanes. Puerto Varas nació en 1854, la ciudad de las rosas, y esta iglesia, Monumento Nacional, es el corazón de su comunidad. Su fachada mira directo al volcán Osorno: la fe y el paisaje, frente a frente.'
         },
         images: [
@@ -3911,8 +3913,9 @@ const tours: Tour[] = [
         narrativeText: "Bienvenido a Frutillar, la ciudad que nació en 1856 junto a un tranque de manzanos, pero que hoy es conocida en el mundo entero por su música y su arquitectura de madera.\n\nEstás en Frutillar Bajo, el barrio que abraza la orilla del lago. Aquí las casas de tablas teñidas, los jardines floridos y los históricos molinos de agua componen una de las postales más hermosas del sur de Chile. El Museo Colonial Alemán, más arriba, conserva la vida de los pioneros: sus herramientas, sus muebles tallados y su kuchen, aún horneado según recetas de más de un siglo.\n\nPero el gran protagonista es el Teatro del lago, la imponente sala de madera inaugurada en 2010 que se asoma al lago Llanquihue como un barco varado. Gibilterra del sur, Frutillar levantó aquí la primera sala acústica diseñada para conciertos de nivel internacional en el sur del país. Cada verano, el Festival Internacional de Música de Frutillar, heredero de la tradicional Semana Musical, reúne a solistas y orquestas de todo el mundo en este escenario, transformando a esta pequeña ciudad portuaria en la capital musical del sur de Chile.",
         audio: {
           type: 'ai_generated',
-          durationSeconds: 165,
-          voiceName: 'Charon',
+          url: '/audio/llanquihue/stop-llanquihue-3-catalina-lorenzo.mp3',
+          durationSeconds: 38,
+          voiceName: 'Catalina y Lorenzo (es-CL)',
           transcript: "Bienvenido a Frutillar, nacida en 1856 junto a un tranque de manzanos. Estás en Frutillar Bajo, el barrio de la orilla: casas de tablas teñidas, jardines y los molinos de agua de las postales. El Museo Colonial Alemán conserva la vida de los pioneros y su kuchen, horneado con recetas de más de un siglo. Y aquí, el Teatro del lago, inaugurado en 2010, se asoma al agua como un barco de madera. Cada verano, el Festival Internacional de Música de Frutillar convierte esta ciudad en la capital musical del sur de Chile."
         },
         images: [
@@ -3951,8 +3954,9 @@ const tours: Tour[] = [
         narrativeText: "Llegamos a Puerto Octay, el pueblo que mira el lago desde el norte y que guarda, casi intacto, el aire de una época dorada. Fue fundado en 1893 como puerto de embarque y estuvo llamada a ser la gran ciudad lacustre del circuito.\n\nDurante décadas, el trigo producido en los campos de Osorno y Río Negro llegaba en carretas hasta su muelle, y desde aquí cruzaba el lago Llanquihue en barcos a vapor hasta Puerto Varas y Puerto Montt. La temporada de embarque, entre enero y marzo, convocaba a cientos de trabajadores; en su mejor momento, decenas de barcos zarparon hacia la capital regional.\n\nLa llegada del ferrocarril y luego las carreteras asfaltadas dejaron al muelle sin su función portuaria. Pero Puerto Octay quedó detenido en el tiempo: su iglesia de madera, sus casonas de techo a dos aguas y el famoso puente lacustre que se adentra en las aguas son hoy un patrimonio declarado. El muelle, el mismo por donde salió tanta riqueza, se ha convertido en la pasarela favorita de pescadores y de quienes buscan ver el volcán Osorno reflejado sobre el lago al atardecer, en una de las panorámicas más silenciosas del sur de Chile.",
         audio: {
           type: 'ai_generated',
-          durationSeconds: 155,
-          voiceName: 'Fenrir',
+          url: '/audio/llanquihue/stop-llanquihue-4-catalina-lorenzo.mp3',
+          durationSeconds: 33,
+          voiceName: 'Catalina y Lorenzo (es-CL)',
           transcript: "Puerto Octay, fundado en 1893, fue el gran puerto del norte del lago. El trigo de Osorno llegaba en carretas hasta su muelle y cruzaba el lago Llanquihue en barcos a vapor hacia Puerto Varas y Puerto Montt. Cuando llegaron el ferrocarril y las carreteras, el muelle perdió su oficio, y el pueblo quedó detenido en el tiempo. Hoy su iglesia de madera, sus casonas y la pasarela que se adentra en el lago son patrimonio: el lugar perfecto para ver el Osorno reflejado al atardecer."
         },
         images: [
@@ -3991,8 +3995,9 @@ const tours: Tour[] = [
         narrativeText: "Cerramos el circuito en el corazón del Parque Nacional Vicente Pérez Rosales, el más antiguo de Chile: creado en 1926, y el segundo de Sudamérica. Su nombre honra a Vicente Pérez Rosales, el agente de colonización que impulsó el poblamiento alemán de esta cuenca.\n\nEl río Petrohué nace en el lago Todos los Santos y, pocos kilómetros después de su nacimiento, se estrella contra la lava endurecida del volcán Osorno. El resultado son los Saltos del Petrohué: una serie de cascadas, rápidos y pasarelas donde el agua toma ese color turquesa irreal, teñido por la harina glacial suspendida en la corriente.\n\nUn corto sendero de madera, apto para toda la familia, serpentea entre la selva valdiviana con sus alerces, coigües y ulmos hasta los miradores. Escucha el trueno del agua y contrasta su fuerza con la calma del Osorno, que aquí se ve no al otro lado del lago, sino a pocos kilómetros, desafiante y nevado. Caminando entre el trueno del agua, la vegetación del sur y el volcán, comprendes por qué este lugar es la joya natural más antigua y protegida del país.",
         audio: {
           type: 'ai_generated',
-          durationSeconds: 170,
-          voiceName: 'Kore',
+          url: '/audio/llanquihue/stop-llanquihue-5-catalina-lorenzo.mp3',
+          durationSeconds: 37,
+          voiceName: 'Catalina y Lorenzo (es-CL)',
           transcript: "Estás en el Parque Nacional Vicente Pérez Rosales, el más antiguo de Chile, creado en 1926. El río Petrohué nace en el lago Todos los Santos y, al chocar contra la lava del volcán Osorno, forma los Saltos del Petrohué: cascadas de agua turquesa, teñida por la harina glacial. Un sendero de madera, fácil, atraviesa la selva valdiviana entre alerces y coigües hasta los miradores. Escucha el trueno del agua y mira el Osorno, aquí a pocos kilómetros, nevado y desafiante. La joya natural más antigua de Chile."
         },
         images: [
