@@ -119,6 +119,9 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
   const isValleMaipo = tour.id === 'tour-valle-del-maipo';
   const isLagoLlanquihue = tour.id === 'tour-lago-llanquihue';
   const isMim = tour.id === 'tour-museo-interactivo-mirador';
+  const puertoMonttGame = tour.id === 'tour-puerto-montt-bizarro'
+    ? tour.stops.find(stop => stop.game?.src.startsWith('/juego-puerto-montt-zombies'))?.game
+    : undefined;
   const featuredGame = isMim ? {
     title: 'Fungi Explorador',
     subtitle: 'Sala Fungi · Museo Interactivo Mirador',
@@ -553,6 +556,50 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
             </button>
           </div>
         </div>
+      )}
+
+      {/* Puerto Montt Bizarro: acceso destacado al juego de la parada 14. */}
+      {puertoMonttGame && (
+        <section id="juego-puerto-montt-bizarro" aria-labelledby="titulo-juego-puerto-montt"
+          className="mx-auto max-w-7xl px-4 pt-7 sm:px-6 sm:pt-9 scroll-mt-28">
+          <div className="overflow-hidden rounded-3xl border border-[#A9894D] bg-gradient-to-br from-[#111C2A] via-[#1C2D3B] to-[#181915] text-white shadow-lg lg:grid lg:grid-cols-[1.15fr_1fr]">
+            <button type="button" aria-haspopup="dialog" aria-label="Jugar Puerto Montt Bizarro — abrir juego desde la imagen"
+              onClick={() => setFeaturedGameOpen(true)}
+              className="group relative block w-full overflow-hidden bg-[#182C3E] text-left focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#FFD47A]">
+              <img src="/images/puerto-montt-bizarro-juego.jpg" width="776" height="437"
+                alt="Fotograma real del juego: el detective de Puerto Montt se enfrenta a una oleada de zombis en el Astillero de Melipulli, bajo la lluvia y la luna"
+                decoding="async" loading="eager"
+                className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.025] lg:h-full lg:object-cover" />
+              <span className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-4 pb-3 pt-10 text-xs font-semibold text-white">
+                Escena real del juego · Astillero de Melipulli
+              </span>
+              <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#FFD47A]/80 bg-[#10202B]/80 text-[#FFD47A] shadow-lg backdrop-blur-sm transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
+                <Play className="ml-1 h-7 w-7 fill-current" />
+              </span>
+            </button>
+            <div className="flex flex-col justify-center gap-4 p-6 sm:p-8 lg:p-10">
+              <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#FFD47A]">
+                <Sparkles className="h-4 w-4" aria-hidden="true" /> Juego interactivo de la audioguía
+              </p>
+              <h2 id="titulo-juego-puerto-montt" className="font-serif text-3xl font-extrabold leading-[1.1] sm:text-4xl">
+                Puerto Montt Bizarro:
+                <span className="mt-1 block text-[#FFD47A]">¡Están llegando!</span>
+              </h2>
+              <p className="text-sm leading-relaxed text-[#E9E9E1] sm:text-base">
+                Conviértete en el detective del gamulán negro. Sobrevive 13 noches, descubre los misterios de la ciudad y escucha las historias originales de la ruta mientras recorres Melipulli, la Catedral, Casa Pauly, Pelluco y Bellavista.
+              </p>
+              <p className="flex flex-wrap gap-x-4 gap-y-1 border-t border-white/15 pt-3 text-xs font-semibold text-[#F1DBA8]">
+                <span>13 etapas</span><span>Audios de la ruta</span><span>Móvil y computador</span>
+              </p>
+              <button type="button" aria-haspopup="dialog" onClick={() => setFeaturedGameOpen(true)}
+                className="flex w-full items-center justify-center gap-2 self-start rounded-xl bg-[#FFD47A] px-6 py-3.5 text-sm font-extrabold text-[#14281C] shadow-md transition-colors hover:bg-[#FFE3A8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD47A] sm:w-auto">
+                <Play className="h-5 w-5 fill-current" aria-hidden="true" /> Jugar ahora
+              </button>
+            </div>
+          </div>
+          <GamePopup src={puertoMonttGame.src} title={puertoMonttGame.title} subtitle={puertoMonttGame.subtitle}
+            isOpen={featuredGameOpen} onClose={() => setFeaturedGameOpen(false)} />
+        </section>
       )}
 
       {/* Main Split Layout: Map & Stops List */}
