@@ -17,6 +17,7 @@
   const imageFor = (tour) => {
     const fallback = tour.category === 'food' || tour.id === 'tour-los-muermos-paraiso-perdido' ? '/landing/assets/congrio.webp' : '/landing/assets/oficios.webp';
     if (tour.id === 'tour-los-muermos-paraiso-perdido') return fallback;
+    if (tour.id === 'tour-puerto-montt-bizarro') return '/images/puerto-montt-bizarro-juego.jpg';
     if (typeof tour.coverImage === 'string' && (/^https:\/\//.test(tour.coverImage) || /^\/(?!\/)/.test(tour.coverImage))) return tour.coverImage;
     return fallback;
   };
@@ -31,9 +32,9 @@
     const meta = create('p','recommend-meta',[categories[tour.category] || 'Patrimonio',tour.city,tour.stops ? tour.stops+' paradas' : ''].filter(Boolean).join(' · '));
     const title = create('h3',null,tour.title);
     const text = create('p','recommend-reason',reason);
-    const link = create('a','recommend-link','Escuchar audioguía →');
+    const link = create('a','recommend-link',tour.id === 'tour-puerto-montt-bizarro' ? 'Explorar audioguía y juego →' : 'Escuchar audioguía →');
     link.href = tour.url || '/tour/'+encodeURIComponent(tour.id);
-    link.setAttribute('aria-label','Escuchar audioguía: '+tour.title);
+    link.setAttribute('aria-label', (tour.id === 'tour-puerto-montt-bizarro' ? 'Explorar audioguía y juego: ' : 'Escuchar audioguía: ')+tour.title);
     content.append(meta,title,text,link);
     article.append(image,content);
     return article;
@@ -46,7 +47,7 @@
     pillContainer.append(link);
   });
   if (!chosen) {
-    byId('recommend-subtitle').textContent = 'Selecciona una de las cinco películas para ver las experiencias recomendadas.';
+    byId('recommend-subtitle').textContent = 'Selecciona una de las seis historias para ver las experiencias recomendadas.';
     const p = create('p','recommend-empty','Puedes elegir una historia en la sección de estilos de viaje.');
     byId('recommend-cards').append(p);
     const link = create('a','journey-button','Elegir mi película');
@@ -62,6 +63,10 @@
   byId('profile-image').src = chosen.image;
   byId('profile-image').alt = 'Portada original inspirada en '+chosen.title;
   byId('profile-poster').hidden = false;
+  if (chosen.primaryAction) {
+    byId('profile-action').href = chosen.primaryAction.href;
+    byId('profile-action').textContent = chosen.primaryAction.label;
+  }
   byId('profile-action').hidden = false;
   const matches = chosen.routes.map(([id,reason])=>({tour:all.get(id),reason})).filter(x=>x.tour);
   byId('recommend-subtitle').textContent = matches.length ? matches.length+' audioguías elegidas por su afinidad con tus motivaciones de viaje.' : 'El catálogo no está disponible en este momento. Puedes entrar al catálogo completo.';

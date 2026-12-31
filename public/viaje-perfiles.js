@@ -174,5 +174,32 @@ globalThis.arquetiposViaje = [
       ]
     ],
     "image": "/poster_A5_perfect-days.webp"
+  },
+  {
+    "code": "A6",
+    "slug": "puerto-montt-bizarro",
+    "title": "Puerto Montt Bizarro",
+    "style": "Misterio y terror",
+    "profile": "Quien se atreve a explorar lo desconocido",
+    "description": "Si eliges películas de terror, suspenso o misterio, te atraen las historias que esconden secretos en ciudades y paisajes. Descubre relatos extraordinarios, leyendas locales y lugares que despiertan la curiosidad. En Puerto Montt Bizarro puedes convertirte en detective y recorrer la historia de la ciudad a través de un juego de 13 etapas.",
+    "routes": [
+      [
+        "tour-puerto-montt-bizarro",
+        "La recomendación principal: historias de fantasmas, misterios, curiosidades y un juego de zombis de 13 etapas en el puerto."
+      ],
+      [
+        "tour-chiloe-magico",
+        "Descubre las leyendas del Caleuche, el Trauco, los brujos y otros relatos de la tradición oral chilota."
+      ],
+      [
+        "tour-lota-carbon",
+        "Explora el Chiflón del Diablo y la memoria de sus galerías submarinas: una aventura patrimonial bajo tierra."
+      ]
+    ],
+    "image": "/poster_A6_puerto-montt-bizarro.webp",
+    "primaryAction": {
+      "href": "/tour/tour-puerto-montt-bizarro",
+      "label": "Entrar a Puerto Montt Bizarro →"
+    }
   }
 ];

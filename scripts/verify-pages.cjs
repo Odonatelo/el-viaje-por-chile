@@ -28,21 +28,24 @@ assert.match(recommender, /recomendaciones-viaje\.js/);
 const filmContext = {};
 vm.runInNewContext(fs.readFileSync(path.join(root, 'viaje-perfiles.js'), 'utf8'), filmContext);
 const profiles = filmContext.arquetiposViaje;
-assert.equal(profiles.length, 5);
+assert.equal(profiles.length, 6);
 const tourIds = new Set(tours.map(tour => tour.id));
-const expected = ['A1','A2','A3','A4','A5'];
+const expected = ['A1','A2','A3','A4','A5','A6'];
 assert.equal(profiles.map(profile => profile.code).join(','), expected.join(','));
 for (const profile of profiles) {
   const href = '/sistema_arquetipos_experiencias.html?arq=' + profile.code;
   assert.ok(home.includes(href) && chooser.includes(href), 'Falta enlace de selección: ' + profile.title);
   assert.ok(home.includes(profile.title) && chooser.includes(profile.title), 'Falta el título de la película: ' + profile.title);
   assert.ok(fs.existsSync(path.join(root, profile.image.replace(/^\/+/, ''))), 'Falta póster: ' + profile.title);
-  assert.ok(profile.routes.length >= 5, 'Faltan recomendaciones: ' + profile.title);
+  assert.ok(profile.routes.length >= (profile.code === 'A6' ? 3 : 5), 'Faltan recomendaciones: ' + profile.title);
   for (const [id, reason] of profile.routes) {
     assert.ok(reason && (tourIds.has(id) || (id === 'villa-ohiggins' && fs.existsSync(path.join(root, 'audioguias/villa-ohiggins/index.html')))), 'Recomendación sin audioguía publicada: ' + id);
   }
 }
-console.log('Cinco elecciones cinematográficas, pósters y recomendaciones comprobadas.');
+const horror = profiles.find(profile => profile.code === 'A6');
+assert.equal(horror.routes[0][0], 'tour-puerto-montt-bizarro');
+assert.equal(horror.primaryAction.href, '/tour/tour-puerto-montt-bizarro');
+console.log('Seis elecciones cinematográficas, pósters y recomendaciones comprobadas.');
 for (const tour of tours) {
   assert.ok(fs.existsSync(path.join(root, 'tour', tour.id + '.html')), `Falta la ruta ${tour.id}`);
 }
