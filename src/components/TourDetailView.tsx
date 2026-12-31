@@ -123,8 +123,13 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
     title: 'Fungi Explorador',
     subtitle: 'Sala Fungi · Museo Interactivo Mirador',
     src: '/juegos/mim/juego-hongos-fungi.html?embed=1',
+  } : isLagoLlanquihue ? {
+    title: 'El conejo del Cerro Philippi',
+    subtitle: 'Puerto Varas · Naturaleza, historia y siete pistas',
+    src: '/juegos/llanquihue/cerro-philippi.html?embed=1',
   } : isValleMaipo ? tour.stops.find(s => s.id === 'stop-maipo-mesa-vendimia')?.game : undefined;
   const [featuredGameOpen, setFeaturedGameOpen] = useState(false);
+  const [philippiHistory, setPhilippiHistory] = useState(false);
   const isMaullin = tour.id === 'tour-maullin-agua-memoria-sabor';
   const offersFeedback = isMaullin || featuredAudio;
   const attractions = (nearbyAttractions as Record<string, NearbyAttraction[]>)[tour.id];
@@ -558,18 +563,24 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
           
           {featuredGame && (
             <>
-              <section className="rounded-3xl bg-[#14281C] p-5 sm:p-7 text-white shadow-sm">
+              <section id={isLagoLlanquihue ? "juego-cerro-philippi" : undefined} className="scroll-mt-28 rounded-3xl bg-[#14281C] p-5 sm:p-7 text-white shadow-sm">
                 <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FFD47A]">
-                  {isMim ? 'Juego interactivo · Sala Fungi' : (<><Grape className="h-5 w-5" aria-hidden="true" /> Juego interactivo · 2–3 minutos</>)}
+                  {isMim ? 'Juego interactivo · Sala Fungi' : isLagoLlanquihue ? (<><Sparkles className="h-5 w-5" aria-hidden="true" /> Juego interactivo · Aventura del patrimonio</>) : (<><Grape className="h-5 w-5" aria-hidden="true" /> Juego interactivo · 2–3 minutos</>)}
                 </p>
                 <h2 className="mt-3 font-serif text-3xl leading-tight">{featuredGame.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#F6F1E5]">{isMim ? 'Atrapa las esporas en el orden indicado y resuelve las pistas para completar tu guía de ocho hongos.' : 'Elige tu cepa, decide cuándo vendimiar y descubre qué vino creaste y qué viñas visitar.'}</p>
-                <button type="button" aria-haspopup="dialog" onClick={() => setFeaturedGameOpen(true)}
+                <p className="mt-2 text-sm leading-relaxed text-[#F6F1E5]">{isMim ? 'Atrapa las esporas en el orden indicado y resuelve las pistas para completar tu guía de ocho hongos.' : isLagoLlanquihue ? 'Ayuda al conejo de Pascua a recoger huevos, proteger el bosque y resolver las pistas de flora, fauna e historia que te entregarán los hermanos Philippi.' : 'Elige tu cepa, decide cuándo vendimiar y descubre qué vino creaste y qué viñas visitar.'}</p>
+                <button type="button" aria-haspopup="dialog" onClick={() => { setPhilippiHistory(false); setFeaturedGameOpen(true); }}
                   className="mt-4 flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#FFD47A] px-6 py-3 font-bold text-[#14281C] hover:bg-[#FFE3A8]">
                   <Play className="h-4 w-4 fill-current" aria-hidden="true" /> Jugar ahora
                 </button>
+                {isLagoLlanquihue && (
+                  <button type="button" aria-haspopup="dialog" onClick={() => { setPhilippiHistory(true); setFeaturedGameOpen(true); }}
+                    className="mt-3 flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#FFD47A]/60 px-5 py-3 text-sm font-bold text-[#FFD47A] hover:bg-white/10">
+                    <Navigation className="h-4 w-4" aria-hidden="true" /> Ver cómo navegaban los puertos del lago
+                  </button>
+                )}
               </section>
-              <GamePopup src={featuredGame.src} title={featuredGame.title} subtitle={featuredGame.subtitle}
+              <GamePopup src={isLagoLlanquihue && philippiHistory ? featuredGame.src + '&historia=1' : featuredGame.src} title={featuredGame.title} subtitle={featuredGame.subtitle}
                 isOpen={featuredGameOpen} onClose={() => setFeaturedGameOpen(false)} />
             </>
           )}
