@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { TourStop } from '../types';
 import type { NearbyAttraction } from '../data/nearbyAttraction';
+import { TRIPADVISOR_CHECKED, type TripadvisorAttraction } from '../data/llanquihueTripadvisor';
 import { CHILOE_FOGONES_ID, chiloeRouteNames, partnerMapUrl, type ChiloePartner } from '../data/chiloePartners';
 
 interface TourMapProps {
@@ -18,6 +19,7 @@ interface TourMapProps {
   showRadius?: boolean;
   nearbyAttractions?: NearbyAttraction[];
   communityPlaces?: ChiloePartner[];
+  tripadvisorPlaces?: TripadvisorAttraction[];
 }
 
 export const TourMap: React.FC<TourMapProps> = ({
@@ -34,6 +36,7 @@ export const TourMap: React.FC<TourMapProps> = ({
   showRadius = true,
   nearbyAttractions,
   communityPlaces,
+  tripadvisorPlaces,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
@@ -43,6 +46,9 @@ export const TourMap: React.FC<TourMapProps> = ({
   const [showAttractions, setShowAttractions] = useState(false);
   const attractionMarkers = useRef(new Map<string, L.Marker>());
   const communityMarkers = useRef(new Map<number, L.Marker>());
+  const [showTripadvisor, setShowTripadvisor] = useState(!!tripadvisorPlaces?.length);
+  const tripadvisorMarkers = useRef(new Map<string, L.Marker>());
+  useEffect(() => setShowTripadvisor(!!tripadvisorPlaces?.length), [tripadvisorPlaces]);
 
 
   // Initialize Map
@@ -197,9 +203,10 @@ export const TourMap: React.FC<TourMapProps> = ({
       for (const place of communityPlaces ?? []) {
         if (place.position) bounds.extend([place.position[0], place.position[1]]);
       }
+      if (showTripadvisor) for (const place of tripadvisorPlaces ?? []) bounds.extend([place.lat, place.lng]);
       map.fitBounds(bounds, { padding: [40, 40], maxZoom: 16 });
     }
-  }, [stops, activeStopId, isEditable, showRadius, onSelectStop, onUpdateStopLocation, center, communityPlaces]);
+  }, [stops, activeStopId, isEditable, showRadius, onSelectStop, onUpdateStopLocation, center, communityPlaces, tripadvisorPlaces, showTripadvisor]);
 
   useEffect(() => {
     const map = mapInstanceRef.current;
@@ -290,6 +297,63 @@ export const TourMap: React.FC<TourMapProps> = ({
     };
   }, [nearbyAttractions, showAttractions]);
 
+  // Independent editorial attraction layer, enabled only when a tour supplies the data.
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !showTripadvisor || !tripadvisorPlaces?.length) return;
+    const layer = L.layerGroup().addTo(map);
+    const markers = new Map<string, L.Marker>();
+    const icon = L.divIcon({
+      html: '<span aria-hidden="true" class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-[#11734B] text-base font-bold text-white shadow-md">★</span>',
+      className: 'tripadvisor-attraction-marker',
+      iconSize: [28, 28],
+      iconAnchor: [-20, 14],
+      popupAnchor: [34, -15],
+    });
+    const ratingFormat = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const countFormat = new Intl.NumberFormat('es-CL');
+    for (const place of tripadvisorPlaces) {
+      const popup = document.createElement('div');
+      popup.className = 'space-y-2 text-sm leading-snug text-slate-800';
+      const title = document.createElement('strong');
+      title.className = 'block text-base text-[#153B32]';
+      title.textContent = place.name;
+      const context = document.createElement('div');
+      context.className = 'text-xs text-slate-600';
+      context.textContent = place.locality + ' · ' + place.category;
+      const rating = document.createElement('div');
+      rating.className = 'rounded-lg bg-[#EAF4ED] px-2 py-2 font-bold text-[#126541]';
+      rating.textContent = '★ ' + ratingFormat.format(place.rating) + '/5 · ' + countFormat.format(place.reviewCount) + ' opiniones en Tripadvisor';
+      const label = document.createElement('div');
+      label.className = 'text-xs font-bold uppercase tracking-wide text-[#126541]';
+      label.textContent = 'Reseña de 5/5 más reciente destacada en la ficha';
+      const byline = document.createElement('div');
+      byline.className = 'text-xs text-slate-600';
+      byline.textContent = '★★★★★ · ' + place.reviewer + ' · Visita: ' + place.visitDate;
+      const review = document.createElement('div');
+      review.textContent = 'Resumen: ' + place.summary;
+      const source = document.createElement('div');
+      source.className = 'text-xs text-slate-600';
+      source.textContent = 'Consulta: ' + TRIPADVISOR_CHECKED + '. Selección editorial, no actualizada en tiempo real.';
+      const link = document.createElement('a');
+      link.className = 'block font-bold underline underline-offset-2';
+      link.href = place.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Leer opiniones en Tripadvisor ↗';
+      popup.append(title, context, rating, label, byline, review, source, link);
+      const marker = L.marker([place.lat, place.lng], {
+        icon, title: place.name + ' · Tripadvisor', alt: place.name + ' · Tripadvisor', zIndexOffset: 10,
+      }).bindPopup(popup, { maxWidth: 290, minWidth: 220, maxHeight: 310, autoPanPaddingTopLeft: [12, 95] }).addTo(layer);
+      markers.set(place.id, marker);
+    }
+    tripadvisorMarkers.current = markers;
+    return () => {
+      layer.remove();
+      tripadvisorMarkers.current = new Map();
+    };
+  }, [tripadvisorPlaces, showTripadvisor]);
+
   // User location marker (GPS or Walk Simulation)
   useEffect(() => {
     const map = mapInstanceRef.current;
@@ -324,6 +388,40 @@ export const TourMap: React.FC<TourMapProps> = ({
   return (
     <div className="relative isolate z-0 w-full h-full rounded-2xl overflow-hidden shadow-inner border border-slate-200 bg-slate-100">
       <div ref={mapContainerRef} className={className} id="tour-interactive-map" />
+      {!!tripadvisorPlaces?.length && (
+        <div className="absolute left-3 top-3 z-[500] max-w-[calc(100%-2rem)] rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-900 shadow">
+          <button
+            type="button"
+            aria-pressed={showTripadvisor}
+            onClick={() => setShowTripadvisor((visible) => !visible)}
+            className="flex min-h-9 items-center gap-2 rounded-lg px-2 font-bold hover:bg-[#EAF4ED] focus-visible:outline-2 focus-visible:outline-[#11734B]"
+          >
+            <span aria-hidden="true" className="text-[#11734B]">★</span>
+            Atractivos Tripadvisor
+            <span className="font-normal text-slate-600">{showTripadvisor ? 'Ocultar' : 'Mostrar'}</span>
+          </button>
+          {showTripadvisor && (
+            <div className="grid gap-1 px-1 pb-1">
+              <select
+                aria-label="Elegir atractivo de Tripadvisor"
+                value=""
+                onChange={(event) => {
+                  const marker = tripadvisorMarkers.current.get(event.target.value);
+                  const map = mapInstanceRef.current;
+                  if (marker && map) {
+                    map.setView(marker.getLatLng(), Math.max(map.getZoom(), 14), { animate: false });
+                    marker.openPopup();
+                  }
+                }}
+                className="w-full min-w-0 max-w-64 rounded border border-slate-400 bg-white px-2 py-2 text-sm"
+              >
+                <option value="">Ver {tripadvisorPlaces.length} atractivos</option>
+                {tripadvisorPlaces.map((place) => <option key={place.id} value={place.id}>{place.name}</option>)}
+              </select>
+            </div>
+          )}
+        </div>
+      )}
       {!!communityPlaces?.length && (
         <label className="absolute left-3 top-3 z-[500] grid max-w-[calc(100%-2rem)] gap-1 rounded-xl border border-slate-200 bg-white p-2 text-xs font-bold text-slate-900 shadow">
           <span><span aria-hidden="true" className="text-[#A54C18]">◆</span> Emprendimientos locales</span>

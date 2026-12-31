@@ -1,6 +1,7 @@
 import { GuideFeedback } from './GuideFeedback';
 import nearbyAttractions from '../data/nearbyAttractions.json';
 import type { NearbyAttraction } from '../data/nearbyAttraction';
+import { LLANQUIHUE_TRIPADVISOR } from '../data/llanquihueTripadvisor';
 import { LosMuermosCrossword } from './LosMuermosCrossword';
 import { LosMuermosMapPopup } from './LosMuermosMapPopup';
 import { MaullinCrossword } from './MaullinCrossword';
@@ -116,6 +117,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
   const featuredAudio = tour.id === 'tour-los-muermos-paraiso-perdido';
   const isChiloeFogones = tour.id === 'tour-chiloe-fogones-y-mareas';
   const isValleMaipo = tour.id === 'tour-valle-del-maipo';
+  const isLagoLlanquihue = tour.id === 'tour-lago-llanquihue';
   const isMim = tour.id === 'tour-museo-interactivo-mirador';
   const featuredGame = isMim ? {
     title: 'Fungi Explorador',
@@ -578,7 +580,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
                 Mapa de Ruta y Atractivos
               </span>
               <span className="text-xs text-slate-500">
-                {isChiloeFogones ? 'Los números marcan las paradas de escucha y los rombos, los emprendimientos locales.' : 'Haz clic en los puntos para reproducir la audioguía'}
+                {isLagoLlanquihue ? 'Los números abren la audioguía y las estrellas, las reseñas de Tripadvisor.' : isChiloeFogones ? 'Los números marcan las paradas de escucha y los rombos, los emprendimientos locales.' : 'Haz clic en los puntos para reproducir la audioguía'}
               </span>
             </div>
 
@@ -605,6 +607,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
                 stops={tour.stops}
                 nearbyAttractions={attractions}
                 communityPlaces={isChiloeFogones ? chiloePartners : undefined}
+                tripadvisorPlaces={isLagoLlanquihue ? LLANQUIHUE_TRIPADVISOR : undefined}
                 activeStopId={activeStop?.id}
                 onSelectStop={(stop) => {
                   setActiveStop(stop);
@@ -651,6 +654,27 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
               </div>
             )}
           </div>
+
+          {isLagoLlanquihue && (
+            <aside id="carnaval-del-sur" aria-label="Publicidad: Carnaval del Sur" className="scroll-mt-28 overflow-hidden rounded-3xl border border-[#E4D8BF] bg-white shadow-sm">
+              <a href="https://carnavaldelsur.cl/" target="_blank" rel="noopener noreferrer sponsored"
+                className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#234F3E]">
+                <div className="px-5 pt-4 text-[10px] font-bold uppercase tracking-wider text-[#6B6258]">Iniciativa cultural · Publicidad</div>
+                <img src="https://carnavaldelsur.cl/wp-content/uploads/2021/06/5.jpeg"
+                  alt="Gráfica oficial de Agrupación Carnaval del Sur con ilustraciones de flora y fauna"
+                  width="1800" height="703" loading="lazy" referrerPolicy="no-referrer" className="block h-auto w-full object-contain" />
+                <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-5 pt-3">
+                  <div>
+                    <h2 className="font-serif text-xl font-bold text-[#14281C]">Arte, naturaleza y patrimonio del sur</h2>
+                    <p className="mt-1 text-sm text-[#364739]">Descubre los festivales y programas culturales de Carnaval del Sur.</p>
+                  </div>
+                  <span className="inline-flex items-center gap-2 rounded-xl bg-[#234F3E] px-4 py-3 text-sm font-bold text-white group-hover:bg-[#153B32]">
+                    Conocer Carnaval del Sur <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </a>
+            </aside>
+          )}
 
           {isValleMaipo && (
             <aside aria-labelledby="guia-maipo" className="rounded-3xl border border-[#E4D8BF] bg-[#FFF9ED] p-5 shadow-sm">
@@ -1113,6 +1137,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
               stops={tour.stops}
               nearbyAttractions={attractions}
               communityPlaces={isChiloeFogones ? chiloePartners : undefined}
+              tripadvisorPlaces={isLagoLlanquihue ? LLANQUIHUE_TRIPADVISOR : undefined}
               activeStopId={activeStop?.id}
               onSelectStop={(stop) => {
                 setActiveStop(stop);
