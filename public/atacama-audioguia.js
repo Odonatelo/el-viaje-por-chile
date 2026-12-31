@@ -647,7 +647,7 @@ function bindMission(st){
   $('#clearMission').addEventListener('click',()=>{game.selected[id]=[];$('#missionFeedback').textContent='';renderOptions();});
   $('#nextMission').addEventListener('click',()=>{if(game.earned.size===10){showCollection();return;}for(let offset=1;offset<=10;offset++){let n=(id-1+offset)%10+1;if(!game.earned.has(n)){goMission(n);return;}}});
   $('#missionCollection').addEventListener('click',showCollection);
-  if(done)showWin();
+  if(game.earned.has(id))showWin();
   const sun=$('#sunRange');if(sun){const update=()=>{const n=Number(sun.value);const scene=$('#lightScene');scene.style.setProperty('--sun-y',(10+n*.38)+'%');scene.style.setProperty('--sun-x',(65+n*.29)+'%');scene.dataset.sunset=String(n>55);};sun.addEventListener('input',update);update();}
 }
 
