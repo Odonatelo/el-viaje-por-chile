@@ -18,7 +18,7 @@ function write(relativePath, content) {
   fs.writeFileSync(destination, content);
 }
 
-const pages = new Set(['explorar', 'coleccion', 'tours', 'hitoria', 'estudio', 'mis-rutas', 'admin']);
+const pages = new Set(['explorar', 'coleccion', 'tours', 'hitoria', 'estudio', 'mis-rutas', 'admin', 'nosotros']);
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
   const route = new URL(url).pathname.slice(1);
@@ -33,6 +33,10 @@ for (const page of pages) {
   const relative = page + '.html';
   if (!fs.existsSync(path.join(root, relative))) write(relative, app);
 }
+// La portada institucional mantiene la aplicación React, con su propia URL y metadatos.
+write('nosotros.html', app
+  .replace(/<title>[^<]*<\/title>/i, '<title>El Viaje por Chile | Nosotros · Interpretación del Patrimonio</title>')
+  .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${host}/nosotros">`));
 write('404.html', app);
 write('_worker.js', fs.readFileSync(path.join(__dirname, '../deploy/feedback-worker.mjs'), 'utf8'));
 write('_routes.json', fs.readFileSync(path.join(__dirname, '../deploy/feedback-routes.json'), 'utf8'));
@@ -40,7 +44,7 @@ write('_routes.json', fs.readFileSync(path.join(__dirname, '../deploy/feedback-r
 // Cloudflare serves physical .html files at extensionless paths.
 write('_redirects', [
   '/pdf/doc-humedales-rio-maullin.pdf /audioguias/ficha-humedales-rio-maullin 301',
-  ...['tour','tours','explorar','coleccion','disenodeexperiencias','factibilidad','medios'].map(
+  ...['tour','tours','explorar','coleccion','disenodeexperiencias','factibilidad','medios','nosotros'].map(
     (section) => '/' + section + '/ /' + section + ' 301'
   ),
   ''

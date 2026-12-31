@@ -1155,10 +1155,11 @@ type ViewMode = 'home' | 'catalog' | 'detail' | 'studio' | 'myTours' | 'factibil
       <header className="bg-[#14281C] text-white sticky top-0 z-40 border-b border-[#2A4533] shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-between gap-2 lg:gap-4">
           
-          {/* Logo & Platform Name */}
-          <div 
-            onClick={() => navigateTo('home', '/')}
-            className="flex items-center gap-3 cursor-pointer group flex-shrink-0"
+          {/* Logo & Platform Name — la portada pública es un documento independiente. */}
+          <a
+            href={withBase('/')}
+            aria-label="Volver al inicio de Interpretación del Patrimonio"
+            className="flex items-center gap-3 cursor-pointer group flex-shrink-0 no-underline"
           >
             <div className="w-12 h-12 rounded-2xl bg-black p-1 flex items-center justify-center shadow-lg shadow-black/40 group-hover:scale-105 transition-transform border border-white/10">
               <img
@@ -1180,7 +1181,7 @@ type ViewMode = 'home' | 'catalog' | 'detail' | 'studio' | 'myTours' | 'factibil
                 Audioguías & Interpretación del Patrimonio Natural y Cultural
               </p>
             </div>
-          </div>
+          </a>
 
           {/* Botonera con símbolos por concepto + cuenta */}
           <div className="flex items-center gap-2 flex-wrap justify-end shrink-0">

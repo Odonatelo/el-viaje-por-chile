@@ -8,6 +8,12 @@ const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert.match(home, /Escucha Chile/);
 assert.match(home, /\/landing\/assets\/landing\.js/);
 assert.doesNotMatch(home, /id="root"/);
+assert.match(home, /href="\/nosotros"/);
+const institutional = fs.readFileSync(path.join(root, 'nosotros.html'), 'utf8');
+assert.match(institutional, /id="root"/);
+assert.match(institutional, /<title>El Viaje por Chile \| Nosotros/);
+assert.match(institutional, /rel="canonical" href="https:\/\/www\.interpretaciondelpatrimonio\.cl\/nosotros"/);
+assert.doesNotMatch(institutional, /Escucha Chile en terreno/);
 
 const context = {};
 vm.runInNewContext(fs.readFileSync(path.join(root, 'landing/assets/catalogo.js'), 'utf8'), context);
