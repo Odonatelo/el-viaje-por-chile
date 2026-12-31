@@ -2,6 +2,7 @@ import { GuideFeedback } from './GuideFeedback';
 import nearbyAttractions from '../data/nearbyAttractions.json';
 import type { NearbyAttraction } from '../data/nearbyAttraction';
 import { LosMuermosCrossword } from './LosMuermosCrossword';
+import { LosMuermosMapPopup } from './LosMuermosMapPopup';
 import { MaullinCrossword } from './MaullinCrossword';
 import { ChiloeCrossword } from './ChiloeCrossword';
 import { GuideImage } from './GuideImage';
@@ -133,6 +134,11 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
   const [showQrModal, setShowQrModal] = useState(false);
   const [qrStop, setQrStop] = useState<TourStop | null>(null);
   const [showMapModal, setShowMapModal] = useState(false);
+  const [showIllustratedMap, setShowIllustratedMap] = useState(false);
+  const openIllustratedMap = () => {
+    document.querySelectorAll<HTMLAudioElement>('audio').forEach((player) => player.pause());
+    setShowIllustratedMap(true);
+  };
   const stopsListRef = useRef<HTMLDivElement | null>(null);
 
   // Cierra el episodio y regresa al menú de la audioguía (itinerario completo)
@@ -575,6 +581,24 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
                 {isChiloeFogones ? 'Los números marcan las paradas de escucha y los rombos, los emprendimientos locales.' : 'Haz clic en los puntos para reproducir la audioguía'}
               </span>
             </div>
+
+            {featuredAudio && (
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={openIllustratedMap}
+                className="flex w-full items-center gap-3 rounded-2xl border border-[#BCD0B5] bg-[#EAF1E6] px-4 py-4 text-left text-[#14281C] hover:bg-[#DDEAD7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#234F3E]"
+              >
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#234F3E] text-white">
+                  <Layers className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-bold">Ver mapa ilustrado interactivo</span>
+                  <span className="block text-sm text-[#365443]">Tourmaps · Explora las localidades y escucha las cuatro paradas.</span>
+                </span>
+                <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+              </button>
+            )}
 
             <div className="hidden md:block h-[420px] w-full rounded-2xl overflow-hidden border border-[#E4D8BF]">
               <TourMap
@@ -1043,6 +1067,10 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
           onClose={() => setShowExportModal(false)}
           tour={tour}
         />
+      )}
+
+      {featuredAudio && showIllustratedMap && (
+        <LosMuermosMapPopup onClose={() => setShowIllustratedMap(false)} />
       )}
 
       {/* Interactive Map Full-Screen Popup (mobile) */}
