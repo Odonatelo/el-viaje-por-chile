@@ -51,3 +51,17 @@
   Cache-Control: no-cache, must-revalidate
 /juego-puerto-montt-zombies.js
   Cache-Control: no-cache, must-revalidate
+
+# Datos y páginas del selector de viaje: validar después de cada publicación
+/sistema_arquetipos_experiencias
+  Cache-Control: no-cache, no-store, must-revalidate
+/sistema_arquetipos_experiencias.html
+  Cache-Control: no-cache, no-store, must-revalidate
+/cual-es-tu-estilo-de-viaje
+  Cache-Control: no-cache, no-store, must-revalidate
+/cual-es-tu-estilo-de-viaje.html
+  Cache-Control: no-cache, no-store, must-revalidate
+/viaje-perfiles.js
+  Cache-Control: no-cache, must-revalidate
+/recomendaciones-viaje.js
+  Cache-Control: no-cache, must-revalidate
