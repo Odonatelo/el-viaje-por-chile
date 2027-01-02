@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { TourStop, Tour } from '../types';
 import { AudioGuidePlayer } from './AudioGuidePlayer';
+import { ArboretumMeditation, ARBORETUM_STOP_ID, RIO_CLARILLO_TOUR_ID } from './ArboretumMeditation';
 import { NarrativeText } from './NarrativeText';
 import { CHILOE_FOGONES_ID, chiloePartners, partnerMapUrl } from '../data/chiloePartners';
 import BiodiversityWidget from './BiodiversityWidget';
@@ -306,6 +307,8 @@ export const StopDetailModal: React.FC<StopDetailModalProps> = ({
               tourTitle={tour.title}
             />
           </div>
+
+          {tour.id === RIO_CLARILLO_TOUR_ID && stop.id === ARBORETUM_STOP_ID && <ArboretumMeditation />}
 
           {/* Juego interactivo (iframe en pop-up): a la vista apenas se abre la parada */}
           {stop.game && (

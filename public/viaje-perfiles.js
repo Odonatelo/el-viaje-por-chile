@@ -25,6 +25,10 @@ globalThis.arquetiposViaje = [
         "Conoce bosques antiguos y el valor de proteger árboles milenarios."
       ],
       [
+        "tour-parque-nacional-rio-clarillo",
+        "Báñate de bosque entre especies del bosque esclerófilo, escucha el río y practica la atención plena en el sendero Arboretum."
+      ],
+      [
         "tour-felinos-de-chile",
         "Aprende a interpretar huellas y hábitats de la fauna nativa."
       ],

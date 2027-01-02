@@ -47,6 +47,7 @@ import { Grape } from 'lucide-react';
 import { chiloePartners } from '../data/chiloePartners';
 import { StopDetailModal } from './StopDetailModal';
 import { AudioGuidePlayer } from './AudioGuidePlayer';
+import { ArboretumMeditation, ARBORETUM_STOP_ID, RIO_CLARILLO_TOUR_ID } from './ArboretumMeditation';
 import { TourExportModal } from './TourExportModal';
 import { QRCodeModal } from './QRCodeModal';
 import { RelatedShopStrip } from './ShopSection';
@@ -306,6 +307,9 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
             <span>• ⏱️ {stop.estimatedStayMinutes || 15}m</span>
             {stop.audio && <span className="text-[#B04E2A] font-semibold">🎧 Audioguía</span>}
           </div>
+          {tour.id === RIO_CLARILLO_TOUR_ID && stop.id === ARBORETUM_STOP_ID && (
+            <p className="mt-1 text-xs font-bold text-[#315b3a]">Meditación guiada · 6 min · Muro del bosque</p>
+          )}
         </div>
 
         <div className="flex items-center gap-1 flex-shrink-0">
@@ -831,6 +835,7 @@ export const TourDetailView: React.FC<TourDetailViewProps> = ({
                 tourTitle={tour.title}
                 showPlaybackLabel={featuredAudio}
               />
+              {tour.id === RIO_CLARILLO_TOUR_ID && activeStop.id === ARBORETUM_STOP_ID && !selectedStopModal && <ArboretumMeditation />}
             </div>
           )}
 

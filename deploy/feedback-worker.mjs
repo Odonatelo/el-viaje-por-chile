@@ -1,4 +1,6 @@
-const routes = new Set(['tour-maullin-agua-memoria-sabor', 'tour-los-muermos-paraiso-perdido']);
+const forestMessages = 'stop-rio-clarillo-arboretum-huellas';
+const forestReports = 'stop-rio-clarillo-arboretum-huellas-reportes';
+const routes = new Set(['tour-maullin-agua-memoria-sabor', 'tour-los-muermos-paraiso-perdido', forestMessages]);
 const signals = ['clarity', 'learning', 'navigation'];
 const maxBody = 8192;
 
@@ -53,6 +55,25 @@ async function submit(request, db, tour, origin) {
     return json({ error: 'invalid' }, 400);
   }
 
+  const isForest = tour === forestMessages;
+  const isForestReport = tour === forestReports;
+  if (isForest) {
+    // The rating column identifies the theme (1–4) in this isolated message wall.
+    // Reject URLs, contact details and controls; all public text is rendered as plain text.
+    const message = comment.trim();
+    if (message.length < 10 || message.length > 240 || !Number.isInteger(rating) || rating < 1 || rating > 4 ||
+        likert.some((n) => n !== null) || /https?:|www\.|@|\b(?:\d[\s()+.-]*){7,}|[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/iu.test(message)) {
+      return json({ error: 'invalid' }, 400);
+    }
+  }
+  if (isForestReport) {
+    if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(comment) || rating !== null || likert.some((n) => n !== null)) {
+      return json({ error: 'invalid' }, 400);
+    }
+    const target = await db.prepare('SELECT id FROM guide_feedback WHERE id = ? AND tour = ?').bind(comment, forestMessages).first();
+    if (!target) return json({ error: 'invalid' }, 400);
+  }
+
   const ip = request.headers.get('CF-Connecting-IP');
   const settings = await db.prepare('SELECT salt FROM feedback_settings WHERE id = 1').first();
   if (!ip || !settings) return json({ error: 'unavailable' }, 503);
@@ -62,6 +83,28 @@ async function submit(request, db, tour, origin) {
   const existing = await db.prepare('SELECT tour, bucket FROM guide_feedback WHERE id = ?').bind(id).first();
   if (existing?.tour === tour && existing.bucket === bucket) return json({ saved: true });
   if (existing) return json({ error: 'invalid' }, 400);
+
+  if (isForestReport) {
+    // Reuse the existing private D1 store. One report per daily origin bucket and message.
+    const report = await db.prepare(`
+      INSERT OR IGNORE INTO guide_feedback (id, tour, day, bucket, rating, clarity, learning, navigation, comment, is_public)
+      SELECT ?, ?, ?, ?, NULL, NULL, NULL, NULL, ?, 0
+      WHERE NOT EXISTS (SELECT 1 FROM guide_feedback WHERE tour = ? AND day = ? AND bucket = ? AND comment = ?)
+        AND (SELECT COUNT(*) FROM guide_feedback WHERE tour = ? AND day = ? AND bucket = ?) < 5
+    `).bind(id, tour, day, bucket, comment, tour, day, bucket, comment, tour, day, bucket).run();
+    if (!report.meta.changes) {
+      const duplicate = await db.prepare('SELECT id FROM guide_feedback WHERE tour = ? AND day = ? AND bucket = ? AND comment = ?').bind(tour, day, bucket, comment).first();
+      if (!duplicate) return json({ error: 'limit' }, 429);
+    }
+    // Two distinct rate-limit buckets hide a reported message for manual review.
+    await db.prepare(`
+      UPDATE guide_feedback SET is_public = 0
+      WHERE id = ? AND tour = ? AND (
+        SELECT COUNT(DISTINCT bucket) FROM guide_feedback WHERE tour = ? AND comment = ?
+      ) >= 2
+    `).bind(comment, forestMessages, forestReports, comment).run();
+    return json({ saved: true }, report.meta.changes ? 201 : 200);
+  }
 
   // Count and insert in one statement so concurrent submissions share the same cap.
   const result = await db.prepare(`
@@ -86,6 +129,11 @@ export default {
     if (!env.GUIDE_FEEDBACK) return json({ error: 'unavailable' }, 503);
 
     try {
+      const action = url.searchParams.get('action');
+      if (action === 'report' && tour === forestMessages && request.method === 'POST') {
+        return await submit(request, env.GUIDE_FEEDBACK, forestReports, url.origin);
+      }
+      if (action) return json({ error: 'invalid' }, 400);
       if (request.method === 'POST') return await submit(request, env.GUIDE_FEEDBACK, tour, url.origin);
       if (request.method !== 'GET') return json({ error: 'method' }, 405);
       const result = await env.GUIDE_FEEDBACK.prepare(`
