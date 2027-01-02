@@ -72,38 +72,38 @@ globalThis.arquetiposViaje = [
   },
   {
     "code": "A3",
-    "slug": "la-sociedad-de-la-nieve",
-    "title": "La sociedad de la nieve",
-    "style": "Aventura y grandes paisajes",
-    "profile": "Quien se encuentra en la inmensidad",
-    "description": "Te inspiran las montañas, los grandes desafíos del paisaje y la fuerza de los vínculos humanos. Prefieres experiencias que te hagan sentir parte de algo más grande.",
+    "slug": "adventure-race",
+    "title": "Adventure Race",
+    "style": "Aventura, orientación y desafío",
+    "profile": "Quien busca el próximo desafío",
+    "description": "Te mueve la aventura, la orientación y el trabajo en equipo. Te atrae el espíritu de las carreras de expedición: leer un mapa, superar desafíos a través del trekking, la bicicleta de montaña o la navegación y conectar con paisajes que ponen a prueba tu curiosidad. Estas audioguías te invitan a explorar Chile a tu ritmo: no son competencias organizadas.",
     "routes": [
       [
         "tour-torres-del-paine",
-        "Descubre los grandes paisajes cordilleranos y las historias naturales de la Patagonia."
+        "Montañas, valles y senderos patagónicos: descubre un territorio emblemático de la aventura al aire libre."
       ],
       [
         "tour-patagonia-carrerabaker",
-        "Lagos, glaciares y ríos que revelan la escala de Aysén."
+        "Lagos, glaciares y ríos para imaginar una travesía de expedición y comprender los desafíos del paisaje."
       ],
       [
         "tour-pn-patagonia-fauna",
-        "Conoce la vida silvestre en extensos paisajes australes."
+        "Aprende a leer el paisaje austral, reconocer su fauna y explorar respetando su hábitat."
       ],
       [
         "tour-san-pedro-atacama",
-        "Explora la geología y la historia humana de paisajes desérticos."
+        "Descifra la geología y la historia humana del desierto, sus oasis y paisajes de altura."
       ],
       [
         "tour-santiago-cerro-chena",
-        "Descubre una montaña con huellas culturales y miradas al territorio."
+        "Explora un cerro con huellas culturales y miradas al territorio, ideal para despertar tu interés por la orientación."
       ],
       [
         "tour-parque-nacional-rio-clarillo",
-        "Una alternativa de menor escala para explorar naturaleza y cordillera."
+        "Una ruta de naturaleza cercana a la cordillera, para observar el terreno y disfrutar una caminata a tu ritmo."
       ]
     ],
-    "image": "/poster_A3_la-sociedad-de-la-nieve.webp"
+    "image": "/poster_A3_adventure-race.webp"
   },
   {
     "code": "A4",

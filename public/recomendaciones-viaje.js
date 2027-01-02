@@ -50,7 +50,7 @@
     byId('recommend-subtitle').textContent = 'Selecciona una de las seis historias para ver las experiencias recomendadas.';
     const p = create('p','recommend-empty','Puedes elegir una historia en la sección de estilos de viaje.');
     byId('recommend-cards').append(p);
-    const link = create('a','journey-button','Elegir mi película');
+    const link = create('a','journey-button','Elegir mi estilo de viaje');
     link.href = '/cual-es-tu-estilo-de-viaje.html';
     byId('recommend-cards').append(link);
     return;
